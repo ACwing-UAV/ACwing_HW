@@ -4,7 +4,7 @@
 
 **From:** electronics design (ACwing FC, ACwing ESC 1S, ACwing Flow, ACwing GPS)
 **To:** mechanical / frame design agent
-**Date:** 2026-10-17, **updated 2026-11-15** (§0 supersedes the older items it names; §0.9 = FC rev A, §0.10 = power board rev A + stack check; §0.11 = GPS rev A, 6 mm standoffs; §0.12 = layout update 2026-10-24; §0.13 = layout and routing 2026-11-02/03; §0.14 = stack connectors 2026-11-06; §0.15 = 1.6 mm boards 2026-11-07; §0.16 = mechanical answer; §0.17 = ESC J1 toward the front corner; §0.18 = mechanical answer to §0.17; §0.19 = layout update 2; §0.20 = ESC J1 at the FC edge distance, no FC battery pads, 45° routing; §0.21 = mechanical answer to §0.19 / §0.20; §0.22 = print-first frame and closed wire eyelets, 2026-11-12; §0.23 = one-piece motor holders and lead path, 2026-11-13; §0.24 = frame core rev R and flow board cover, 2026-11-13; §0.25 = modular frame rev M, stack 4.5 mm higher, battery + flow tray, 2026-11-15)
+**Date:** 2026-10-17, **updated 2026-11-15** (§0 supersedes the older items it names; §0.9 = FC rev A, §0.10 = power board rev A + stack check; §0.11 = GPS rev A, 6 mm standoffs; §0.12 = layout update 2026-10-24; §0.13 = layout and routing 2026-11-02/03; §0.14 = stack connectors 2026-11-06; §0.15 = 1.6 mm boards 2026-11-07; §0.16 = mechanical answer; §0.17 = ESC J1 toward the front corner; §0.18 = mechanical answer to §0.17; §0.19 = layout update 2; §0.20 = ESC J1 at the FC edge distance, no FC battery pads, 45° routing; §0.21 = mechanical answer to §0.19 / §0.20; §0.22 = print-first frame and closed wire eyelets, 2026-11-12; §0.23 = one-piece motor holders and lead path, 2026-11-13; §0.24 = frame core rev R and flow board cover, 2026-11-13; §0.25 = modular frame rev M, stack 4.5 mm higher, battery + flow tray, 2026-11-15; §0.26 = GPS rev B, 40 × 40 mm, ST Teseo + patch, 2026-12-02)
 **Status:** §0 is a decided architecture change; **§0.7 gives the draft F boards as designed** (ACwing ESC 1S draft A, ACwing FC
 draft F, ACwing GPS draft C: connector coordinates, USB corner, LEDs, heights). §2 (flow board) is final.
 
@@ -364,6 +364,18 @@ What we need back: guard-ring check and RM with J1 at u −10.5; cable A length 
 | **Frame** | 18.11 g solid (9 parts). Drone T400 indoor ≈ 71.6 g, T/W 1.96 (T800 ≈ 82.6 g, T1200 ≈ 91.0 g). First modes 85.9 / 85.6 / 91.1 Hz (T400 / T800 / T1200): motor pods bouncing. Set the gyro notch from a tap test. |
 | **Ground clearance** | Pocket floor 5.6 mm (T400, T1200) / 4.6 mm (T800); PMW3901 lens 7.4 / 6.4 mm (unchanged). |
 | **Checks** | T400 indoor and GPS, T800, T1200, with the cover: only motor-lead wires touching cable C at the deck slot (wire on wire, accepted); optical cones 0.62 mm from the tray openings; Flow J1 plug 1.38 mm from the tray. |
+
+### 0.26 GPS rev B: 40 × 40 mm, ST Teseo module + 18 mm patch (2026-12-02, electronics)
+Request for the GPS configuration of the frame (rev M, §0.25). Indoor configuration unchanged.
+| Item | Value |
+|---|---|
+| **Board** | ACwing GPS **rev B**: **40 × 40 × 1.0 mm** (was 30 × 30), R2 corners, centred on the FC, same 4 × M2 plated holes on the 20 × 20 pattern, keep-out r 2.6 mm both sides. Same 6 mm FC → GPS gap, same S2 spacers and screws |
+| **Top side** | ceramic patch **18 × 18 × 4.0 mm** centred at (u, v) = (−3.0, 0), rotated 45° (diamond, corners at u −15.7 / +9.7, v ±12.7); Qwiic J1 at (+16.9, +3.85), mouth +u, h 2.9 mm (above FC J3, as rev A); small parts ≤ 0.9 mm |
+| **Heights (frame rev M)** | GPS 15.5 … 16.5, **patch top 20.5** (SAM-M10Q top was 22.8): stack top 2.3 mm lower. Bottom parts ≤ 2.55 mm (GNSS module at (+7.5, +1.9)); closest to the FC top parts: 2.2 mm vertical (stack check with FC A + ESC 1S A, all plugs mated: no clash) |
+| **Mass** | ≈ 9 g with parts (estimate: board ≈ 3.0 g, patch ≈ 5 g to weigh) vs ≈ 6 g for rev A |
+| **Keep-outs** | nothing conductive above the patch or within ≈ 5 mm of its edges at or above the patch top; the cover roof over the GPS (z 25.75) is fine if it is plastic. The board now covers the whole FC outline: check the cover side walls / frame ears around a 40 × 40 board at z 15.5 … 16.5 |
+| **Cable B** | FC J3 → GPS J1 still a short loop outside the right edge (+u), now with both connectors right at the 40 mm edge |
+| **Please check** | GPS configuration of frame rev M and its cover with the 40 × 40 board and the patch; send back the clearances |
 
 ## 1. Coordinate conventions
 

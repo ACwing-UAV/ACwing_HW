@@ -1,13 +1,16 @@
-# ACwing GPS rev A – KiCad project
+# ACwing GPS – KiCad projects (rev B and rev A)
 
 **Project:** ACwing · **Author:** Andrea Cirillo
 
-KiCad sources of the ACwing GPS rev A board (KiCad 10 project files, 2026-11-07). The board description, schematic PDF, BoM,
-JLCPCB files, Gerber, STEP and board views are in [`00 - Docs/02 - GPS_Docs`](../00%20-%20Docs/02%20-%20GPS_Docs/).
+KiCad 10 sources of the ACwing GPS boards. The board descriptions, schematic PDFs, BoMs, JLCPCB files, Gerbers, STEP
+models and board views are in [`00 - Docs/02 - GPS_Docs`](../00%20-%20Docs/02%20-%20GPS_Docs/).
 
 | File / folder | What |
 |---|---|
-| `ACwing_GPS_A.kicad_pro`, `.kicad_sch`, `.kicad_pcb` | project, schematic, routed PCB |
-| `*.kicad_sym`, `*.pretty/`, `fp-lib-table`, `sym-lib-table` | project library (symbols, footprints, ACwing logos) |
+| `ACwing_GPS_B.kicad_pro`, `.kicad_sch`, `.kicad_pcb`, `.kicad_dru` | **rev B** (2026-12-02): ST Teseo-LIV4F / LIV3FL + 18 mm passive patch, 40 × 40 mm |
+| `ACwing_GPS_B.kicad_sch.*.json` | rev B netlist check data (expected nets, no-connects) and part data for the BoM |
+| `generator_B/` | rev B scripts: `build_all_gps_b.sh` rebuilds footprints, 3D models, schematic, board (placement, routing, pours), rules, DRC, fabrication files, BoM / CPL, renders and the stack check |
+| `ACwing_GPS_A.kicad_pro`, `.kicad_sch`, `.kicad_pcb` | rev A (2026-11-07): u-blox SAM-M10Q, 30 × 30 mm (previous design) |
+| `generator/` | rev A scripts (build_all_gps.sh) |
+| `*.pretty/`, `fp-lib-table` | project footprint library (both revisions; ACwing logos, Teseo LCC-18, 18 mm patch) |
 | `3d/` | STEP models, referenced as `${KIPRJMOD}/3d/...` |
-| `generator/` | scripts that generated, routed and checked the design (build_all_gps.sh) |

@@ -1,4 +1,126 @@
-# ACwing GPS rev A – GNSS + compass expansion board for ACwing FC rev A
+# ACwing GPS rev B – ST Teseo GNSS + compass expansion board for the ACwing FC
+
+**Project:** ACwing · **Author:** Andrea Cirillo · **Overview:** [repository README](../../Readme.md)
+
+![ACwing_GPS_B](ACwing_GPS_B_pcb.png)
+
+> **Rev B (2026-12-02): new design, not built yet.** The u-blox SAM-M10Q of rev A is replaced by an **ST Teseo** module
+> with a **passive 18 mm patch** (ST parts for supply and branding). The board grows to **40 × 40 mm**, as the FC and the
+> ESC, to give the patch a ground plane and to clear the 20 × 20 holes. Rev A (below) stays in the repository unchanged.
+> The new letter marks a different design (different GNSS module, outline and BoM), not a built-and-tested iteration.
+
+## Rev B at a glance
+| | Rev A | **Rev B** |
+|---|---|---|
+| GNSS | u-blox SAM-M10Q (antenna module, 15.5 mm) | **ST Teseo-LIV4F** (L1/L5, LNA + SAW inside), **Teseo-LIV3FL** fits too (see below) |
+| Antenna | patch inside the module | **passive ceramic patch 18 × 18 × 4 mm**, L1 1575.42 MHz, pin feed (LCSC C784395) |
+| Board | 30 × 30 mm | **40 × 40 mm**, same 20 × 20 M2 holes, 2 layers, 1.0 mm |
+| Host link | Qwiic J1 + J2 pass-through, DDC 0x42 (UBX/NMEA) | **Qwiic J1 only**, I2C **0x3A**, NMEA + `$PSTM` commands |
+| Backup supply | supercap 11 mF (consigned) | none: VBAT on 3.3 V (both Teseo modules need VBAT ≥ 3.0 V with 3.3 V I/O) |
+| Stack top | 20.3 mm above the ESC bottom | **18.0 mm** (patch top 4.0 mm above the GPS top) |
+| Components | 27.6 USD @10, 23.4 USD @100 | **about 16 USD @10, 13.6 USD @100** (estimate, U1 ≈ 72 %) |
+| Mass (estimate) | ≈ 6 g | **≈ 9 g** (board +1.3 g, patch ≈ 5 g: to weigh) |
+
+### Why the LIV4F is fitted and the LIV3FL is the alternative
+ST lists the Teseo-LIV3FL as **NRND** (not for new designs, available until 12/2028). The Teseo-LIV4F is active, has the
+same LCC-18 9.7 × 10.1 mm package and almost the same pinout. One footprint takes both:
+
+| Pin | Teseo-LIV4F (fitted) | Teseo-LIV3FL (alternative) | On the board |
+|---|---|---|---|
+| 7 | reserved | VCC_IO | R5 0R to 3.3 V: **DNP**, fit it only with the LIV3FL |
+| 11 | RF_IN, carries VCC (active-antenna feed) | RF_IN, DC-blocked inside | C22 33 pF DC block in front of the pin |
+| 13 | reserved | ANTOFF | open |
+| 18 | PRG (firmware update / deep-standby wake) | reserved | open, test pad TP1 |
+| LNA / SAW | inside | none | the LIV3FL loses sensitivity and 2.4 GHz rejection with a passive patch (UM2980 allows a direct passive antenna) |
+
+## Placement
+- **Top:** patch AE1 centred at (u, v) = (−3.0, 0), rotated 45° (its corners would hit the M2 hardware if axis-aligned),
+  on its own double-sided adhesive over the top GND copper (the patch ground plane). Qwiic J1 at the right edge
+  (+16.9, +3.85), mouth +u, right above FC J3. C1 10 µF, PPS LED D2 + R2 (upper right), logo, FRONT arrow, name.
+  Nothing on the top layer under the patch except ground and the feed antipad.
+- **Bottom:** Teseo U1 at (+7.5, +1.89). The feed pin comes out under the board, so the module cannot sit under the patch
+  centre: the feed is 2 mm off the patch centre and the module sits right of it, with the RF chain in between.
+  Its right courtyard edge stays at u = 13.4, clear of FC J3 / J4 (2.9 mm tall) below.
+  Compass U3 at the front edge (−3.0, +16.5), 18 mm from the module, 0° as rev A. Test pads TP1–TP5.
+- **RF chain (bottom, 1.0 mm / 0.2 mm coplanar line on 0.91 mm FR-4 = 50 Ω):** feed pin (plated slot) → C20 shunt (DNP)
+  → R20 0R series → C22 33 pF → U1 pin 11: 6.3 mm from the feed pin to the pad of pin 11, GND_RF pins 10 / 12 and stitching vias
+  along the line.
+- **Feed slot:** the patch feed pin goes into a plated slot 1.2 × 3.0 mm centred 2.0 mm from the patch centre: it takes
+  feed offsets from 1.1 to 2.9 mm, so the footprint does not depend on the exact patch drawing.
+
+## Circuit
+- **J1 (Qwiic).** 1 GND, 2 3.3 V, 3 SDA, 4 SCL; pull-ups on the FC. No J2: the flow board has its own FC port (J4).
+- **3.3 V.** From the FC expansion LDO (VEXP, 300 mA). Load: LIV4F 49 mA tracking (L1 + L5), LIV3FL about 36 mA.
+  C1 10 µF at J1, C2 4.7 µF + C3 / C4 100 nF at the module.
+- **U1 Teseo.** VCC (8) and VBAT (6) on 3.3 V; I2C on pins 16 / 17 (slave 0x3A); UART on TP4 TX / TP5 RX (R6 100 k keeps
+  RX idle high); RESET_N on TP2; PRG on TP1; WAKEUP open; PPS → R2 1 k → D2 (about 1.3 mA, no driver needed:
+  the Teseo PPS pin is not a boot strap).
+- **Compass U3, IIS2MDCTR.** As rev A: I2C 0x1E, CS on 3.3 V, C6 220 nF, C7 100 nF. Same orientation (bottom, 0°), so the
+  rotation matrix of rev A applies unchanged.
+- **Bus map.** GNSS 0x3A, compass 0x1E, ToF 0x29, flow bridge 0x3B: no clash.
+
+### Firmware notes (rev A → rev B)
+- Replace the UBX / DDC driver: the Teseo sends NMEA over I2C at 0x3A. Read without a register address; 0xFF bytes mean
+  "no data". Commands are plain writes of `$PSTM…*CS\r\n` sentences.
+- 10 Hz fix rate: `$PSTMSETPAR,1303,0.1`, then `$PSTMSAVEPAR` and `$PSTMSRR` (from ST community examples: check against
+  the Teseo software manual). Trim the NMEA message list to what the estimator uses.
+- Constellations: the patch is centred on 1575.42 MHz (about 10 MHz wide): keep GPS + Galileo + QZSS; GLONASS (1602 MHz)
+  and BeiDou B1I (1561 MHz) land on the skirts of the patch.
+- The LIV4F antenna-status field reads OPEN (DC block, passive patch): ignore it.
+
+## Mechanics
+- 40 × 40 × 1.0 mm, R2 corners, centred on the FC, 4 × M2 plated holes on the 20 × 20 pattern, keep-out r 2.6 mm.
+- Stack (6 mm FC → GPS, as rev A): GPS 13.0 … 14.0 mm from the ESC bottom, patch top **18.0 mm** (SAM-M10Q top was 20.3).
+- Bottom parts vs FC rev A top parts: smallest vertical gap **2.2 mm** (C2 above FC J3 / J4); no clash with any plug
+  (stack check: `generator_B/stack_check_b.py`).
+- **For the mechanics:** the GPS board now covers the whole FC outline (40 × 40). The cable from FC J3 still rises
+  outside the right edge to J1, now right at the edge. Check the frame / cover of the GPS configuration again.
+
+## PCB
+- Netclasses: Default 0.2 / 0.15 mm, Power 0.3 mm, Fine (I2C, MAG_C1) 0.15 / 0.15 mm, **RF 1.0 mm** (clearance 0.15 mm,
+  0.2 mm to the pours = CPWG gap). Vias 0.5 / 0.3 mm. Patch feed: 0.5 mm antipad in the top pour.
+- Routed by script, every segment at 0 / 45 / 90°: 62 segments, 187 mm. GND pours on both layers, 275 vias
+  (stitching grid + RF / pad vias), no via in an SMD pad. Top layer under the patch: GND only.
+
+## Checks
+- Netlist: 0 errors (`check_net.py`, 23 nets). ERC: 0 errors (library warnings only).
+- KiCad 10.0.6 DRC with schematic parity, all severities: **0 violations, 0 unconnected pads, 0 footprint errors**.
+
+## Fabrication (JLCPCB)
+- 2 layers, 1.0 mm FR-4. Parts on both sides (top: AE1, J1, C1, R2, D2).
+- U1: LCSC C6284698, stock irregular: consign it if needed (DigiKey 497-TESEO-LIV4FTRCT-ND). MSL 3.
+- AE1 is through-hole: solder the feed pin from the bottom after reflow; stick the patch with its adhesive first.
+- CPL: check every rotation in the JLC preview (bottom side parts, U1 pin 1).
+
+## To check before ordering
+1. **Teseo land pattern.** Pads from the u-blox MAX land pattern (same LCC-18 outline, 1.1 mm pitch, same pin
+   numbering). Compare with the ST package drawing of the LIV4F / LIV3FL.
+2. **Patch tuning.** The 18 mm patches are tuned on 50–70 mm ground planes: on 40 × 40 mm the resonance moves up and the
+   10 MHz band can miss 1575.42 MHz. Ask the supplier for a part tuned for a 40 mm ground plane, or measure S11 on the
+   first board (pigtail at R20) and fit C20 / R20. Then compare C/N0 outdoors with the rev A board.
+3. Patch feed-pin offset inside the slot range (1.1 … 2.9 mm), pin length ≥ 1.4 mm.
+4. 2.4 GHz coexistence with the FC radio (Wi-Fi on FC rev B): the LIV4F has a SAW inside, the LIV3FL does not.
+5. JLC CPL preview; compass rotation on the bench (as rev A).
+
+## Contents (rev B)
+| File | What |
+|---|---|
+| `ACwing_GPS_B_pcb.png`, `ACwing_GPS_B_3D.png` | top / bottom renders; 3D views (top, isometric, bottom) |
+| [`ACwing_GPS_B_schematic.pdf`](ACwing_GPS_B_schematic.pdf) | schematic |
+| `ACwing_GPS_B_BoM.xlsx` | assembly BoM (sheet `BoM`) and costing (sheet `Costing`) |
+| `ACwing_GPS_B_BoM_JLCPCB.xlsx`, `ACwing_GPS_B_CPL.xlsx` | JLCPCB BoM (LCSC part numbers) and pick-and-place (15 parts) |
+| `ACwing_GPS_B_gerber.zip` | Gerber (2 copper layers) + Excellon drill files, origin at the lower-left corner |
+| `ACwing_GPS_B_DRC.rpt` | KiCad DRC report |
+| `ACwing_GPS_B.step` | STEP of the assembled board |
+
+KiCad sources in [`03 - GPS_KiCadProj/`](../../03%20-%20GPS_KiCadProj/): `ACwing_GPS_B.kicad_pro / .kicad_sch / .kicad_pcb / .kicad_dru`,
+new footprints `ST_Teseo_LCC-18_9.7x10.1mm_P1.1mm` and `Patch_18x18x4_Pin_Slot` in `ACwing_GPS.pretty/`, their models in
+`3d/`, generator in `generator_B/` (`build_all_gps_b.sh` rebuilds everything: schematic, board, routing, rules, DRC,
+fabrication files, BoM, CPL, renders, stack check).
+
+---
+
+# ACwing GPS rev A – GNSS + compass expansion board for ACwing FC rev A (u-blox SAM-M10Q, previous design)
 
 **Project:** ACwing · **Author:** Andrea Cirillo · **Overview:** [repository README](../../Readme.md)
 
