@@ -370,11 +370,11 @@ Request for the GPS configuration of the frame (rev M, §0.25). Indoor configura
 | Item | Value |
 |---|---|
 | **Board** | ACwing GPS **rev B**: **40 × 40 × 1.0 mm** (was 30 × 30), R2 corners, centred on the FC, same 4 × M2 plated holes on the 20 × 20 pattern, keep-out r 2.6 mm both sides. Same 6 mm FC → GPS gap, same S2 spacers and screws |
-| **Top side** | ceramic patch **18 × 18 × 4.0 mm** centred at (u, v) = (−3.0, 0), rotated 45° (diamond, corners at u −15.7 / +9.7, v ±12.7); Qwiic J1 at (+16.9, +3.85), mouth +u, h 2.9 mm (above FC J3, as rev A); small parts ≤ 0.9 mm |
-| **Heights (frame rev M)** | GPS 15.5 … 16.5, **patch top 20.5** (SAM-M10Q top was 22.8): stack top 2.3 mm lower. Bottom parts ≤ 2.55 mm (GNSS module at (+7.5, +1.9)); closest to the FC top parts: 2.2 mm vertical (stack check with FC A + ESC 1S A, all plugs mated: no clash) |
+| **Top side** | ceramic patch **18 × 18 × 4.0 mm** centred on the board, rotated 45° (diamond, corners at (±12.7, 0) and (0, ±12.7)); Qwiic J1 at (+16.9, **+14.0**), mouth +u, h 2.9 mm (near the front-right corner, 7.8 mm or more from the patch); LED + resistor below J1, ≤ 0.5 mm |
+| **Heights (frame rev M)** | GPS 15.5 … 16.5, **patch top 20.5** (SAM-M10Q top was 22.8): stack top 2.3 mm lower. Bottom parts ≤ 2.55 mm (GNSS module at (+7.5, −2.2), compass at (−15, +15)); closest to the FC top parts: 2.2 mm vertical (stack check with FC A + ESC 1S A, all plugs mated: no clash) |
 | **Mass** | ≈ 9 g with parts (estimate: board ≈ 3.0 g, patch ≈ 5 g to weigh) vs ≈ 6 g for rev A |
-| **Keep-outs** | nothing conductive above the patch or within ≈ 5 mm of its edges at or above the patch top; the cover roof over the GPS (z 25.75) is fine if it is plastic. The board now covers the whole FC outline: check the cover side walls / frame ears around a 40 × 40 board at z 15.5 … 16.5 |
-| **Cable B** | FC J3 → GPS J1 still a short loop outside the right edge (+u), now with both connectors right at the 40 mm edge |
+| **Keep-outs** | nothing conductive above the patch or within ≈ 5 mm of its edges at or above the patch top (the patch is tuned on the board ground plane: metal or carbon nearby detunes it); the cover roof over the GPS (z 25.75) is fine if it is plastic and ≥ 4 mm above the patch. The board now covers the whole FC outline: check the cover side walls / frame ears around a 40 × 40 board at z 15.5 … 16.5 |
+| **Cable B** | FC J3 (+u edge, v = +3.6) → GPS J1 (+u edge, v = +14.0): loop outside the right edge, rising 7 mm and running 10 mm toward the front; a 50 mm Qwiic cable is enough. Keep the right edge free from v −1 to +19 up to 4 mm above the GPS top |
 | **Please check** | GPS configuration of frame rev M and its cover with the 40 × 40 board and the patch; send back the clearances |
 
 ## 1. Coordinate conventions

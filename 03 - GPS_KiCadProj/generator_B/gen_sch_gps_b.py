@@ -105,22 +105,22 @@ C('C4', '100nF', 220.98, 25.4, '+3V3', 'GND', fields={'Note': 'VBAT (pin 6) / VC
 R('R5', '0R', 271.78, 25.4, '+3V3', 'VIO_OPT', dnp=True,
   fields={'Note': 'Fit ONLY with Teseo-LIV3FL (pin 7 = VCC_IO). Pin 7 is reserved on the Teseo-LIV4F: leave open'})
 R('R6', '100k', 271.78, 45.72, '+3V3', 'GPS_RXD', fields={'Note': 'Keeps the UART RX idle high when TP5 is not connected'})
-# RF chain: patch feed -> L match (C20 shunt / R20 series) -> C22 DC block -> RF_IN
+# RF chain: patch feed -> L match (R20 series, C20 shunt) -> C22 DC block -> RF_IN
 sch.part('AE1', 'Device:Antenna', 'Patch 18x18x4 L1', 160.02, 45.72, 0, {'1': ('W', 'RF_ANT')},
          fp=LIB + ':Patch_18x18x4_Pin_Slot',
          fields={'Note': 'Passive ceramic patch 18 x 18 x 4 mm, 1575.42 MHz, pin feed (BAT WIRELESS BWGNSCNX18-18W4, '
                          'LCSC C784395, or equivalent). Top side, centre, rotated 45 deg; feed pin soldered from the bottom'},
          field_pos={'Reference': (163.83, 36.83), 'Value': (163.83, 39.37), 'just': 'left'})
-C('C20', 'DNP', 167.64, 58.42, ('W', 'RF_ANT'), 'GND', fields={'Note': 'L match, shunt (antenna side): fit only after a VNA check'}, dnp=True)
+C('C20', 'DNP', 190.5, 58.42, ('W', 'RF_M'), 'GND', fields={'Note': 'L match, shunt (module side of R20): fit only after a VNA check'}, dnp=True)
 R('R20', '0R', 180.34, 50.8, ('W', 'RF_ANT'), ('W', 'RF_M'), rot=90,
   fields={'Note': 'L match, series: 0R or an RF inductor / capacitor after a VNA check (0402 RF part)'})
 C('C22', '33pF', 203.2, 50.8, ('W', 'RF_M'), 'RF_IN', rot=90,
   fields={'Note': 'DC block, C0G 0402 (RF_IN of the LIV4F carries VCC for an active antenna)'})
 a1 = sch.pin_end('AE1', '1')[0]; r1 = sch.pin_end('R20', '1')[0]; r2 = sch.pin_end('R20', '2')[0]
 c20 = sch.pin_end('C20', '1')[0]; c22 = sch.pin_end('C22', '1')[0]
-sch.wire(a1, (c20[0], a1[1]), r1); sch.wire((c20[0], a1[1]), c20); sch.junction((c20[0], a1[1]))
-sch.label('RF_ANT', (c20[0] + 2.54, a1[1]), 0)
-sch.wire(r2, c22); sch.label('RF_M', (r2[0] + 2.54, r2[1]), 0)
+sch.wire(a1, r1); sch.label('RF_ANT', (a1[0] + 5.08, a1[1]), 0)
+sch.wire(r2, (c20[0], r2[1]), c22); sch.wire((c20[0], r2[1]), c20); sch.junction((c20[0], r2[1]))
+sch.label('RF_M', (r2[0] + 2.54, r2[1]), 0)
 note('RF: 50 ohm coplanar line on the bottom, as short as possible (feed pin -> pin 11).\n'
      'GND_RF pins 10 / 12 and the patch ground: solid to both pours, stitching vias along the line.\n'
      'Patch ground = top GND copper (patch on double-sided adhesive), nothing above the patch.', (149.86, 80.01))

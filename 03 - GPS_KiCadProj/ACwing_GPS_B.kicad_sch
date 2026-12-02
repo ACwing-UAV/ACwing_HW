@@ -2239,10 +2239,10 @@
 		(uuid "e0ec497f-fb0d-5be2-8891-037a1baa8934")
 	)
 	(junction
-		(at 167.64 50.8)
+		(at 190.5 50.8)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "0da35aeb-d75f-590f-b55c-510f302c5607")
+		(uuid "78140359-c46a-5b72-83b1-33ce428030f1")
 	)
 	(no_connect
 		(at 251.46 50.8)
@@ -2273,16 +2273,6 @@
 			(type default)
 		)
 		(uuid "01421ed6-8a4e-54b9-8314-24376142eae7")
-	)
-	(wire
-		(pts
-			(xy 186.69 50.8) (xy 199.39 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "06481e53-3bbd-5b09-9864-7a6b28f89e35")
 	)
 	(wire
 		(pts
@@ -2436,13 +2426,23 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 50.8) (xy 170.18 50.8)
+			(xy 186.69 50.8) (xy 190.5 50.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "76a8d021-4ecc-58e1-8bfc-f271306ea62c")
+		(uuid "769676af-4d58-5d94-8e5f-1219078d4a7e")
+	)
+	(wire
+		(pts
+			(xy 160.02 50.8) (xy 165.1 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "76cf9d34-b9f3-5f5c-b82b-e4be4801ef7f")
 	)
 	(wire
 		(pts
@@ -2556,13 +2556,13 @@
 	)
 	(wire
 		(pts
-			(xy 160.02 50.8) (xy 167.64 50.8)
+			(xy 190.5 50.8) (xy 199.39 50.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "bba71b8a-e881-54bb-8acc-64722e05a617")
+		(uuid "c04834ba-a05f-5896-986b-b8f8aa42dc7d")
 	)
 	(wire
 		(pts
@@ -2626,16 +2626,6 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 50.8) (xy 176.53 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d3601e19-2105-5407-bcee-70e7823f3657")
-	)
-	(wire
-		(pts
 			(xy 220.98 127) (xy 220.98 129.54)
 		)
 		(stroke
@@ -2643,16 +2633,6 @@
 			(type default)
 		)
 		(uuid "ddeab004-fd7c-5fbf-b06c-312b024198d4")
-	)
-	(wire
-		(pts
-			(xy 167.64 50.8) (xy 167.64 54.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e42646d7-b3e0-5f41-9331-a6e3747cb1a4")
 	)
 	(wire
 		(pts
@@ -2686,6 +2666,16 @@
 	)
 	(wire
 		(pts
+			(xy 190.5 50.8) (xy 190.5 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f65dc55a-7c33-5b7c-8298-c8a71b0f19d1")
+	)
+	(wire
+		(pts
 			(xy 109.22 35.56) (xy 109.22 33.02)
 		)
 		(stroke
@@ -2693,6 +2683,16 @@
 			(type default)
 		)
 		(uuid "f8d418b7-d0ac-5d98-864c-4f8d802cec0b")
+	)
+	(wire
+		(pts
+			(xy 165.1 50.8) (xy 176.53 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f9a44937-b16b-5a62-9380-1d380ec24e48")
 	)
 	(label "I2C_SDA"
 		(at 27.94 40.64 180)
@@ -2763,16 +2763,6 @@
 			(justify left bottom)
 		)
 		(uuid "2788ae1d-19c6-5033-a6c0-5ff2de2b09a7")
-	)
-	(label "RF_ANT"
-		(at 170.18 50.8 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "279b9860-8de1-5c53-8dcc-b39e09454673")
 	)
 	(label "PPS"
 		(at 254 63.5 0)
@@ -3043,6 +3033,16 @@
 			(justify right bottom)
 		)
 		(uuid "dec27195-7a74-560a-9cc6-0ec12cd9591e")
+	)
+	(label "RF_ANT"
+		(at 165.1 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e27986a6-b100-5d53-910e-f3fe48086d7b")
 	)
 	(label "GPS_TXD"
 		(at 220.98 129.54 0)
@@ -4217,7 +4217,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 167.64 58.42 0)
+		(at 190.5 58.42 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4227,7 +4227,7 @@
 		(dnp yes)
 		(uuid "29315c27-58b3-5ab8-a1cd-6116888f35ba")
 		(property "Reference" "C20"
-			(at 170.18 57.15 0)
+			(at 193.04 57.15 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4238,7 +4238,7 @@
 			)
 		)
 		(property "Value" "DNP"
-			(at 170.18 59.69 0)
+			(at 193.04 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4249,7 +4249,7 @@
 			)
 		)
 		(property "Footprint" "ACwing_GPS:C_0402_1005Metric"
-			(at 168.61 62.23 0)
+			(at 191.47 62.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4260,7 +4260,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 167.64 58.42 0)
+			(at 190.5 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4271,7 +4271,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 167.64 58.42 0)
+			(at 190.5 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4280,8 +4280,8 @@
 				)
 			)
 		)
-		(property "Note" "L match, shunt (antenna side): fit only after a VNA check"
-			(at 167.64 58.42 0)
+		(property "Note" "L match, shunt (module side of R20): fit only after a VNA check"
+			(at 190.5 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5024,7 +5024,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 167.64 62.23 0)
+		(at 190.5 62.23 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5034,7 +5034,7 @@
 		(dnp no)
 		(uuid "446375ed-22fc-5b2c-9bea-039c55d08583")
 		(property "Reference" "#PWR010"
-			(at 167.64 68.58 0)
+			(at 190.5 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5045,7 +5045,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 167.64 66.04 0)
+			(at 190.5 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5055,7 +5055,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 167.64 62.23 0)
+			(at 190.5 62.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5066,7 +5066,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 167.64 62.23 0)
+			(at 190.5 62.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5077,7 +5077,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 167.64 62.23 0)
+			(at 190.5 62.23 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

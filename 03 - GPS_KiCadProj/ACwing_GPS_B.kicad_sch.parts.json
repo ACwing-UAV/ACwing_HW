@@ -85,7 +85,7 @@
   "value": "DNP",
   "fp": "ACwing_GPS:C_0402_1005Metric",
   "fields": {
-   "Note": "L match, shunt (antenna side): fit only after a VNA check"
+   "Note": "L match, shunt (module side of R20): fit only after a VNA check"
   },
   "dnp": true
  },

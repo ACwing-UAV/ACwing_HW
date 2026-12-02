@@ -18,6 +18,7 @@
 | Host link | Qwiic J1 + J2 pass-through, DDC 0x42 (UBX/NMEA) | **Qwiic J1 only**, I2C **0x3A**, NMEA + `$PSTM` commands |
 | Backup supply | supercap 11 mF (consigned) | none: VBAT on 3.3 V (both Teseo modules need VBAT ≥ 3.0 V with 3.3 V I/O) |
 | Stack top | 20.3 mm above the ESC bottom | **18.0 mm** (patch top 4.0 mm above the GPS top) |
+| Patch position | — | **centred on the board**, rotated 45° |
 | Components | 27.6 USD @10, 23.4 USD @100 | **about 16 USD @10, 13.6 USD @100** (estimate, U1 ≈ 72 %) |
 | Mass (estimate) | ≈ 6 g | **≈ 9 g** (board +1.3 g, patch ≈ 5 g: to weigh) |
 
@@ -34,24 +35,53 @@ same LCC-18 9.7 × 10.1 mm package and almost the same pinout. One footprint tak
 | LNA / SAW | inside | none | the LIV3FL loses sensitivity and 2.4 GHz rejection with a passive patch (UM2980 allows a direct passive antenna) |
 
 ## Placement
-- **Top:** patch AE1 centred at (u, v) = (−3.0, 0), rotated 45° (its corners would hit the M2 hardware if axis-aligned),
-  on its own double-sided adhesive over the top GND copper (the patch ground plane). Qwiic J1 at the right edge
-  (+16.9, +3.85), mouth +u, right above FC J3. C1 10 µF, PPS LED D2 + R2 (upper right), logo, FRONT arrow, name.
-  Nothing on the top layer under the patch except ground and the feed antipad.
-- **Bottom:** Teseo U1 at (+7.5, +1.89). The feed pin comes out under the board, so the module cannot sit under the patch
-  centre: the feed is 2 mm off the patch centre and the module sits right of it, with the RF chain in between.
-  Its right courtyard edge stays at u = 13.4, clear of FC J3 / J4 (2.9 mm tall) below.
-  Compass U3 at the front edge (−3.0, +16.5), 18 mm from the module, 0° as rev A. Test pads TP1–TP5.
-- **RF chain (bottom, 1.0 mm / 0.2 mm coplanar line on 0.91 mm FR-4 = 50 Ω):** feed pin (plated slot) → C20 shunt (DNP)
-  → R20 0R series → C22 33 pF → U1 pin 11: 6.3 mm from the feed pin to the pad of pin 11, GND_RF pins 10 / 12 and stitching vias
-  along the line.
+- **Top:** patch AE1 **centred on the board** (0, 0), rotated 45° (axis-aligned, its corners would hit the M2 hardware),
+  on its own double-sided adhesive over the top GND copper (the patch ground plane). The top layer within 5 mm of the
+  patch outline is GND only (rule area `PATCH_TOP_KEEPOUT`). Qwiic J1 at the right edge near the front-right corner
+  (+16.9, +14.0), mouth +u; C1, PPS LED D2 + R2 below it; logo, FRONT arrow, name. Nearest top part to the patch: 7.8 mm.
+- **Bottom:** Teseo U1 at (+7.5, −2.2). The feed pin (2 mm off the patch centre) comes out under the board, so the
+  module sits right of it, with the RF chain in between; its right courtyard edge stays at u = 13.4, clear of FC J3 / J4
+  (2.9 mm tall) below. Compass U3 in the front-left corner (−15.0, +15.0), 0° as rev A, 22 mm from the module.
+- **RF chain (bottom, 1.0 mm / 0.2 mm coplanar line on 0.91 mm FR-4 = 50 Ω):** feed pin (plated slot) → south: R20 0R
+  series, C20 shunt (DNP, module side) → east: C22 33 pF → U1 pin 11. 6.3 mm of line, GND_RF pins 10 / 12 and stitching
+  vias along it.
 - **Feed slot:** the patch feed pin goes into a plated slot 1.2 × 3.0 mm centred 2.0 mm from the patch centre: it takes
   feed offsets from 1.1 to 2.9 mm, so the footprint does not depend on the exact patch drawing.
+- **Bus routing:** all signals on the bottom. SDA / SCL leave the module west, run along the front edge to the compass and
+  to J1; 3V3 comes down the right side from J1; two short top-layer hops next to the compass (front-left corner, 9 mm or
+  more from the patch).
+
+## RF on a 40 × 40 mm ground plane (design notes, 2026-12-02)
+What the vendors' integration notes say, and what this board does about it:
+
+| Finding | Source | On rev B |
+|---|---|---|
+| Put the patch in the centre of the ground plane: near an edge the polarization turns elliptical, gain and centre frequency move | Abracon patch app note; Taoglas APN-12-8-002; Würth ANR017 | patch centred |
+| Ground plane at least 10 mm larger than the patch (5 mm per side); 18 × 18 mm is the smallest patch that works without complex re-optimization; 50 × 50 to 70 × 70 mm is the comfortable size | Würth ANR017; u-blox UBX-15030289 | 40 mm = patch + 22 mm. Expect about 1 dB less than on 50 × 50 mm (u-blox: 15 mm patch, 50 → 30 mm ground costs about 1.1 dB; polarization collapses only around 20 × 20 mm) |
+| **A smaller ground plane detunes the patch downward**; 18 mm patches have only about 10 MHz of bandwidth, so a few MHz of shift costs gain and axial ratio | Würth ANR017; Maxtena patch app note; Taoglas APN-13-8-002 | **main risk**: catalogue patches are tuned on 50 × 50 mm (Yageo, Taoglas) or 70 × 70 mm (Linx). Order the patch tuned for this board (below) |
+| Tuning is done on the patch (electrode trimming, feed position), not with the matching network; vendors sell the same patch in frequency steps or as tuning kits | Abracon; Taoglas; Maxtena; 2J (18 × 18 × 4 mm in 5 MHz steps) | R20 / C20 only correct the impedance. Tuning plan below |
+| Keep components ≥ 5 mm from the patch and no signal lines under or near it | Würth ANR017; u-blox UBX-15030289 | top layer GND only within 5 mm (rule area); all signals on the bottom |
+| CPU clock harmonics reach 1.5 GHz; Wi-Fi / BLE are out-of-band jammers: SAW filter, solid ground planes, many ground vias, ≤ 50 mV ripple | u-blox UBX-15030289 | LIV4F has LNA + SAW inside; two GND pours, 248 vias; the 40 × 40 ground also screens the whole FC below the patch |
+| A bigger patch has more bandwidth (25 mm ≈ 20 MHz) and gain | Taoglas | a 25 mm patch does not fit: rotated or not, its corners reach the 20 × 20 hardware. 18 mm is the largest that fits (22 mm would leave < 1 mm to the spacers) |
+| Acceptance: open sky, strongest satellites ≥ 44 dBHz, a good design about 50 dBHz; below 40 dBHz something is wrong | u-blox UBX-15030289 | test against rev A |
+
+**Tuning plan.**
+1. Buy the 18 × 18 × 4 mm patch in three centre frequencies, e.g. nominal, +5 and +10 MHz (or a vendor tuning kit), or
+   ask BAT WIRELESS / Taoglas for a part tuned on a 40 × 40 mm ground plane with this stack.
+2. First board: measure S11 at the feed (semi-rigid pigtail on R20's pads, R20 removed) with the GPS board in the stack
+   (FC, cover); pick the variant whose return-loss minimum falls on 1575.42 MHz; then fit R20 / C20 only if the impedance
+   needs it.
+3. Outdoor C/N0 against rev A (u-center for rev A, Teseo Suite for rev B), same place and time.
+
+Sources: Abracon "Passive Patch Antenna Application Note"; Taoglas APN-12-8-002 and APN-13-8-002; Würth Elektronik ANR017
+"GNSS Antenna Selection"; Maxtena "GPS Passive Patch Antennas Application Note"; u-blox UBX-15030289 "GNSS antennas" and
+UBX-16026689 "Design guide for small, high performance GNSS patch antenna applications"; Yageo ANT1818B00BT1516S and Linx
+ANT-GNSSCP-TH18L1 datasheets; 2J 2JDK0101GA patch set.
 
 ## Circuit
 - **J1 (Qwiic).** 1 GND, 2 3.3 V, 3 SDA, 4 SCL; pull-ups on the FC. No J2: the flow board has its own FC port (J4).
 - **3.3 V.** From the FC expansion LDO (VEXP, 300 mA). Load: LIV4F 49 mA tracking (L1 + L5), LIV3FL about 36 mA.
-  C1 10 µF at J1, C2 4.7 µF + C3 / C4 100 nF at the module.
+  C1 10 µF next to the J1 supply via, C2 4.7 µF + C3 / C4 100 nF at the module.
 - **U1 Teseo.** VCC (8) and VBAT (6) on 3.3 V; I2C on pins 16 / 17 (slave 0x3A); UART on TP4 TX / TP5 RX (R6 100 k keeps
   RX idle high); RESET_N on TP2; PRG on TP1; WAKEUP open; PPS → R2 1 k → D2 (about 1.3 mA, no driver needed:
   the Teseo PPS pin is not a boot strap).
@@ -73,21 +103,22 @@ same LCC-18 9.7 × 10.1 mm package and almost the same pinout. One footprint tak
 - Stack (6 mm FC → GPS, as rev A): GPS 13.0 … 14.0 mm from the ESC bottom, patch top **18.0 mm** (SAM-M10Q top was 20.3).
 - Bottom parts vs FC rev A top parts: smallest vertical gap **2.2 mm** (C2 above FC J3 / J4); no clash with any plug
   (stack check: `generator_B/stack_check_b.py`).
-- **For the mechanics:** the GPS board now covers the whole FC outline (40 × 40). The cable from FC J3 still rises
-  outside the right edge to J1, now right at the edge. Check the frame / cover of the GPS configuration again.
+- **For the mechanics:** the GPS board now covers the whole FC outline (40 × 40). J1 is near the front-right corner
+  (v = +14.0, FC J3 at v = +3.6): the cable from FC J3 rises outside the right edge and runs 10 mm toward the front.
+  Check the frame / cover of the GPS configuration again.
 
 ## PCB
 - Netclasses: Default 0.2 / 0.15 mm, Power 0.3 mm, Fine (I2C, MAG_C1) 0.15 / 0.15 mm, **RF 1.0 mm** (clearance 0.15 mm,
   0.2 mm to the pours = CPWG gap). Vias 0.5 / 0.3 mm. Patch feed: 0.5 mm antipad in the top pour.
-- Routed by script, every segment at 0 / 45 / 90°: 62 segments, 187 mm. GND pours on both layers, 275 vias
-  (stitching grid + RF / pad vias), no via in an SMD pad. Top layer under the patch: GND only.
+- Routed by script, every segment at 0 / 45 / 90°: 71 segments, 261 mm. GND pours on both layers, 248 vias
+  (stitching grid + RF / pad vias), no via in an SMD pad. Top layer within 5 mm of the patch: GND only.
 
 ## Checks
 - Netlist: 0 errors (`check_net.py`, 23 nets). ERC: 0 errors (library warnings only).
 - KiCad 10.0.6 DRC with schematic parity, all severities: **0 violations, 0 unconnected pads, 0 footprint errors**.
 
 ## Fabrication (JLCPCB)
-- 2 layers, 1.0 mm FR-4. Parts on both sides (top: AE1, J1, C1, R2, D2).
+- 2 layers, 1.0 mm FR-4. Parts on both sides (top: AE1, J1, R2, D2).
 - U1: LCSC C6284698, stock irregular: consign it if needed (DigiKey 497-TESEO-LIV4FTRCT-ND). MSL 3.
 - AE1 is through-hole: solder the feed pin from the bottom after reflow; stick the patch with its adhesive first.
 - CPL: check every rotation in the JLC preview (bottom side parts, U1 pin 1).
@@ -95,9 +126,9 @@ same LCC-18 9.7 × 10.1 mm package and almost the same pinout. One footprint tak
 ## To check before ordering
 1. **Teseo land pattern.** Pads from the u-blox MAX land pattern (same LCC-18 outline, 1.1 mm pitch, same pin
    numbering). Compare with the ST package drawing of the LIV4F / LIV3FL.
-2. **Patch tuning.** The 18 mm patches are tuned on 50–70 mm ground planes: on 40 × 40 mm the resonance moves up and the
-   10 MHz band can miss 1575.42 MHz. Ask the supplier for a part tuned for a 40 mm ground plane, or measure S11 on the
-   first board (pigtail at R20) and fit C20 / R20. Then compare C/N0 outdoors with the rev A board.
+2. **Patch tuning** (see "RF on a 40 × 40 mm ground plane"): on 40 × 40 mm the resonance moves **down** and the
+   10 MHz band can miss 1575.42 MHz. Order frequency-stepped patches or a part tuned for this board, measure S11 on the
+   first board, then compare C/N0 outdoors with rev A.
 3. Patch feed-pin offset inside the slot range (1.1 … 2.9 mm), pin length ≥ 1.4 mm.
 4. 2.4 GHz coexistence with the FC radio (Wi-Fi on FC rev B): the LIV4F has a SAW inside, the LIV3FL does not.
 5. LIV4F pin 18 (PRG): the datasheet does not say "leave floating if unused" for it, unlike the other pins. Check

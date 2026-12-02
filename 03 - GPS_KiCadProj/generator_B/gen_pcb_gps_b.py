@@ -95,20 +95,22 @@ def pad(ref, num):
     return [B(p.GetPosition()) for p in FPD[ref].Pads() if p.GetNumber() == num][0]
 
 # ---------------------------------------------------------------- fixed geometry
-PATCH = (-3.0, 0.0)            # patch centre: shifted left to give the RF chain room before the module
-PATCH_ROT = 135                # feed toward -u -v (diagonal)
+PATCH = (0.0, 0.0)             # patch centred on the board (best axial ratio and gain on a small ground plane)
+PATCH_ROT = 135                # rotated 45 deg (corners clear the 20 x 20 hardware), feed toward -u -v
 for i, (u, v) in enumerate(HOLES):
     put('H%d' % (i + 1), u, v, 0)
 put('AE1', PATCH[0], PATCH[1], PATCH_ROT)
 FEED = pad('AE1', '1')
-# module (bottom, 0 deg): pin 11 (RF_IN) on the left column, its outer pad end XP on the feed line
+# module (bottom, 0 deg) right of the feed: pin 11 (RF_IN, left column) at v = Y11, outer pad end at u = XP.
+# The feed pin sticks out under the board, so the module cannot sit under the patch centre.
 XP = 1.85                      # right courtyard edge at XP + 11.55 = 13.4: clear of FC J3 / J4 (u >= 13.6)
+Y11 = -5.5                     # RF line: feed -> south -> east into pin 11 (room for C20 / R20 / C22)
 put('U1', 0, 0, 0, bottom=True)
 p11 = pad('U1', '11')
 pad_len = 1.8
-put('U1', XP + pad_len / 2 - p11[0], FEED[1] - p11[1], 0, bottom=True)
+put('U1', XP + pad_len / 2 - p11[0], Y11 - p11[1], 0, bottom=True)
 M = B(FPD['U1'].GetPosition())
-# Qwiic connectors on the top, right edge, mouth +u (as rev A, at the 40 mm edge)
+# Qwiic J1 on the top, right edge near the front-right corner, mouth +u: 8 mm or more from the patch edge
 for rot in (90, 270):
     put('J1', 0, 0, rot)
     mp = [B(p.GetPosition()) for p in FPD['J1'].Pads() if p.GetNumber() == 'MP']
@@ -116,7 +118,7 @@ for rot in (90, 270):
     if mp[0][0] > sig[0][0] + 1:
         break
 u_j = HALF - 0.35 - 0.9 - mp[0][0]
-put('J1', u_j, 3.85, rot)
+put('J1', u_j, 14.0, rot)
 
 print('feed', [round(x, 3) for x in FEED], 'module centre', [round(x, 3) for x in M])
 for n in range(1, 19):
@@ -126,20 +128,21 @@ for j in ('J1',):
     print(j, [(p.GetNumber(), p.GetNetname(), tuple(round(x, 3) for x in B(p.GetPosition()))) for p in FPD[j].Pads()])
 
 # ---------------------------------------------------------------- movable parts (explicit spots, see the route plan)
-FY = FEED[1]                                     # RF line height
-CU = (-3.0, 16.5)                                # compass centre (front edge, bottom)
+FU = FEED[0]                                     # RF line: vertical leg at u = FU, horizontal leg at v = Y11
+CU = (-15.0, 15.0)                               # compass centre (front-left corner, bottom)
 PLACE = [
-    # RF chain on the bottom along v = FY: C20 shunt (pad on the line), R20 series, C22 DC block, then pin 11
-    ('C20', -2.75, FY - 0.485, 270, True), ('R20', -1.30, FY, 180, True), ('C22', 0.60, FY, 180, True),
-    # module right column (bottom): 3V3 spine at u 15.0, decoupling, VCC_IO option, test pads
-    ('R5', 14.455, -0.314, 0, True), ('C4', 16.2, 1.271, 90, True), ('C3', 16.2, -0.929, 90, True),
-    ('C2', 17.6, 0.0, 270, True), ('R6', 17.6, 3.576, 90, True),
-    ('TP4', 15.8, 6.0, 0, True), ('TP5', 19.2, 4.086, 0, True), ('TP2', 17.2, -2.9, 0, True),
-    ('TP3', 18.8, -4.6, 0, True), ('TP1', 1.9, 8.4, 0, True),
-    # compass at the front edge (bottom), C6 south of pin 5, C7 west of pins 9 / 10
+    # RF chain on the bottom: R20 series (vertical leg), C20 shunt (pad on the leg, module side), C22 DC block (horizontal)
+    ('R20', FU, -3.9, 270, True), ('C20', FU - 0.485, -5.3, 0, True), ('C22', 0.20, Y11, 180, True),
+    # module right column (bottom): 3V3 spine at u 15.0, decoupling, VCC_IO option, RESET pad
+    ('R5', 14.455, M[1] - 2.2, 0, True), ('C4', 14.4, M[1] - 1.1 + 0.485, 90, True),
+    ('C3', 16.2, M[1] - 3.3 + 0.48, 90, True), ('C2', 17.6, M[1] - 1.1 - 0.775, 270, True),
+    ('TP2', 17.2, M[1] - 4.8, 0, True), ('TP3', 18.8, M[1] - 6.5, 0, True),
+    # UART / PPS escape north of the right column: TX, RX (pull-up R6), PPS up to the LED
+    ('TP4', 13.6, 5.0, 0, True), ('TP5', 14.4, 7.2, 0, True), ('R6', 14.4, 9.3, 270, True), ('TP1', 2.3, 5.0, 0, True),
+    # compass in the front-left corner (bottom), C6 south of pin 5, C7 west of pins 9 / 10
     ('U3', CU[0], CU[1], 0, True), ('C6', CU[0] + 0.015, CU[1] - 1.9, 0, True), ('C7', CU[0] - 1.9, CU[1] + 0.25, 270, True),
-    # top: bus bulk C1 under the 3V3 track, PPS LED cluster in the upper-right corner, logo
-    ('C1', 12.8, 0.725, 270, False), ('R2', 17.2, 9.6, 90, False), ('D2', 17.2, 11.6, 270, False),
+    # bus bulk next to the J1 supply via (bottom); PPS LED cluster on the top, right of the patch keep-out; logo
+    ('C1', 17.4, 13.5, 180, True), ('R2', 16.5, 8.5, 0, False), ('D2', 18.6, 8.5, 180, False),
     ('LOGO1', -15.6, -15.8, 0, False),
 ]
 for ref, u, v, rot, bot in PLACE:
@@ -178,31 +181,47 @@ def via(net, q, d=0.5, drill=0.3):
 pd = lambda ref, n: pad(ref, n)
 OUTER = 13.15                                    # right column outer pad end (u)
 INNER = XP                                       # left column outer pad end (u)
+Y = lambda n: pd('U1', n)[1]                     # module pin heights
 
-# ---- RF: feed pad -> C20 -> R20 -> C22 -> pin 11 (bottom, 1.0 mm coplanar line, 0.2 mm gap)
-track('RF_ANT', [FEED, pd('C20', '1'), pd('R20', '1')])
-# series 0402 parts: the 1.0 mm line starts / ends at the outer pad edges, so the round ends keep 0.2 mm to the next pad
-track('RF_M', [(pd('R20', '2')[0] + 0.27, FY), (pd('C22', '1')[0] - 0.27, FY)])
-track('RF_IN', [(pd('C22', '2')[0] + 0.27, FY), pd('U1', '11')])
-g20 = pd('C20', '2'); track('GND', [g20, (g20[0], g20[1] - 0.75)]); via('GND', (g20[0], g20[1] - 0.75))
-for u in (-1.30, 0.60):
-    via('GND', (u, FY + 1.0)); via('GND', (u, FY - 1.0))
-for n_ in ('10', '12'):                            # GND_RF pins: vias just outside the pad ends
-    q = pd('U1', n_); via('GND', (INNER - 0.45, q[1] + (-0.25 if n_ == '10' else 0.25)))
-    track('GND', [q, (INNER - 0.45, q[1])]); track('GND', [(INNER - 0.45, q[1]), (INNER - 0.45, q[1] + (-0.25 if n_ == '10' else 0.25))])
+# ---- RF (bottom, 1.0 mm coplanar line, 0.2 mm gap): feed -> south (R20, C20 shunt pad) -> east (C22) -> pin 11.
+# Series 0402 parts: the wide line starts / ends at the outer pad edges, so the round ends keep 0.2 mm to the next pad.
+r20a, r20b, c22a, c22b = pd('R20', '1'), pd('R20', '2'), pd('C22', '1'), pd('C22', '2')
+track('RF_ANT', [FEED, r20a])
+track('RF_M', [(FU, r20b[1] - 0.27), (FU, Y11), (c22a[0] - 0.27, Y11)])
+track('RF_IN', [(c22b[0] + 0.27, Y11), pd('U1', '11')])
+g20 = pd('C20', '2'); e20 = (g20[0], g20[1] - 0.8)
+track('GND', [g20, e20]); via('GND', e20)
+for q in ((0.2, Y11 + 1.0), (0.2, Y11 - 1.0), (-0.4, -3.6), (-2.5, -3.9), (-0.9, Y11 - 1.0)):
+    via('GND', q)
+for n_, s_ in (('10', -0.25), ('12', 0.25)):       # GND_RF pins: vias just outside the pad ends
+    q = pd('U1', n_); e = (INNER - 0.45, q[1] + s_)
+    track('GND', [q, (e[0], q[1]), e]); via('GND', e)
 
-# ---- module left column: SDA / SCL north to the compass, PRG to TP1 (bottom)
-U_SDA, U_SCL = 0.4, 0.9
-sda16, scl17, prg18 = pd('U1', '16'), pd('U1', '17'), pd('U1', '18')
+# ---- module left column (bottom): SDA / SCL north, then west to the compass corner; PRG to TP1
+U_SDA, U_SCL, U_PRG = 0.6, 1.0, 1.4
+B_SDA, B_SCL = 6.0, 6.6                          # westward lanes (between the module and the (-10, +10) hole)
+X_SDA, X_SCL = -13.6, -13.0                      # northward columns east of the compass
 c_sda, c_scl, c_cs = pd('U3', '4'), pd('U3', '1'), pd('U3', '3')
-track('I2C_SDA', [sda16, (U_SDA, sda16[1]), (U_SDA, c_sda[1]), c_sda])
-track('I2C_SCL', [scl17, (U_SCL, scl17[1]), (U_SCL, c_scl[1]), c_scl])
-tp1 = pd('TP1', '1'); track('PRG', [prg18, (tp1[0], prg18[1]), tp1])
-V_SDA, V_SCL = (-0.2, 13.9), (2.0, 14.5)
-via('I2C_SDA', V_SDA); track('I2C_SDA', [V_SDA, (U_SDA, V_SDA[1])])
-via('I2C_SCL', V_SCL); track('I2C_SCL', [V_SCL, (U_SCL, V_SCL[1])])
+track('I2C_SDA', [pd('U1', '16'), (U_SDA, Y('16')), (U_SDA, B_SDA), (X_SDA, B_SDA), (X_SDA, c_sda[1]), c_sda])
+V_SCLm = (X_SCL, 12.4)                           # SCL from the module hops over the J1 SDA lane on the top layer
+track('I2C_SCL', [pd('U1', '17'), (U_SCL, Y('17')), (U_SCL, B_SCL), (X_SCL, B_SCL), V_SCLm]); via('I2C_SCL', V_SCLm)
+tp1 = pd('TP1', '1')
+track('PRG', [pd('U1', '18'), (U_PRG, Y('18')), (U_PRG, tp1[1] - (tp1[0] - U_PRG)), tp1])
 
-# ---- compass (bottom): C6 on C1, C7 on the supply, CS to 3V3 through a top hop
+# ---- J1 (top, front-right corner): short top stubs to vias; SDA / SCL lanes west along the front, 3V3 down the right side
+j1g, j2, j3, j4 = pd('J1', '1'), pd('J1', '2'), pd('J1', '3'), pd('J1', '4')
+V_JD, V_JC, V_J3 = (13.3, j3[1]), (13.3, j4[1]), (16.15, j2[1])
+track('I2C_SDA', [j3, V_JD], layer=TOP); via('I2C_SDA', V_JD)
+track('I2C_SCL', [j4, V_JC], layer=TOP); via('I2C_SCL', V_JC)
+track('+3V3', [j2, V_J3], layer=TOP); via('+3V3', V_J3)
+via('GND', (13.3, j1g[1])); track('GND', [j1g, (13.3, j1g[1])], layer=TOP)
+L_SCL, L_3V3 = 16.4, 18.2
+V_SCLt = (-12.75, L_SCL)
+track('I2C_SDA', [V_JD, (X_SDA + 0.25, V_JD[1]), (X_SDA, c_sda[1])])
+track('I2C_SCL', [V_JC, (V_JC[0], L_SCL), V_SCLt, (c_scl[0] + (L_SCL - c_scl[1]), L_SCL), c_scl])
+track('I2C_SCL', [V_SCLm, (V_SCLt[0], V_SCLm[1] + (V_SCLt[0] - V_SCLm[0])), V_SCLt], layer=TOP); via('I2C_SCL', V_SCLt)
+
+# ---- compass (bottom): C6 on C1, C7 on the supply, CS to 3V3 through a short top hop, 3V3 band along the front edge
 c5, c6p = pd('U3', '5'), pd('C6', '1')
 track('MAG_C1', [c5, (c5[0], c6p[1] + (c6p[0] - c5[0])), c6p], w=0.15)
 g6, c6g = pd('U3', '6'), pd('C6', '2')
@@ -211,46 +230,40 @@ p8, p9, p10 = pd('U3', '8'), pd('U3', '9'), pd('U3', '10')
 c7v, c7g = pd('C7', '1'), pd('C7', '2')
 track('GND', [p8, (c7g[0], p8[1])], w=0.2)
 track('+3V3', [p9, p10], w=0.2); track('+3V3', [p10, (c7v[0], p10[1])], w=0.2)
-V_CS = (c_cs[0] + 0.675, c_cs[1]); track('+3V3', [c_cs, V_CS], w=0.2); via('+3V3', V_CS)
-V_3L = (c7v[0], 18.4); track('+3V3', [c7v, V_3L], w=0.3); via('+3V3', V_3L)
+V_CS = (c_cs[0] + 0.825, c_cs[1] + 0.3)
+track('+3V3', [c_cs, (V_CS[0] - 0.3, c_cs[1]), V_CS], w=0.2); via('+3V3', V_CS)
+V_CSn = (V_CS[0], L_3V3)
+track('+3V3', [V_CS, V_CSn], layer=TOP, w=0.2); via('+3V3', V_CSn)
+track('+3V3', [V_J3, (V_J3[0], L_3V3), (c7v[0], L_3V3), c7v])
 via('GND', (c7g[0] - 0.75, c7g[1])); track('GND', [c7g, (c7g[0] - 0.75, c7g[1])])
 via('GND', (c6g[0] - 0.8, c6g[1])); track('GND', [c6g, (c6g[0] - 0.8, c6g[1])])
+for vv in ((V_JD[1] + L_SCL) / 2, (L_SCL + L_3V3) / 2):   # tie the pour strips between the front-edge lanes
+    for k_ in range(12):
+        via('GND', (-11.0 + 2.0 * k_, vv))
 
-# ---- top: bus band along the front edge (3V3 13.3, SDA 13.9, SCL 14.5), columns down the right side to J1
-B3, BD, BC = 13.3, 13.9, 14.5
-X3, XD, XC = 12.8, 13.35, 13.85
-j2, j3, j4 = pd('J1', '2'), pd('J1', '3'), pd('J1', '4')
-V_3B = (15.0, 1.5)
-track('+3V3', [V_CS, (V_CS[0], 18.4), V_3L], layer=TOP)
-track('+3V3', [V_CS, (V_CS[0], B3), (X3, B3), (X3, V_3B[1]), V_3B], layer=TOP)
-track('+3V3', [(X3, j2[1]), j2], layer=TOP)
-track('I2C_SDA', [V_SDA, (V_SDA[0], BD), (XD, BD), (XD, j3[1]), j3], layer=TOP)
-track('I2C_SCL', [V_SCL, (XC, BC), (XC, j4[1]), j4], layer=TOP)
-via('+3V3', V_3B)
-j1g = pd('J1', '1'); via('GND', (j1g[0] - 1.25, j1g[1] - 0.05))
-
-# ---- module right column (bottom): 3V3 spine, decoupling, VCC_IO option, UART / RESET to test pads, PPS up to the LED
-SP = V_3B[0]
-p6, p7, p8m = pd('U1', '6'), pd('U1', '7'), pd('U1', '8')
-track('+3V3', [V_3B, (SP, p8m[1])])
-track('+3V3', [p6, pd('C2', '1')]); track('+3V3', [p8m, pd('C3', '1')])
-track('VIO_OPT', [p7, pd('R5', '2')], w=0.2)
-r6v = pd('R6', '1'); track('+3V3', [r6v, (r6v[0], pd('C2', '1')[1])], w=0.2)
-track('GPS_RXD', [pd('U1', '3'), pd('R6', '2'), pd('TP5', '1')], w=0.2)
-tp4 = pd('TP4', '1'); track('GPS_TXD', [pd('U1', '2'), (tp4[0] - (tp4[1] - pd('U1', '2')[1]), pd('U1', '2')[1]), tp4], w=0.2)
-tp2 = pd('TP2', '1'); track('RESET_N', [pd('U1', '9'), (tp2[0] - (pd('U1', '9')[1] - tp2[1]), pd('U1', '9')[1]), tp2], w=0.2)
-V_PPS = (16.6, pd('U1', '4')[1])
-track('PPS', [pd('U1', '4'), V_PPS], w=0.2); via('PPS', V_PPS)
-r2p = pd('R2', '1'); track('PPS', [V_PPS, (V_PPS[0], r2p[1] - (r2p[0] - V_PPS[0])), r2p], layer=TOP, w=0.2)
+# ---- module right column (bottom): TX / RX / PPS north (nested), 3V3 down the right side, decoupling, VCC_IO option, RESET
+SP = 15.0
+tx, rx, pps = pd('U1', '2'), pd('U1', '3'), pd('U1', '4')
+tp4, tp5 = pd('TP4', '1'), pd('TP5', '1')
+track('GPS_TXD', [tx, (tp4[0], tx[1]), tp4], w=0.2)
+track('GPS_RXD', [rx, (tp5[0], rx[1]), tp5, pd('R6', '2')], w=0.2)
+V_PPS = (15.2, 8.5)
+track('PPS', [pps, (V_PPS[0], pps[1]), V_PPS], w=0.2); via('PPS', V_PPS)
+track('PPS', [V_PPS, pd('R2', '1')], layer=TOP, w=0.2)
 track('Net-(D2-A)', [pd('R2', '2'), pd('D2', '2')], layer=TOP, w=0.2)
-for ref, n_, d in (('C4', '2', (0, 0.6)), ('C3', '2', (0.7, 0)), ('C2', '2', (0, -0.6)), ('TP3', '1', (0, -0.9))):
+r6v = pd('R6', '1'); track('+3V3', [r6v, (V_J3[0], r6v[1])], w=0.2)
+p6, p7, p8m, p9m = pd('U1', '6'), pd('U1', '7'), pd('U1', '8'), pd('U1', '9')
+track('+3V3', [V_J3, (V_J3[0], p6[1])])                       # right-side supply
+track('+3V3', [p6, pd('C2', '1')])                            # VBAT line: C4, spine, supply, C2
+track('+3V3', [(SP, p6[1]), (SP, p8m[1])])                    # spine
+track('+3V3', [p8m, pd('C3', '1')])                           # VCC line
+track('+3V3', [V_J3, pd('C1', '1')], w=0.3)
+track('VIO_OPT', [p7, pd('R5', '2')], w=0.2)
+tp2 = pd('TP2', '1'); track('RESET_N', [p9m, (tp2[0] - (p9m[1] - tp2[1]), p9m[1]), tp2], w=0.2)
+for ref, n_, d in (('C4', '2', (0, 0.55)), ('C3', '2', (0.7, 0)), ('C2', '2', (0, -0.6)), ('TP3', '1', (0, -0.9)),
+                   ('C1', '2', (0.0, -0.75))):
     q = pd(ref, n_); e = (q[0] + d[0], q[1] + d[1])
-    if ref == 'U1':
-        q = (OUTER, q[1]); e = (OUTER + 0.3, q[1] + 0.3)
-        track('GND', [pd('U1', '1'), q, e])
-    else:
-        track('GND', [q, e])
-    via('GND', e)
+    track('GND', [q, e]); via('GND', e)
 
 # ================================================================ GND stitching: a via wherever one fits (both layers clear)
 from shapely.geometry import Polygon, Point, LineString, box as sbox
@@ -300,10 +313,10 @@ for i in range(-10, 11):
 print('stitching vias', nst, 'total vias', len(VIAS))
 
 # ================================================================ zones and rule areas
-def zone(poly_pts, layer, net=None, name='', rule=False, prio=0):
+def zone(poly_pts, layer, net=None, name='', rule=False, prio=0, vias_ok=False):
     z = pcbnew.ZONE(board); z.SetLayer(layer)
     if rule:
-        z.SetIsRuleArea(True); z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(True)
+        z.SetIsRuleArea(True); z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(not vias_ok)
         z.SetDoNotAllowZoneFills(False); z.SetDoNotAllowPads(False); z.SetDoNotAllowFootprints(False)
     else:
         z.SetNet(nets[net]); z.SetAssignedPriority(prio)
@@ -322,6 +335,9 @@ for i, hh in enumerate(HOLES):
     circ = [(hh[0] + 2.6 * math.cos(2 * math.pi * k_ / 32), hh[1] + 2.6 * math.sin(2 * math.pi * k_ / 32)) for k_ in range(32)]
     for L in (TOP, BOT):
         zone(circ, L, name='HOLE_KEEP_%d' % (i + 1), rule=True)
+R_K = 9.0 * math.sqrt(2) + 5.0                    # patch diamond (corner radius 12.73 mm) + 5 mm
+zone([(PATCH[0] + R_K, PATCH[1]), (PATCH[0], PATCH[1] + R_K), (PATCH[0] - R_K, PATCH[1]), (PATCH[0], PATCH[1] - R_K)],
+     TOP, name='PATCH_TOP_KEEPOUT', rule=True, vias_ok=True)
 for f in (FPD['U1'], FPD['C20'], FPD['AE1']):    # RF / module grounds: solid to the pours
     for p_ in f.Pads():
         if p_.GetNetname() == 'GND':
@@ -343,16 +359,16 @@ def text(s_, u, v, layer=pcbnew.F_SilkS, size=0.8, just=None, rot=0):
         t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_RIGHT)
     board.Add(t)
 # the FC is mounted at 45 deg: its front is the top-right corner (as rev A), arrow along +u +v
-ax, ay = 13.6, 17.0
+ax, ay = 6.0, 17.0
 for a_, b_ in (((ax - 0.85, ay - 0.85), (ax + 0.85, ay + 0.85)), ((ax + 0.85, ay + 0.85), (ax + 0.85, ay + 0.1)),
                ((ax + 0.85, ay + 0.85), (ax + 0.1, ay + 0.85))):
     seg(a_, b_, pcbnew.F_SilkS, 0.15)
 text('FRONT', ax - 1.2, ay + 0.3, just='right')
 text('ACwing GPS rev B', 19.0, -18.4, just='right')
-text('QWIIC', 17.4, -0.9)
-text('PPS', 15.4, 11.6, rot=90)
+text('QWIIC', 11.6, 14.0, rot=90)
+text('PPS', 17.6, 7.1)
 for ref, lab, du, dv in (('TP1', 'PRG', 0, 1.2), ('TP2', 'RST', -1.9, -0.6), ('TP3', 'GND', 0, -1.3),
-                         ('TP4', 'TX', 0, 1.2), ('TP5', 'RX', 0, 1.2)):
+                         ('TP4', 'TX', -1.5, 0), ('TP5', 'RX', 1.5, 0)):
     q = pd(ref, '1'); text(lab, q[0] + du, q[1] + dv, layer=pcbnew.B_SilkS, size=0.8)
 
 pcbnew.SaveBoard(OUT + '/%s.kicad_pcb' % PROJECT, board)
