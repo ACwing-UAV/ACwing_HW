@@ -38,7 +38,7 @@ same LCC-18 9.7 × 10.1 mm package and almost the same pinout. One footprint tak
 - **Top:** patch AE1 **centred on the board** (0, 0), rotated 45° (axis-aligned, its corners would hit the M2 hardware),
   on its own double-sided adhesive over the top GND copper (the patch ground plane). The top layer within 5 mm of the
   patch outline is GND only (rule area `PATCH_TOP_KEEPOUT`). Qwiic J1 at the right edge near the front-right corner
-  (+16.9, +14.0), mouth +u; C1, PPS LED D2 + R2 below it; logo, FRONT arrow, name. Nearest top part to the patch: 7.8 mm.
+  (+16.9, +14.0), mouth +u; PPS LED D2 + R2 below it; logo, FRONT arrow, name. Nearest top part to the patch: 7.8 mm.
 - **Bottom:** Teseo U1 at (+7.5, −2.2). The feed pin (2 mm off the patch centre) comes out under the board, so the
   module sits right of it, with the RF chain in between; its right courtyard edge stays at u = 13.4, clear of FC J3 / J4
   (2.9 mm tall) below. Compass U3 in the front-left corner (−15.0, +15.0), 0° as rev A, 22 mm from the module.
