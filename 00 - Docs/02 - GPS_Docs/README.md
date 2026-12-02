@@ -100,7 +100,9 @@ same LCC-18 9.7 × 10.1 mm package and almost the same pinout. One footprint tak
    first board (pigtail at R20) and fit C20 / R20. Then compare C/N0 outdoors with the rev A board.
 3. Patch feed-pin offset inside the slot range (1.1 … 2.9 mm), pin length ≥ 1.4 mm.
 4. 2.4 GHz coexistence with the FC radio (Wi-Fi on FC rev B): the LIV4F has a SAW inside, the LIV3FL does not.
-5. JLC CPL preview; compass rotation on the bench (as rev A).
+5. LIV4F pin 18 (PRG): the datasheet does not say "leave floating if unused" for it, unlike the other pins. Check
+   with the ST hardware manual that an open PRG boots the normal firmware; if not, add a pull-down on TP1.
+6. JLC CPL preview; compass rotation on the bench (as rev A).
 
 ## Contents (rev B)
 | File | What |
