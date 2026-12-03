@@ -1,0 +1,218 @@
+{
+ "J1": {
+  "lib_id": "Connector_Generic:Conn_01x04",
+  "value": "Qwiic",
+  "fp": "ACwing_GPS:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal",
+  "fields": {
+   "Note": "JST SH 1.0 mm 4-pin side entry, top side, right edge (mouth +u), right above FC J3. Rev B: no J2 pass-through (the flow board has its own FC port J4)"
+  },
+  "dnp": false
+ },
+ "C1": {
+  "lib_id": "Device:C",
+  "value": "10uF",
+  "fp": "ACwing_GPS:C_0603_1608Metric",
+  "fields": {
+   "Note": "Bus input bulk, next to J1, 10 V X5R"
+  },
+  "dnp": false
+ },
+ "U1": {
+  "lib_id": "ACwing_GPS:Teseo-LIV4F",
+  "value": "Teseo-LIV4F",
+  "fp": "ACwing_GPS:ST_Teseo_LCC-18_9.7x10.1mm_P1.1mm",
+  "fields": {
+   "Note": "Bottom side, under the antenna module. Fitted: TESEO-LIV4FTR (active, LNA + SAW inside). Alternative: TESEO-LIV3FL (NRND, until 12/2028): fit R5. I2C 0x3A on the Qwiic bus"
+  },
+  "dnp": false
+ },
+ "C2": {
+  "lib_id": "Device:C",
+  "value": "4.7uF",
+  "fp": "ACwing_GPS:C_0603_1608Metric",
+  "fields": {
+   "Note": "VCC bulk at pin 8, 10 V X5R"
+  },
+  "dnp": false
+ },
+ "C3": {
+  "lib_id": "Device:C",
+  "value": "100nF",
+  "fp": "ACwing_GPS:C_0402_1005Metric",
+  "fields": {
+   "Note": "VCC (pin 8)"
+  },
+  "dnp": false
+ },
+ "C4": {
+  "lib_id": "Device:C",
+  "value": "100nF",
+  "fp": "ACwing_GPS:C_0402_1005Metric",
+  "fields": {
+   "Note": "VBAT (pin 6) / VCC_IO (pin 7)"
+  },
+  "dnp": false
+ },
+ "R5": {
+  "lib_id": "Device:R",
+  "value": "0R",
+  "fp": "ACwing_GPS:R_0402_1005Metric",
+  "fields": {
+   "Note": "Fit ONLY with Teseo-LIV3FL (pin 7 = VCC_IO). Pin 7 is reserved on the Teseo-LIV4F: leave open"
+  },
+  "dnp": true
+ },
+ "R6": {
+  "lib_id": "Device:R",
+  "value": "100k",
+  "fp": "ACwing_GPS:R_0402_1005Metric",
+  "fields": {
+   "Note": "Keeps the UART RX idle high when TP5 is not connected"
+  },
+  "dnp": false
+ },
+ "J2": {
+  "lib_id": "Connector:Conn_Coaxial",
+  "value": "U.FL",
+  "fp": "ACwing_GPS:U.FL_Hirose_U.FL-R-SMT-1_Vertical",
+  "fields": {
+   "Note": "Hirose U.FL-R-SMT-1(10), top side, south of the antenna module. Mates the I-PEX MHF I plug of the Taoglas AGGBP.SLS.18A.07.0060A active patch (18 x 18 x 8.57 mm, 60 mm coax, LNA 13.8 dB, 1.8-5 V, 3-24.5 mA from the coax). Module glued at the board centre, rotated 45 deg"
+  },
+  "dnp": false
+ },
+ "L1": {
+  "lib_id": "Device:L",
+  "value": "DNP",
+  "fp": "ACwing_GPS:L_0402_1005Metric",
+  "fields": {
+   "Note": "Antenna bias choke, fit ONLY with the Teseo-LIV3FL (RF_IN DC-blocked inside, antenna supply from VCC_RF pin 14): 0402 RF inductor, high impedance at 1.575 GHz (value per the ST LIV3FL reference design). Leave open with the Teseo-LIV4F (bias on RF_IN)"
+  },
+  "dnp": true
+ },
+ "U3": {
+  "lib_id": "Sensor_Magnetic:LIS2MDL",
+  "value": "IIS2MDC",
+  "fp": "ACwing_GPS:LGA-12_2x2mm_P0.5mm",
+  "fields": {
+   "Note": "IIS2MDCTR, bottom side, front edge, axes aligned with the board axes, 18 mm from the GNSS module. CS high = I2C. DRDY not used (polled)"
+  },
+  "dnp": false
+ },
+ "C6": {
+  "lib_id": "Device:C",
+  "value": "220nF",
+  "fp": "ACwing_GPS:C_0402_1005Metric",
+  "fields": {
+   "Note": "IIS2MDC C1: 220 nF, ESR < 200 mOhm, close to pins 5-6"
+  },
+  "dnp": false
+ },
+ "C7": {
+  "lib_id": "Device:C",
+  "value": "100nF",
+  "fp": "ACwing_GPS:C_0402_1005Metric",
+  "fields": {
+   "Note": "IIS2MDC Vdd"
+  },
+  "dnp": false
+ },
+ "R2": {
+  "lib_id": "Device:R",
+  "value": "1k",
+  "fp": "ACwing_GPS:R_0402_1005Metric",
+  "fields": {
+   "Note": "LED current about 1.3 mA from the PPS output (no strap on the Teseo PPS pin, no driver needed)"
+  },
+  "dnp": false
+ },
+ "D2": {
+  "lib_id": "Device:LED",
+  "value": "green",
+  "fp": "ACwing_GPS:LED_0402_1005Metric",
+  "fields": {
+   "Note": "PPS LED, top side: blinks once per second with a fix"
+  },
+  "dnp": false
+ },
+ "TP1": {
+  "lib_id": "Connector:TestPoint",
+  "value": "PRG",
+  "fp": "ACwing_GPS:TestPoint_Pad_D1.0mm",
+  "fields": {
+   "Note": "Teseo-LIV4F PRG (pin 18): firmware update with Teseo Suite"
+  },
+  "dnp": false
+ },
+ "TP2": {
+  "lib_id": "Connector:TestPoint",
+  "value": "RESET_N",
+  "fp": "ACwing_GPS:TestPoint_Pad_D1.0mm",
+  "fields": {
+   "Note": "RESET_N, active low (Teseo Suite needs it for a firmware update)"
+  },
+  "dnp": false
+ },
+ "TP3": {
+  "lib_id": "Connector:TestPoint",
+  "value": "GND",
+  "fp": "ACwing_GPS:TestPoint_Pad_D1.0mm",
+  "fields": {
+   "Note": "GND"
+  },
+  "dnp": false
+ },
+ "TP4": {
+  "lib_id": "Connector:TestPoint",
+  "value": "GPS_TXD",
+  "fp": "ACwing_GPS:TestPoint_Pad_D1.0mm",
+  "fields": {
+   "Note": "GNSS UART TX (module output, 3.3 V)"
+  },
+  "dnp": false
+ },
+ "TP5": {
+  "lib_id": "Connector:TestPoint",
+  "value": "GPS_RXD",
+  "fp": "ACwing_GPS:TestPoint_Pad_D1.0mm",
+  "fields": {
+   "Note": "GNSS UART RX (module input, 3.3 V)"
+  },
+  "dnp": false
+ },
+ "H1": {
+  "lib_id": "Mechanical:MountingHole_Pad",
+  "value": "M2",
+  "fp": "ACwing_GPS:MountingHole_PTH_2.2mm_M2_Pad3.6mm",
+  "fields": {
+   "Note": "M2 hole, 20 x 20 pattern (as the FC). Spacer S2 to the FC stack"
+  },
+  "dnp": false
+ },
+ "H2": {
+  "lib_id": "Mechanical:MountingHole_Pad",
+  "value": "M2",
+  "fp": "ACwing_GPS:MountingHole_PTH_2.2mm_M2_Pad3.6mm",
+  "fields": {
+   "Note": "M2 hole, 20 x 20 pattern (as the FC). Spacer S2 to the FC stack"
+  },
+  "dnp": false
+ },
+ "H3": {
+  "lib_id": "Mechanical:MountingHole_Pad",
+  "value": "M2",
+  "fp": "ACwing_GPS:MountingHole_PTH_2.2mm_M2_Pad3.6mm",
+  "fields": {
+   "Note": "M2 hole, 20 x 20 pattern (as the FC). Spacer S2 to the FC stack"
+  },
+  "dnp": false
+ },
+ "H4": {
+  "lib_id": "Mechanical:MountingHole_Pad",
+  "value": "M2",
+  "fp": "ACwing_GPS:MountingHole_PTH_2.2mm_M2_Pad3.6mm",
+  "fields": {
+   "Note": "M2 hole, 20 x 20 pattern (as the FC). Spacer S2 to the FC stack"
+  },
+  "dnp": false
+ }
+}

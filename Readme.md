@@ -35,11 +35,12 @@ flight and an **optical-flow + ToF** board for indoor position and height hold.
 |---|---|---|---|---|---|---|
 | **ACwing FC** | A | 40 × 40 mm, 20 × 20 holes (grommets) | 4, 1.0 mm | flight controller, 1S–6S input, up to 8 motors, BLE | [FC docs](00%20-%20Docs/00%20-%20FC_Docs/) | [project](01%20-%20FC_KiCadProj/) |
 | **ACwing ESC 1S** | A | 40 × 40 mm, 20 × 20 holes | 4, 1.0 mm | 1S power board: 4 brushed motor stages, current sensor, USB-C charger | [ESC docs](00%20-%20Docs/01%20-%20ESC_1S_Docs/) | [project](02%20-%20ESC_1S_KiCadProj/) |
-| **ACwing GPS** | A | 30 × 30 mm, 20 × 20 holes | 2, 1.0 mm | GNSS (u-blox SAM-M10Q) + compass, stacked above the FC | [GPS docs](00%20-%20Docs/02%20-%20GPS_Docs/) | [project](03%20-%20GPS_KiCadProj/) |
+| **ACwing GPS** | B | 40 × 40 mm, 20 × 20 holes | 2, 1.0 mm | GNSS (ST Teseo-LIV4F + Taoglas 18 mm active patch on U.FL) + compass, stacked above the FC (rev A: u-blox SAM-M10Q, 30 × 30 mm) | [GPS docs](00%20-%20Docs/02%20-%20GPS_Docs/) | [project](03%20-%20GPS_KiCadProj/) |
 | **ACwing Flow** | A | 21 × 25 mm, 2 × M2 | 2, 1.0 mm | optical flow (PMW3901) + ToF height (VL53L1X), under the frame | [Flow docs](00%20-%20Docs/03%20-%20FLOW_Docs/) | [project](04%20-%20FLOW_KiCadProj/) |
 
-All boards are at **rev A**: no PCB has been produced yet. The revision letter moves to B with the first
-change made after a board has been built and tested.
+No PCB has been produced yet. The revision letter moves on with the first change made after a board has been built
+and tested; the one exception is the GPS **rev B**, a new design with a different GNSS module (ST Teseo instead of
+u-blox), kept beside rev A.
 
 Every board folder in `00 - Docs` holds the schematic PDF, the BoM with costing, the JLCPCB BoM and pick-and-place
 files, the Gerber zip, the DRC report, the STEP model and board views.
@@ -48,7 +49,7 @@ files, the Gerber zip, the DRC report, the STEP model and board views.
 
 ```
               ┌─────────────────────────┐   Qwiic (J3)   ┌──────────────────┐
-              │      ACwing FC rev A    │───────────────▶│  ACwing GPS rev A │  optional, outdoor
+              │      ACwing FC rev A    │───────────────▶│  ACwing GPS rev B │  optional, outdoor
   USB-C ─────▶│ STM32WB55 · IMU · baro  │                └──────────────────┘
   ELRS RX ───▶│ compass · 16 MB flash   │   Qwiic (J4)   ┌──────────────────┐
               │ BLE · 4 × RGB LED       │───────────────▶│ ACwing Flow rev A │  indoor
@@ -88,8 +89,9 @@ page locally.
 - USB-C 1S charger (STC4054, 455 mA) with a charge switch that keeps FC and motors off while charging.
 - Battery solder pads for a JST PH 2.0 pigtail.
 
-**ACwing GPS rev A** – u-blox **SAM-M10Q** (integrated patch antenna, I2C/DDC) and **IIS2MDC** compass away from the
-motor currents; Qwiic in / out on the top side, PPS LED, backup supply.
+**ACwing GPS rev B** – ST **Teseo-LIV4F** (L1/L5, LNA + SAW inside; the Teseo-LIV3FL fits the same footprint) with a
+ready-to-use active 18 mm patch module (Taoglas AGGBP.SLS.18A, LNA + SAW, U.FL) on a 40 × 40 mm board, **IIS2MDC** compass at the front edge; Qwiic on the top side
+(I2C 0x3A, NMEA), PPS LED. Rev A (u-blox **SAM-M10Q**, 30 × 30 mm) stays in the repository.
 
 **ACwing Flow rev A** – PixArt **PMW3901MB** flow sensor behind an **STM32C011** I2C bridge, ST **VL53L1X** ToF;
 Qwiic in / out; all parts on the sensor side.
@@ -100,7 +102,7 @@ Qwiic in / out; all parts on the sensor side.
 00 - Docs/
 ├── 00 - FC_Docs/         FC rev A: README, pin map, schematic, BoM, JLC files, Gerber, STEP, views
 ├── 01 - ESC_1S_Docs/     ESC 1S rev A: same set
-├── 02 - GPS_Docs/        GPS rev A: same set
+├── 02 - GPS_Docs/        GPS rev B (and rev A): same set
 ├── 03 - FLOW_Docs/       Flow rev A: same set + mechanical DXF
 └── 04 - System_Docs/     mechanical handoff, preliminary-draft frame answer and reply, stack check (3D page and render)
 01 - FC_KiCadProj/        KiCad project, library, 3D models, generator scripts
@@ -122,7 +124,7 @@ For each board, from its docs folder:
    board README ("To check before ordering").
 
 Indicative component cost per board (10 / 100 boards, components only): FC 29.4 / 24.6 USD, ESC 1S 6.4 / 5.1 USD,
-GPS 27.6 / 23.4 USD, Flow 11.1 / 9.4 USD. Check LCSC stock before ordering.
+GPS rev B about 35.5 / 26.9 USD with the antenna module (rev A 27.6 / 23.4), Flow 11.1 / 9.4 USD. Check LCSC stock before ordering.
 
 ## Status
 
