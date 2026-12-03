@@ -4,7 +4,7 @@
 
 **From:** electronics design (ACwing FC, ACwing ESC 1S, ACwing Flow, ACwing GPS)
 **To:** mechanical / frame design agent
-**Date:** 2026-10-17, **updated 2026-11-15** (§0 supersedes the older items it names; §0.9 = FC rev A, §0.10 = power board rev A + stack check; §0.11 = GPS rev A, 6 mm standoffs; §0.12 = layout update 2026-10-24; §0.13 = layout and routing 2026-11-02/03; §0.14 = stack connectors 2026-11-06; §0.15 = 1.6 mm boards 2026-11-07; §0.16 = mechanical answer; §0.17 = ESC J1 toward the front corner; §0.18 = mechanical answer to §0.17; §0.19 = layout update 2; §0.20 = ESC J1 at the FC edge distance, no FC battery pads, 45° routing; §0.21 = mechanical answer to §0.19 / §0.20; §0.22 = print-first frame and closed wire eyelets, 2026-11-12; §0.23 = one-piece motor holders and lead path, 2026-11-13; §0.24 = frame core rev R and flow board cover, 2026-11-13; §0.25 = modular frame rev M, stack 4.5 mm higher, battery + flow tray, 2026-11-15; §0.26 = GPS rev B, 40 × 40 mm, ST Teseo + patch, 2026-12-02)
+**Date:** 2026-10-17, **updated 2026-11-15** (§0 supersedes the older items it names; §0.9 = FC rev A, §0.10 = power board rev A + stack check; §0.11 = GPS rev A, 6 mm standoffs; §0.12 = layout update 2026-10-24; §0.13 = layout and routing 2026-11-02/03; §0.14 = stack connectors 2026-11-06; §0.15 = 1.6 mm boards 2026-11-07; §0.16 = mechanical answer; §0.17 = ESC J1 toward the front corner; §0.18 = mechanical answer to §0.17; §0.19 = layout update 2; §0.20 = ESC J1 at the FC edge distance, no FC battery pads, 45° routing; §0.21 = mechanical answer to §0.19 / §0.20; §0.22 = print-first frame and closed wire eyelets, 2026-11-12; §0.23 = one-piece motor holders and lead path, 2026-11-13; §0.24 = frame core rev R and flow board cover, 2026-11-13; §0.25 = modular frame rev M, stack 4.5 mm higher, battery + flow tray, 2026-11-15; §0.26 = GPS rev B, 40 × 40 mm, ST Teseo + patch, 2026-12-02; §0.27 = GPS rev B active antenna module, 2026-12-03)
 **Status:** §0 is a decided architecture change; **§0.7 gives the draft F boards as designed** (ACwing ESC 1S draft A, ACwing FC
 draft F, ACwing GPS draft C: connector coordinates, USB corner, LEDs, heights). §2 (flow board) is final.
 
@@ -376,6 +376,17 @@ Request for the GPS configuration of the frame (rev M, §0.25). Indoor configura
 | **Keep-outs** | nothing conductive above the patch or within ≈ 5 mm of its edges at or above the patch top (the patch is tuned on the board ground plane: metal or carbon nearby detunes it); the cover roof over the GPS (z 25.75) is fine if it is plastic and ≥ 4 mm above the patch. The board now covers the whole FC outline: check the cover side walls / frame ears around a 40 × 40 board at z 15.5 … 16.5 |
 | **Cable B** | FC J3 (+u edge, v = +3.6) → GPS J1 (+u edge, v = +14.0): loop outside the right edge, rising 7 mm and running 10 mm toward the front; a 50 mm Qwiic cable is enough. Keep the right edge free from v −1 to +19 up to 4 mm above the GPS top |
 | **Please check** | GPS configuration of frame rev M and its cover with the 40 × 40 board and the patch; send back the clearances |
+
+### 0.27 GPS rev B: active antenna module instead of the passive patch (2026-12-03, electronics)
+Supersedes the patch, height, mass and keep-out rows of §0.26. Board outline, holes, J1 and cable B unchanged.
+| Item | Value |
+|---|---|
+| **Antenna** | Taoglas **AGGBP.SLS.18A.07.0060A**: 18 × 18 mm, **8.57 mm high** (shield can 4.57 + ceramic 4.0), 9 g, own ground plane. Glued with double-sided foam tape (≈ 0.5 mm) at the board centre, rotated 45° (diamond, corners at (±12.7, 0) and (0, ±12.7)) |
+| **Coax** | Ø1.13 mm, 60 mm, I-PEX MHF I plug into **U.FL J2 at (−0.9, −16.2)** on the GPS top (south corner), mated height 2.4 mm. The excess is dressed flat on the GPS top and fixed: please give it a groove / clip in the cover if possible. Cable exit side on the module: see the Taoglas drawing |
+| **Heights (frame rev M)** | GPS 15.5 … 16.5, **antenna top ≈ 25.6** (16.5 + 0.5 tape + 8.57). **Cover roof z 25.75: 0.15 mm, not acceptable.** Request: raise the GPS cover roof to **z ≥ 27.0** (≥ 1.4 mm air; plastic only, no metal / carbon above the antenna) |
+| **Mass** | ≈ 12 g (board ≈ 3.0 g + antenna 9 g) vs ≈ 6 g for rev A and ≈ 9 g for the passive-patch version |
+| **Keep-outs** | no metal / carbon above the antenna top or within ≈ 5 mm of its sides above the GPS top. The antenna is tuned on its own ground: the host board and plastic nearby do not detune it |
+| **Please check** | GPS cover with the new roof height, coax path from the module to J2, access to J2 for plugging |
 
 ## 1. Coordinate conventions
 

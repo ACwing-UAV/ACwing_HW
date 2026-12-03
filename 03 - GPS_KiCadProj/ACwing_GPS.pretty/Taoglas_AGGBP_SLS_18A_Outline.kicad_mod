@@ -1,24 +1,24 @@
-(footprint "Patch_18x18x4_Pin_Slot"
+(footprint "Taoglas_AGGBP_SLS_18A_Outline"
 	(version 20260206)
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "Passive GNSS L1 ceramic patch 18 x 18 x 4 mm, pin feed (Ø0.9 mm). Origin = patch centre. Feed pin in a plated slot 1.2 x 3.0 mm centred 2.0 mm from the centre: accepts feed offsets 1.1 ... 2.9 mm. The patch sits on the top GND copper (double-sided adhesive), pin soldered from the bottom")
-	(tags "GNSS GPS patch antenna ceramic 18mm pin")
+	(descr "Taoglas AGGBP.SLS.18A.07.0060A active GNSS patch module 18 x 18 x 8.57 mm (outline only, no pads). Glued on the top GND copper, coax to the U.FL receptacle")
+	(tags "GNSS GPS active patch antenna Taoglas 18mm outline")
 	(property "Reference" "REF**"
 		(at 0 3 0)
 		(layer "F.Fab")
-		(uuid "7e9997a4-3ef0-4d7d-8a2e-88db0eb32649")
+		(uuid "c0c20c65-f972-4cdd-af3e-c3795cb12d0a")
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 		)
 	)
-	(property "Value" "Patch_18x18x4_Pin_Slot"
+	(property "Value" "Taoglas_AGGBP_SLS_18A_Outline"
 		(at 0 5 0)
 		(layer "F.Fab")
-		(uuid "c93bda04-573d-478e-af49-c56b99ae3ee3")
+		(uuid "0bb7abf4-41f4-405c-b0d1-fb38f258b05e")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -29,7 +29,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "c093bf44-687f-4934-a70f-e59f61304d15")
+		(uuid "87f907bb-6fa4-4bb7-a6cb-09dc58b0bef5")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -40,14 +40,14 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "c0c7eea0-b882-4c1e-9867-9bd6aea7bdc7")
+		(uuid "64417596-7e5a-4b8b-948d-b97d023c9e94")
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 		)
 	)
-	(attr through_hole)
+	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
 		(start -9.25 -9.25)
@@ -57,7 +57,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "ff727bf1-e6ed-4ce0-b9d8-762658171338")
+		(uuid "c3fe0f1c-a6c2-4081-a758-eeb320ea3194")
 	)
 	(fp_line
 		(start -9.25 -9.25)
@@ -67,7 +67,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "ea3c6597-6e2f-490f-8d21-e1da196a8c99")
+		(uuid "5cf55964-4b41-4931-8ffe-1c8052f3763f")
 	)
 	(fp_line
 		(start -9.25 9.25)
@@ -77,7 +77,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "83acc5f2-171d-4f55-a44e-53efba1a561c")
+		(uuid "4abf15e9-c8ff-4d37-9ff5-330b993a51b9")
 	)
 	(fp_line
 		(start -9.25 9.25)
@@ -87,7 +87,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "dd3f4cb0-7d53-492e-8c8c-168c3664b2e7")
+		(uuid "cf7d86af-67d0-422c-8d43-5062779ecf45")
 	)
 	(fp_line
 		(start 9.25 -9.25)
@@ -97,7 +97,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "247d786d-2ef9-421c-bf3d-91342c31fda0")
+		(uuid "0e0a3ff5-ecb6-44d2-8cb1-cae66add228b")
 	)
 	(fp_line
 		(start 9.25 -9.25)
@@ -107,7 +107,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "adb59ef7-9910-42ff-b66d-ddd112d7c533")
+		(uuid "f50ff194-77d9-4391-b158-461a9dba9657")
 	)
 	(fp_line
 		(start 9.25 9.25)
@@ -117,7 +117,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "cdd3ee2a-6ebc-4361-b68c-a2d8746481ca")
+		(uuid "0147e23f-c114-44b3-94b0-7512a7b4cfb9")
 	)
 	(fp_line
 		(start 9.25 9.25)
@@ -127,7 +127,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "5ec9cd66-7e2a-4e77-a930-021fc2dbd028")
+		(uuid "a919a1c1-e58f-4f08-b193-9f32c3cc2b9d")
 	)
 	(fp_rect
 		(start -9.3 -9.3)
@@ -138,27 +138,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "76874b02-161b-46cd-823a-35dbc2d3c3bc")
-	)
-	(fp_line
-		(start -1.5 -9)
-		(end 0 -7.5)
-		(stroke
-			(width 0.1)
-			(type default)
-		)
-		(layer "F.Fab")
-		(uuid "d3d7b10e-19dc-4049-bb62-0aef692b0789")
-	)
-	(fp_line
-		(start 0 -7.5)
-		(end 1.5 -9)
-		(stroke
-			(width 0.1)
-			(type default)
-		)
-		(layer "F.Fab")
-		(uuid "4160aa8e-85ee-48d6-b8a5-865b880d8ee4")
+		(uuid "42fe65fe-d792-4445-8d33-80558c5086d8")
 	)
 	(fp_rect
 		(start -9 -9)
@@ -169,20 +149,10 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "f466f0ca-dd3c-4488-adfd-abbb476e239f")
-	)
-	(pad "1" thru_hole oval
-		(at 0 -2)
-		(size 1.8 3.6)
-		(drill oval 1.2 3)
-		(layers "*.Cu" "B.Mask")
-		(remove_unused_layers no)
-		(clearance 0.5)
-		(thermal_bridge_angle 45)
-		(uuid "4964718d-a789-433e-9b80-7b9975b7f0f9")
+		(uuid "ee7c1861-e8bc-45db-994a-a2db536f9c6f")
 	)
 	(embedded_fonts no)
-	(model "${KIPRJMOD}/3d/Patch_18x18x4_Pin.step"
+	(model "${KIPRJMOD}/3d/Taoglas_AGGBP_SLS_18A.step"
 		(offset
 			(xyz 0 0 0)
 		)

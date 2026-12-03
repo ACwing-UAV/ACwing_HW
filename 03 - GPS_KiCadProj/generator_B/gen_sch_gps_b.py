@@ -1,4 +1,4 @@
-# ACwing GPS rev B: GNSS + compass expansion board, ST Teseo GNSS module with a passive patch antenna
+# ACwing GPS rev B: GNSS + compass expansion board, ST Teseo GNSS module with an active patch antenna module
 # (schematic generator, kisch = KiCad 7 writer of the FC generator; the file is upgraded with kicad-cli 10).
 #   python3 gen_sch_gps_b.py <out>.kicad_sch
 import sys, os, json
@@ -17,7 +17,7 @@ sch = Schematic(PROJECT, 'A4', title=dict(
     date='2026-12-02', rev='B', company='UAV Control - A. Cirillo',
     comments=['40 x 40 mm, 2 layers, 1.0 mm; same 20 x 20 hole pattern as the flight controller',
               'Expansion bus: Qwiic (JST SH 4-pin) from FC J3',
-              'ST Teseo-LIV4F (fitted) or Teseo-LIV3FL (alternative) + 18 x 18 mm passive L1 patch',
+              'ST Teseo-LIV4F (fitted) or Teseo-LIV3FL (alternative) + Taoglas AGGBP.SLS.18A active patch on U.FL',
               'Generated automatically: run ERC before release']))
 
 # ---------------------------------------------------------------- Teseo symbol (from the u-blox MAX symbol: same
@@ -87,12 +87,12 @@ flag_label('+3V3', (104.14, 27.94), 10)
 note('No LDO: 3.3 V from the FC expansion\nLDO (VEXP, 300 mA), shared with\nthe flow board. GNSS: about 49 mA\ntracking (LIV4F L1+L5), 36 mA (LIV3FL).', (93.98, 55.88))
 
 # ================================================================ B. GNSS + RF
-block('B - GNSS receiver ST Teseo-LIV4F (alt. Teseo-LIV3FL), passive L1 patch', (146.05, 10.16), (287.02, 110.49))
+block('B - GNSS receiver ST Teseo-LIV4F (alt. Teseo-LIV3FL), active patch module on U.FL', (146.05, 10.16), (287.02, 110.49))
 sch.part('U1', LIB + ':Teseo-LIV4F', 'Teseo-LIV4F', 236.22, 55.88, 0,
          {'8': ('W', '+3V3'), '6': ('W', '+3V3'), '7': ('W', 'VIO_OPT'), '2': 'GPS_TXD', '3': 'GPS_RXD', '4': 'PPS', '5': None,
-          '9': 'RESET_N', '11': 'RF_IN', '13': None, '14': None, '15': None, '16': 'I2C_SDA', '17': 'I2C_SCL',
+          '9': 'RESET_N', '11': 'RF_IN', '13': None, '14': 'VCC_RF', '15': None, '16': 'I2C_SDA', '17': 'I2C_SCL',
           '18': 'PRG', '1': 'GND', '10': 'GND', '12': 'GND'},
-         fields={'Note': 'Bottom side, under the patch. Fitted: TESEO-LIV4FTR (active, LNA + SAW inside). '
+         fields={'Note': 'Bottom side, under the antenna module. Fitted: TESEO-LIV4FTR (active, LNA + SAW inside). '
                          'Alternative: TESEO-LIV3FL (NRND, until 12/2028): fit R5. I2C 0x3A on the Qwiic bus'},
          field_pos={'Reference': (251.46, 36.83), 'Value': (251.46, 39.37), 'just': 'left'})
 for num_, net_ in (('8', '+3V3'), ('7', 'VIO_OPT'), ('6', '+3V3')):
@@ -105,27 +105,27 @@ C('C4', '100nF', 220.98, 25.4, '+3V3', 'GND', fields={'Note': 'VBAT (pin 6) / VC
 R('R5', '0R', 271.78, 25.4, '+3V3', 'VIO_OPT', dnp=True,
   fields={'Note': 'Fit ONLY with Teseo-LIV3FL (pin 7 = VCC_IO). Pin 7 is reserved on the Teseo-LIV4F: leave open'})
 R('R6', '100k', 271.78, 45.72, '+3V3', 'GPS_RXD', fields={'Note': 'Keeps the UART RX idle high when TP5 is not connected'})
-# RF chain: patch feed -> L match (R20 series, C20 shunt) -> C22 DC block -> RF_IN
-sch.part('AE1', 'Device:Antenna', 'Patch 18x18x4 L1', 160.02, 45.72, 0, {'1': ('W', 'RF_ANT')},
-         fp=LIB + ':Patch_18x18x4_Pin_Slot',
-         fields={'Note': 'Passive ceramic patch 18 x 18 x 4 mm, 1575.42 MHz, pin feed (BAT WIRELESS BWGNSCNX18-18W4, '
-                         'LCSC C784395, or equivalent). Top side, centre, rotated 45 deg; feed pin soldered from the bottom'},
-         field_pos={'Reference': (163.83, 36.83), 'Value': (163.83, 39.37), 'just': 'left'})
-C('C20', 'DNP', 190.5, 58.42, ('W', 'RF_M'), 'GND', fields={'Note': 'L match, shunt (module side of R20): fit only after a VNA check'}, dnp=True)
-R('R20', '0R', 180.34, 50.8, ('W', 'RF_ANT'), ('W', 'RF_M'), rot=90,
-  fields={'Note': 'L match, series: 0R or an RF inductor / capacitor after a VNA check (0402 RF part)'})
-C('C22', '33pF', 203.2, 50.8, ('W', 'RF_M'), 'RF_IN', rot=90,
-  fields={'Note': 'DC block, C0G 0402 (RF_IN of the LIV4F carries VCC for an active antenna)'})
-a1 = sch.pin_end('AE1', '1')[0]; r1 = sch.pin_end('R20', '1')[0]; r2 = sch.pin_end('R20', '2')[0]
-c20 = sch.pin_end('C20', '1')[0]; c22 = sch.pin_end('C22', '1')[0]
-sch.wire(a1, r1); sch.label('RF_ANT', (a1[0] + 5.08, a1[1]), 0)
-sch.wire(r2, (c20[0], r2[1]), c22); sch.wire((c20[0], r2[1]), c20); sch.junction((c20[0], r2[1]))
-sch.label('RF_M', (r2[0] + 2.54, r2[1]), 0)
-note('RF: 50 ohm coplanar line on the bottom, as short as possible (feed pin -> pin 11).\n'
-     'GND_RF pins 10 / 12 and the patch ground: solid to both pours, stitching vias along the line.\n'
-     'Patch ground = top GND copper (patch on double-sided adhesive), nothing above the patch.', (149.86, 80.01))
-note('Teseo-LIV4F (fitted): pin 7 / 13 / 15 reserved (open), 18 = PRG, RF_IN carries VCC.\n'
-     'Teseo-LIV3FL (alternative): fit R5 (VCC_IO), 13 = ANTOFF (open), 18 reserved (open).\n'
+# RF: active patch module (own LNA, ground and tuning) on a 60 mm coax -> U.FL J2 -> 50 ohm line -> RF_IN.
+# No DC block: the Teseo-LIV4F puts VCC on RF_IN (short-circuit protected) and powers the antenna LNA through the coax.
+sch.part('J2', 'Connector:Conn_Coaxial', 'U.FL', 170.18, 50.8, 180, {'1': ('W', 'RF_IN'), '2': 'GND'},
+         fp=LIB + ':U.FL_Hirose_U.FL-R-SMT-1_Vertical',
+         fields={'Note': 'Hirose U.FL-R-SMT-1(10), top side, south of the antenna module. Mates the I-PEX MHF I plug of '
+                         'the Taoglas AGGBP.SLS.18A.07.0060A active patch (18 x 18 x 8.57 mm, 60 mm coax, LNA 13.8 dB, '
+                         '1.8-5 V, 3-24.5 mA from the coax). Module glued at the board centre, rotated 45 deg'},
+         field_pos={'Reference': (163.83, 41.91), 'Value': (163.83, 44.45), 'just': 'left'})
+sch.part('L1', 'Device:L', 'DNP', 203.2, 66.04, 180, {'1': 'VCC_RF', '2': ('W', 'RF_IN')}, dnp=True,
+         fp=LIB + ':L_0402_1005Metric',
+         fields={'Note': 'Antenna bias choke, fit ONLY with the Teseo-LIV3FL (RF_IN DC-blocked inside, antenna supply '
+                         'from VCC_RF pin 14): 0402 RF inductor, high impedance at 1.575 GHz (value per the ST LIV3FL '
+                         'reference design). Leave open with the Teseo-LIV4F (bias on RF_IN)'},
+         field_pos={'Reference': (205.74, 64.77), 'Value': (205.74, 67.31), 'just': 'left'})
+j1 = sch.pin_end('J2', '1')[0]; l2 = sch.pin_end('L1', '2')[0]
+sch.wire(j1, (l2[0], j1[1]), l2); sch.junction((l2[0], j1[1])); sch.label('RF_IN', (j1[0] + 5.08, j1[1]), 0)
+note('RF: 50 ohm coplanar line (1.0 / 0.2 mm, bottom) J2 -> via -> pin 11, stitching vias along it.\n'
+     'GND_RF pins 10 / 12 and J2 shield: solid to both pours. Antenna module tuned by the vendor\n'
+     '(own ground plane): no matching network. Nothing above the module; route the coax away from it.', (149.86, 80.01))
+note('Teseo-LIV4F (fitted): pin 7 / 13 / 15 reserved (open), 18 = PRG, RF_IN carries VCC (antenna LNA).\n'
+     'Teseo-LIV3FL (alternative): fit R5 (VCC_IO), 13 = ANTOFF (open), 18 reserved (open), fit L1.\n'
      'VBAT on +3V3 (both modules need VBAT >= 3.0 V at 3.3 V I/O): no backup supercap;\n'
      'the receiver keeps its almanac / predicted ephemeris in its own flash.\n'
      'WAKEUP open (internal bias). RESET_N / PRG / UART on test pads (Teseo Suite).\n'

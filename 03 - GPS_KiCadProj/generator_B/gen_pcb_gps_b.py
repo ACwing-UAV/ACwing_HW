@@ -1,9 +1,9 @@
 # ACwing GPS rev B: board from the netlist (KiCad 10 pcbnew). 40 x 40 mm, r 2 corners, centred on (150, 100) like the
 # FC and the ESC, 20 x 20 M2 holes, 2 layers, 1.0 mm.
 #   python3 gen_pcb_gps_b.py <project dir> <netlist.xml> [--place-only]
-# Top: 18 mm passive patch (rotated 45 deg, so its corners clear the 20 x 20 holes), Qwiic J1 / J2 on the right edge
-# (J1 above FC J3), PPS LED, logo. Bottom: Teseo module right of the patch feed (the feed pin sticks out under the board,
-# so the module cannot sit right under the patch centre), 50 ohm coplanar line feed -> pin 11, compass far left,
+# Top: Taoglas AGGBP.SLS.18A active patch module (outline only, glued at the centre, rotated 45 deg so its corners
+# clear the 20 x 20 holes), U.FL J2 south of it, Qwiic J1 on the right edge (above FC J3), PPS LED, logo.
+# Bottom: Teseo module, 50 ohm coplanar line J2 -> via -> pin 11, LIV3FL bias choke L1 (DNP), compass far left,
 # test pads. Bottom parts avoid the tall FC top parts (J3 / J4 / J2 / J6 / J5 2.9 mm, L3 4.0 mm, USB-C) with the
 # 6 mm FC -> GPS gap.
 import sys, json, math, uuid
@@ -95,16 +95,17 @@ def pad(ref, num):
     return [B(p.GetPosition()) for p in FPD[ref].Pads() if p.GetNumber() == num][0]
 
 # ---------------------------------------------------------------- fixed geometry
-PATCH = (0.0, 0.0)             # patch centred on the board (best axial ratio and gain on a small ground plane)
-PATCH_ROT = 135                # rotated 45 deg (corners clear the 20 x 20 hardware), feed toward -u -v
+PATCH = (0.0, 0.0)             # antenna module centred on the board (symmetric pattern, cable either way)
+PATCH_ROT = 45                 # rotated 45 deg: corners clear the 20 x 20 hardware
 for i, (u, v) in enumerate(HOLES):
     put('H%d' % (i + 1), u, v, 0)
-put('AE1', PATCH[0], PATCH[1], PATCH_ROT)
-FEED = pad('AE1', '1')
-# module (bottom, 0 deg) right of the feed: pin 11 (RF_IN, left column) at v = Y11, outer pad end at u = XP.
-# The feed pin sticks out under the board, so the module cannot sit under the patch centre.
+ANT = pcbnew.FootprintLoad(LIBDIR, 'Taoglas_AGGBP_SLS_18A_Outline')
+ANT.SetReference('ANT1'); ANT.SetValue('AGGBP.SLS.18A'); board.Add(ANT); FPD['ANT1'] = ANT
+ANT.SetBoardOnly(True); ANT.SetExcludedFromPosFiles(True); ANT.SetExcludedFromBOM(True)
+put('ANT1', PATCH[0], PATCH[1], PATCH_ROT)
+# Teseo module (bottom, 0 deg): pin 11 (RF_IN, left column) at v = Y11, outer pad end at u = XP (rev B placement kept)
 XP = 1.85                      # right courtyard edge at XP + 11.55 = 13.4: clear of FC J3 / J4 (u >= 13.6)
-Y11 = -5.5                     # RF line: feed -> south -> east into pin 11 (room for C20 / R20 / C22)
+Y11 = -5.5
 put('U1', 0, 0, 0, bottom=True)
 p11 = pad('U1', '11')
 pad_len = 1.8
@@ -120,7 +121,7 @@ for rot in (90, 270):
 u_j = HALF - 0.35 - 0.9 - mp[0][0]
 put('J1', u_j, 14.0, rot)
 
-print('feed', [round(x, 3) for x in FEED], 'module centre', [round(x, 3) for x in M])
+print('module centre', [round(x, 3) for x in M])
 for n in range(1, 19):
     q = pad('U1', str(n))
     print('  U1.%-2d %-10s (%.3f, %.3f)' % (n, FPD['U1'].FindPadByNumber(str(n)).GetNetname(), q[0], q[1]))
@@ -128,11 +129,12 @@ for j in ('J1',):
     print(j, [(p.GetNumber(), p.GetNetname(), tuple(round(x, 3) for x in B(p.GetPosition()))) for p in FPD[j].Pads()])
 
 # ---------------------------------------------------------------- movable parts (explicit spots, see the route plan)
-FU = FEED[0]                                     # RF line: vertical leg at u = FU, horizontal leg at v = Y11
+FU = -0.9                                        # RF line: vertical leg at u = FU (bottom), horizontal leg at v = Y11
+JV = -16.2                                       # U.FL J2 (top) centre: below the module corner (v = -12.73)
 CU = (-15.0, 15.0)                               # compass centre (front-left corner, bottom)
 PLACE = [
-    # RF chain on the bottom: R20 series (vertical leg), C20 shunt (pad on the leg, module side), C22 DC block (horizontal)
-    ('R20', FU, -3.9, 270, True), ('C20', FU - 0.485, -5.3, 0, True), ('C22', 0.20, Y11, 180, True),
+    # U.FL on the top (signal pad toward the module, rot found below); LIV3FL bias choke (DNP) above the RF corner
+    ('L1', FU, -3.6, 90, True),
     # module right column (bottom): 3V3 spine at u 15.0, decoupling, VCC_IO option, RESET pad
     ('R5', 14.455, M[1] - 2.2, 0, True), ('C4', 14.4, M[1] - 1.1 + 0.485, 90, True),
     ('C3', 16.2, M[1] - 3.3 + 0.48, 90, True), ('C2', 17.6, M[1] - 1.1 - 0.775, 270, True),
@@ -147,9 +149,16 @@ PLACE = [
 ]
 for ref, u, v, rot, bot in PLACE:
     put(ref, u, v, rot, bottom=bot)
+for rj in (0, 90, 180, 270):                     # U.FL: signal pad 1 north (toward the module / the RF via)
+    put('J2', FU, JV, rj)
+    if pad('J2', '1')[1] > JV + 1.0:
+        break
+PLACE.append(('J2', FU, JV, rj, False))
+if pad('L1', '2')[1] > pad('L1', '1')[1]:          # L1 pad 2 (RF side) at the bottom end
+    put('L1', FU, -3.6, 270, bottom=True)
 for ref, u, v, rot, bot in PLACE:
     print('%-5s' % ref, [(p.GetNumber(), p.GetNetname(), tuple(round(x, 3) for x in B(p.GetPosition()))) for p in FPD[ref].Pads()])
-missing = [r_ for r_ in FPD if r_ not in [x[0] for x in PLACE] + ['U1', 'J1', 'AE1', 'H1', 'H2', 'H3', 'H4']]
+missing = [r_ for r_ in FPD if r_ not in [x[0] for x in PLACE] + ['U1', 'J1', 'ANT1', 'H1', 'H2', 'H3', 'H4']]
 print('not placed:', missing)
 
 if '--place-only' in sys.argv:
@@ -157,7 +166,7 @@ if '--place-only' in sys.argv:
 
 # ================================================================ ROUTING (explicit, 0 / 45 / 90 deg segments only)
 TOP, BOT = pcbnew.F_Cu, pcbnew.B_Cu
-W = {'RF_ANT': 1.0, 'RF_M': 1.0, 'RF_IN': 1.0, '+3V3': 0.3, 'GND': 0.3}
+W = {'RF_IN': 1.0, '+3V3': 0.3, 'GND': 0.3}
 def track(net, pts, layer=BOT, w=None):
     w = w or W.get(net, 0.15)
     sn = [tuple(pts[0])]
@@ -183,16 +192,25 @@ OUTER = 13.15                                    # right column outer pad end (u
 INNER = XP                                       # left column outer pad end (u)
 Y = lambda n: pd('U1', n)[1]                     # module pin heights
 
-# ---- RF (bottom, 1.0 mm coplanar line, 0.2 mm gap): feed -> south (R20, C20 shunt pad) -> east (C22) -> pin 11.
-# Series 0402 parts: the wide line starts / ends at the outer pad edges, so the round ends keep 0.2 mm to the next pad.
-r20a, r20b, c22a, c22b = pd('R20', '1'), pd('R20', '2'), pd('C22', '1'), pd('C22', '2')
-track('RF_ANT', [FEED, r20a])
-track('RF_M', [(FU, r20b[1] - 0.27), (FU, Y11), (c22a[0] - 0.27, Y11)])
-track('RF_IN', [(c22b[0] + 0.27, Y11), pd('U1', '11')])
-g20 = pd('C20', '2'); e20 = (g20[0], g20[1] - 0.8)
-track('GND', [g20, e20]); via('GND', e20)
-for q in ((0.2, Y11 + 1.0), (0.2, Y11 - 1.0), (-0.4, -3.6), (-2.5, -3.9), (-0.9, Y11 - 1.0)):
-    via('GND', q)
+# ---- RF: U.FL pad 1 (top) -> short 0.5 mm stub -> via -> 1.0 mm coplanar line (bottom, 0.2 mm gap) north along
+# u = FU, east along v = Y11 into pin 11. GND vias on both sides of the line. L1 (DNP, LIV3FL only) taps the line
+# from above with a 0.3 mm stub (open stub < 0.5 mm when not fitted).
+j2s = pd('J2', '1')
+V_RF = (FU, j2s[1] + 1.1)
+track('RF_IN', [j2s, V_RF], layer=TOP, w=0.5); via('RF_IN', V_RF, d=0.6, drill=0.3)
+track('RF_IN', [V_RF, (FU, Y11), pd('U1', '11')])
+for vv in (V_RF[1] + 1.4, -11.0, -9.0, -7.0):
+    for du in (-1.2, 1.2):
+        via('GND', (FU + du, vv))
+via('GND', (FU - 1.2, Y11 - 0.3)); via('GND', (0.3, Y11 + 1.2))
+for n_ in ('2',):
+    for q in [B(p_.GetPosition()) for p_ in FPD['J2'].Pads() if p_.GetNumber() == n_]:
+        e = (q[0] + (1.6 if q[0] > FU else -1.6), q[1])
+        track('GND', [q, e], layer=TOP); via('GND', e)
+l1a, l1b = pd('L1', '1'), pd('L1', '2')
+track('RF_IN', [l1b, (FU, Y11 + 0.5)], w=0.3)
+p14 = pd('U1', '14')
+track('VCC_RF', [p14, (FU, p14[1]), l1a], w=0.2)
 for n_, s_ in (('10', -0.25), ('12', 0.25)):       # GND_RF pins: vias just outside the pad ends
     q = pd('U1', n_); e = (INNER - 0.45, q[1] + s_)
     track('GND', [q, (e[0], q[1]), e]); via('GND', e)
@@ -286,9 +304,9 @@ def foreign(layer, grow):
 CLR = 0.2 + 0.25
 fT, fB = foreign(TOP, CLR), foreign(BOT, CLR)
 gnd_tr = unary_union([item_poly(t, t.GetLayer(), 0.15 + 0.25) for t in board.GetTracks() if t.GetNetname() == 'GND' and t.GetClass() == 'PCB_TRACK'])
-court = []                                        # no stitching via under a part body (bottom courtyards, top patch excepted)
+court = []                                        # no stitching via under a part body (bottom courtyards, top antenna excepted)
 for f in board.GetFootprints():
-    if f.GetReference().startswith(('H', 'LOGO', 'AE')):
+    if f.GetReference().startswith(('H', 'LOGO', 'ANT')):
         continue
     f.BuildCourtyardCaches()
     c = f.GetCourtyard(pcbnew.B_CrtYd if f.IsFlipped() else pcbnew.F_CrtYd)
@@ -296,13 +314,12 @@ for f in board.GetFootprints():
 court = unary_union(court)
 holes_k = unary_union([Point(hh).buffer(2.6 + 0.3) for hh in HOLES])
 inside = sbox(-HALF + 0.9, -HALF + 0.9, HALF - 0.9, HALF - 0.9)
-slot = Point(FEED).buffer(2.6)
 nst = 0
 for i in range(-10, 11):
     for j in range(-10, 11):
         q = (i * 2.0 + 1.0 * (j % 2), j * 2.0)
         pt = Point(q)
-        if not inside.contains(pt) or pt.intersects(holes_k) or pt.intersects(slot):
+        if not inside.contains(pt) or pt.intersects(holes_k):
             continue
         pv = pt.buffer(0.25)
         if pv.intersects(fT) or pv.intersects(fB) or pv.intersects(court) or pv.intersects(gnd_tr):
@@ -335,10 +352,10 @@ for i, hh in enumerate(HOLES):
     circ = [(hh[0] + 2.6 * math.cos(2 * math.pi * k_ / 32), hh[1] + 2.6 * math.sin(2 * math.pi * k_ / 32)) for k_ in range(32)]
     for L in (TOP, BOT):
         zone(circ, L, name='HOLE_KEEP_%d' % (i + 1), rule=True)
-R_K = 9.0 * math.sqrt(2) + 5.0                    # patch diamond (corner radius 12.73 mm) + 5 mm
+R_K = 9.0 * math.sqrt(2) + 1.0                    # module diamond (corner radius 12.73 mm) + 1 mm: solid top GND under it
 zone([(PATCH[0] + R_K, PATCH[1]), (PATCH[0], PATCH[1] + R_K), (PATCH[0] - R_K, PATCH[1]), (PATCH[0], PATCH[1] - R_K)],
-     TOP, name='PATCH_TOP_KEEPOUT', rule=True, vias_ok=True)
-for f in (FPD['U1'], FPD['C20'], FPD['AE1']):    # RF / module grounds: solid to the pours
+     TOP, name='ANT_TOP_KEEPOUT', rule=True, vias_ok=True)
+for f in (FPD['U1'], FPD['J2']):                 # RF / module grounds: solid to the pours
     for p_ in f.Pads():
         if p_.GetNetname() == 'GND':
             p_.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
@@ -367,6 +384,7 @@ text('FRONT', ax - 1.2, ay + 0.3, just='right')
 text('ACwing GPS rev B', 19.0, -18.4, just='right')
 text('QWIIC', 11.6, 14.0, rot=90)
 text('PPS', 17.6, 7.1)
+text('ANT', FU + 2.3, JV, just='left')
 for ref, lab, du, dv in (('TP1', 'PRG', 0, 1.2), ('TP2', 'RST', -1.9, -0.6), ('TP3', 'GND', 0, -1.3),
                          ('TP4', 'TX', -1.5, 0), ('TP5', 'RX', 1.5, 0)):
     q = pd(ref, '1'); text(lab, q[0] + du, q[1] + dv, layer=pcbnew.B_SilkS, size=0.8)

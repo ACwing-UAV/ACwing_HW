@@ -35,7 +35,7 @@ flight and an **optical-flow + ToF** board for indoor position and height hold.
 |---|---|---|---|---|---|---|
 | **ACwing FC** | A | 40 × 40 mm, 20 × 20 holes (grommets) | 4, 1.0 mm | flight controller, 1S–6S input, up to 8 motors, BLE | [FC docs](00%20-%20Docs/00%20-%20FC_Docs/) | [project](01%20-%20FC_KiCadProj/) |
 | **ACwing ESC 1S** | A | 40 × 40 mm, 20 × 20 holes | 4, 1.0 mm | 1S power board: 4 brushed motor stages, current sensor, USB-C charger | [ESC docs](00%20-%20Docs/01%20-%20ESC_1S_Docs/) | [project](02%20-%20ESC_1S_KiCadProj/) |
-| **ACwing GPS** | B | 40 × 40 mm, 20 × 20 holes | 2, 1.0 mm | GNSS (ST Teseo-LIV4F + 18 mm passive patch) + compass, stacked above the FC (rev A: u-blox SAM-M10Q, 30 × 30 mm) | [GPS docs](00%20-%20Docs/02%20-%20GPS_Docs/) | [project](03%20-%20GPS_KiCadProj/) |
+| **ACwing GPS** | B | 40 × 40 mm, 20 × 20 holes | 2, 1.0 mm | GNSS (ST Teseo-LIV4F + Taoglas 18 mm active patch on U.FL) + compass, stacked above the FC (rev A: u-blox SAM-M10Q, 30 × 30 mm) | [GPS docs](00%20-%20Docs/02%20-%20GPS_Docs/) | [project](03%20-%20GPS_KiCadProj/) |
 | **ACwing Flow** | A | 21 × 25 mm, 2 × M2 | 2, 1.0 mm | optical flow (PMW3901) + ToF height (VL53L1X), under the frame | [Flow docs](00%20-%20Docs/03%20-%20FLOW_Docs/) | [project](04%20-%20FLOW_KiCadProj/) |
 
 No PCB has been produced yet. The revision letter moves on with the first change made after a board has been built
@@ -90,7 +90,7 @@ page locally.
 - Battery solder pads for a JST PH 2.0 pigtail.
 
 **ACwing GPS rev B** – ST **Teseo-LIV4F** (L1/L5, LNA + SAW inside; the Teseo-LIV3FL fits the same footprint) with a
-passive 18 × 18 mm ceramic patch on a 40 × 40 mm board, **IIS2MDC** compass at the front edge; Qwiic on the top side
+ready-to-use active 18 mm patch module (Taoglas AGGBP.SLS.18A, LNA + SAW, U.FL) on a 40 × 40 mm board, **IIS2MDC** compass at the front edge; Qwiic on the top side
 (I2C 0x3A, NMEA), PPS LED. Rev A (u-blox **SAM-M10Q**, 30 × 30 mm) stays in the repository.
 
 **ACwing Flow rev A** – PixArt **PMW3901MB** flow sensor behind an **STM32C011** I2C bridge, ST **VL53L1X** ToF;
@@ -124,7 +124,7 @@ For each board, from its docs folder:
    board README ("To check before ordering").
 
 Indicative component cost per board (10 / 100 boards, components only): FC 29.4 / 24.6 USD, ESC 1S 6.4 / 5.1 USD,
-GPS rev B about 16 / 13.6 USD (rev A 27.6 / 23.4), Flow 11.1 / 9.4 USD. Check LCSC stock before ordering.
+GPS rev B about 35.5 / 26.9 USD with the antenna module (rev A 27.6 / 23.4), Flow 11.1 / 9.4 USD. Check LCSC stock before ordering.
 
 ## Status
 

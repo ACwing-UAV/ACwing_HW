@@ -22,7 +22,7 @@
   "value": "Teseo-LIV4F",
   "fp": "ACwing_GPS:ST_Teseo_LCC-18_9.7x10.1mm_P1.1mm",
   "fields": {
-   "Note": "Bottom side, under the patch. Fitted: TESEO-LIV4FTR (active, LNA + SAW inside). Alternative: TESEO-LIV3FL (NRND, until 12/2028): fit R5. I2C 0x3A on the Qwiic bus"
+   "Note": "Bottom side, under the antenna module. Fitted: TESEO-LIV4FTR (active, LNA + SAW inside). Alternative: TESEO-LIV3FL (NRND, until 12/2028): fit R5. I2C 0x3A on the Qwiic bus"
   },
   "dnp": false
  },
@@ -71,41 +71,23 @@
   },
   "dnp": false
  },
- "AE1": {
-  "lib_id": "Device:Antenna",
-  "value": "Patch 18x18x4 L1",
-  "fp": "ACwing_GPS:Patch_18x18x4_Pin_Slot",
+ "J2": {
+  "lib_id": "Connector:Conn_Coaxial",
+  "value": "U.FL",
+  "fp": "ACwing_GPS:U.FL_Hirose_U.FL-R-SMT-1_Vertical",
   "fields": {
-   "Note": "Passive ceramic patch 18 x 18 x 4 mm, 1575.42 MHz, pin feed (BAT WIRELESS BWGNSCNX18-18W4, LCSC C784395, or equivalent). Top side, centre, rotated 45 deg; feed pin soldered from the bottom"
+   "Note": "Hirose U.FL-R-SMT-1(10), top side, south of the antenna module. Mates the I-PEX MHF I plug of the Taoglas AGGBP.SLS.18A.07.0060A active patch (18 x 18 x 8.57 mm, 60 mm coax, LNA 13.8 dB, 1.8-5 V, 3-24.5 mA from the coax). Module glued at the board centre, rotated 45 deg"
   },
   "dnp": false
  },
- "C20": {
-  "lib_id": "Device:C",
+ "L1": {
+  "lib_id": "Device:L",
   "value": "DNP",
-  "fp": "ACwing_GPS:C_0402_1005Metric",
+  "fp": "ACwing_GPS:L_0402_1005Metric",
   "fields": {
-   "Note": "L match, shunt (module side of R20): fit only after a VNA check"
+   "Note": "Antenna bias choke, fit ONLY with the Teseo-LIV3FL (RF_IN DC-blocked inside, antenna supply from VCC_RF pin 14): 0402 RF inductor, high impedance at 1.575 GHz (value per the ST LIV3FL reference design). Leave open with the Teseo-LIV4F (bias on RF_IN)"
   },
   "dnp": true
- },
- "R20": {
-  "lib_id": "Device:R",
-  "value": "0R",
-  "fp": "ACwing_GPS:R_0402_1005Metric",
-  "fields": {
-   "Note": "L match, series: 0R or an RF inductor / capacitor after a VNA check (0402 RF part)"
-  },
-  "dnp": false
- },
- "C22": {
-  "lib_id": "Device:C",
-  "value": "33pF",
-  "fp": "ACwing_GPS:C_0402_1005Metric",
-  "fields": {
-   "Note": "DC block, C0G 0402 (RF_IN of the LIV4F carries VCC for an active antenna)"
-  },
-  "dnp": false
  },
  "U3": {
   "lib_id": "Sensor_Magnetic:LIS2MDL",

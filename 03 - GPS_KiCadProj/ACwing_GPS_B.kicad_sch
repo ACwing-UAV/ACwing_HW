@@ -11,7 +11,7 @@
 		(company "UAV Control - A. Cirillo")
 		(comment 1 "40 x 40 mm, 2 layers, 1.0 mm; same 20 x 20 hole pattern as the flight controller")
 		(comment 2 "Expansion bus: Qwiic (JST SH 4-pin) from FC J3")
-		(comment 3 "ST Teseo-LIV4F (fitted) or Teseo-LIV3FL (alternative) + 18 x 18 mm passive L1 patch")
+		(comment 3 "ST Teseo-LIV4F (fitted) or Teseo-LIV3FL (alternative) + Taoglas AGGBP.SLS.18A active patch on U.FL")
 		(comment 4 "Generated automatically: run ERC before release")
 	)
 	(lib_symbols
@@ -440,6 +440,192 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector:Conn_Coaxial"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0.254 3.048 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_Coaxial"
+				(at 2.921 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "BNC SMA SMB SMC LEMO coaxial connector CINCH RCA MCX MMCX U.FL UMRF"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_Coaxial_0_1"
+				(polyline
+					(pts
+						(xy -2.54 0) (xy -0.508 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 1.778 0)
+					(mid 0.222 -1.8079)
+					(end -1.778 -0.508)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -1.778 0.508)
+					(mid 0.2221 1.8084)
+					(end 1.778 0)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 0)
+					(radius 0.508)
+					(stroke
+						(width 0.2032)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -2.54) (xy 0 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Conn_Coaxial_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "In"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name "Ext"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector:TestPoint"
 			(pin_numbers
 				(hide yes)
@@ -779,133 +965,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:Antenna"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "AE"
-				(at -1.905 1.905 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify right)
-				)
-			)
-			(property "Value" "Antenna"
-				(at -1.905 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify right)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Antenna"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "antenna"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Antenna_0_1"
-				(polyline
-					(pts
-						(xy 0 2.54) (xy 0 -3.81)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 2.54) (xy 0 -2.54) (xy -1.27 2.54)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "Antenna_1_1"
-				(pin input line
-					(at 0 -5.08 90)
-					(length 2.54)
-					(name "A"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:C"
 			(pin_numbers
 				(hide yes)
@@ -1044,6 +1103,184 @@
 					(at 0 -3.81 90)
 					(length 2.794)
 					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:L"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "L"
+				(at -1.27 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "L"
+				(at 1.905 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Inductor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "inductor choke coil reactor magnetic"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Choke_* *Coil* Inductor_* L_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "L_0_1"
+				(arc
+					(start 0 2.54)
+					(mid 0.6323 1.905)
+					(end 0 1.27)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 1.27)
+					(mid 0.6323 0.635)
+					(end 0 0)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 0)
+					(mid 0.6323 -0.635)
+					(end 0 -1.27)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 -1.27)
+					(mid 0.6323 -1.905)
+					(end 0 -2.54)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "L_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2147,7 +2384,7 @@
 		)
 		(uuid "37f16f75-ff67-5959-b916-a5dff4250806")
 	)
-	(text "B - GNSS receiver ST Teseo-LIV4F (alt. Teseo-LIV3FL), passive L1 patch"
+	(text "B - GNSS receiver ST Teseo-LIV4F (alt. Teseo-LIV3FL), active patch module on U.FL"
 		(exclude_from_sim no)
 		(at 147.32 11.43 0)
 		(effects
@@ -2159,7 +2396,18 @@
 		)
 		(uuid "5063fc58-aa78-5a49-a074-60fda45ede58")
 	)
-	(text "Teseo-LIV4F (fitted): pin 7 / 13 / 15 reserved (open), 18 = PRG, RF_IN carries VCC.\nTeseo-LIV3FL (alternative): fit R5 (VCC_IO), 13 = ANTOFF (open), 18 reserved (open).\nVBAT on +3V3 (both modules need VBAT >= 3.0 V at 3.3 V I/O): no backup supercap;\nthe receiver keeps its almanac / predicted ephemeris in its own flash.\nWAKEUP open (internal bias). RESET_N / PRG / UART on test pads (Teseo Suite).\nI2C slave 0x3A (default), open drain, pull-ups on the FC."
+	(text "RF: 50 ohm coplanar line (1.0 / 0.2 mm, bottom) J2 -> via -> pin 11, stitching vias along it.\nGND_RF pins 10 / 12 and J2 shield: solid to both pours. Antenna module tuned by the vendor\n(own ground plane): no matching network. Nothing above the module; route the coax away from it."
+		(exclude_from_sim no)
+		(at 149.86 80.01 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "556a7415-5c45-5431-8f2d-8a6d89f9b658")
+	)
+	(text "Teseo-LIV4F (fitted): pin 7 / 13 / 15 reserved (open), 18 = PRG, RF_IN carries VCC (antenna LNA).\nTeseo-LIV3FL (alternative): fit R5 (VCC_IO), 13 = ANTOFF (open), 18 reserved (open), fit L1.\nVBAT on +3V3 (both modules need VBAT >= 3.0 V at 3.3 V I/O): no backup supercap;\nthe receiver keeps its almanac / predicted ephemeris in its own flash.\nWAKEUP open (internal bias). RESET_N / PRG / UART on test pads (Teseo Suite).\nI2C slave 0x3A (default), open drain, pull-ups on the FC."
 		(exclude_from_sim no)
 		(at 149.86 90.17 0)
 		(effects
@@ -2227,22 +2475,11 @@
 		)
 		(uuid "df6f56f1-d42f-5f4b-a525-d78701bf675f")
 	)
-	(text "RF: 50 ohm coplanar line on the bottom, as short as possible (feed pin -> pin 11).\nGND_RF pins 10 / 12 and the patch ground: solid to both pours, stitching vias along the line.\nPatch ground = top GND copper (patch on double-sided adhesive), nothing above the patch."
-		(exclude_from_sim no)
-		(at 149.86 80.01 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "e0ec497f-fb0d-5be2-8891-037a1baa8934")
-	)
 	(junction
-		(at 190.5 50.8)
+		(at 203.2 50.8)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "78140359-c46a-5b72-83b1-33ce428030f1")
+		(uuid "5c033499-1466-5b6f-a7d2-1ddadb6ece0f")
 	)
 	(no_connect
 		(at 251.46 50.8)
@@ -2259,10 +2496,6 @@
 	(no_connect
 		(at 220.98 60.96)
 		(uuid "c18f2055-d8ba-55e5-80e0-bbe878683a53")
-	)
-	(no_connect
-		(at 241.3 38.1)
-		(uuid "ef3e2983-8e65-52bb-a6fb-c6fcfdb46d5b")
 	)
 	(wire
 		(pts
@@ -2366,6 +2599,16 @@
 	)
 	(wire
 		(pts
+			(xy 241.3 38.1) (xy 241.3 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "23864847-5e36-521c-a0cc-c6c3bb15d0d3")
+	)
+	(wire
+		(pts
 			(xy 271.78 21.59) (xy 271.78 19.05)
 		)
 		(stroke
@@ -2383,6 +2626,16 @@
 			(type default)
 		)
 		(uuid "26dcd2a7-d32f-58e4-a28c-231f103aaf6e")
+	)
+	(wire
+		(pts
+			(xy 203.2 50.8) (xy 203.2 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "27650c77-68d6-5861-b45f-f3291478e58d")
 	)
 	(wire
 		(pts
@@ -2423,26 +2676,6 @@
 			(type default)
 		)
 		(uuid "5f314fea-4b40-5d0e-9b62-bd802605638c")
-	)
-	(wire
-		(pts
-			(xy 186.69 50.8) (xy 190.5 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "769676af-4d58-5d94-8e5f-1219078d4a7e")
-	)
-	(wire
-		(pts
-			(xy 160.02 50.8) (xy 165.1 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "76cf9d34-b9f3-5f5c-b82b-e4be4801ef7f")
 	)
 	(wire
 		(pts
@@ -2536,13 +2769,13 @@
 	)
 	(wire
 		(pts
-			(xy 207.01 50.8) (xy 209.55 50.8)
+			(xy 175.26 50.8) (xy 180.34 50.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b7f2e53b-2ad0-58bb-acaa-8e2791c9edb2")
+		(uuid "aeb0d853-aaa2-5bae-b5c2-e57fbe1f52f6")
 	)
 	(wire
 		(pts
@@ -2553,16 +2786,6 @@
 			(type default)
 		)
 		(uuid "b7f7e896-cbeb-50ae-a58c-60b8b851f6d6")
-	)
-	(wire
-		(pts
-			(xy 190.5 50.8) (xy 199.39 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c04834ba-a05f-5896-986b-b8f8aa42dc7d")
 	)
 	(wire
 		(pts
@@ -2596,16 +2819,6 @@
 	)
 	(wire
 		(pts
-			(xy 184.15 50.8) (xy 186.69 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cf98f69a-ff42-5c13-991a-1d4fdcd108b2")
-	)
-	(wire
-		(pts
 			(xy 251.46 55.88) (xy 254 55.88)
 		)
 		(stroke
@@ -2623,6 +2836,26 @@
 			(type default)
 		)
 		(uuid "d34ce9db-ea87-5094-acfe-3fce6bbe4adf")
+	)
+	(wire
+		(pts
+			(xy 180.34 50.8) (xy 203.2 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d77faf31-7d2a-5411-9f45-7ebc113a1ccb")
+	)
+	(wire
+		(pts
+			(xy 203.2 69.85) (xy 203.2 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d88802be-339c-56db-b01a-0d3e7dee8070")
 	)
 	(wire
 		(pts
@@ -2666,16 +2899,6 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 50.8) (xy 190.5 54.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f65dc55a-7c33-5b7c-8298-c8a71b0f19d1")
-	)
-	(wire
-		(pts
 			(xy 109.22 35.56) (xy 109.22 33.02)
 		)
 		(stroke
@@ -2683,16 +2906,6 @@
 			(type default)
 		)
 		(uuid "f8d418b7-d0ac-5d98-864c-4f8d802cec0b")
-	)
-	(wire
-		(pts
-			(xy 165.1 50.8) (xy 176.53 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f9a44937-b16b-5a62-9380-1d380ec24e48")
 	)
 	(label "I2C_SDA"
 		(at 27.94 40.64 180)
@@ -2874,6 +3087,16 @@
 		)
 		(uuid "5015aae1-2c5e-5a73-9f04-d3f3ae0ccf5f")
 	)
+	(label "RF_IN"
+		(at 180.34 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "61f401a1-17a7-584b-936f-23aca44e51a8")
+	)
 	(label "I2C_SCL"
 		(at 218.44 55.88 180)
 		(effects
@@ -2883,16 +3106,6 @@
 			(justify right bottom)
 		)
 		(uuid "63bbb6d2-2382-54e6-a63b-e9fb41a71ada")
-	)
-	(label "RF_IN"
-		(at 209.55 50.8 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "65d61a30-6f03-5182-89d8-c9a5083b2ca8")
 	)
 	(label "GPS_RXD"
 		(at 271.78 52.07 0)
@@ -2904,15 +3117,15 @@
 		)
 		(uuid "72a2b584-3ac7-5ac9-9d10-842900ea9d17")
 	)
-	(label "RF_M"
-		(at 186.69 50.8 0)
+	(label "VCC_RF"
+		(at 241.3 35.56 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "78362182-f7a7-5e98-a57e-3301a7adde5c")
+		(uuid "76932b40-e968-54d0-84cb-2f0606f43fc7")
 	)
 	(label "+3V3"
 		(at 231.14 35.56 90)
@@ -3034,16 +3247,6 @@
 		)
 		(uuid "dec27195-7a74-560a-9cc6-0ec12cd9591e")
 	)
-	(label "RF_ANT"
-		(at 165.1 50.8 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e27986a6-b100-5d53-910e-f3fe48086d7b")
-	)
 	(label "GPS_TXD"
 		(at 220.98 129.54 0)
 		(effects
@@ -3073,6 +3276,16 @@
 			(justify left bottom)
 		)
 		(uuid "eadc3263-70b8-546f-8038-f65683f220f9")
+	)
+	(label "VCC_RF"
+		(at 203.2 72.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ede59092-9b1d-55b6-8692-b21cbcc3c116")
 	)
 	(symbol
 		(lib_id "ACwing_GPS:Teseo-LIV4F")
@@ -3139,7 +3352,7 @@
 				)
 			)
 		)
-		(property "Note" "Bottom side, under the patch. Fitted: TESEO-LIV4FTR (active, LNA + SAW inside). Alternative: TESEO-LIV3FL (NRND, until 12/2028): fit R5. I2C 0x3A on the Qwiic bus"
+		(property "Note" "Bottom side, under the antenna module. Fitted: TESEO-LIV4FTR (active, LNA + SAW inside). Alternative: TESEO-LIV3FL (NRND, until 12/2028): fit R5. I2C 0x3A on the Qwiic bus"
 			(at 236.22 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -4051,95 +4264,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 180.34 50.8 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2216abad-ac18-5b3d-b2e6-2b0f4f879e93")
-		(property "Reference" "R20"
-			(at 180.34 48.26 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0R"
-			(at 180.34 54.61 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "ACwing_GPS:R_0402_1005Metric"
-			(at 180.34 52.58 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 180.34 50.8 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 180.34 50.8 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Note" "L match, series: 0R or an RF inductor / capacitor after a VNA check (0402 RF part)"
-			(at 180.34 50.8 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ee4fd9cf-52f0-5b98-b80a-1ca5862b0882")
-		)
-		(pin "2"
-			(uuid "26dc5e48-b925-5f10-9559-f4ac712a4903")
-		)
-		(instances
-			(project "ACwing_GPS_B"
-				(path "/aeecff7f-9492-5d7c-889d-50b9bb1f54c2"
-					(reference "R20")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 210.82 29.21 0)
 		(unit 1)
@@ -4210,97 +4334,6 @@
 			(project "ACwing_GPS_B"
 				(path "/aeecff7f-9492-5d7c-889d-50b9bb1f54c2"
 					(reference "#PWR008")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 190.5 58.42 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "29315c27-58b3-5ab8-a1cd-6116888f35ba")
-		(property "Reference" "C20"
-			(at 193.04 57.15 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "DNP"
-			(at 193.04 59.69 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "ACwing_GPS:C_0402_1005Metric"
-			(at 191.47 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 190.5 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 190.5 58.42 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Note" "L match, shunt (module side of R20): fit only after a VNA check"
-			(at 190.5 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c0ae8e4f-3f2d-5da7-8be6-f895987fa14b")
-		)
-		(pin "2"
-			(uuid "df8c5a02-b31f-57f8-95ce-4fdf0c403635")
-		)
-		(instances
-			(project "ACwing_GPS_B"
-				(path "/aeecff7f-9492-5d7c-889d-50b9bb1f54c2"
-					(reference "C20")
 					(unit 1)
 				)
 			)
@@ -4478,95 +4511,6 @@
 			(project "ACwing_GPS_B"
 				(path "/aeecff7f-9492-5d7c-889d-50b9bb1f54c2"
 					(reference "H4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 203.2 50.8 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "318e3b0f-0f22-5037-bf1b-acb483e96080")
-		(property "Reference" "C22"
-			(at 203.2 48.26 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "33pF"
-			(at 203.2 54.61 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "ACwing_GPS:C_0402_1005Metric"
-			(at 207.01 49.83 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 203.2 50.8 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 203.2 50.8 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Note" "DC block, C0G 0402 (RF_IN of the LIV4F carries VCC for an active antenna)"
-			(at 203.2 50.8 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f33cb410-33ae-53b7-8a1a-54758740dad6")
-		)
-		(pin "2"
-			(uuid "fa9e25d0-c9eb-5369-9322-a948ee55f1be")
-		)
-		(instances
-			(project "ACwing_GPS_B"
-				(path "/aeecff7f-9492-5d7c-889d-50b9bb1f54c2"
-					(reference "C22")
 					(unit 1)
 				)
 			)
@@ -5024,7 +4968,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 190.5 62.23 0)
+		(at 170.18 45.72 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5034,7 +4978,7 @@
 		(dnp no)
 		(uuid "446375ed-22fc-5b2c-9bea-039c55d08583")
 		(property "Reference" "#PWR010"
-			(at 190.5 68.58 0)
+			(at 170.18 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5045,7 +4989,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 190.5 66.04 0)
+			(at 170.18 41.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5055,7 +4999,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 190.5 62.23 0)
+			(at 170.18 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5066,7 +5010,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 190.5 62.23 0)
+			(at 170.18 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5077,7 +5021,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 190.5 62.23 0)
+			(at 170.18 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5278,6 +5222,97 @@
 			(project "ACwing_GPS_B"
 				(path "/aeecff7f-9492-5d7c-889d-50b9bb1f54c2"
 					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:Conn_Coaxial")
+		(at 170.18 50.8 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "743bccfe-9070-5381-927e-6190d940ffbe")
+		(property "Reference" "J2"
+			(at 163.83 41.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "U.FL"
+			(at 163.83 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "ACwing_GPS:U.FL_Hirose_U.FL-R-SMT-1_Vertical"
+			(at 170.18 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 170.18 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 170.18 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "Hirose U.FL-R-SMT-1(10), top side, south of the antenna module. Mates the I-PEX MHF I plug of the Taoglas AGGBP.SLS.18A.07.0060A active patch (18 x 18 x 8.57 mm, 60 mm coax, LNA 13.8 dB, 1.8-5 V, 3-24.5 mA from the coax). Module glued at the board centre, rotated 45 deg"
+			(at 170.18 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5e5e6a6b-f2a3-5c97-9e4b-94e199418456")
+		)
+		(pin "2"
+			(uuid "8f97d900-c10d-5baf-8ef7-581f5d55dbd3")
+		)
+		(instances
+			(project "ACwing_GPS_B"
+				(path "/aeecff7f-9492-5d7c-889d-50b9bb1f54c2"
+					(reference "J2")
 					(unit 1)
 				)
 			)
@@ -6164,18 +6199,18 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:Antenna")
-		(at 160.02 45.72 0)
+		(lib_id "Device:L")
+		(at 203.2 66.04 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
-		(uuid "acf059a2-4a75-5e27-b522-95dff4eab2c2")
-		(property "Reference" "AE1"
-			(at 163.83 36.83 0)
+		(dnp yes)
+		(uuid "aac101a3-6fed-5584-8116-dd96726847a2")
+		(property "Reference" "L1"
+			(at 205.74 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6185,8 +6220,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Patch 18x18x4 L1"
-			(at 163.83 39.37 0)
+		(property "Value" "DNP"
+			(at 205.74 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6196,8 +6231,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "ACwing_GPS:Patch_18x18x4_Pin_Slot"
-			(at 160.02 45.72 0)
+		(property "Footprint" "ACwing_GPS:L_0402_1005Metric"
+			(at 203.2 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6208,7 +6243,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 160.02 45.72 0)
+			(at 203.2 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6219,7 +6254,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 160.02 45.72 0)
+			(at 203.2 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6228,8 +6263,8 @@
 				)
 			)
 		)
-		(property "Note" "Passive ceramic patch 18 x 18 x 4 mm, 1575.42 MHz, pin feed (BAT WIRELESS BWGNSCNX18-18W4, LCSC C784395, or equivalent). Top side, centre, rotated 45 deg; feed pin soldered from the bottom"
-			(at 160.02 45.72 0)
+		(property "Note" "Antenna bias choke, fit ONLY with the Teseo-LIV3FL (RF_IN DC-blocked inside, antenna supply from VCC_RF pin 14): 0402 RF inductor, high impedance at 1.575 GHz (value per the ST LIV3FL reference design). Leave open with the Teseo-LIV4F (bias on RF_IN)"
+			(at 203.2 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6240,12 +6275,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "13648828-3df5-5785-b4b2-a2a51de05fbd")
+			(uuid "4bb93223-6939-5ca7-a8b9-8562f1b695a7")
+		)
+		(pin "2"
+			(uuid "aa909bbe-6df0-584c-837f-656c712f0627")
 		)
 		(instances
 			(project "ACwing_GPS_B"
 				(path "/aeecff7f-9492-5d7c-889d-50b9bb1f54c2"
-					(reference "AE1")
+					(reference "L1")
 					(unit 1)
 				)
 			)

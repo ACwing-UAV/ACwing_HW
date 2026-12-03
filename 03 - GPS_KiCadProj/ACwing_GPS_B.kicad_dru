@@ -5,6 +5,3 @@
 (rule "GND pads in the pours: 1 spoke"
   (condition "A.Type == 'Pad' && A.NetName == 'GND' && B.Type == 'Zone'")
   (constraint min_resolved_spokes 1))
-(rule "Patch feed antipad in the top GND (patch ground electrode)"
-  (condition "A.NetName == 'RF_ANT' && B.Type == 'Zone' && B.Layer == 'F.Cu'")
-  (constraint clearance (min 0.5mm)))

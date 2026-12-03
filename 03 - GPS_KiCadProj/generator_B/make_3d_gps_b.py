@@ -27,12 +27,15 @@ for k in range(9):
     parts.append((box(0.6, w, 0.8, 4.6, y, 0), GOLD, 'R%d' % k))
 save('ST_Teseo_LCC-18', parts)
 
-# ---- 18 x 18 x 4 mm ceramic patch, silver electrode with two truncated corners (RHCP), feed pin at (0, +2.0)
-FEED = 2.0
-ceramic = box(18, 18, 4).edges('|Z').fillet(0.3)
+# ---- Taoglas AGGBP.SLS.18A: shielded LNA board + can (4.57 mm) under an 18 x 18 x 4 mm ceramic, total 8.57 mm
+can = box(18, 18, 4.57).edges('|Z').fillet(0.3)
+ceramic = box(18, 18, 4, 0, 0, 4.57).edges('|Z').fillet(0.3)
 el = (cq.Workplane('XY').polyline([(-7.2, -6.2), (-6.2, -7.2), (7.2, -7.2), (7.2, 6.2), (6.2, 7.2), (-7.2, 7.2)]).close()
-      .extrude(0.03).translate((0, 0, 4.0)))
-pin = cq.Workplane('XY').circle(0.45).extrude(5.8).translate((0, FEED, -1.8))
-dot = cq.Workplane('XY').circle(0.7).extrude(0.06).translate((0, FEED, 4.0))
-save('Patch_18x18x4_Pin', [(ceramic, C(.86, .80, .66), 'ceramic'), (el, C(.86, .86, .88), 'electrode'),
-                           (pin, METAL, 'feed_pin'), (dot, METAL, 'feed_solder')])
+      .extrude(0.03).translate((0, 0, 8.57)))
+save('Taoglas_AGGBP_SLS_18A', [(can, METAL, 'shield'), (ceramic, C(.86, .80, .66), 'ceramic'), (el, C(.86, .86, .88), 'electrode')])
+
+# ---- Hirose U.FL-R-SMT-1 receptacle: 2.6 x 2.6 mm insulator base, Ø2.0 shell, 1.25 mm high (pin 1 at -X)
+base = box(2.6, 2.6, 0.35, 0, 0, 0)
+shell = cq.Workplane('XY').circle(1.0).circle(0.8).extrude(0.9).translate((0, 0, 0.35))
+pin_ = cq.Workplane('XY').circle(0.22).extrude(0.9).translate((0, 0, 0.35))
+save('U.FL_Hirose_U.FL-R-SMT-1', [(base, C(.95, .95, .90), 'base'), (shell, GOLD, 'shell'), (pin_, GOLD, 'pin')])

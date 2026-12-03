@@ -26,7 +26,7 @@ H = {   # body height above the board surface (mm, max from datasheets)
  'SOT-23-6': 1.45, 'SOT-23': 1.12, 'SOT-363': 1.1, 'D_SOD-523': 0.7, 'D_SOD-123F': 1.08, 'LED_WS2812B-2020': 0.84,
  'QFN-48': 0.6, 'LGA-14': 0.86, 'LGA-12': 0.7, 'ST_HLGA-10': 0.8, 'DFN-6': 0.6, 'Texas_DRC0010J': 1.0, 'WSON-8-1EP_6x5': 0.8,
  'Crystal_SMD_2016': 0.5, 'Johanson_2450AT18': 1.0, 'ST_MLPF': 0.65, 'ublox_SAM-M8Q': 6.3,
- 'TestPoint': 0.05, 'ST_Teseo_LCC-18': 2.55, 'Patch_18x18x4': 4.0, 'ACwing_Logo': 0.02, 'BattPads': 1.6, 'MotorPads': 1.6,        # pads: solder joint + lead insulation
+ 'TestPoint': 0.05, 'ST_Teseo_LCC-18': 2.55, 'Taoglas_AGGBP_SLS_18A': 8.57, 'U.FL_Hirose': 1.25, 'ACwing_Logo': 0.02, 'BattPads': 1.6, 'MotorPads': 1.6,        # pads: solder joint + lead insulation
 }
 SKIP = ('MountingHole', 'Grommet', 'ACwing_Logo')
 def height(name):
