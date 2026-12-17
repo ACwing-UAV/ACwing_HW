@@ -6,6 +6,13 @@
 
 > **Revisions.** Rev A is the first released revision. Earlier letters, marked *draft* in this document (drafts C–G), are internal design iterations that were never manufactured.
 
+> **Pin names resized, blue mask (2026-12-17, still rev A).** Only the connector pin-name texts changed: **0.8 mm high,
+> 0.15 mm stroke, no bold** (were 0.508 mm, below the JLCPCB legend minimum of 0.8 mm), centred on their pins, 0.15 mm
+> from the pads. Same names and orientation. Character width 0.65 mm; condensed where the ESC A labels meet the H2
+> grommet ring: TLM / CUR 0.45 mm, VBAT 0.5 mm, GND 0.55 mm. ELRS labels shifted 0.05–0.2 mm left, clear of the U7
+> pin-1 mark. Stack-up colour: **blue solder mask** (order with blue mask, white legend, HASL). DRC all severities:
+> **0**; every other Gerber layer and the drill files identical to the previous release; CPL / BoM unchanged.
+
 > **Silkscreen with connector pin names (2026-11-12, still rev A).** The connector labels now carry the pin names (commit 568e74d). Layout and copper unchanged. `ACwing_FC_A_pcb.png` and `ACwing_FC_A_3D.png` regenerated with the KiCad 10.0.6 raytracer (`99 - Tools/outputs/k10_renders.sh`, `compose_board_renders.py`).
 
 > **45° routing and no battery pads (2026-11-08, still rev A).**

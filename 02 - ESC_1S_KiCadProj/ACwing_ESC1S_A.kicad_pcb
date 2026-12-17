@@ -50,6 +50,7 @@
 			)
 			(layer "F.Mask"
 				(type "Top Solder Mask")
+				(color "Blue")
 				(thickness 0.01)
 			)
 			(layer "F.Cu"
@@ -91,6 +92,7 @@
 			)
 			(layer "B.Mask"
 				(type "Bottom Solder Mask")
+				(color "Blue")
 				(thickness 0.01)
 			)
 			(layer "B.Paste"
@@ -11296,99 +11298,99 @@
 		(uuid "4ad58b6c-e22d-45a2-88a8-9b42a33eb1e0")
 	)
 	(gr_text "M4"
-		(at 136.4 88 90)
+		(at 136.000 86.075 90)
 		(layer "F.SilkS")
 		(uuid "ec500323-d357-4ec0-9816-e57baefc181e")
 		(effects
 			(font
-				(size 0.508 0.508)
-				(bold yes)
+				(size 0.8 0.65)
+				(thickness 0.15)
 			)
-			(justify left bottom)
+			(justify right)
 		)
 	)
 	(gr_text "M3"
-		(at 137.4 88 90)
+		(at 137.000 86.075 90)
 		(layer "F.SilkS")
 		(uuid "d0c22ee4-f77e-42b2-92d5-2b6f96476a91")
 		(effects
 			(font
-				(size 0.508 0.508)
-				(bold yes)
+				(size 0.8 0.65)
+				(thickness 0.15)
 			)
-			(justify left bottom)
+			(justify right)
 		)
 	)
 	(gr_text "M2"
-		(at 138.3 88 90)
+		(at 138.000 86.075 90)
 		(layer "F.SilkS")
 		(uuid "3c9f8dc7-b4fc-4237-880f-f5700bc91626")
 		(effects
 			(font
-				(size 0.508 0.508)
-				(bold yes)
+				(size 0.8 0.65)
+				(thickness 0.15)
 			)
-			(justify left bottom)
+			(justify right)
 		)
 	)
 	(gr_text "M1"
-		(at 139.3 88 90)
+		(at 139.000 86.075 90)
 		(layer "F.SilkS")
 		(uuid "04d2f6fb-b8bb-4414-aa11-118a5e591fc6")
 		(effects
 			(font
-				(size 0.508 0.508)
-				(bold yes)
+				(size 0.8 0.65)
+				(thickness 0.15)
 			)
-			(justify left bottom)
+			(justify right)
 		)
 	)
 	(gr_text "NC"
-		(at 140.3 88 90)
+		(at 140.000 86.075 90)
 		(layer "F.SilkS")
 		(uuid "b8251096-5f0b-4f97-a5db-b94fd17f81b1")
 		(effects
 			(font
-				(size 0.508 0.508)
-				(bold yes)
+				(size 0.8 0.65)
+				(thickness 0.15)
 			)
-			(justify left bottom)
+			(justify right)
 		)
 	)
 	(gr_text "CUR"
-		(at 141.3 88 90)
+		(at 141.000 86.075 90)
 		(layer "F.SilkS")
 		(uuid "2fa9970c-c009-4f7a-92d0-c0b2852e6b67")
 		(effects
 			(font
-				(size 0.508 0.508)
-				(bold yes)
+				(size 0.8 0.65)
+				(thickness 0.15)
 			)
-			(justify left bottom)
+			(justify right)
 		)
 	)
 	(gr_text "VBAT"
-		(at 142.3 88 90)
+		(at 142.000 86.075 90)
 		(layer "F.SilkS")
 		(uuid "52b4e99d-26f4-4d67-8cef-fed4ab482432")
 		(effects
 			(font
-				(size 0.508 0.508)
-				(bold yes)
+				(size 0.8 0.65)
+				(thickness 0.15)
 			)
-			(justify left bottom)
+			(justify right)
 		)
 	)
 	(gr_text "GND"
-		(at 143.3 88 90)
+		(at 143.000 86.075 90)
 		(layer "F.SilkS")
 		(uuid "27c6dfae-df91-4fae-80e0-0f0405ab9291")
 		(effects
 			(font
-				(size 0.508 0.508)
-				(bold yes)
+				(size 0.8 0.65)
+				(thickness 0.15)
 			)
-			(justify left bottom)
+			(justify right)
 		)
 	)
 	(gr_text "+"

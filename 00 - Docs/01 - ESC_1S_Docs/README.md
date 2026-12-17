@@ -6,6 +6,11 @@
 
 > **Revisions.** Rev A is the first released revision. The earlier letter, marked *draft* in this document (draft A, the first motor board), is an internal design iteration that was never manufactured.
 
+> **Pin names resized, blue mask (2026-12-17, still rev A).** Only the J1 pin-name texts changed: **0.8 mm high, 0.15 mm
+> stroke, no bold** (were 0.508 mm), centred on their pins, 0.15 mm from the pads, same names and orientation.
+> Stack-up colour: **blue solder mask** (order with blue mask, white legend, HASL). DRC all severities: **0**; every
+> other Gerber layer and the drill files identical to the previous release; CPL / BoM unchanged.
+
 > **Silkscreen with connector pin names (2026-11-12, still rev A).** The connector labels now carry the pin names (commit 568e74d). Layout and copper unchanged. `ACwing_ESC1S_A_pcb.png` and `ACwing_ESC1S_A_3D.png` regenerated with the KiCad 10.0.6 raytracer (`99 - Tools/outputs/k10_renders.sh`, `compose_board_renders.py`).
 
 > **J1 at the FC edge distance and 45° routing (2026-11-08, still rev A).**
