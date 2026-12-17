@@ -25054,7 +25054,7 @@
 			(justify right)
 		)
 	)
-	(gr_text "M4"
+	(gr_text "M8"
 		(at 150.140 86.075 270)
 		(layer "F.SilkS")
 		(uuid "c2a7a681-8d11-46b2-97d1-876cfffa8a5d")
@@ -25066,7 +25066,7 @@
 			(justify left)
 		)
 	)
-	(gr_text "3V3"
+	(gr_text "VSYS"
 		(at 150.900 113.955 270)
 		(layer "F.SilkS")
 		(uuid "86d447d2-6850-4be4-b5f4-dbfb8b53fdb8")
@@ -25078,7 +25078,7 @@
 			(justify right)
 		)
 	)
-	(gr_text "M3"
+	(gr_text "M7"
 		(at 151.140 86.075 270)
 		(layer "F.SilkS")
 		(uuid "515a0696-d104-4616-9e0f-4fee409e93da")
@@ -25102,7 +25102,7 @@
 			(justify right)
 		)
 	)
-	(gr_text "M2"
+	(gr_text "M6"
 		(at 152.140 86.075 270)
 		(layer "F.SilkS")
 		(uuid "3dbbd737-abfe-4488-8bf7-f4a960184d41")
@@ -25126,7 +25126,7 @@
 			(justify right)
 		)
 	)
-	(gr_text "M1"
+	(gr_text "M5"
 		(at 153.140 86.075 270)
 		(layer "F.SilkS")
 		(uuid "e01ad2c0-c0ec-48bb-bd3c-4860ba279179")
@@ -25138,7 +25138,7 @@
 			(justify left)
 		)
 	)
-	(gr_text "TLM"
+	(gr_text "NC"
 		(at 154.140 86.075 270)
 		(layer "F.SilkS")
 		(uuid "a880f845-e414-4aa0-8de0-ed0fe1fcc561")
@@ -25150,7 +25150,7 @@
 			(justify left)
 		)
 	)
-	(gr_text "CUR"
+	(gr_text "NC"
 		(at 155.140 86.075 270)
 		(layer "F.SilkS")
 		(uuid "e79f92ca-bfaa-4bc2-9bac-4e22dff811d1")
@@ -25162,7 +25162,7 @@
 			(justify left)
 		)
 	)
-	(gr_text "VBAT"
+	(gr_text "NC"
 		(at 156.140 86.075 270)
 		(layer "F.SilkS")
 		(uuid "87dd2757-9bad-4378-bb6a-fbb587305417")
