@@ -1,4 +1,4 @@
-# ACwing stack render: ESC 1S + FC (M2 grommets, 5 mm gap) + GPS (6 mm standoffs), KiCad 10 GLB exports, Blender Cycles.
+# ACwing stack render: ESC 1S A + FC A (M2 grommets, 5 mm gap) + GPS B (6 mm standoffs), KiCad 10 GLB exports, Blender Cycles.
 import bpy, math, mathutils, sys
 OUT = sys.argv[-1] if sys.argv[-1].endswith('/') else '/home/claude/stack/'
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -39,11 +39,11 @@ boxo(-15.4, -5.6, 19.4, 22.2, 1.15, 4.1, GREY); boxo(-15.4, -5.6, 19.4, 22.2, 7.
 for i in range(8):
     u = -7.0 - i
     wire([(u, 22.0, 2.6), (u, 24.6, 3.4), (u, 25.6, 5.6), (u, 24.6, 7.9), (u, 22.0, 8.6)], 0.22)
-# Qwiic: FC J3 (right edge) -> GPS J1 (right edge), pins v 2.1 ... 5.1
-boxo(19.4, 22.2, 0.2, 7.0, 7.15, 10.1, GREY); boxo(14.5, 17.3, 0.45, 7.25, 14.15, 17.1, GREY)
+# Qwiic: FC J3 (right edge, v 2.1 ... 5.1) -> GPS rev B J1 (right edge, near the front-right corner, v 12.5 ... 15.5)
+boxo(19.4, 22.2, 0.2, 7.0, 7.15, 10.1, GREY); boxo(19.4, 22.2, 10.6, 17.4, 14.15, 17.1, GREY)
 for i in range(4):
-    v1, v2 = 2.1 + i, 2.35 + i
-    wire([(22.0, v1, 8.6), (24.5, v1, 9.6), (25.2, (v1 + v2) / 2, 12.6), (23.0, v2, 16.4), (17.1, v2, 15.6)], 0.22)
+    v1, v2 = 2.1 + i, 12.5 + i
+    wire([(22.0, v1, 8.6), (24.6, v1, 9.4), (25.8, (v1 + v2) / 2, 12.1), (24.6, v2, 14.9), (22.0, v2, 15.6)], 0.22)
 # floor, light, world
 bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 0, -2.6)); fl = bpy.context.object; fl.is_shadow_catcher = True
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs['Color'].default_value = (1, 1, 1, 1); w.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.9
