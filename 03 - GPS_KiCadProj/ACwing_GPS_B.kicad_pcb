@@ -34,6 +34,47 @@
 		(45 "User.4" user)
 	)
 	(setup
+		(stackup
+			(layer "F.SilkS"
+				(type "Top Silk Screen")
+			)
+			(layer "F.Paste"
+				(type "Top Solder Paste")
+			)
+			(layer "F.Mask"
+				(type "Top Solder Mask")
+				(color "Blue")
+				(thickness 0.01)
+			)
+			(layer "F.Cu"
+				(type "copper")
+				(thickness 0.035)
+			)
+			(layer "dielectric 1"
+				(type "core")
+				(thickness 0.91)
+				(material "FR4")
+				(epsilon_r 4.5)
+				(loss_tangent 0.02)
+			)
+			(layer "B.Cu"
+				(type "copper")
+				(thickness 0.035)
+			)
+			(layer "B.Mask"
+				(type "Bottom Solder Mask")
+				(color "Blue")
+				(thickness 0.01)
+			)
+			(layer "B.Paste"
+				(type "Bottom Solder Paste")
+			)
+			(layer "B.SilkS"
+				(type "Bottom Silk Screen")
+			)
+			(copper_finish "None")
+			(dielectric_constraints no)
+		)
 		(pad_to_mask_clearance 0)
 		(allow_soldermask_bridges_in_footprints no)
 		(tenting
@@ -5520,8 +5561,56 @@
 			(justify right)
 		)
 	)
+	(gr_text "GND"
+		(at 163.975 87.5 0)
+		(layer "F.SilkS")
+		(uuid "9e3894d2-17d2-4b15-818f-958dfe532444")
+		(effects
+			(font
+				(size 0.8 0.65)
+				(thickness 0.15)
+			)
+			(justify right)
+		)
+	)
+	(gr_text "3V3"
+		(at 163.975 86.5 0)
+		(layer "F.SilkS")
+		(uuid "764d509a-9f0a-499a-8f36-e69254267e64")
+		(effects
+			(font
+				(size 0.8 0.65)
+				(thickness 0.15)
+			)
+			(justify right)
+		)
+	)
+	(gr_text "SDA"
+		(at 163.975 85.5 0)
+		(layer "F.SilkS")
+		(uuid "5816ea1c-6680-4bd5-bdb7-34f7d9ec9367")
+		(effects
+			(font
+				(size 0.8 0.65)
+				(thickness 0.15)
+			)
+			(justify right)
+		)
+	)
+	(gr_text "SCL"
+		(at 163.975 84.5 0)
+		(layer "F.SilkS")
+		(uuid "6730e3ac-90f3-4c84-8d24-7e9fe98c93f8")
+		(effects
+			(font
+				(size 0.8 0.65)
+				(thickness 0.15)
+			)
+			(justify right)
+		)
+	)
 	(gr_text "QWIIC"
-		(at 161.6 86 90)
+		(at 160.9 86 90)
 		(layer "F.SilkS")
 		(uuid "552c0082-6fb1-487b-b996-ed37c1891d32")
 		(effects

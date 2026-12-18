@@ -119,8 +119,8 @@ a copy of the logo footprints it uses in its own project library.
 ## Ordering (JLCPCB)
 
 For each board, from its docs folder:
-1. Upload `<board>_gerber.zip` (1.0 mm FR-4; 4 layers for FC and ESC, 2 layers for GPS and Flow). FC and ESC 1S:
-   **blue** solder mask, white legend, HASL (the colour set in their stack-up).
+1. Upload `<board>_gerber.zip` (1.0 mm FR-4; 4 layers for FC and ESC, 2 layers for GPS and Flow). FC, ESC 1S and
+   GPS rev B: **blue** solder mask, white legend, HASL (the colour set in their stack-up).
 2. Enable assembly and upload `<board>_BoM_JLCPCB.xlsx` and `<board>_CPL.xlsx`. Every BoM line carries its LCSC part
    number; the CPL already includes the rotation corrections. Check the pin-1 marks in the JLC preview as listed in the
    board README ("To check before ordering").
@@ -143,7 +143,8 @@ boards from 70 × 70 mm, so order the 40 × 40 mm boards as a panel. Sourcing no
 minimum), **blue solder mask**; FC ESC links made **symmetric** (ESC B CUR → R50 onto the ESC A current node, averaged
 on PA4; ESC B serial telemetry → R51 → PB2, the last free MCU pin); FC J6 / J5 labels fixed against the schematic, ELRS
 label turned to read like ESC A / B; board views re-rendered in the stack-up colours. DRC all severities 0 on both
-boards. GPS rev B (Teseo-LIV4F + Taoglas patch) merged with PR #21.
+boards. GPS rev B (Teseo-LIV4F + Taoglas patch) merged with PR #21; on 2026-12-18 it got the same Qwiic pin names
+and blue mask, and the stack render now shows ESC 1S A + FC A + GPS B.
 
 **Update 2026-11-08 (still rev A):** **all tracks on all four boards at 0 / 45 / 90°** (house routing rule; tool in
 [`tools/route45`](tools/route45/)); FC battery pads J7 / J8 removed (the FC is supplied through ESC link A J2 pin 2 only);

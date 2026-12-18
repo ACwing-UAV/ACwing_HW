@@ -9,6 +9,12 @@
 > connector: no patch tuning on our side. The board grows to **40 × 40 mm**, as the FC and the ESC. Rev A (below) stays
 > in the repository unchanged. The new letter marks a different design, not a built-and-tested iteration.
 
+> **Pin names, blue mask (2026-12-18, still rev B).** As on the FC and ESC 1S: Qwiic J1 pin names **SCL / SDA / 3V3 /
+> GND** (0.8 × 0.65 mm, 0.15 mm stroke, right-justified 0.9 mm from the pads, same style as FC J3), the `QWIIC` label
+> 0.7 mm further left to clear them; board stack-up added with **blue solder mask** (2 layers, 0.91 mm FR-4 core,
+> 1.0 mm finished; order with blue mask, white legend, HASL). Only `F_Silkscreen.gto` and the job file (mask colour)
+> changed in the Gerber zip; DRC all severities 0. `ACwing_GPS_B_pcb.png` / `_3D.png` rendered with the stack-up colours.
+
 ## Rev B at a glance
 | | Rev A | **Rev B** |
 |---|---|---|
