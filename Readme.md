@@ -79,8 +79,9 @@ page locally.
 - MCU **STM32WB55CGU6** (Cortex-M4 + M0+ radio core), BLE 5 with chip antenna and ST MLPF-WB55 front end.
 - Sensors: **LSM6DSV16X** IMU, **LPS22HH** barometer, **IIS2MDC** compass; **W25Q128JV** 16 MB log flash.
 - Input **1S–6S** (LM5166 buck, 3–65 V; 100 % duty cycle pass-through on 1S), 4.1 V system rail, 3.1 V and 3.31 V LDOs.
-- **Two ESC links** (JST SH 8-pin, standard 4-in-1 pinout): 8 motor outputs (TIM2 / TIM1 / TIM16), VBAT and current
-  sense from the ESC: the FC is supplied only through ESC link A (no battery pads).
+- **Two ESC links** (JST SH 8-pin, standard 4-in-1 pinout), symmetric: 8 motor outputs (TIM2 / TIM1 / TIM16), current
+  sense from both ESCs averaged on one ADC pin (PA4), serial telemetry from each ESC (PB0 / PB2). VBAT only from ESC A:
+  the FC is supplied only through ESC link A (no battery pads), and two ESC supplies are never tied together.
 - Two Qwiic ports, ELRS / CRSF UART port, USB-C (data, DFU, bench supply), 4 × addressable RGB LEDs (XL-2020, level-shifted data), SWD pogo grid.
 
 **ACwing ESC 1S rev A**
@@ -118,7 +119,8 @@ a copy of the logo footprints it uses in its own project library.
 ## Ordering (JLCPCB)
 
 For each board, from its docs folder:
-1. Upload `<board>_gerber.zip` (1.0 mm FR-4; 4 layers for FC and ESC, 2 layers for GPS and Flow).
+1. Upload `<board>_gerber.zip` (1.0 mm FR-4; 4 layers for FC and ESC, 2 layers for GPS and Flow). FC and ESC 1S:
+   **blue** solder mask, white legend, HASL (the colour set in their stack-up).
 2. Enable assembly and upload `<board>_BoM_JLCPCB.xlsx` and `<board>_CPL.xlsx`. Every BoM line carries its LCSC part
    number; the CPL already includes the rotation corrections. Check the pin-1 marks in the JLC preview as listed in the
    board README ("To check before ordering").
@@ -126,7 +128,22 @@ For each board, from its docs folder:
 Indicative component cost per board (10 / 100 boards, components only): FC 29.4 / 24.6 USD, ESC 1S 6.4 / 5.1 USD,
 GPS rev B about 35.5 / 26.9 USD with the antenna module (rev A 27.6 / 23.4), Flow 11.1 / 9.4 USD. Check LCSC stock before ordering.
 
+FC and ESC 1S have parts on both sides: at JLCPCB they need **Standard PCBA** (double-sided placement), which takes
+boards from 70 × 70 mm, so order the 40 × 40 mm boards as a panel. Sourcing notes from the stock check of 2026-12-18
+(indicative, confirm in the JLC BOM tool):
+- **STM32WB55CGU6** (FC U2): out of stock at LCSC, in stock at DigiKey: consign it or use JLC Global Sourcing.
+- **KEMET T520D477M006ATE015** (ESC C1): out of stock at LCSC: pick an in-stock 470 µF / ≥ 6.3 V polymer in 7343.
+- Low stock at JLC / LCSC: IIS2MDC, LPS22HH (FC), TSC213 (ESC): enough for 5–10 boards, order early.
+- Not confirmed: the Johanson 2450AT18A0100001E antenna (the older 2450AT18A100E is in stock), the NDK 32 MHz crystal
+  C843260 (NX2016SA 32 MHz alternatives in stock), LD39130SPUR.
+
 ## Status
+
+**Update 2026-12-17 / 18 (still rev A, PR #22):** FC and ESC 1S connector pin names 0.8 mm high (JLCPCB legend
+minimum), **blue solder mask**; FC ESC links made **symmetric** (ESC B CUR → R50 onto the ESC A current node, averaged
+on PA4; ESC B serial telemetry → R51 → PB2, the last free MCU pin); FC J6 / J5 labels fixed against the schematic, ELRS
+label turned to read like ESC A / B; board views re-rendered in the stack-up colours. DRC all severities 0 on both
+boards. GPS rev B (Teseo-LIV4F + Taoglas patch) merged with PR #21.
 
 **Update 2026-11-08 (still rev A):** **all tracks on all four boards at 0 / 45 / 90°** (house routing rule; tool in
 [`tools/route45`](tools/route45/)); FC battery pads J7 / J8 removed (the FC is supplied through ESC link A J2 pin 2 only);

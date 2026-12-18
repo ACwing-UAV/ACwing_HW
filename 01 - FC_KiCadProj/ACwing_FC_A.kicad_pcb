@@ -25659,7 +25659,7 @@
 		)
 	)
 	(gr_text "ELRS"
-		(at 147.1 117.3 90)
+		(at 147.1 117.3 270)
 		(layer "F.SilkS")
 		(uuid "712a0a82-25c2-4c22-9c0c-73e79916d09d")
 		(effects
