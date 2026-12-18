@@ -6,6 +6,10 @@
 
 > **Revisions.** Rev A is the first released revision. Earlier letters, marked *draft* in this document (drafts C–G), are internal design iterations that were never manufactured.
 
+> **ELRS label turned (2026-12-18, still rev A).** The `ELRS` connector name left of J5 now reads top to bottom
+> (rotation 270°, same place and size), like `ESC A` / `ESC B`. Only `F_Silkscreen.gbr` changed in the Gerber zip
+> (every other layer and the drill files byte-identical apart from the date); DRC all severities 0.
+
 > **Symmetric ESC links (2026-12-17, still rev A).** ESC B gets the same current and telemetry inputs as ESC A:
 > - **CUR:** J6 pin 3 → **R50 1 k** → ESC_CUR (PA4), the same node as R42 (ESC A) and C1. The ADC reads the **mean** of
 >   CUR A and CUR B (R42 = R50); firmware scale × 2 when two ESCs drive CUR, × 1 with one (an open CUR input does not
@@ -17,13 +21,17 @@
 >   0.15 mm tracks (PB2 escape 0.1 mm between the U2 pins), 7 new vias. DRC all severities 0, schematic parity 0,
 >   ERC: the same 6 known power-flag / unused-symbol errors as before.
 > - Board saved with KiCad 10.99 and exported back to the KiCad 10.0 format (`kicad-cli project downgrade`, lossless).
+> - Board views (2026-12-18): `ACwing_FC_A_pcb.png` and `ACwing_FC_A_3D.png` rendered again with the board stack-up
+>   colours (blue mask, `kicad-cli pcb render --use-board-stackup-colors`); `ACwing_FC_A_routing.png` is now the
+>   text-to-cad copper snapshot (all copper layers, pads with net names) instead of the old matplotlib plot.
 
 > **Pin names resized, blue mask (2026-12-17, still rev A).** Only the connector pin-name texts changed: **0.8 mm high,
 > 0.15 mm stroke, no bold** (were 0.508 mm, below the JLCPCB legend minimum of 0.8 mm), centred on their pins, 0.15 mm
 > from the pads. Same names and orientation. Character width 0.65 mm; condensed where the ESC A labels meet the H2
 > grommet ring: TLM / CUR 0.45 mm, VBAT 0.5 mm, GND 0.55 mm. ELRS labels shifted 0.05–0.2 mm left, clear of the U7
-> pin-1 mark. **Label fixes against the schematic:** ESC B (J6) now reads GND, NC, NC, NC, M5–M8 (pins 2–4 are not
-> connected, pins 5–8 are ESC_M5–M8; it read VBAT / CUR / TLM / M1–M4), ELRS (J5) pin 2 reads **VSYS** (3.5–4.65 V;
+> pin-1 mark. **Label fixes against the schematic:** ESC B (J6) read GND, NC, NC, NC, M5–M8 (pins 2–4 were not
+> connected, pins 5–8 are ESC_M5–M8; it read VBAT / CUR / TLM / M1–M4; *superseded the same day by the symmetric ESC
+> links above: GND, NC, CUR, TLM, M5–M8*), ELRS (J5) pin 2 reads **VSYS** (3.5–4.65 V;
 > it read 3V3). Stack-up colour: **blue solder mask** (order with blue mask, white legend, HASL). DRC all severities:
 > **0**; every other Gerber layer and the drill files identical to the previous release; CPL / BoM unchanged.
 
@@ -307,11 +315,11 @@ See `ACwing_FC_A_pinmap.md`. Summary:
 | `ACwing_FC_A_pcb.png` | top and bottom renders of the assembled board |
 | [`ACwing_FC_A_schematic.pdf`](ACwing_FC_A_schematic.pdf) | schematic |
 | [`ACwing_FC_A_pinmap.md`](ACwing_FC_A_pinmap.md) | pin map, ESC links, add-on ports |
-| `ACwing_FC_A_BoM.xlsx` | assembly BoM (sheet `BoM`) and costing (sheet `Costing`) |
-| `ACwing_FC_A_BoM_JLCPCB.xlsx`, `ACwing_FC_A_CPL.xlsx` | JLCPCB BoM (LCSC part numbers) and pick-and-place with rotation and origin corrections (94 parts) |
+| `ACwing_FC_A_BoM.xlsx` | assembly BoM (sheet `BoM`, with the not-assembled items at the end) |
+| `ACwing_FC_A_BoM_JLCPCB.xlsx`, `ACwing_FC_A_CPL.xlsx` | JLCPCB BoM (LCSC part numbers) and pick-and-place with rotation and origin corrections (96 parts, R50 / R51 included) |
 | `ACwing_FC_A_gerber.zip` | Gerber (4 copper layers) + Excellon drill files, origin at the lower-left corner: upload as is to JLCPCB |
 | `ACwing_FC_A_DRC.rpt` | KiCad DRC report (0 violations, 0 unconnected pads) |
-| `ACwing_FC_A.step`, `ACwing_FC_A_3D.png`, `ACwing_FC_A_routing.png` | STEP of the assembled board, 3D renders, copper routing |
+| `ACwing_FC_A.step`, `ACwing_FC_A_3D.png`, `ACwing_FC_A_routing.png` | STEP of the assembled board, 3D renders (blue mask), copper routing (all layers) |
 | `ACwing_FC_A_outline.dxf` | mechanical outline for the frame design |
 
 KiCad sources in [`01 - FC_KiCadProj/`](../../01%20-%20FC_KiCadProj/):

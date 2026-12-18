@@ -10,6 +10,8 @@
 > stroke, no bold** (were 0.508 mm), centred on their pins, 0.15 mm from the pads, same names and orientation.
 > Stack-up colour: **blue solder mask** (order with blue mask, white legend, HASL). DRC all severities: **0**; every
 > other Gerber layer and the drill files identical to the previous release; CPL / BoM unchanged.
+> Board views (2026-12-18): `ACwing_ESC1S_A_pcb.png` and `ACwing_ESC1S_A_3D.png` rendered again with the board
+> stack-up colours (blue mask, `kicad-cli pcb render --use-board-stackup-colors`).
 
 > **Silkscreen with connector pin names (2026-11-12, still rev A).** The connector labels now carry the pin names (commit 568e74d). Layout and copper unchanged. `ACwing_ESC1S_A_pcb.png` and `ACwing_ESC1S_A_3D.png` regenerated with the KiCad 10.0.6 raytracer (`99 - Tools/outputs/k10_renders.sh`, `compose_board_renders.py`).
 
