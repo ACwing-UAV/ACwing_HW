@@ -8230,7 +8230,7 @@
 		)
 		(uuid "f435d005-5e8b-5e9b-b233-3b1df1fcf032")
 	)
-	(text "ESC link B: second 4-in-1 ESC (motors M5-M8).\nPins 2-4 (VBAT, CUR, TLM) open: two ESC supplies\nare never tied together on the FC.\nJ4: second Qwiic port (flow board), parallel to J3."
+	(text "ESC link B: second 4-in-1 ESC (motors M5-M8).\nPin 2 (VBAT) open: two ESC supplies are never tied together.\nCUR: R50 1k into ESC_CUR (PA4) with R42: ADC = mean of A and B.\nTLM: R51 100R -> PB2 (software UART), as ESC A on PB0.\nJ4: second Qwiic port (flow board), parallel to J3."
 		(exclude_from_sim no)
 		(at 213.36 260.35 0)
 		(effects
@@ -8276,7 +8276,7 @@
 		)
 		(uuid "3d5808e4-e492-54fc-95cd-3471af1ddcb8")
 	)
-	(text "ESC link A (rev A):\n- ACwing 1S power board (brushed): CUR = 0.1 V/A.\n- Brushless 4-in-1 ESC, 2S-6S: CUR scale set in firmware\n  (about 12 mV/A); telemetry via bidirectional DShot / EDT.\n- VBAT 1S-6S feeds the FC (buck U12, block A).\n- No charging through the cable (charger on the 1S board)."
+	(text "ESC link A (rev A):\n- ACwing 1S power board (brushed): CUR = 0.1 V/A.\n- CUR A and CUR B are averaged on PA4 (R42 / R50 1k):\n  firmware scale x2 when two ESCs drive CUR.\n- Brushless 4-in-1 ESC, 2S-6S: CUR scale set in firmware\n  (about 12 mV/A); telemetry via bidirectional DShot / EDT.\n- VBAT 1S-6S feeds the FC (buck U12, block A).\n- No charging through the cable (charger on the 1S board)."
 		(exclude_from_sim no)
 		(at 12.7 262.89 0)
 		(effects
@@ -8322,7 +8322,7 @@
 		)
 		(uuid "627e2860-3449-5285-978e-136bc698c81f")
 	)
-	(text "Pin map (IEKF firmware), rev A:\nMotors M1-M4 PA0-PA3 TIM2_CH1-CH4 -> ESC A J2; M5-M7 PA8-PA10 TIM1_CH1-CH3, M8 PA6 TIM16_CH1 -> ESC B J6\n(PWM 32 kHz brushed / DShot, bidirectional DShot: every motor timer has DMA)\nADC: PA4 ESC_CUR (IN9), PA5 VBAT_SNS (IN10, x10/110); ESC A serial telemetry PB0 (optional)\nSPI1 PB3 SCK / PB4 MISO / PB5 MOSI: IMU (CS PC14) + log flash (CS PE4), IMU_INT1 PA15\nUSART1 PB6 TX / PB7 RX -> ELRS (CRSF 420 kbaud), J5\nI2C1 PB8/PB9 -> expansion bus (Qwiic J3 + J4: GPS board, flow board, sensors)\nRGB LEDs PA7 (TIM17_CH1 + DMA, buffer U13, 4 x XL-2020); VBUS_DET PB1; PB2 free\nNo LSE: RF wake-up HSE/1024, RTC HSE/32. USB PA11/PA12 (DFU, CDC)\nSWD PA13/PA14, BOOT0 = PH3 (pull-down 10k)"
+	(text "Pin map (IEKF firmware), rev A:\nMotors M1-M4 PA0-PA3 TIM2_CH1-CH4 -> ESC A J2; M5-M7 PA8-PA10 TIM1_CH1-CH3, M8 PA6 TIM16_CH1 -> ESC B J6\n(PWM 32 kHz brushed / DShot, bidirectional DShot: every motor timer has DMA)\nADC: PA4 ESC_CUR (IN9, mean A+B), PA5 VBAT_SNS (IN10, x10/110); TLM A PB0, TLM B PB2\nSPI1 PB3 SCK / PB4 MISO / PB5 MOSI: IMU (CS PC14) + log flash (CS PE4), IMU_INT1 PA15\nUSART1 PB6 TX / PB7 RX -> ELRS (CRSF 420 kbaud), J5\nI2C1 PB8/PB9 -> expansion bus (Qwiic J3 + J4: GPS board, flow board, sensors)\nRGB LEDs PA7 (TIM17_CH1 + DMA, buffer U13, 4 x XL-2020); VBUS_DET PB1\nNo LSE: RF wake-up HSE/1024, RTC HSE/32. USB PA11/PA12 (DFU, CDC)\nSWD PA13/PA14, BOOT0 = PH3 (pull-down 10k)"
 		(exclude_from_sim no)
 		(at 186.69 17.78 0)
 		(effects
@@ -8678,10 +8678,6 @@
 		(uuid "05f4a86a-25ee-5d74-9525-0c0f5cf717d0")
 	)
 	(no_connect
-		(at 175.26 236.22)
-		(uuid "0a5706d2-e1da-51d7-b08f-1e8c27245197")
-	)
-	(no_connect
 		(at 340.36 104.14)
 		(uuid "3ca556ed-2765-5689-966b-78c6ccd83bce")
 	)
@@ -8738,16 +8734,8 @@
 		(uuid "d559c011-bcc2-5dec-8cd6-287cbd86ef5d")
 	)
 	(no_connect
-		(at 175.26 233.68)
-		(uuid "dce04354-1015-5a6c-8510-67be6dfb3a2c")
-	)
-	(no_connect
 		(at 298.45 193.04)
 		(uuid "edf1552b-c3fa-5454-8fea-d11fc096d0b7")
-	)
-	(no_connect
-		(at 262.89 99.06)
-		(uuid "ef02e850-e07e-5843-ba9b-be566c9474ba")
 	)
 	(wire
 		(pts
@@ -33045,6 +33033,324 @@
 				)
 			)
 		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 254 233.68 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b058a2b9-19b2-46ce-813b-79d4a79f3ef1")
+		(property "Reference" "R50"
+			(at 254 231.78 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 254 235.58 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "ACwing:R_0402_1005Metric"
+			(at 254 235.46 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 254 233.68 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 254 233.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "ESC B current into the ESC_CUR node: with R42 (1k) the ADC reads the mean of CUR_A and CUR_B (x2 = total with two equal ESCs)"
+			(at 254 233.68 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ccda4887-ef5a-4e24-8f62-e300b3ae4b8e")
+		)
+		(pin "2"
+			(uuid "938d6928-57d1-485f-9f5b-8b4ebb3a939b")
+		)
+		(instances
+			(project "ACwing_FC_A"
+				(path "/7b987a65-9294-5c88-aa9e-83b05445a992"
+					(reference "R50")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 254 238.76 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "937cbcf8-d6b4-4704-97b1-12fdb93b34ee")
+		(property "Reference" "R51"
+			(at 254 236.86 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100R"
+			(at 254 240.66 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "ACwing:R_0402_1005Metric"
+			(at 254 240.54 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 254 238.76 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 254 238.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "Series resistor on the ESC B serial telemetry line (edge rate, ESD)"
+			(at 254 238.76 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f590e6e4-6f2a-4c02-b982-50ee2c18bba2")
+		)
+		(pin "2"
+			(uuid "3be88416-13a8-4280-a0c3-870f083444b6")
+		)
+		(instances
+			(project "ACwing_FC_A"
+				(path "/7b987a65-9294-5c88-aa9e-83b05445a992"
+					(reference "R51")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 247.65 233.68) (xy 250.19 233.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4c04aec9-903c-4f4f-b0c0-5707108e5a60")
+	)
+	(label "ESC_CUR_B_IN"
+		(at 247.65 233.68 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "26ef2c7d-f651-408a-b757-b9448c750aca")
+	)
+	(wire
+		(pts
+			(xy 257.81 233.68) (xy 260.35 233.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "70ea05b1-be20-4ccc-9d1f-a504c7c767ee")
+	)
+	(label "ESC_CUR"
+		(at 260.35 233.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e74d97a9-5e35-4cbf-8ddd-5da42ce198df")
+	)
+	(wire
+		(pts
+			(xy 247.65 238.76) (xy 250.19 238.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9bfd9be5-5c81-458e-936e-5c33c6179ab6")
+	)
+	(label "ESC_TLM_B"
+		(at 247.65 238.76 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f75c7f5f-7395-413a-acab-680dc5e7aa3a")
+	)
+	(wire
+		(pts
+			(xy 257.81 238.76) (xy 260.35 238.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8c392fa0-9d65-428d-812a-902193f28482")
+	)
+	(label "ESC_TLM_B_MCU"
+		(at 260.35 238.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cc488b3a-7745-4afb-9143-b81e944f9c96")
+	)
+	(wire
+		(pts
+			(xy 175.26 233.68) (xy 177.8 233.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c73729c2-b997-401d-8ff1-33227d8ce09f")
+	)
+	(label "ESC_CUR_B_IN"
+		(at 177.8 233.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "399c75d1-499a-417c-b1dd-2eab5420a158")
+	)
+	(wire
+		(pts
+			(xy 175.26 236.22) (xy 177.8 236.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6b000bdc-3e5e-41e5-824f-b2e15ada27c4")
+	)
+	(label "ESC_TLM_B"
+		(at 177.8 236.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "17b9ecc6-6e08-476c-b32e-276161469f5b")
+	)
+	(wire
+		(pts
+			(xy 262.89 99.06) (xy 265.43 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "16f25351-5d0d-4f5b-acc1-23c28c681641")
+	)
+	(label "ESC_TLM_B_MCU"
+		(at 265.43 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1c4000b1-5022-4edf-82ad-488f42dabd3e")
 	)
 	(sheet_instances
 		(path "/"

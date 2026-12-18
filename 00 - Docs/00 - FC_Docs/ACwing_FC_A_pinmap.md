@@ -27,9 +27,10 @@ All alternate functions below were checked against ST's pin data (STM32_open_pin
 | 18 | PA9 | PWM_M6 | TIM1_CH2 (draft G: CRSF_TX) | north |
 | 36 | PA10 | PWM_M7 | TIM1_CH3 (draft G: CRSF_RX) | west |
 | 15 | PA6 | PWM_M8 | TIM16_CH1 (DMA) (draft G: CUR_EXT) | north |
-| 13 | PA4 | ESC_CUR | ADC1_IN9: current from ESC link A | north |
+| 13 | PA4 | ESC_CUR | ADC1_IN9: mean of the ESC A and ESC B currents (R42 / R50 1 k, C1) | north |
 | 14 | PA5 | VBAT_SNS | ADC1_IN10: VBAT × 10/110 (100k/10k), 25.2 V (6S) → 2.29 V, full scale 34 V | north |
 | 28 | PB0 | ESC_TLM_MCU | GPIO / EXTI: ESC A serial telemetry, optional (draft G: PB7) | west |
+| 19 | PB2 | ESC_TLM_B_MCU | GPIO / EXTI: ESC B serial telemetry, optional (2026-12-17) | north |
 | 46 | PB6 | CRSF_TX | USART1_TX (alternate pin): ELRS receiver J5 | south |
 | 47 | PB7 | CRSF_RX | USART1_RX (alternate pin) | south |
 | 16 | PA7 | RGB_DIN | TIM17_CH1 + DMA → U13 buffer (VSYS level) → 4 × XL-2020RGBC-WS2812B, D1 rear → D2 → D3 front → D4 (draft G: PB6) | north |
@@ -50,7 +51,7 @@ All alternate functions below were checked against ST's pin data (STM32_open_pin
 | 24 / 25 | OSC_OUT / OSC_IN | HSE | 32 MHz crystal (no LSE) | north / west |
 | 31–33 | VFBSMPS / VSSSMPS / VLXSMPS | SMPS | 2.2 µH + 10 nH + 4.7 µF (8 MHz option) | west |
 
-- **Free pins:** PB2 (pin 19). **Not connected:** PC15 (no LSE).
+- **Free pins:** none (PB2 = ESC B telemetry since 2026-12-17). **Not connected:** PC15 (no LSE).
 - **Timers:** TIM2 = M1–M4 (one DMA burst), TIM1 = M5–M7 (one DMA burst), TIM16 = M8, TIM17 = RGB LEDs.
   LPTIM1/LPTIM2 stay free (they cannot do DShot). The WB55 has no other general-purpose timer: 8 motors and the LED
   chain use all of them.
@@ -69,7 +70,7 @@ All alternate functions below were checked against ST's pin data (STM32_open_pin
 |---|---|---|
 | 1 | GND | GND |
 | 2 | VBAT | 1S–6S: input buck U12 (LM5166) → VREG 4.1 V → Q5 → VSYS; VBAT_SNS divider; C2 4.7 µF 50 V |
-| 3 | CUR | 1 k → PA4 ADC (0–3.1 V; ACwing 1S power board 0.1 V/A, commercial ESCs ≈ 12 mV/A: scale in firmware) |
+| 3 | CUR | R42 1 k → PA4 ADC, averaged with ESC B (0–3.1 V; ACwing 1S power board 0.1 V/A, commercial ESCs ≈ 12 mV/A: scale in firmware) |
 | 4 | TLM | 100 Ω → PB0 (optional) |
 | 5–8 | M1–M4 | 100 Ω → PA0–PA3 (TIM2 CH1–CH4) |
 
@@ -78,8 +79,8 @@ All alternate functions below were checked against ST's pin data (STM32_open_pin
 |---|---|---|
 | 1 | GND | GND |
 | 2 | VBAT | **not connected**: two ESC supplies are never tied together on the FC |
-| 3 | CUR | not connected (current is measured on ESC A, or read per ESC over EDT) |
-| 4 | TLM | not connected |
+| 3 | CUR | R50 1 k → PA4 ADC (same node as ESC A: the ADC reads the mean; × 2 with two ESCs) |
+| 4 | TLM | R51 100 Ω → PB2 (optional) |
 | 5–8 | M5–M8 | 100 Ω → PA8, PA9, PA10 (TIM1 CH1–CH3), PA6 (TIM16 CH1) |
 
 The same 1:1 JST SH 8-pin cable fits both links. Check the pin order of any third-party ESC before plugging it in.

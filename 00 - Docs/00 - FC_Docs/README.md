@@ -6,6 +6,27 @@
 
 > **Revisions.** Rev A is the first released revision. Earlier letters, marked *draft* in this document (drafts C–G), are internal design iterations that were never manufactured.
 
+> **Symmetric ESC links (2026-12-17, still rev A).** ESC B gets the same current and telemetry inputs as ESC A:
+> - **CUR:** J6 pin 3 → **R50 1 k** → ESC_CUR (PA4), the same node as R42 (ESC A) and C1. The ADC reads the **mean** of
+>   CUR A and CUR B (R42 = R50); firmware scale × 2 when two ESCs drive CUR, × 1 with one (an open CUR input does not
+>   load the node). Both ESCs need the same CUR scale. An ESC that drives its CUR pin to 0 V without a sensor halves
+>   the reading: set the source count in the firmware.
+> - **TLM:** J6 pin 4 → **R51 100 Ω** → **PB2** (the last free pin, software UART with EXTI, as ESC A on PB0).
+> - J6 pin labels: GND, NC (pin 2, VBAT never tied between two ESCs), CUR, TLM, M5–M8.
+> - R50 / R51: 0402 on the bottom next to R42 (JLC Basic parts C11702 / C25076, CPL and BoM updated). Routed with
+>   0.15 mm tracks (PB2 escape 0.1 mm between the U2 pins), 7 new vias. DRC all severities 0, schematic parity 0,
+>   ERC: the same 6 known power-flag / unused-symbol errors as before.
+> - Board saved with KiCad 10.99 and exported back to the KiCad 10.0 format (`kicad-cli project downgrade`, lossless).
+
+> **Pin names resized, blue mask (2026-12-17, still rev A).** Only the connector pin-name texts changed: **0.8 mm high,
+> 0.15 mm stroke, no bold** (were 0.508 mm, below the JLCPCB legend minimum of 0.8 mm), centred on their pins, 0.15 mm
+> from the pads. Same names and orientation. Character width 0.65 mm; condensed where the ESC A labels meet the H2
+> grommet ring: TLM / CUR 0.45 mm, VBAT 0.5 mm, GND 0.55 mm. ELRS labels shifted 0.05–0.2 mm left, clear of the U7
+> pin-1 mark. **Label fixes against the schematic:** ESC B (J6) now reads GND, NC, NC, NC, M5–M8 (pins 2–4 are not
+> connected, pins 5–8 are ESC_M5–M8; it read VBAT / CUR / TLM / M1–M4), ELRS (J5) pin 2 reads **VSYS** (3.5–4.65 V;
+> it read 3V3). Stack-up colour: **blue solder mask** (order with blue mask, white legend, HASL). DRC all severities:
+> **0**; every other Gerber layer and the drill files identical to the previous release; CPL / BoM unchanged.
+
 > **Silkscreen with connector pin names (2026-11-12, still rev A).** The connector labels now carry the pin names (commit 568e74d). Layout and copper unchanged. `ACwing_FC_A_pcb.png` and `ACwing_FC_A_3D.png` regenerated with the KiCad 10.0.6 raytracer (`99 - Tools/outputs/k10_renders.sh`, `compose_board_renders.py`).
 
 > **45° routing and no battery pads (2026-11-08, still rev A).**
@@ -111,7 +132,7 @@ IMU: unchanged (VBUS on In2 under the sensor, UART ≥ 1.7 mm).
 | **USB charger, 1S charge gate** | U6 STC4054, D10, R5–R7, C10, C11; Q6/Q7, R43, R45 | **removed** | charging moves to the 1S power board |
 | **External current input** | TP9/TP10 → PA6 | removed | PA6 is now motor M8 |
 | **Motor outputs** | 4 (TIM2) | **8**: M1–M4 TIM2 (J2), M5–M7 TIM1 CH1–CH3 (PA8–PA10), M8 TIM16 CH1 (PA6) on **ESC link B (J6)** | hexa / octo frames with two 4-in-1 ESCs |
-| **ESC link B (new)** | – | J6 JST SH 8-pin, top side, **front edge next to J5** (layout update), mouth toward the front; R25–R28 100 Ω; pins 2–4 (VBAT, CUR, TLM) open | same connector and cable as ESC link A; two ESC supplies are never tied together on the FC |
+| **ESC link B (new)** | – | J6 JST SH 8-pin, top side, **front edge next to J5** (layout update), mouth toward the front; R25–R28 100 Ω; pin 2 (VBAT) open; CUR → R50, TLM → R51 → PB2 (2026-12-17) | same connector and cable as ESC link A; two ESC supplies are never tied together on the FC |
 | **Second Qwiic port (new)** | J3 only | J3 (right edge, front) + **J4 (right edge, rear)** in parallel | GPS board and flow board get their own cables; no daisy chain under the stack |
 | ELRS (J5) | USART1 PA9/PA10 | USART1 **PB6/PB7** (alternate pins) | PA9/PA10 are TIM1 for M6/M7 |
 | RGB LEDs | PB6 TIM16_CH1N | **PA7 TIM17_CH1** + DMA | PB6 is USART1 TX |
@@ -130,7 +151,7 @@ J3 Qwiic, J5 ELRS positions, pogo grid.
 |---|---|---|---|---|
 | ACwing 1S power board (brushed coreless) | 1S | ≈ VBAT (100 % duty cycle) | on the power board (its USB-C) | CUR pin, 0.1 V/A |
 | Commercial 20 × 20 4-in-1 ESC (2–6S class) | 2S–6S | 4.1 V | external balance charger | CUR pin (scale in firmware) or EDT |
-| Two 4-in-1 ESCs (hexa / octo) | 2S–6S | 4.1 V | external | ESC A CUR + EDT on all motors |
+| Two 4-in-1 ESCs (hexa / octo) | 2S–6S | 4.1 V | external | CUR A + B averaged on PA4 (× 2), serial TLM on PB0 / PB2, EDT on all motors |
 | Separate ESCs + PDB | 2S–6S | 4.1 V | external | EDT; FC supplied through a JST SH lead on J2 pins 1 / 2 |
 
 - **Maximum 6S (25.2 V).** LM5166 abs. max is 68 V, so 6S has a wide margin for regenerative spikes. The 50 V input
@@ -162,9 +183,9 @@ ESC A J2 pin 2 ─── VBAT 1S–6S ── U12 LM5166 (PFM) ── VREG 4.1 V 
 | Pin | J2 (ESC A, front edge) | J6 (ESC B, front edge) |
 |---|---|---|
 | 1 | GND | GND |
-| 2 | VBAT 1S–6S → U12, VBAT_SNS, C2 | open |
-| 3 | CUR → R42 1 k → PA4 (ADC IN9), C1 | open |
-| 4 | TLM → R24 100 Ω → PB0 (optional) | open |
+| 2 | VBAT 1S–6S → U12, VBAT_SNS, C2 | open (two ESC supplies never tied) |
+| 3 | CUR → R42 1 k → ESC_CUR (PA4, ADC IN9), C1 | CUR → R50 1 k → ESC_CUR (same node: ADC = mean of A and B) |
+| 4 | TLM → R24 100 Ω → PB0 (optional) | TLM → R51 100 Ω → PB2 (optional) |
 | 5–8 | M1–M4 → 100 Ω → PA0–PA3 (TIM2 CH1–CH4) | M5–M8 → 100 Ω → PA8, PA9, PA10 (TIM1 CH1–CH3), PA6 (TIM16 CH1) |
 
 1:1 JST SH 8-pin cables, ≈ 50 mm. Check the pin order of any third-party ESC before plugging it in; re-pin the
@@ -176,13 +197,13 @@ See `ACwing_FC_A_pinmap.md`. Summary:
 |---|---|---|
 | Motors M1–M4 / M5–M7 / M8 | PA0–PA3 / PA8–PA10 / PA6 | TIM2 CH1–CH4 / TIM1 CH1–CH3 / TIM16 CH1, all with DMA: 32 kHz PWM (brushed) or DShot300/600 + bidirectional DShot / EDT |
 | ESC current / VBAT sense | PA4 / PA5 | ADC1 IN9 / IN10 |
-| ESC A telemetry (optional) | PB0 | GPIO / EXTI (software UART) |
+| ESC A / ESC B telemetry (optional) | PB0 / PB2 | GPIO / EXTI (software UART) |
 | ELRS (J5) | PB6 TX / PB7 RX | USART1, CRSF 420 kbaud |
 | SPI1 IMU + flash | PB3 / PB4 / PB5, CS PC14 (IMU), PE4 (flash) | SPI1 |
 | IMU INT1 / RGB LEDs / VBUS detect | PA15 / PA7 / PB1 | EXTI / TIM17 CH1 + DMA / GPIO |
 | Qwiic J3 + J4 / USB / SWD / BOOT0 / HSE | PB8–PB9 / PA11–PA12 / PA13–PA14 / PH3 / 32 MHz | as draft F |
 
-- Free: PB2. Not connected: PC15. No second UART is free: GNSS goes on I2C (ACwing GPS, u-blox DDC).
+- Free: none (PB2 = ESC B telemetry since 2026-12-17). Not connected: PC15. No second UART is free: GNSS goes on I2C (ACwing GPS, u-blox DDC).
 
 ## Add-on boards
 - **GPS board (ACwing GPS rev A)**, optional (outdoor variant), stacked above on the 20 × 20 holes with a **6 mm** gap
