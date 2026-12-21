@@ -6,6 +6,15 @@
 
 > **Revisions.** Rev A is the first released revision. Earlier letters, marked *draft* in this document (drafts C–G), are internal design iterations that were never manufactured.
 
+> **PCBWay 4/4 mil rules (2026-12-21, still rev A).** PCBWay's layout review asked for copper spacing above 0.1 mm
+> (order class: 4 layers, 1.0 mm, 4/4 mil, 1 oz outer / 1 oz inner, blue, HASL). Rules now **0.11 mm minimum clearance**
+> (all netclasses that had 0.10) and **0.105 mm minimum track**. The 30 track segments at 0.100 mm are 0.105 mm; the
+> 140 spots that were at 0.100–0.11 mm were cleared without rerouting: 178 track segments narrowed locally (Default
+> 0.15 → ≥ 0.129 mm, power 0.30 → ≥ 0.279 mm) and 6 vias 0.45 → 0.431–0.445 mm (0.2 mm drill, ring ≥ 0.115 mm). RF line
+> (0.36 mm) and USB D+/D− untouched; zones refilled. DRC all severities 0, unconnected 0. Gerber zip: the four copper
+> layers and the job file changed, every other layer identical. Note: with PCBWay's standard stack-up (1 oz inner,
+> dielectrics not specified) the 0.36 mm RF line is no longer guaranteed 50 Ω; R34 / C36 remain for VNA tuning.
+
 > **ELRS label turned (2026-12-18, still rev A).** The `ELRS` connector name left of J5 now reads top to bottom
 > (rotation 270°, same place and size), like `ESC A` / `ESC B`. Only `F_Silkscreen.gbr` changed in the Gerber zip
 > (every other layer and the drill files byte-identical apart from the date); DRC all severities 0.
