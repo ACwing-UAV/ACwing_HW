@@ -6,6 +6,12 @@
 
 > **Revisions.** Rev A is the first released revision.
 
+> **Pin names, blue mask, PCBWay rules (2026-12-21, still rev A).** Qwiic J1 / J2 pin names now 0.8 × 0.65 mm, 0.15 mm
+> stroke (were 0.508 mm bold, below the 0.8 mm legend minimum), typo `SCA` → **`SDA`**; the J1 group 0.15 mm left to
+> clear C13. Stack-up mask colour **blue** (as FC, ESC 1S, GPS B). Copper already meets PCBWay 4 layer-class 4/4 mil:
+> DRC clean at 0.11 mm clearance / 0.105 mm track (actual minimum 0.12 mm / 0.15 mm), vias 0.2 / 0.45 and 0.3 / 0.5 mm.
+> Only `F_Silkscreen.gto` and the job file (mask colour) changed in the Gerber zip; DRC all severities 0.
+
 > **Flow board cover (2026-11-13, mechanics, board unchanged).** Frame A1 rev R adds a PETG cover over the sensor side:
 > only the PMW3901 lens, the VL53L1X window and LED D1 stay open; the J1 / J2 edge is open. The two board screws become
 > **M2 × 6 nylon from below** through the cover. Keep-outs for a future revision: [mechanical handoff §0.24](../04%20-%20System_Docs/ACwing_mechanical_handoff.md).

@@ -119,8 +119,11 @@ a copy of the logo footprints it uses in its own project library.
 ## Ordering (JLCPCB)
 
 For each board, from its docs folder:
-1. Upload `<board>_gerber.zip` (1.0 mm FR-4; 4 layers for FC and ESC, 2 layers for GPS and Flow). FC, ESC 1S and
-   GPS rev B: **blue** solder mask, white legend, HASL (the colour set in their stack-up).
+1. Upload `<board>_gerber.zip` (1.0 mm FR-4; 4 layers for FC and ESC, 2 layers for GPS and Flow). All boards
+   (FC, ESC 1S, GPS rev B, Flow): **blue** solder mask, white legend, HASL (the colour set in their stack-up).
+   All four pass the PCBWay 4/4 mil class (DRC clean at 0.11 mm clearance / 0.105 mm track, 0.2 mm minimum hole) and
+   JLCPCB's standard rules. The FC antenna line is 0.30 mm, a 50 Ω compromise for both fabs' 1.0 mm 4-layer stack-ups
+   (JLC ≈ 54 Ω, PCBWay 1 oz / 1 oz ≈ 46–49 Ω).
 2. Enable assembly and upload `<board>_BoM_JLCPCB.xlsx` and `<board>_CPL.xlsx`. Every BoM line carries its LCSC part
    number; the CPL already includes the rotation corrections. Check the pin-1 marks in the JLC preview as listed in the
    board README ("To check before ordering").
