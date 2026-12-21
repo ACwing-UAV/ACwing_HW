@@ -6,6 +6,17 @@
 
 > **Revisions.** Rev A is the first released revision. Earlier letters, marked *draft* in this document (drafts C–G), are internal design iterations that were never manufactured.
 
+> **Same-net spacing ≥ 0.1 mm (2026-12-21, still rev A).** For PCBWay's standard class every pair of copper features
+> that do not touch is now ≥ 0.106 mm apart **including same-net pairs** (the CAM check without a netlist treats
+> separate features as separate nets). Checked per layer on the copper read back from KiCad: features grouped in
+> touching islands, then every same-net pair in different islands measured, all four layers. On the original board
+> 14 pairs were below 0.1 mm (GND vias near GND pads or other GND vias, U3 IIS2MDC VDD pad 10 beside the VDD track):
+> 10 vias moved by ≤ 0.5 mm (attached track ends moved with them, every other clearance kept: 0.11 mm copper,
+> 0.2 mm hole clearance, 0.25 mm hole-to-hole) and 5 short 0.11 mm VDD bridges join the U3 pad / track / via that
+> were 0.04–0.10 mm apart. DRC all severities 0, unconnected 0. Gerber zip: the four copper layers, `PTH.drl` and the
+> netlist changed; mask, paste, silkscreen, outline identical. ESC 1S A, GPS B and Flow A already had no same-net
+> pair below 0.106 mm (same check): no change.
+
 > **IPC-D-356 netlist (2026-12-21).** `ACwing_FC_A.d356` (also inside the Gerber zip) lets the fab's CAM tell nets
 > apart. Without it PCBWay's "outer layer pad to line" check flagged spacings below 0.1 mm (e.g. U3 pad 10): all 120
 > such pairs on the outer layers are **same-net** (via or track next to a pad of its own net, 0.01–0.10 mm), checked
