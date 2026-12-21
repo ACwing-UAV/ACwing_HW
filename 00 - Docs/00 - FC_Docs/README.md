@@ -6,6 +6,11 @@
 
 > **Revisions.** Rev A is the first released revision. Earlier letters, marked *draft* in this document (drafts C–G), are internal design iterations that were never manufactured.
 
+> **IPC-D-356 netlist (2026-12-21).** `ACwing_FC_A.d356` (also inside the Gerber zip) lets the fab's CAM tell nets
+> apart. Without it PCBWay's "outer layer pad to line" check flagged spacings below 0.1 mm (e.g. U3 pad 10): all 120
+> such pairs on the outer layers are **same-net** (via or track next to a pad of its own net, 0.01–0.10 mm), checked
+> with a net-independent 0.11 mm physical-clearance rule; between different nets the minimum stays 0.11 mm.
+
 > **PCBWay 4/4 mil rules (2026-12-21, still rev A).** PCBWay's layout review asked for copper spacing above 0.1 mm
 > (order class: 4 layers, 1.0 mm, 4/4 mil, 1 oz outer / 1 oz inner, blue, HASL). Rules now **0.11 mm minimum clearance**
 > (all netclasses that had 0.10) and **0.105 mm minimum track**. The 30 track segments at 0.100 mm are 0.105 mm; the
