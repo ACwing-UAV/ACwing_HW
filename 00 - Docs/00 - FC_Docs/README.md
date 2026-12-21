@@ -6,6 +6,18 @@
 
 > **Revisions.** Rev A is the first released revision. Earlier letters, marked *draft* in this document (drafts C–G), are internal design iterations that were never manufactured.
 
+> **PCBWay 4/4 mil rules (2026-12-21, still rev A).** PCBWay's layout review asked for copper spacing above 0.1 mm
+> (order class: 4 layers, 1.0 mm, 4/4 mil, 1 oz outer / 1 oz inner, blue, HASL). Rules now **0.11 mm minimum clearance**
+> (all netclasses that had 0.10) and **0.105 mm minimum track**. The 30 track segments at 0.100 mm are 0.105 mm; the
+> 140 spots that were at 0.100–0.11 mm were cleared without rerouting: 178 track segments narrowed locally (Default
+> 0.15 → ≥ 0.129 mm, power 0.30 → ≥ 0.279 mm) and 6 vias 0.45 → 0.431–0.445 mm (0.2 mm drill, ring ≥ 0.115 mm). RF line
+> (0.36 mm) and USB D+/D− untouched; zones refilled. DRC all severities 0, unconnected 0. Gerber zip: the four copper
+> layers and the job file changed, every other layer identical. Note: with PCBWay's standard stack-up (1 oz inner,
+> dielectrics not specified) a 0.36 mm RF line would be about 42–46 Ω, so the line is now **0.30 mm** as a compromise
+> for both fabs (microstrip on F.Cu over In1 GND, Hammerstad–Jensen, −1.5 Ω for the mask): JLC04101H-7628
+> (0.21 mm, εr 4.4) ≈ 54 Ω; PCBWay 1 oz / 1 oz 1.0 mm (7628, 0.1715–0.1855 mm after lamination, εr 4.4–4.74)
+> ≈ 46–49 Ω; return loss > 25 dB either way. Only `F_Cu.gbr` changed for this. R34 / C36 remain for VNA tuning.
+
 > **ELRS label turned (2026-12-18, still rev A).** The `ELRS` connector name left of J5 now reads top to bottom
 > (rotation 270°, same place and size), like `ESC A` / `ESC B`. Only `F_Silkscreen.gbr` changed in the Gerber zip
 > (every other layer and the drill files byte-identical apart from the date); DRC all severities 0.
@@ -62,7 +74,7 @@
 > - **Magnetometer U3 and barometer U4** right of the MCU, front-right quadrant: U3 (+16.0, +10.0), U4 (+13.4, +13.8),
 >   ≈ 36 mm from the buck inductor L3. Decoupling on the bottom below them. LED supply kept ≥ 4.5 mm from U3.
 >   `generator/emi_check.py`: static field at U3 39.5 µT upper bound (was 42.6 µT), L3 stray field 0.05 µT; IMU unchanged.
-> - **Board 1.0 mm again** (JLC04101H-7628: same 0.21 mm 7628 prepreg under F.Cu, so RF line and USB pair unchanged).
+> - **Board 1.0 mm again** (JLC04101H-7628: same 0.21 mm 7628 prepreg under F.Cu, so RF line (then 0.36 mm) and USB pair unchanged).
 >   J1 USB-C shell legs stick out ≈ 0.8 mm under the board again. Board mass −1.8 g.
 
 KiCad 10 project (2026-11-07). Rev A turns the FC into a **standard FC that works with any power
