@@ -78,11 +78,11 @@ ul.find li[aria-selected="true"] { border-color: var(--accent); box-shadow: inse
   <div class="col">
     <header>
       <h1>ACwing Stack Check</h1>
-      <p class="lede">Power board rev A, flight controller rev A and GPS board stacked on the 20 × 20 mm holes, with every connector mated. Each part is a prism of its courtyard and datasheet height; plugs are envelopes in front of each connector mouth. <em>Board data of 2026-11-08 (KiCad 10.0.6), board models regenerated on 2026-11-12 with the silkscreen connector pin names: 1.0 mm boards, all tracks at 45°, ESC 1S J1 at the same edge distance as FC J2 (right below it, front-left), no battery pads on the FC, ESC charge port under the FC USB-C. One expected clash: the two USB-C plugs at the rear-right chamfer cannot be mated at the same time.</em></p>
+      <p class="lede">Power board rev A, flight controller rev A and GPS board stacked on the 20 × 20 mm holes, with every connector mated. Each part is a prism of its courtyard and datasheet height; plugs are envelopes in front of each connector mouth. <em>Board data of 2026-11-08 (KiCad 10.0.6), board models regenerated on 2026-11-12 with the silkscreen connector pin names: 1.0 mm boards, all tracks at 45°, ESC 1S J1 at the same edge distance as FC J2 (right below it, front-left), no battery pads on the FC, ESC charge port under the FC USB-C. One expected clash: the two USB-C plugs at the rear-right chamfer cannot be mated at the same time.</em> <strong>2026-12-22:</strong> the 3D board models are the current ones (ESC 1S A, FC A, <strong>GPS rev B</strong>, blue mask, PCBWay spacing revision); the clearance findings listed are still those of the 2026-11-12 check with GPS rev A and were not recomputed.</p>
     </header>
 
     <dl class="stackline">
-      <dt id="gpsName">GPS rev A</dt><dd id="zGps">on 6 mm nylon standoffs</dd>
+      <dt id="gpsName">GPS rev B</dt><dd id="zGps">on 6 mm nylon standoffs</dd>
       <dt>FC rev A</dt><dd>1.0 mm, on M2 grommets, 5 mm above</dd>
       <dt>ESC 1S rev A</dt><dd>1S power board, 1.0 mm, frame bosses</dd>
     </dl>
@@ -90,7 +90,7 @@ ul.find li[aria-selected="true"] { border-color: var(--accent); box-shadow: inse
     <div class="panel">
       <h2>GPS board and standoffs</h2>
       <div class="seg" role="group" aria-label="GPS configuration">
-        <button id="cD6" aria-pressed="true">GPS rev A · 6 mm</button>
+        <button id="cD6" aria-pressed="true">GPS rev B · 6 mm</button>
       </div>
       <div class="verdict"><span class="big" id="nClash">–</span><span class="vlabel" id="vClash">clashes</span>
         <span class="big" id="nTight" style="font-size:1.4rem">–</span><span class="vlabel">under 0.5 mm</span></div>
