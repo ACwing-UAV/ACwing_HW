@@ -21,24 +21,24 @@ Firmware targets: **ArduPilot** (main), Betaflight / INAV compatible pinout wher
   - The H7 controls WB NRST and BOOT0 → the WB firmware is updated through the H7 (WB UART bootloader), no extra debug connector needed in the field.
 - **Format: 36 × 36 mm, M3 holes on 30.5 × 30.5 mm** with grommets (standard for 2–6S 4-in-1 ESCs and frames). The 1S mini-UAV uses the same FC on a 30.5 mount (ESC 1S board to be adapted, see §8).
 - **Power: buck-boost 1S–6S → 5 V on the FC**, then low-noise 3.3 V LDOs. No brown-out on 1S.
-- **UWB: external module on a connector** (SPI + UART pins), not on the FC.
-- **Layers: 6** (signal / GND / signal / power / GND / signal) to keep solid reference planes under the IMU, the H7 and the 5 V converter at the PCBWay 4/4 mil rules. 4 layers will be tried first only if placement shows enough room.
+- **UWB: external Qorvo DWM3001C module on a UART connector** (module computes the position; MAVLink/NMEA-like output to the H7). Decided 2026-12-22.
+- **Layers: 4, 1.0 mm** (signal / GND / power+signal / signal), decided 2026-12-22 for cost and weight. Constraint: L2 is an unbroken GND plane under the IMUs, the H7, the 5 V converter and the WB5MMG; no signal routed on L2.
 
 ## 3. Design rules (all boards)
 
-PCBWay standard class: different-net clearance ≥ 0.11 mm, track ≥ 0.105 mm, **every non-touching copper pair ≥ 0.106 mm including same-net**, no via in SMD pads (exposed thermal pads excepted, documented), min hole 0.2 mm, 1.0 mm or 1.6 mm board (to be decided with the layer count), ENIG recommended (LGA, QFN, LQFP 0.5 mm). Blue mask, white legend.
+PCBWay standard class: different-net clearance ≥ 0.11 mm, track ≥ 0.105 mm, **every non-touching copper pair ≥ 0.106 mm including same-net**, no via in SMD pads (exposed thermal pads excepted, documented), min hole 0.2 mm, 1.0 mm board, 4 layers, ENIG recommended (LGA, QFN, LQFP 0.5 mm). Blue mask, white legend.
 
 ## 4. Power tree
 
 | Rail | Source | Load (est.) | Part (proposal) |
 |---|---|---|---|
 | VBAT 2.7–26 V (1S–6S) | ESC link pin 1 (and battery pads, optional) | – | input TVS + reverse-polarity P-FET / ideal diode, 10 µF ×2 + bulk pad |
-| 5V | **LTC3115-1** buck-boost, 2.7–40 V in, 1 A at 5 V for VIN ≥ 3.6 V, 2 A for VIN ≥ 6 V | ELRS ~0.25 A, GPS ~0.1 A, UWB ~0.15 A, flow ~0.05 A, LEDs, WB module | LTC3115-1 (DFN or TSSOP-20) |
+| 5V | **LTC3115-1** (abs. max 45 V on VIN/PVIN) buck-boost, 2.7–40 V in, 1 A at 5 V for VIN ≥ 3.6 V, 2 A for VIN ≥ 6 V | ELRS ~0.25 A, GPS ~0.1 A, UWB ~0.15 A, flow ~0.05 A, LEDs, WB module | LTC3115-1 (DFN or TSSOP-20) |
 | 3V3_D | LDO from 5V, 500 mA | H7, flash, WB module, logic | low-dropout LDO |
 | 3V3_S | low-noise LDO from 5V, 150 mA | IMUs, baro, mag | separate LDO, filtered |
 | VBUS | USB-C | FC-only bench power through an ideal-diode OR into 5V; motors inhibited | – |
 
-Open point: input transients of 6S (regen spikes) vs the LTC3115 40 V rating → TVS choice and possibly LTC3115-2 (optimised for fast transients); to be closed with the datasheet in the schematic phase.
+Input protection (closed): 6S full = 25.2 V. TVS SMAJ26A (standoff 26 V, clamp ≤ 42.1 V at rated Ipp) stays below the LTC3115-1 45 V absolute maximum; plus ≥ 47 µF/35 V low-ESR bulk at the input. Reverse polarity by P-FET (Vds ≥ 40 V). LTC3115-1 kept (the -2 adds no benefit at this load).
 
 Measurements: VBAT divider for up to 30 V (ADC with separate VREF+ on the LQFP-100), ESC current input (CUR pin, scale set in firmware), 5V and VBUS monitor.
 
@@ -48,8 +48,8 @@ Measurements: VBAT divider for up to 30 V (ADC with separate VREF+ on the LQFP-1
 |---|---|---|---|
 | IMU 1 | ICM-42688-P | SPI1 | ArduPilot / Betaflight / PX4 supported, recommended for new designs |
 | IMU 2 | BMI270 | SPI4 | second IMU on its own bus (ArduPilot dual IMU, different vendor) |
-| Baro | DPS368 or BMP390 | I2C2 (internal) | supported by ArduPilot and Betaflight; under a foam cover, away from LEDs and airflow |
-| Mag (FC) | ArduPilot-supported 3-axis mag (LIS3MDL class), **optional / DNP** | I2C2 | placed at the corner farthest from the 5 V converter and the ESC connectors; GPS-module mag preferred in cases 2 and 4 |
+| Baro | **DPS368XTSA1** (LCSC C3232508, ~10k in stock) | I2C2 (internal) | supported by ArduPilot and Betaflight; under a foam cover, away from LEDs and airflow |
+| Mag (FC) | **IIS2MDC** (same as rev A, ArduPilot driver to be confirmed in hwdef), **optional / DNP** | I2C2 | placed at the corner farthest from the 5 V converter and the ESC connectors; GPS-module mag preferred in cases 2 and 4 |
 | Flash | W25N01GV 1 Gbit NAND | SPI2 | ArduPilot / Betaflight blackbox logging |
 
 The current LSM6DSV16X / IIS2MDC / LPS22HH set is dropped: not all supported by ArduPilot / Betaflight, and the sensor-hub topology does not fit two-IMU ArduPilot builds.
@@ -64,7 +64,7 @@ The current LSM6DSV16X / IIS2MDC / LPS22HH set is dropped: not all supported by 
 | GPS + mag, JST-GH 6 p (Pixhawk-style) | 5V, TX, RX, SCL, SDA, GND | UART + I2C1 |
 | TELEM / companion, JST-GH 6 p | 5V, TX, RX, CTS, RTS, GND | UART with flow control |
 | FLOW + ToF, JST-SH 4 p | 5V, GND, TX, RX (MSP) | UART |
-| UWB, JST-SH 10 p | 3V3, 5V, GND, SCK, MISO, MOSI, CS, IRQ, RST, UART RX/TX (shared variant) | SPI3 + GPIO + UART |
+| UWB, JST-SH 6 p | 5V, 3V3, TX, RX, RST, GND | UART8 + GPIO |
 | I2C aux (Qwiic), JST-SH 4 p | 3V3, GND, SCL, SDA | I2C1 |
 | USB-C | USB FS, ESD protected | OTG FS |
 | LED / buzzer pads | WS2812 data, buzzer (low-side FET) | TIM, GPIO |
@@ -93,9 +93,11 @@ UART count: RC, GPS, TELEM, FLOW, BLE link, ESC A TLM, ESC B TLM, UWB/spare = 8 
 - WB5MMG firmware: BLE ↔ UART MAVLink bridge (configuration and telemetry; never the flight link).
 - ACwing custom firmware: port the existing FC firmware to the H7 (IEKF, control law) as an alternative build.
 
-## 10. Open points to close before schematic
+## 10. Open points
 
-1. TVS and buck-boost variant against 6S transients.
-2. Final baro and mag part numbers with stock check (LCSC / DigiKey).
-3. 1.0 mm vs 1.6 mm board thickness (6 layers, frame and grommet compatibility).
-4. UWB module family (Qorvo DWM3000 on SPI vs DWM3001C with UART output) → connector pinout.
+Closed 2026-12-22: input TVS (SMAJ26A) and converter (LTC3115-1); baro DPS368; mag IIS2MDC (DNP option); 4 layers 1.0 mm; UWB DWM3001C on UART; other boards updated after FC rev B.
+
+Still open (schematic phase):
+1. Confirm the IIS2MDC driver path in ArduPilot; fall back to a supported mag if absent.
+2. WB5MMG sourcing for PCBWay assembly (LCSC stock 6 pcs → consigned parts).
+3. Placement feasibility of 36 × 36 on 4 layers; if the L2 GND plane cannot stay unbroken, revisit 6 layers.
