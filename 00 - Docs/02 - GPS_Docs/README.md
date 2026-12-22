@@ -9,6 +9,10 @@
 > connector: no patch tuning on our side. The board grows to **40 × 40 mm**, as the FC and the ESC. Rev A (below) stays
 > in the repository unchanged. The new letter marks a different design, not a built-and-tested iteration.
 
+> **No via in pads (2026-12-22, still rev B).** The vias that sat in C2 / C3 (GND) and C1 (+3V3) pads moved out of
+> the pads (≥ 0.112 mm), their tracks follow; the +3V3 via now sits beside J1 / C1 with its own short tracks. DRC all
+> severities 0; Gerber zip: `F_Cu.gtl`, `B_Cu.gbl` and `PTH.drl` changed.
+
 > **Pin names, blue mask (2026-12-18, still rev B).** As on the FC and ESC 1S: Qwiic J1 pin names **SCL / SDA / 3V3 /
 > GND** (0.8 × 0.65 mm, 0.15 mm stroke, right-justified 0.9 mm from the pads, same style as FC J3), the `QWIIC` label
 > 0.7 mm further left to clear them; board stack-up added with **blue solder mask** (2 layers, 0.91 mm FR-4 core,

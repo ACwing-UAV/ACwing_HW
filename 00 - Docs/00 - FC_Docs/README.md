@@ -6,6 +6,12 @@
 
 > **Revisions.** Rev A is the first released revision. Earlier letters, marked *draft* in this document (drafts C–G), are internal design iterations that were never manufactured.
 
+> **No via in pads again (2026-12-22, still rev A).** The 2026-12-21 spacing fix had left 5 vias touching or inside
+> pads (the search treated a via overlapping a same-net pad as already joined). Fixed: 3 moved out (≥ 0.112 mm from
+> every pad), 2 GND vias under U2's south side removed (no room to move them; GND stays connected through the B.Cu pour
+> and the neighbouring vias, DRC unconnected 0). Only the documented exception is left: the thermal vias in the exposed
+> pads of U2 (9) and U12 (2). Same-net spacing still ≥ 0.106 mm, DRC all severities 0.
+
 > **Same-net spacing ≥ 0.1 mm (2026-12-21, still rev A).** For PCBWay's standard class every pair of copper features
 > that do not touch is now ≥ 0.106 mm apart **including same-net pairs** (the CAM check without a netlist treats
 > separate features as separate nets). Checked per layer on the copper read back from KiCad: features grouped in
