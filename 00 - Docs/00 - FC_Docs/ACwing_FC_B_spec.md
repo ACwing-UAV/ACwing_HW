@@ -1,6 +1,6 @@
 # ACwing FC rev B – Specification (draft 2, 2026-12-22)
 
-Status: **draft for approval**. No schematic or layout yet. Supersedes the H562 + ST67W feasibility study (2026-11-13).
+Status: **draft for approval**. No schematic or layout yet. Only one prototype will be built: this design is released as the **new FC rev A**, and the current rev A (STM32WB55) is archived unbuilt; "rev B" is the working name until then. Supersedes the H562 + ST67W feasibility study (2026-11-13).
 
 Draft 2 changes: ST-only active silicon, board 55 × 55 mm with 45 × 45 mm M3 mounting, ST power chain, ST sensors, microSD logging.
 
@@ -88,8 +88,10 @@ UART count: RC, GPS, TELEM, FLOW, BLE link, ESC A TLM, ESC B TLM, UWB = 8 → al
 
 ## 8. Impact on the other boards
 
-- **ESC 1S board**: new outline for the 45 × 45 mount (or adapter), reverse-polarity protection, BT2.0 / XT30, single-side assembly, cut-off above 3.2 V.
-- **2–6S 4-in-1 ESCs** (30.5 or 20 mm) no longer stack directly: connected by the 8-pin cable, mounted separately.
+- **ESC 1S (lite)**: 55 × 55 / 45 × 45, 4 brushed stages, ST parts, reverse polarity, BT2.0 / XT30, single side → `01 - ESC_1S_Docs/ACwing_ESC1S_B_spec.md`.
+- **ESC 4-in-1 (new)**: 2S–6S, 35 A per motor, 55 × 55 / 45 × 45, STM32G071 + STDRIVE101 + 60 V ST MOSFETs, AM32; one for quad, two (links A + B) for hexa / octo → `05 - ESC_4in1_Docs/ACwing_ESC4in1_A_spec.md`.
+- Commercial 4-in-1 ESCs (30.5 / 20 mm) remain usable by cable, mounted separately.
+- **Mech A1** (1S mini frame) must move to the 45 × 45 mount.
 - **GPS board**: rev C with UART to the FC (ArduPilot), ST mag.
 - **Flow board**: firmware to MSP-over-UART (hardware mostly reusable).
 
