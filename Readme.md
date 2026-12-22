@@ -142,6 +142,13 @@ boards from 70 × 70 mm, so order the 40 × 40 mm boards as a panel. Sourcing no
 
 ## Status
 
+**Update 2026-12-21 / 22 (still rev A / GPS rev B, PRs #26–#30):** all four boards checked for PCBWay's standard
+class: different-net clearance ≥ 0.11 mm (FC rules 0.11 / 0.105 mm, FC antenna line 0.30 mm as a 50 Ω compromise for
+JLC and PCBWay stack-ups), **every non-touching copper pair ≥ 0.106 mm including same-net** (FC: vias moved, short VDD
+bridges at U3), **no via in an SMD pad** on any board (exposed-pad thermal vias of FC U2 / U12 and of the Flow STM32C011 excepted),
+Flow Qwiic pin names 0.8 mm and blue mask, IPC-D-356 netlist in the FC Gerber zip. DRC all severities 0 on every
+board; renders, STEP models and the stack views regenerated on 2026-12-22.
+
 **Update 2026-12-17 / 18 (still rev A, PR #22):** FC and ESC 1S connector pin names 0.8 mm high (JLCPCB legend
 minimum), **blue solder mask**; FC ESC links made **symmetric** (ESC B CUR → R50 onto the ESC A current node, averaged
 on PA4; ESC B serial telemetry → R51 → PB2, the last free MCU pin); FC J6 / J5 labels fixed against the schematic, ELRS
