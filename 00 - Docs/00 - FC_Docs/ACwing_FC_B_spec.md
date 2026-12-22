@@ -52,7 +52,7 @@ Measurements: VBAT divider for up to 30 V (ADC with separate VREF+ on the LQFP-1
 | Mag (FC) | **IIS2MDC** (same as rev A, ArduPilot driver to be confirmed in hwdef), **optional / DNP** | I2C2 | placed at the corner farthest from the 5 V converter and the ESC connectors; GPS-module mag preferred in cases 2 and 4 |
 | Flash | W25N01GV 1 Gbit NAND | SPI2 | ArduPilot / Betaflight blackbox logging |
 
-The current LSM6DSV16X / IIS2MDC / LPS22HH set is dropped: not all supported by ArduPilot / Betaflight, and the sensor-hub topology does not fit two-IMU ArduPilot builds.
+The rev A LSM6DSV16X / LPS22HH pair is dropped: not all supported by ArduPilot / Betaflight, and the sensor-hub topology does not fit two-IMU ArduPilot builds. The IIS2MDC is kept only as the optional FC mag, on I2C2 directly.
 
 ## 6. Interfaces and connectors
 
