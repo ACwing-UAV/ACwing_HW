@@ -10,6 +10,9 @@
 > stroke, no bold** (were 0.508 mm), centred on their pins, 0.15 mm from the pads, same names and orientation.
 > Stack-up colour: **blue solder mask** (order with blue mask, white legend, HASL). DRC all severities: **0**; every
 > other Gerber layer and the drill files identical to the previous release; CPL / BoM unchanged.
+> **No via in pads (2026-12-22, still rev A).** The VBAT_RAW via inside R9 pad 1 moved 0.42 mm out of the pad and joined
+> to it with a 0.6 mm B.Cu track; the two GND stitching vias touching the H1 / H3 grommet rings moved 0.12–0.32 mm off
+> the rings (still on the GND pours). DRC all severities 0; Gerber zip: copper layers and `PTH.drl` changed.
 > Board views (2026-12-18): `ACwing_ESC1S_A_pcb.png` and `ACwing_ESC1S_A_3D.png` rendered again with the board
 > stack-up colours (blue mask, `kicad-cli pcb render --use-board-stackup-colors`).
 
