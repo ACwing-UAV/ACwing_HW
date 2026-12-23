@@ -2,7 +2,7 @@
 
 usage: copper_check.py <board> [fix]   fix: puts a small no-pour area on every sliver gap, exit code 1 when it changed the board
 """
-import sys, uuid
+import re, sys, uuid
 from collections import defaultdict
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
@@ -28,6 +28,15 @@ for (l, n), g in sorted(S.items()):
                 c = a.buffer(.106).intersection(g[j]).centroid; bad.append((l, c.x, c.y)); print('gap %.3f' % a.distance(g[j]), LAY[l], n, (round(c.x, 2), round(c.y, 2)))
 t = STRtree([x[2] for x in P]); vip = [(P[i][0], P[i][1]) for p, n in VI for i in t.query(Point(uv(p)).buffer(.225), 'intersects') if (P[i][0], P[i][1]) != ('U1', '17') and P[i][0] != 'U1']
 print('same-net gaps below 0.106 mm:', len(bad), '| vias touching SMD pads:', vip)
+# gold artwork: every mask opening drawn on the board must lie on the ground pour, clear of other nets and of vias
+gold = 0
+for t in T.split('(gr_poly')[1:]:
+    t = t[:t.index('(uuid')]; m = re.search(r'\(layer "([FB])\.Mask"', t)
+    if not m: continue
+    g = Polygon([uv(tuple(map(float, q))) for q in re.findall(r'\(xy ([-\d.]+) ([-\d.]+)\)', t)]); l = 0 if m[1] == 'F' else 3; gold += 1
+    other = [x for (k, n), q in S.items() if k == l and n != 'GND' for x in q if x.distance(g) < .3]; hole = [p for p, n in VI if Point(uv(p)).distance(g) < .225 + .1]
+    if other or hole or not unary_union(S[l, 'GND']).buffer(.01).contains(g): print('GOLD PROBLEM', m[1], tuple(round(z, 1) for z in g.centroid.coords[0]), 'other nets', len(other), 'vias', hole)
+print('gold openings checked:', gold)
 if bad and sys.argv[2:] == ['fix']:
     z = ''
     for l, x, y in bad:
