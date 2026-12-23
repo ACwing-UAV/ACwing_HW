@@ -74,7 +74,7 @@ PCBWay standard class: clearance ≥ 0.11 mm, track ≥ 0.105 mm, **every separa
 | BOOT button | hold at power-up for USB DFU | |
 | LEDs | 4 RGB in the corners (front, rear), power and status LED near USB | TIM4 CH3 |
 
-J5 and J6 are JST-GH on purpose: with JST-SH a swapped cable would put 5 V on a 3.3 V Qwiic sensor. JST-GH also latches.
+Connector families are frozen (confirmed by the owner, 2026-12-23). J5 and J6 are JST-GH on purpose: with JST-SH a swapped cable would put 5 V on a 3.3 V Qwiic sensor. JST-GH also latches.
 
 **Programming.** First time: pogo-pin fixture on the bottom pads, located by the four 4.0 mm holes; power through the 5V pad (VBUS), so that Q1 keeps the battery converter apart. Later: H7 through USB (DFU or own bootloader), BLE module through the H7 (it drives NRST and BOOT0 and is wired to the module's USART1, pins of the ROM bootloader). Debug: the same fixture, or thin enamelled wires on the pads.
 
@@ -88,8 +88,8 @@ Pin allocation: [ACwing_FC_B_pinmap.csv](ACwing_FC_B_pinmap.csv), generated from
 - **Slot in all planes round the magnetometer corner**, open on one side: supply return current cannot flow under U8. Calculated DC field at U8 with 1.24 A of 5 V load: about 1 µT with the slot, about 15 µT without (first layout, 1.0 A). Inductors, ESC cables and motors are not included.
 - No tracks or vias under U7, U8; none on the top layer under U5, U6. Only sensor nets enter the corner of U7 and U8.
 - **Non-magnetic screws** (nylon, brass or titanium), above all at the hole beside U8 (8.9 mm away).
-- Some B.Cu signals cross the edges of the In2 islands: motor lines with 100 Ω, slow signals, MISO of IMU 1 and one microSD data line (SD_D3). C74, C75 and the ground stitching give the return path. USB and the SD and SPI clocks do not cross.
-- Silkscreen: connector tags and pin names, brand, orientation marks, artwork; no reference designators. Gold corner accents are mask openings over the GND pour (exposed GND 0.65 mm from the edge: keep a conductive frame off them); `copper_check.py` verifies them. Three fiducials per side.
+- Some B.Cu signals cross the edges of the In2 islands: motor lines with 100 Ω, slow signals, MOSI of IMU 1 and one microSD data line (SD_D3). C74, C75 and the ground stitching give the return path. USB and the SD and SPI clocks do not cross.
+- Silkscreen: connector tags and pin names, brand, orientation marks, the same artwork on both sides; no reference designators. Gold corner accents are mask openings over the GND pour (exposed GND 0.65 mm from the edge: keep a conductive frame off them); `copper_check.py` verifies them. Three fiducials per side.
 
 ## 8. Checks done
 

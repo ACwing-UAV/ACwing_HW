@@ -64,6 +64,7 @@ for a, c in zip(ring, ring[1:] + ring[:1]):
     for l in (0, 1): P('K', l, 2, 0, *a, *c, .32)
 for l in (0, 1): P('K', l, 2, 1, -27.5, -8.2, -24.9, -.1, 0.0)                       # antenna
 P('K', 0, 2, 1, 4.7, -27.4, 14.1, -21.45, 0.0)                                        # no copper under the USB shell
+P('K', 1, 2, 1, -1.95, 23.1, 1.95, 25.5, 0.0)                                        # gold arrow on the bottom
 P('Q', -27.3, -17.8, -12.2, -9.3)
 for n, ly, _, poly in ZONES:
     if ly == 'In2.Cu':                                                              # crossing a split of the reference plane costs extra

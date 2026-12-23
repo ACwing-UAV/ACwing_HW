@@ -8,7 +8,7 @@
 	(property "Reference" "REF**"
 		(at 0 -1.65 0)
 		(layer "F.SilkS")
-		(uuid "0633bd09-429e-40bc-a661-6a6390401fe2")
+		(uuid "fa7cffd5-94da-449c-8334-c747c683ba55")
 		(effects
 			(font
 				(size 1 1)
@@ -19,7 +19,7 @@
 	(property "Value" "R_0805_2012Metric"
 		(at 0 1.65 0)
 		(layer "F.Fab")
-		(uuid "3074ce98-db2d-4743-81ce-4d0187c5d3ad")
+		(uuid "fc01a469-2670-4d34-970f-2ae9e02103e5")
 		(effects
 			(font
 				(size 1 1)
@@ -31,7 +31,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "33d1ea26-c2bd-4887-8b52-92d767bf56fc")
+		(uuid "edf34f25-46d6-47fa-842d-0435000de8f9")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -42,7 +42,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "74517f7c-c5d0-4baa-b6e1-c44ffb8b583c")
+		(uuid "b508f73b-06cb-4ec4-a4ca-dfc7698989f1")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -53,7 +53,7 @@
 		(at 0 0 0)
 		(layer "F.SilkS")
 		(hide yes)
-		(uuid "d95e6da0-c51d-4ca2-a4f3-5fa4cb4566b2")
+		(uuid "955f256f-7666-4128-bfd9-429d71751b26")
 		(effects
 			(font
 				(size 1 1)
@@ -72,7 +72,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "bfeddc5e-3b49-4709-884f-6687016c91a2")
+		(uuid "52507fb7-6dc9-4675-ac74-0a46765ae074")
 	)
 	(fp_rect
 		(start -1 -0.625)
@@ -83,12 +83,12 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "cd9adf1d-646b-4cb9-8397-4a864f34983b")
+		(uuid "d1cfed0d-1e3a-4e46-8b1a-00f769caa485")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(layer "F.Fab")
-		(uuid "d9bf8d5d-b25e-44f7-a81d-18fc968640eb")
+		(uuid "a3a66203-b19d-4cf3-b8eb-d70467d98749")
 		(effects
 			(font
 				(size 0.5 0.5)
@@ -101,14 +101,14 @@
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-		(uuid "1aa7f096-0ba4-4f67-9c01-ce5b2c556cda")
+		(uuid "0be5ee5e-a721-452b-8d0d-778e43fc0aeb")
 	)
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-		(uuid "85cdfce9-e4d6-4642-bf8c-a79f44102072")
+		(uuid "271a7ee5-f724-427a-9fdc-f26985b97d6a")
 	)
 	(embedded_fonts no)
 	(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"

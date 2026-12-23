@@ -136,16 +136,20 @@ def swoosh(hu, hv, r, t, a0, a1, n=40):
     """Arc of a rotor, pointed at both ends and t wide in the middle, angles in degrees."""
     p = [(math.radians(a0 + (a1 - a0) * i / n), t / 2 * math.sin(math.pi * i / n) ** .7 * .8 + .06) for i in range(n + 1)]
     return Polygon([(hu + (r + w) * math.cos(a), hv + (r + w) * math.sin(a)) for a, w in p] + [(hu + (r - w) * math.cos(a), hv + (r - w) * math.sin(a)) for a, w in reversed(p)])
-def rotors():
-    """The board as the airframe of the logo: a broken rotor disc around every hole and the arm that leaves through the gap."""
-    stop = unary_union([busy(B, 0), box(-27.5, -27.5, 27.5, 27.5).difference(box(-26.1, -26.1, 26.1, 26.1))])
+def rotors(ly):
+    """The board as the airframe of the logo: a broken rotor disc around every hole and the arm that leaves through the gap.
+    On the crowded top a piece is drawn only where most of it stays free."""
+    near = TAGS[ly] + ([box(*court(x, pos[x])).buffer(1) for x in ('U7', 'U8')] if ly == F else [])
+    stop = unary_union([busy(ly, 0 if ly == B else .15), *near, box(-27.5, -27.5, 27.5, 27.5).difference(box(-26.1, -26.1, 26.1, 26.1))])
     for hu, hv in HOLES:
-        d = math.degrees(math.atan2(-hv, -hu)); r = 6.45 if (hu, hv) == (22.5, -22.5) else 6.85   # clears the resistors there, the fiducials elsewhere
+        d = math.degrees(math.atan2(-hv, -hu)); r = 4.8 if ly == F else 6.45 if (hu, hv) == (22.5, -22.5) else 6.85   # top: tight round the grommet; bottom: clear of resistors and fiducials
         sx, sy = math.copysign(1, hu), math.copysign(1, hv)
         for s in (-1, 1):
-            g = swoosh(hu, hv, r, .6, d + s * 10, d + s * 77).difference(stop); emit(unary_union([p for p in parts(g) if p.area > .3]), B)
-        x0, x1, w = 19.0, 16.7, .55                                               # arm: a 45 degree bar with square-to-the-board ends
-        emit(Polygon([(sx * x0, sy * (x0 + w)), (sx * x0, sy * (x0 - w)), (sx * x1, sy * (x1 - w)), (sx * x1, sy * (x1 + w))]), B)
+            full = swoosh(hu, hv, r, .5 if ly == F else .6, d + s * 10, d + s * 77); g = max(parts(full.difference(stop)), key=lambda p: p.area, default=None)
+            if g is not None and g.area > (.05 if ly == B else .55) * full.area: emit(unary_union([p for p in parts(full.difference(stop)) if p.area > .3]) if ly == B else g, ly)
+        x0, x1, w = (19.5, 17.9, .5) if ly == F else (19.0, 16.7, .55)                                              # arm: a 45 degree bar with square-to-the-board ends
+        arm = Polygon([(sx * x0, sy * (x0 + w)), (sx * x0, sy * (x0 - w)), (sx * x1, sy * (x1 - w)), (sx * x1, sy * (x1 + w))])
+        if ly == B or not arm.intersects(stop): emit(arm, ly)
 
 
 def brand():
@@ -167,7 +171,7 @@ def title(u, v, w):
         x += gap
 
 
-LOGO_TOP = (-15.8, -18.4, 4.6)
-pin_names(); tags_top(); tags_bottom(); polarity(); pads_text(); frame(); rotors(); brand()
+LOGO_TOP = (-10.95, -11.65, 4.9)
+pin_names(); tags_top(); tags_bottom(); polarity(); pads_text(); frame(); rotors(F); rotors(B); brand()
 i = T.rindex('\n)'); m = T.rfind('\n\t(embedded_fonts'); i = m if m > 0 else i
 open(BOARD, 'w').write(T[:i] + '\n' + '\n'.join(out) + T[i:]); print('silkscreen items', len(out))

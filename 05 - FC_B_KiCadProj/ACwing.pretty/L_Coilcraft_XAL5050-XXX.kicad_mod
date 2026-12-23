@@ -8,7 +8,7 @@
 	(property "Reference" "REF**"
 		(at 0 -3.79 0)
 		(layer "F.SilkS")
-		(uuid "9fd80812-e2df-43ab-b93f-62255877fdf9")
+		(uuid "c925637c-8932-4579-9c28-94f29a3dd56d")
 		(effects
 			(font
 				(size 1 1)
@@ -19,7 +19,7 @@
 	(property "Value" "L_Coilcraft_XAL5050-XXX"
 		(at 0 3.79 0)
 		(layer "F.Fab")
-		(uuid "46032745-2be1-410f-991c-99cb72b0d4fb")
+		(uuid "7dd2a7c4-0436-4064-be97-3af06f6c7b49")
 		(effects
 			(font
 				(size 1 1)
@@ -31,7 +31,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "6a8a3155-6562-4710-81ee-a59de325c837")
+		(uuid "24c75d2b-dc2c-446e-8200-26a12cb21ae3")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -42,7 +42,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "3075adfc-3918-42cb-82aa-8ea3f48a508a")
+		(uuid "f409a049-5fe3-4cbf-870f-d74615c9ac04")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -53,7 +53,7 @@
 		(at 0 0 0)
 		(layer "F.SilkS")
 		(hide yes)
-		(uuid "3cd7d4f1-b14f-48e3-9489-1e3ec5732044")
+		(uuid "d2654ec7-7dc9-4681-b33e-5863d7aa9ba1")
 		(effects
 			(font
 				(size 1 1)
@@ -72,7 +72,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "b2a7905f-c10b-4006-970f-1ad1216629ff")
+		(uuid "ddde0e2f-19ae-412e-98ef-e79a3575e873")
 	)
 	(fp_rect
 		(start -2.74 -2.84)
@@ -83,12 +83,12 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "8a965073-31cf-4270-ae8f-8e2be8996b58")
+		(uuid "d5435128-097f-4ed5-b217-435c6e8620be")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(layer "F.Fab")
-		(uuid "76800179-c32d-4c5b-9a23-e196566a5597")
+		(uuid "09f63597-fcfd-42dd-b9c7-3cde58cc8447")
 		(effects
 			(font
 				(size 1 1)
@@ -101,14 +101,14 @@
 		(size 1.18 4.7)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.211864)
-		(uuid "293ade67-c976-4516-9b43-df83f2cf3a64")
+		(uuid "bb47fb87-a0e2-4eac-91a6-d9e46568b547")
 	)
 	(pad "2" smd roundrect
 		(at 1.655 0)
 		(size 1.18 4.7)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.211864)
-		(uuid "b7108042-196d-42d3-b891-4f6454b5cf33")
+		(uuid "ffbbd3ac-dd65-40b7-bb67-de847eda824f")
 	)
 	(embedded_fonts no)
 	(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Coilcraft_XAL5050-XXX.step"

@@ -8,7 +8,7 @@
 	(property "Reference" "REF**"
 		(at 0 -2.95 0)
 		(layer "F.SilkS")
-		(uuid "39101a7e-03e0-4683-85f2-601ae4d2edc4")
+		(uuid "395e2aa3-9d2b-4ad6-869e-c10c35ad9206")
 		(effects
 			(font
 				(size 1 1)
@@ -19,7 +19,7 @@
 	(property "Value" "L_Sunlord_SWPA4030S"
 		(at 0 2.95 0)
 		(layer "F.Fab")
-		(uuid "a5eb787d-fea0-40de-aae1-fa5e47902982")
+		(uuid "df20bbea-7e35-418b-9261-41a73019d02e")
 		(effects
 			(font
 				(size 1 1)
@@ -31,7 +31,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "e921791c-fa0c-41d5-a29f-84b56915fd3d")
+		(uuid "7c5c24f0-0428-4efc-87f4-3fc525a5c0f7")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -42,7 +42,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "ae7e990c-b82b-49ae-a7b3-bc497ee8be01")
+		(uuid "63e9d724-b40d-4cc8-8402-71f4fc9e1148")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -53,7 +53,7 @@
 		(at 0 0 0)
 		(layer "F.SilkS")
 		(hide yes)
-		(uuid "ccd2bc7c-f5d5-49d4-8899-fd02eaaf6d59")
+		(uuid "a8517f96-c183-4498-a32a-7c7d19e0f41c")
 		(effects
 			(font
 				(size 1 1)
@@ -71,7 +71,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "87465a21-8380-493b-9cae-139c1f669cc1")
+		(uuid "69574b4d-b0bc-4e59-a908-2195fcb1e35f")
 	)
 	(fp_line
 		(start -2.3 2.1)
@@ -81,7 +81,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "28b7f79a-7466-496f-8e70-4e570983c689")
+		(uuid "36e4faa8-a836-4dab-83fa-92eb93938fc6")
 	)
 	(fp_line
 		(start -2.25 -2.25)
@@ -91,7 +91,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "06a3ba5e-a78d-423b-b0b4-261a921770b2")
+		(uuid "1cde55f0-a8fd-44b6-bb94-d29508f7e29d")
 	)
 	(fp_line
 		(start -2.25 -2.1)
@@ -101,7 +101,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "6bbdcc90-0a86-4120-b534-35938b875744")
+		(uuid "f91e6c7a-4356-47b0-b7e1-7bdf5f8cdaa1")
 	)
 	(fp_line
 		(start -2.25 2.1)
@@ -111,7 +111,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "72baaaf5-ff04-4882-9172-89f758b14e97")
+		(uuid "e2e1869f-ca1e-4456-859a-da44ace5e0b3")
 	)
 	(fp_line
 		(start -2.25 2.25)
@@ -121,7 +121,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "790ac573-087b-4c3f-b882-6225df941aec")
+		(uuid "99b8d36c-0ca2-4723-bd5d-9126970aee58")
 	)
 	(fp_line
 		(start 2.25 -2.25)
@@ -131,7 +131,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "88f86516-0bae-48b7-8275-6077fa782015")
+		(uuid "72751a9e-5f79-417b-a726-8d7e71bce80c")
 	)
 	(fp_line
 		(start 2.25 -2.1)
@@ -141,7 +141,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "f88f64c7-02af-41f9-a2bc-e8dae52cf545")
+		(uuid "da09f450-4f9d-4397-ab9f-1c8fd1b387f5")
 	)
 	(fp_line
 		(start 2.25 2.1)
@@ -151,7 +151,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "fdded7f9-7a50-4fc5-9728-d2d65c405e68")
+		(uuid "11ac448f-a927-4ee9-b113-7a4b7832a268")
 	)
 	(fp_line
 		(start 2.25 2.25)
@@ -161,7 +161,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "85395ddc-882c-4d92-b315-b53738f9a1b3")
+		(uuid "80ae9a7e-2797-48ef-975c-c64305f09e42")
 	)
 	(fp_line
 		(start 2.3 -2.1)
@@ -171,7 +171,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "4679abe2-f851-4d82-ba6e-95b6bc458179")
+		(uuid "15a09843-ee5c-441d-9235-6d8d99979aad")
 	)
 	(fp_line
 		(start 2.3 2.1)
@@ -181,7 +181,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "fe715fe6-b4e3-4183-8751-bab389780bc0")
+		(uuid "97d715aa-95b9-4e35-938b-ec307c0da6ec")
 	)
 	(fp_rect
 		(start -2 -2)
@@ -192,12 +192,12 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "a8cb4d63-e85a-4d7d-aa99-a9acf16fd32d")
+		(uuid "b697190c-4122-4a52-9b48-673d1e28ed11")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(layer "F.Fab")
-		(uuid "d0d21e6c-7be4-434f-b69b-5681f2e351c4")
+		(uuid "a41dee30-1350-4191-888e-e57202f205c0")
 		(effects
 			(font
 				(size 1 1)
@@ -210,14 +210,14 @@
 		(size 1.1 3.7)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.227273)
-		(uuid "f26036ac-cc74-489b-b5e6-cd2d1c56b9e7")
+		(uuid "44608fa6-ca16-45fb-aa9a-9901b80e02fe")
 	)
 	(pad "2" smd roundrect
 		(at 1.5 0)
 		(size 1.1 3.7)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.227273)
-		(uuid "abac421f-00a5-42b7-9d6c-66908567bbf3")
+		(uuid "eba6992d-5731-47f9-ad8d-69d847572cf7")
 	)
 	(embedded_fonts no)
 	(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Sunlord_SWPA4030S.step"
