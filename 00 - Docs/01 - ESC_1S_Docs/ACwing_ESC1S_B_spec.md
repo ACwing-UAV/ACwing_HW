@@ -1,6 +1,6 @@
 # ACwing ESC 1S (lite) – Specification for the next revision (draft 2, 2026-12-23)
 
-Status: **draft for approval**. Replaces ESC 1S rev A (40 × 40, 20 × 20 holes), which will not be built. It will be released as the new rev A together with the new FC.
+Status: **CANCELLED 2026-12-23** – brushed motors and 1S are out of scope. Kept for reference only. Previously: Replaces ESC 1S rev A (40 × 40, 20 × 20 holes), which will not be built. It will be released as the new rev A together with the new FC.
 
 ## 1. Requirements
 

@@ -1,4 +1,4 @@
-# ACwing ESC 4-in-1 rev A – Specification (draft 1, 2026-12-22)
+# ACwing ESC 4-in-1 rev A – Specification (draft 2, 2026-12-23)
 
 Status: **draft for approval**. New board. Brushless 4-in-1 ESC for 2S–6S; one board for quad, two boards (ESC link A + B) for hexa / octo.
 
@@ -28,7 +28,7 @@ Shared:
 
 | Function | Part (ST) | Note |
 |---|---|---|
-| 3.3 V for the 4 MCUs | **to be reselected** (≥ 45 V abs. max) | the L6983 (42 V abs. max) is not protected by a 26 V TVS (42.1 V clamp) |
+| 3.3 V for the 4 MCUs | **L7987L / L7987 buck** (61 V) set to 3.3 V, to be confirmed | the L6983 (42 V abs. max) is not protected by a 26 V TVS (42.1 V clamp) |
 | Current sense | 0.25 mΩ shunt (or 2 × 0.5 mΩ) + TSC2011 / TSC213-class ST amplifier | CUR output ≈ 20 mV/A (≈ 165 A full scale at 3.3 V) |
 | VBAT sense | divider to each MCU ADC | low-voltage cut-off in AM32 |
 | Input protection | Transil + 35 V low-ESR bulk on the battery leads + ceramics at each half-bridge | bulk electrolytic supplied loose, soldered on the leads |
@@ -54,3 +54,5 @@ ESC link VBAT: only the ESC on link A powers the FC; on link B the VBAT pin is s
 3. STM32G071 vs STSPIN32G4 (G431 + gate driver in one 9 × 9 QFN: 4 chips instead of 8); depends on AM32 support for that part.
 4. AM32 target definition (pins, dead time, sensing dividers) and bootloader; flashing through the FC passthrough.
 5. CUR scale agreed with the FC ADC (two ESCs read separately by the FC, no averaging).
+6. 2S operation: STDRIVE101 needs ≥ 5.5 V and its gate supply follows VBAT, so the MOSFETs must be fully on at VGS ≈ 5 V.
+7. Continuous current class: 35 A covers use case 4; a < 250 g mini-UAV needs far less.
