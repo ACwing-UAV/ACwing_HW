@@ -36,7 +36,7 @@ PCBWay standard class: different-net clearance ≥ 0.11 mm, track ≥ 0.105 mm, 
 
 | Rail | Source | Load (est.) | Part (ST) |
 |---|---|---|---|
-| VBAT 3.0–25.2 V (1S–6S) | ESC A link **pin 2**; plus optional VBAT / GND solder pads fed from the ESC 1S (1S only) | – | 26 V unidirectional TVS (clamp 42.1 V < 45 V), ferrite, input ceramics + bulk. Reverse-polarity protection on the ESC boards; FC-side P-FET to be decided in the schematic (gate clamp needed at 6S, Vds > TVS clamp) |
+| VBAT 3.0–25.2 V (1S–6S) | **only through ESC A link pin 2** (owner decision 2026-12-23: no battery or extra supply pads) | – | 26 V unidirectional TVS (clamp 42.1 V < 45 V), ferrite, input ceramics + bulk. Reverse-polarity protection on the ESC boards; FC-side P-FET to be decided in the schematic (gate clamp needed at 6S, Vds > TVS clamp) |
 | 5V | **LTC3115-1**, 2.7–40 V in, 45 V abs. max, forced PWM; 1 A for VIN ≥ 3.6 V, 2 A for VIN ≥ 6 V | external loads + 3V3_D buck: ≈ 0.92 A all loads, ≈ 0.57 A in use case 1 | LTC3115-1 (non-ST exception) |
 | 3V3_D | synchronous **buck** from 5V, 1 A (a linear LDO would dissipate ≈ 1 W) | H7 250 mA, microSD 100, UWB 150, WB module 15, expansion bus | ST part to be selected |
 | 3V3_S | ultra-low-noise LDO from 5V through a ferrite, 250 mA | IMUs, baro, mag | LDLN025 |
@@ -44,7 +44,7 @@ PCBWay standard class: different-net clearance ≥ 0.11 mm, track ≥ 0.105 mm, 
 
 Notes:
 - LED strips are not powered from the FC 5V.
-- 1S input current: ≈ 1.1 A at 3.2 V in use case 1, above the 1 A rating of one JST-SH contact.
+- One JST-SH contact is rated 1 A. In 1S the firmware runs the H7 at a reduced clock (≈ 200 MHz) and limits the LEDs: target ≤ 0.85 A at 3.2 V (estimate, measure on the prototype).
 - Below 3.6 V the 5 V output capability drops (estimate 0.7–0.8 A at 3.0 V): bench test down to 3.0 V. Battery cut-off 3.3 V under load.
 
 Measurements: VBAT divider up to 30 V, ESC current input (CUR pin), 5V and VBUS monitor.
@@ -72,19 +72,20 @@ Measurements: VBAT divider up to 30 V, ESC current input (CUR pin), 5V and VBUS 
 | UWB, JST-SH 6 p | 5V, 3V3, TX, RX, RST, GND | UART8 + GPIO |
 | I2C aux (Qwiic), JST-SH 4 p | 3V3, GND, SCL, SDA | I2C1 |
 | USB-C | USB FS, USBLC6-2SC6 ESD | OTG FS |
-| LED / buzzer pads | WS2812 data, buzzer (ST low-side FET) | TIM, GPIO |
+| LEDs (proposal) | 4 × RGB 2020 (WS2812 type): two at the ends of the front edge, two at the ends of the rear edge; plus power and status LEDs near USB. Supplied from 5V through a silicon diode so that 3.3 V data meets the logic threshold without a level shifter | TIM + DMA |
+| Buzzer pads | buzzer (ST low-side FET) | TIM |
 | SWD | H7 SWD + NRST, pads on the **top** side | – |
 
 UART count: RC, GPS, TELEM, FLOW, BLE link, ESC A TLM, ESC B TLM, UWB = 8 → all H7 U(S)ARTs used, none shared. 8 DShot outputs; timer and DMA allocation taken from an existing ArduPilot H743 hwdef.
 
-**Under review with the owner (2026-12-23):** keep the Qwiic daisy chain as the main expansion bus. The GPS / TELEM / FLOW / I2C rows above are not frozen.
+**Under review with the owner (2026-12-23):** keep the Qwiic daisy chain as the main expansion bus. Proposal: two Qwiic ports on separate I2C buses (right edge), ELRS and one AUX UART (UWB, or GPS / telemetry for ArduPilot; same pin order as ELRS) on the rear edge. It replaces the GPS / TELEM / FLOW / UWB / I2C rows above.
 
 Pin allocation: [ACwing_FC_B_pinmap.csv](ACwing_FC_B_pinmap.csv) (checked against ST open pin data; expansion connectors will change it).
 
 ## 7. Layout constraints
 
 - MCU at the board centre. IMUs beside it on the top side, opposite to the power stage, ≥ 30 mm from the inductor; no tracks or vias under them on the top layer. Lever arm (≈ 13–16 mm) corrected in firmware.
-- All parts on the top side; bottom side: GND fill, large logo, front arrow.
+- All parts on the top side except the **microSD socket (bottom, slot toward the rear edge)**; bottom also carries GND fill, logo and front arrow. The SDMMC bus changes layer once, with GND vias beside it, and runs over GND on L3.
 - L4 is referenced to L3, not L2: L3 is mostly GND with compact power islands, and no L4 track crosses an island edge. No split or slot in L2.
 - Silkscreen: connector pin names, brand, orientation marks and artwork only; no reference designators.
 - WB5MMG on one board edge with the module keep-out on all layers; no cable connectors next to it.
