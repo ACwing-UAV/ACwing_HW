@@ -25,14 +25,14 @@ for u in bad:
 if sys.argv[3:] == ['clean']: open(BOARD, 'w').write(T); print('dangling items removed', len(bad)); sys.exit(0)
 
 # ---- solid ground connection where the pour can only reach the pad on one side
-for ref, k in (('U12', '2'),):
+for ref, k in [(x, '2') for x in ('U10', 'U12', 'U2', 'C1', 'C2', 'C8', 'C9', 'C15', 'C17', 'C18', 'D1', 'D2')]:
     m = T.index('(property "Reference" "%s"' % ref); a = T.index('(pad "%s"' % k, m); a = T.index('(net ', a); T = T[:a] + '(zone_connect 2)\n\t\t\t' + T[a:]
 
 # ---- obstacles for a new ground via, board frame
 uv = lambda p: (p[0] - 150, 100 - p[1]); obs = []
 net_of = lambda k: d.PARTS[k[0]]['pins'].get(k[1]) or ''
 for k, qs in PAD.items():
-    for u, v, w, h, ls in qs: obs.append(box(u - w / 2, v - h / 2, u + w / 2, v + h / 2).buffer(R + (3.2 if k[0][0] == 'H' else .125 if net_of(k) == 'GND' else .22 if net_of(k)[:4] in ('VBAT', 'BUCK') else .15)))
+    for u, v, w, h, ls in qs: obs.append(box(u - w / 2, v - h / 2, u + w / 2, v + h / 2).buffer(R + (3.2 if k[0][0] == 'H' else .7 if k[0][:3] == 'FID' else .125 if net_of(k) == 'GND' else .22 if net_of(k)[:4] in ('VBAT', 'BUCK') else .15)))
 for a, c, w, l, n in TR:
     if n != 'GND': obs.append(LineString([uv(a), uv(c)]).buffer(R + w / 2 + (.21 if n[:4] in ('VBAT', 'BUCK') else .15)))
 for p, n in VI: obs.append(Point(uv(p)).buffer(R * 2 + (.15 if n != 'GND' else .25)))

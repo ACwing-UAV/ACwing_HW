@@ -19,6 +19,7 @@ def footprint(name):
     if name in _c: return _c[name]
     n = parse(open(os.path.join(LIB, name + '.kicad_mod')).read()); pads, cy = [], []
     for p in sub(n, 'pad'):
+        if not any('Cu' in x for x in sub(p, 'layers')[0][1:]): continue        # paste or mask opening only
         at = [float(v) for v in sub(p, 'at')[0][1:]]; sz = [float(v) for v in sub(p, 'size')[0][1:]]
         if len(at) > 2 and round(at[2]) % 180 == 90: sz = sz[::-1]
         pads.append((p[1], at[0], at[1], sz[0], sz[1], p[2]))

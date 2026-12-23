@@ -26,7 +26,7 @@ def cls(name, prio, **kw):
     c = dict(base['Default'], name=name, priority=prio); c.update(kw); return c
 pro['net_settings']['classes'] = [dict(base['Default'], track_width=0.13), cls('HV', 0, clearance=0.2, track_width=0.4), cls('Power', 1, track_width=0.3),
                                   cls('USB', 2, clearance=0.15, track_width=0.2, diff_pair_width=0.2, diff_pair_gap=0.15), cls('Sensor', 3, clearance=0.13, track_width=0.13)]
-P = [('HV', n) for n in ('VBAT', 'VBAT_IN', 'VBAT_DMP', 'BUCK_LX', 'BUCK_BOOT', 'BUCK_VCC')] + [('Power', n) for n in ('GND', '+5V', '5V_BUCK', '3V3_D', 'VBUS', 'B33_SW', 'VLED', 'QW?_3V3')]
+P = [('HV', n) for n in ('VBAT', 'VBAT_IN', 'VBAT_F', 'VBAT_SW', 'VBAT_DMP', 'BUCK_LX', 'BUCK_BOOT', 'BUCK_VCC')] + [('Power', n) for n in ('GND', '+5V', '5V_BUCK', '3V3_D', 'VBUS', 'B33_SW', 'VLED', 'QW?_3V3', 'RC_5V', 'AUX_5V')]
 P += [('USB', n) for n in ('USB_DP', 'USB_DM', 'USB_C_DP', 'USB_C_DM')] + [('Sensor', n) for n in ('IMU1_*', 'IMU2_*', 'SENS_*', 'MAG_C1')]
 pro['net_settings']['netclass_patterns'] = [{'netclass': c, 'pattern': n} for c, n in P]
 pro['net_settings']['netclass_assignments'] = {}

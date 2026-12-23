@@ -10,7 +10,7 @@ NS = uuid.UUID('5b0e1f0c-7c55-4a63-9f43-51a4f1f0a004'); H = 0.05; uv = lambda p:
 src = open(HERE + '/prelayout.py').read(); ns = {'box': lambda x0, y0, x1, y1: [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 'ALL': []}
 for name in ('SENS', 'CARD_KO', 'MOAT'): exec(re.search(r'^%s = .*' % name, src, re.M)[0], ns)
 exec(src[src.index('ZONES = ['):src.index('\n]\n', src.index('ZONES = [')) + 2], ns); ZONES = [z for z in ns['ZONES'] if z[0] != 'GND']
-HV = {'VBAT', 'VBAT_IN', 'VBAT_DMP', 'BUCK_LX', 'BUCK_BOOT', 'BUCK_VCC'}
+HV = {'VBAT', 'VBAT_IN', 'VBAT_F', 'VBAT_SW', 'VBAT_DMP', 'BUCK_LX', 'BUCK_BOOT', 'BUCK_VCC'}
 def clr(n): return .205 if n in HV else .155 if n.startswith('USB_') and 'CC' not in n else .135 if n.startswith(('IMU1', 'IMU2', 'SENS', 'MAG_C')) else .118
 QUIET_NETS = {'SENS_SDA', 'SENS_SCL', 'BARO_INT', 'MAG_DRDY', 'MAG_C1', '3V3_S'}; CALM = QUIET_NETS | {'BOOT0', 'NRST', 'VREF', '3V3_A', 'HSE_IN', 'HSE_OUT', 'VCAP'}
 
@@ -38,6 +38,8 @@ for (r, k), qs in PAD.items():
         if r[0] == 'H':
             for l in (0, 1): P('K', l, 2, 0, u, v, u, v, 2.65)
             continue
+        if r[:3] == 'FID':
+            l = 0 if 0 in list(ls) else 1; P('K', l, 2, 0, u, v, u, v, w / 2 + .66); continue
         if r[:2] == 'TP' and w < 1.5: P('O', 0, nid(n), 0, u, v, u, v, w / 2, .205); P('K', 0, 1, 0, u, v, u, v, w / 2 + .11); continue
         if len(list(ls)) == 1:
             l = 0 if 0 in list(ls) else 1; P('O', l, nid(n), 1, *b, 0.0, clr(n))
@@ -61,6 +63,7 @@ for cx, cy, a0 in ((E - R, E - R, 0), (R - E, E - R, 90), (R - E, R - E, 180), (
 for a, c in zip(ring, ring[1:] + ring[:1]):
     for l in (0, 1): P('K', l, 2, 0, *a, *c, .32)
 for l in (0, 1): P('K', l, 2, 1, -27.5, -8.2, -24.9, -.1, 0.0)                       # antenna
+P('K', 0, 2, 1, 4.7, -27.4, 14.1, -21.45, 0.0)                                        # no copper under the USB shell
 P('Q', -27.3, -17.8, -12.2, -9.3)
 for n, ly, _, poly in ZONES:
     if ly == 'In2.Cu':                                                              # crossing a split of the reference plane costs extra

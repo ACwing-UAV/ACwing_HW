@@ -57,6 +57,7 @@ KINDS = {
     'R': ('R', [rect(-1.0, P, 1.0, -P, 'none')], V(), 'Resistor'),
     'C': ('C', CAP, V(), 'Capacitor'),
     'L': ('L', [rect(-1.0, P, 1.0, -P, 'outline')], V(), 'Inductor'),
+    'F': ('F', [rect(-1.0, P, 1.0, -P, 'none'), poly((0, P), (0, -P))], V(), 'Fuse'),
     'FB': ('FB', [rect(-1.5, 1.6, 1.5, -1.6, 'none'), poly((-2, -1.2), (2, 1.2)), poly((0, 1.6), (0, P)), poly((0, -1.6), (0, -P))], V(), 'Ferrite bead'),
     'D': ('D', DIO, V(), 'Diode, pin 1 = cathode'),
     'TVS': ('D', DIO + [poly((-1.9, 0.7), (-1.4, 1.2)), poly((1.4, 1.2), (1.9, 1.7))], V(), 'Unidirectional TVS, pin 1 = cathode'),

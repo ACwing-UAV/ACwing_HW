@@ -10,7 +10,7 @@ pos = {k: tuple(v) for k, v in json.load(open(HERE + '/placement.json')).items()
 NS = uuid.UUID('5b0e1f0c-7c55-4a63-9f43-51a4f1f0a001'); out = []; n = [0]
 def uid(): n[0] += 1; return str(uuid.uuid5(NS, str(n[0])))
 XY = lambda u, v: '%.4f %.4f' % (150 + u, 100 - v)
-HVN = {'VBAT', 'VBAT_IN', 'VBAT_DMP', 'BUCK_LX', 'BUCK_BOOT', 'BUCK_VCC'}
+HVN = {'VBAT', 'VBAT_IN', 'VBAT_F', 'VBAT_SW', 'VBAT_DMP', 'BUCK_LX', 'BUCK_BOOT', 'BUCK_VCC'}
 PADS = []            # (ref, num, u, v, w, h, net, layers)
 for r, p in pos.items():
     for num, u, v, w, h, typ in pads(r, p):
@@ -28,7 +28,7 @@ def seg_pt(p, a, b):
     return math.dist(p, (a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])))
 def seg_seg(a, b, c, e):
     k = 12; return min(seg_pt((a[0] + (b[0] - a[0]) * i / k, a[1] + (b[1] - a[1]) * i / k), c, e) for i in range(k + 1))
-def clr(n1, n2): return 0.21 if (n1 in HVN) != (n2 in HVN) or (n1 in HVN and n1 != n2) else 0.135
+def clr(n1, n2): return 0.16 if 'USB_D' in str(n1) + str(n2) or 'USB_C_' in str(n1) + str(n2) else 0.21 if (n1 in HVN) != (n2 in HVN) or (n1 in HVN and n1 != n2) else 0.135
 
 
 def via_ok(u, v, net, r=0.225):
@@ -40,13 +40,14 @@ def via_ok(u, v, net, r=0.225):
     if u < -24.85 and -8.1 < v < -0.2: return False
     for q in PADS:
         if q[0][0] == 'H' and math.dist((u, v), (q[2], q[3])) < 3.4: return False
-        if abs(u - q[2]) < 4 and abs(v - q[3]) < 4 and rect_dist(u, v, q) < r + (0.125 if q[6] == net else clr(net, q[6])): return False
+        if abs(u - q[2]) < 4 and abs(v - q[3]) < 4 and rect_dist(u, v, q) < r + (0.7 if q[0][:3] == 'FID' else 0.125 if q[6] == net else clr(net, q[6])): return False
     for a, b, w, nt, ly in SEGS:
         if nt != net and seg_pt((u, v), a, b) < r + w / 2 + clr(net, nt): return False
     return all(math.dist((u, v), x[:2]) >= (0.60 if x[2] == net else 0.45 + clr(net, x[2])) for x in VIAS)
 
 
 def seg_ok(a, b, w, net, ly):
+    if ly[0] == 'B' and any(x0 - w < a[0] + (b[0] - a[0]) * i / 10 < x1 + w and y0 - w < a[1] + (b[1] - a[1]) * i / 10 < y1 + w for x0, y0, x1, y1 in CARD_KO for i in range(11)): return False
     if any(m[0][0] - w < a[0] + (b[0] - a[0]) * i / 10 < m[1][0] + w and m[0][1] - w < a[1] + (b[1] - a[1]) * i / 10 < m[2][1] + w for m in MOAT for i in range(11)): return False
     for q in PADS:
         if q[6] == net and net is not None or ly[0] not in q[7]: continue
@@ -60,6 +61,16 @@ def via(u, v, net): VIAS.append((u, v, net))
 def seg(a, b, w, net, ly='F.Cu'): SEGS.append((a, b, w, net, ly))
 def path(pts, w, net, ly='F.Cu'):
     for a, b in zip(pts, pts[1:]): seg(a, b, w, net, ly)
+
+
+def link(cap, pin):
+    """Direct top-layer track from an MCU supply pin to its capacitor."""
+    a, b = PAD['U4', pin][0], PAD[cap, '1'][0]; net = a[6]; side = a[4] > a[5]; m = (b[2], a[3]) if side else (a[2], b[3])
+    if side and abs(m[1] - b[3]) < b[5] / 2 - .08: pts = [a[2:4], m]
+    elif not side and abs(m[0] - b[2]) < b[4] / 2 - .08: pts = [a[2:4], m]
+    else: pts = [a[2:4], m, b[2:4]]
+    if all(seg_ok(p, q, .2, net, 'F.Cu') for p, q in zip(pts, pts[1:])): path(pts, .2, net)
+    else: print('no direct link', cap, pin)
 
 
 def drop(ref, num, count=1, w=None, prefer=None, reach=1.6):
@@ -82,6 +93,7 @@ def drop(ref, num, count=1, w=None, prefer=None, reach=1.6):
                 via(u, v, net); seg(a, (u, v), ww, net, ly); k += 1
                 if k == count: break
         done += k
+        if k == 0 and reach < 3: return drop(ref, num, 1, 0.2, prefer, 3.2)
         if k < count: print('drop', ref, num, net, k, 'of', count)
     return done
 
@@ -91,7 +103,7 @@ def drop(ref, num, count=1, w=None, prefer=None, reach=1.6):
 def usb():
     w, g, c = 0.2, 0.35, 1.0
     X = lambda r, k: PAD[r, k][0][2:4]
-    for net, k, up, xl, tail, pin, cc in (('USB_DP', '4', -14.3, -11.0, -4.0, '71', c), ('USB_DM', '6', -14.65, -11.35, -3.65, '70', c + g * (2 - math.sqrt(2)))):
+    for net, k, up, xl, tail, pin, cc in (('USB_DP', '4', -13.5, -11.0, -4.0, '71', c), ('USB_DM', '6', -13.85, -11.35, -3.65, '70', c + g * (2 - math.sqrt(2)))):
         a, e = X('U14', k), X('U4', pin)
         path([a, (a[0], up - 0.6), (a[0] - 0.6, up), (xl + cc, up), (xl, up + cc), (xl, tail - cc), (xl + cc, tail)] + ([(-9.2, tail), (-9.05, e[1])] if tail != e[1] else []) + [e], w, net)
     m1, p3 = X('U14', '1'), X('U14', '3')
@@ -104,20 +116,22 @@ box = lambda x0, y0, x1, y1: [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
 ALL = box(-27.2, -27.2, 27.2, 27.2)
 ZONES = [
     ('GND', 'F.Cu', 0, ALL), ('GND', 'In1.Cu', 0, ALL), ('GND', 'In2.Cu', 0, ALL), ('GND', 'B.Cu', 0, ALL),
-    ('VBAT_IN', 'F.Cu', 6, [(-7.7, 18.2), (-3.2, 18.2), (-3.2, 20.8), (-4.0, 21.3), (-4.0, 23.0), (-5.0, 23.0), (-5.0, 21.3), (-5.6, 20.8), (-7.7, 20.3)]),
-    ('VBAT', 'F.Cu', 5, [(-10.1, 20.0), (-8.1, 20.0), (-8.1, 9.9), (-10.5, 9.9), (-12.7, 9.7), (-12.9, 8.1), (-14.2, 8.1), (-14.2, 9.0), (-13.2, 9.9), (-15.0, 10.0), (-15.0, 11.4),
-                          (-10.2, 11.5), (-10.2, 15.9), (-12.7, 15.9), (-12.7, 17.3), (-10.1, 17.3)]),
+    ('VBAT_IN', 'F.Cu', 6, [(-5.0, 23.0), (-4.0, 23.0), (-4.0, 21.3), (-5.2, 20.6), (-6.2, 19.9), (-6.2, 17.95), (-7.6, 17.95), (-7.6, 19.9), (-5.0, 21.5)]),
+    ('VBAT_F', 'F.Cu', 6, [(-4.85, 19.9), (-0.4, 20.25), (-0.4, 17.0), (0.35, 17.0), (0.35, 15.2), (-1.85, 15.2), (-1.85, 17.0), (-2.6, 17.9), (-4.85, 17.9)]),
+    ('VBAT_SW', 'F.Cu', 6, [(-8.0, 11.8), (-6.0, 11.8), (-6.0, 12.9), (0.3, 12.9), (0.3, 14.7), (-6.0, 14.7), (-6.0, 16.9), (-7.9, 17.4), (-7.95, 19.4), (-10.5, 19.4), (-10.5, 17.9), (-8.35, 17.5), (-8.0, 16.8)]),
+    ('VBAT', 'F.Cu', 5, [(-10.3, 17.3), (-8.4, 17.3), (-8.4, 9.9), (-10.5, 9.9), (-12.7, 9.7), (-12.9, 8.1), (-14.2, 8.1), (-14.2, 9.0), (-13.2, 9.9), (-15.0, 10.0), (-15.0, 11.4),
+                          (-10.4, 11.5), (-10.4, 15.9), (-12.7, 15.9), (-12.7, 17.3)]),
     ('BUCK_LX', 'F.Cu', 6, [(-23.2, 10.6), (-22.5, 10.6), (-22.5, 8.1), (-21.3, 8.1), (-21.3, 5.9), (-18.6, 5.9), (-18.6, 8.0), (-20.8, 8.6), (-20.8, 10.8), (-19.2, 10.8), (-19.2, 11.95), (-20.8, 12.0), (-20.8, 13.4), (-23.2, 13.4)]),
     ('5V_BUCK', 'F.Cu', 5, [(-26.9, 14.2), (-24.4, 14.2), (-24.4, 9.6), (-23.6, 7.2), (-20.6, 7.2), (-20.6, 5.3), (-18.4, 5.3), (-18.4, 3.2), (-19.8, 3.2), (-20.6, 4.6), (-23.4, 5.3), (-23.4, 7.0), (-26.9, 7.0)]),
     ('B33_SW', 'F.Cu', 6, [(9.2, 13.0), (10.3, 13.0), (10.3, 13.6), (11.6, 13.6), (11.6, 14.9), (12.7, 14.9), (12.7, 15.6), (10.3, 15.6), (10.3, 16.3), (9.2, 16.3)]),
-    ('+5V', 'In2.Cu', 3, [(-16.6, -1.3), (-13.2, -1.3), (-13.2, 16.6), (11.6, 16.6), (11.6, 12.9), (16.4, 12.9), (16.4, 16.6), (19.4, 16.6), (19.4, -14.2), (10.4, -14.2), (-11.2, -15.2), (-11.2, -24.2), (0.0, -24.2), (0.0, -16.8), (21.4, -16.0),
-                         (21.4, -10.2), (23.6, -10.2), (23.6, -8.2), (21.4, -8.2), (21.4, 18.3), (-15.6, 18.3), (-15.6, 3.4), (-18.9, 3.4), (-18.9, 1.2), (-16.6, 1.2)]),
-    ('3V3_D', 'In2.Cu', 4, [(-10.2, -13.2), (3.2, -13.2), (3.2, -10.4), (10.0, -10.4), (10.0, -3.2), (19.0, -3.2), (19.0, 9.6), (10.0, 9.6), (10.0, 12.2), (7.8, 12.2), (7.8, 16.2),
+    ('+5V', 'In2.Cu', 3, [(-16.6, -1.3), (-13.2, -1.3), (-13.2, 16.6), (11.6, 16.6), (11.6, 12.9), (16.6, 12.9), (16.6, -2.9), (19.4, -2.9), (19.4, -14.2), (10.4, -14.2), (-11.2, -15.2), (-11.2, -24.2), (0.0, -24.2), (0.0, -16.8), (21.4, -16.0),
+                         (21.4, -10.2), (23.6, -10.2), (23.6, -8.2), (21.4, -8.2), (21.4, 18.3), (19.4, 19.4), (-15.6, 19.4), (-15.6, 3.4), (-18.9, 3.4), (-18.9, 1.2), (-16.6, 1.2)]),
+    ('3V3_D', 'In2.Cu', 4, [(-10.2, -13.2), (3.2, -13.2), (3.2, -10.4), (10.0, -10.4), (10.0, -3.2), (16.2, -3.2), (16.2, 9.6), (10.0, 9.6), (10.0, 12.2), (7.8, 12.2), (7.8, 16.2),
                            (0.8, 16.2), (0.8, 11.4), (-10.2, 11.4), (-10.2, -1.7), (-18.4, -1.7), (-18.4, -7.4), (-10.2, -7.4)]),
 ]
 # Slot in every plane round the magnetometer corner, open on one side: no supply return current flows under U8
 MOAT = [box(-27.5, -18.0, -12.0, -17.6), box(-12.4, -17.6, -12.0, -8.6), box(-27.5, -9.5, -19.6, -9.1)]
-SOLID = {'VBAT_IN', 'VBAT', 'BUCK_LX', '5V_BUCK', 'B33_SW'}
+SOLID = {'VBAT_IN', 'VBAT_F', 'VBAT_SW', 'VBAT', 'BUCK_LX', '5V_BUCK', 'B33_SW'}
 
 
 def zone(net, layer, prio, poly):
@@ -129,9 +143,11 @@ def zone(net, layer, prio, poly):
 def spines():
     """Wide tracks inside the power pours, so that no later signal can cut them."""
     p = lambda r, k: PAD[r, k][0][2:4]
-    path([p('J1', '2'), p('D1', '1')], 0.6, 'VBAT_IN'); path([p('D1', '1'), p('FB1', '1')], 1.0, 'VBAT_IN')
-    path([p('FB1', '2'), (-9.1, 16.6), p('C2', '1'), (-9.1, 10.67), p('C1', '1'), (-13.0, 10.67)], 0.8, 'VBAT'); path([(-13.0, 10.7), (-14.12, 10.7)], 0.6, 'VBAT')
-    path([(-9.1, 16.59), p('R1', '1')], 0.6, 'VBAT'); path([p('C3', '1'), (-12.9, 9.3), (-12.9, 10.67)], 0.4, 'VBAT')
+    path([p('J1', '2'), (-4.5, 21.45), (-5.3, 20.9), p('F1', '1')], 0.6, 'VBAT_IN'); path([p('F1', '2'), p('D1', '1'), p('Q3', '3')], 1.0, 'VBAT_F')
+    path([PAD['Q3', '2'][0][2:4], PAD['Q3', '2'][1][2:4]], 1.0, 'VBAT_SW'); path([(-7.05, 15.0), (-7.05, 17.0), (-8.5, 17.9), p('FB1', '1')], 0.6, 'VBAT_SW')
+    path([p('C15', '1'), (13.3, 16.0), p('U2', '5')], 0.5, '+5V')
+    path([p('FB1', '2'), (-9.4, 15.6), p('C2', '1'), (-9.1, 10.67), p('C1', '1'), (-13.0, 10.67)], 0.8, 'VBAT'); path([(-13.0, 10.7), (-14.12, 10.7)], 0.6, 'VBAT')
+    path([p('FB1', '2'), p('R1', '1')], 0.6, 'VBAT'); path([p('C3', '1'), (-12.9, 9.3), (-12.9, 10.67)], 0.4, 'VBAT')
     path([(-19.88, 11.35), (-21.95, 11.35)], 0.6, 'BUCK_LX'); path([(-21.95, 11.4), p('C7', '2')], 0.4, 'BUCK_LX'); path([(-21.15, 11.3), (-21.15, 7.7), (-20.4, 7.0)], 0.5, 'BUCK_LX')
     path([p('L1', '2'), p('C8', '1'), p('C9', '1')], 1.0, '5V_BUCK'); path([p('C9', '1'), (-20.9, 5.0), (-19.5, 4.3), p('Q1', '3')], 0.8, '5V_BUCK')
     path([p('U2', '6'), p('L2', '1')], 0.5, 'B33_SW'); path([p('C16', '2'), (10.95, 14.5)], 0.4, 'B33_SW')
@@ -148,12 +164,12 @@ def main():
     spines()
     usb()
     u, v = PAD['U1', '17'][0][2:4]
-    for i in (-1, 0, 1):
-        for j in (-1, 0, 1): VIAS.append((u + i, v + j, 'GND'))
+    for i, j in ((0, 0), (0.55, 0), (-0.55, 0), (0, 0.55), (0, -0.55), (1.15, 0), (-1.15, 0), (0, 1.15), (0, -1.15)): VIAS.append((u + i, v + j, 'GND'))   # between the paste openings
     big = {('D1', '2'): 3, ('D2', '2'): 3, ('C1', '2'): 2, ('C2', '2'): 2, ('C8', '2'): 2, ('C9', '2'): 2, ('C17', '2'): 2, ('C18', '2'): 2, ('C15', '2'): 2, ('C15', '1'): 2, ('Q1', '2'): 3, ('D3', '1'): 2,
            ('C17', '1'): 2, ('C18', '1'): 2, ('J1', '1'): 2, ('J2', '1'): 1, ('C3', '2'): 1}
     seg(PAD['U13', '84'][0][2:4], PAD['U13', '75'][0][2:4], 0.25, 'GND')
     skip = {('U13', '84'), ('U1', '17'), ('J7', 'S1'), ('C19', '9')}
+    for c, k in (('C29', '48'), ('C30', '73'), ('C22', '11'), ('C23', '27'), ('C24', '50'), ('C25', '75'), ('C26', '100'), ('C27', '6')): link(c, k)
     # local sensor supply loops and escapes, before the automatic vias
     for y, r8 in ((-5.9125, -5.75), (-11.1125, -10.95)):
         path([(12.32, y), (12.32, y - 1.2375)], 0.2, '3V3_S'); path([(12.8, y - 0.2), (13.28, y - 0.6), (13.28, y - 1.2375)], 0.2, 'GND'); seg((13.3, y), (13.28, y - 1.2375), 0.2, 'GND')
@@ -161,11 +177,12 @@ def main():
     path([(15.3, -5.6), (15.98, -5.6)], 0.2, '3V3_S'); via(15.98, -5.6, '3V3_S')
     path([(-15.8, -14.585), (-15.8, -15.45)], 0.15, 'SENS_SDA'); via(-15.8, -15.45, 'SENS_SDA')
     path([(-15.3, -14.585), (-15.015, -14.585), (-15.015, -14.05)], 0.2, '3V3_S'); path([(-15.015, -14.35), (-14.35, -14.35)], 0.2, '3V3_S'); via(-14.35, -14.35, '3V3_S')
+    for r in ('U9', 'U11'): seg(PAD[r, '2'][0][2:4], PAD[r, '7'][0][2:4], 0.3, 'GND')
     order = sorted(big, key=lambda k: -big[k]) + [(q[0], q[1]) for q in PADS if q[6] in ('GND', '3V3_D', '+5V')]
     seen = set()
     for k in order:
-        if k in seen or k in skip or k[0] in ('TP9', 'D5', 'R16') or PAD[k][0][7] == 'FB': continue
-        seen.add(k); pref = (0, 0) if k[0] == 'U4' else None
+        if k in seen or k in skip or k[0] in ('TP9', 'D5') or k in (('U9', '7'), ('U11', '7')) or PAD[k][0][7] == 'FB': continue
+        seen.add(k); pref = {('U11', '6'): (17.3, 7.15), ('C55', '1'): (17.3, 8.75), ('U15', '5'): (-8.0, -16.5)}.get(k, (0, 0) if k[0] == 'U4' else None)
         drop(*k, count=big.get(k, 1), prefer=pref, w=0.2 if k[0] in ('U4', 'U13') else None)
     txt = [zone(*z) for z in ZONES]
     for r, hu, hv in SENS:                         # MEMS body: no via; no signal below it; no copper inside the pad ring on top

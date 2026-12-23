@@ -8,6 +8,7 @@ C04, C06, C08, C12 = ('C_0402_1005Metric', 'C_0603_1608Metric', 'C_0805_2012Metr
 R04, R08 = 'R_0402_1005Metric', 'R_0805_2012Metric'
 SH4 = 'JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal'
 SH8 = 'JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal'
+GH4 = 'JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal'
 SOT5, SOT6, SOT3 = 'SOT-23-5', 'SOT-23-6', 'SOT-23'
 
 SHEETS = []          # [(sheet name, [(block title, [part, ...]), ...])]
@@ -47,14 +48,20 @@ def ic(ref, value, fp, table, **kw):
 # ============================================================================ 1. POWER
 sheet('Power')
 block('VBAT input from ESC link A (2S-6S, 6.0-25.2 V) and surge protection')
-part('D1', 'TVS', 'SMAJ26A-TR', 'D_SMA', {1: 'VBAT_IN', 2: G}, mpn='SMAJ26A-TR', note='Unidirectional 26 V, clamp 42.1 V')
-part('FB1', 'FB', '120R@100MHz 3A', 'L_0805_2012Metric', {1: 'VBAT_IN', 2: VB}, mpn='BLM21PG121SN1D')
-C('C1', '4.7uF 50V', VB, fp=C12, lcsc='C29823', note='L7987 input loop')
-C('C2', '4.7uF 50V', VB, fp=C12, lcsc='C29823', note='L7987 input loop')
+part('F1', 'F', '2A 63V', 'Fuse_1206_3216Metric', {1: 'VBAT_IN', 2: 'VBAT_F'}, mpn='0437002.WR', note='Fast fuse: a shorted input part must not burn the ESC cable')
+part('D1', 'TVS', 'SMAJ26A-TR', 'D_SMA', {1: 'VBAT_F', 2: G}, mpn='SMAJ26A-TR', note='Unidirectional 26 V, clamp 42.1 V')
+part('Q3', 'PMOS', 'STN3P6F6', 'SOT-223-3_TabPin2', {1: 'HS_GATE', 2: 'VBAT_SW', 3: 'VBAT_F'}, mpn='STN3P6F6', names={'1': 'G', '2': 'D', '3': 'S'}, note='Input ramp: L7987 allows 0.5 V/us at VIN and VCC')
+R('R61', '100k', 'HS_GATE', G, note='Ramp current: 0.05 V/us at 6S')
+C('C70', '100nF 50V', 'VBAT_F', 'HS_GATE', note='Holds the gate off at the plug-in step')
+C('C71', '4.7nF 50V', 'VBAT_SW', 'HS_GATE', note='Sets the output ramp')
+part('D6', 'D', 'BZT52C12S', 'D_SOD-323', {1: 'VBAT_F', 2: 'HS_GATE'}, mpn='BZT52C12S', note='12 V Zener, gate-source limit')
+part('FB1', 'FB', '120R@100MHz 3A', 'L_0805_2012Metric', {1: 'VBAT_SW', 2: VB}, mpn='BLM21PG121SN1D')
+C('C1', '4.7uF 50V', VB, fp=C12, mpn='CGA5L1X7R1H475K160AE', note='L7987 input loop')
+C('C2', '4.7uF 50V', VB, fp=C12, mpn='CGA5L1X7R1H475K160AE', note='L7987 input loop')
 C('C3', '100nF 50V', VB, note='At L7987 VIN pins')
-C('C4', '4.7uF 50V', 'VBAT_DMP', fp=C12, lcsc='C29823', note='Damping branch for cable inductance')
+C('C4', '4.7uF 50V', 'VBAT_DMP', fp=C12, mpn='CGA5L1X7R1H475K160AE', note='Damping branch for cable inductance')
 R('R1', '1R', VB, 'VBAT_DMP', fp=R08, note='Damping branch for cable inductance')
-block('5 V buck: L7987, fSW 516 kHz, peak current limit about 2 A')
+block('5 V buck: L7987, fSW 516 kHz, peak current limit about 2.4 A')
 ic('U1', 'L7987TR', 'HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3x3mm', {
     1: ('VBIAS', '5V_BUCK'), 2: ('VIN', VB), 3: ('VIN', VB), 4: ('VCC', 'BUCK_VCC'), 5: ('EN', 'BUCK_VCC'),
     6: ('SS', 'BUCK_SS'), 7: ('SYNCH', None), 8: ('COMP', 'BUCK_COMP'), 9: ('FB', 'BUCK_FB'),
@@ -65,9 +72,9 @@ C('C5', '1uF 50V', 'BUCK_VCC', fp=C06)
 C('C6', '22nF', 'BUCK_SS', note='Soft start about 3.5 ms')
 C('C7', '100nF 50V', 'BUCK_BOOT', 'BUCK_LX')
 R('R3', '47k 1%', 'BUCK_FSW', G, note='250 kHz + 12500/47k = 516 kHz')
-R('R4', '39k 1%', 'BUCK_ILIM', G, note='Peak current limit about 2 A')
+R('R4', '33k 1%', 'BUCK_ILIM', G, note='Peak current limit about 2.4 A typical')
 part('D2', 'D', 'STPS2L60A', 'D_SMA', {1: 'BUCK_LX', 2: G}, mpn='STPS2L60A', note='Freewheel diode, 60 V 2 A')
-part('L1', 'L', '10uH', 'L_Sunlord_SWPA5040S', {1: 'BUCK_LX', 2: '5V_BUCK'}, mpn='SWPA5040S100MT', note='Shielded')
+part('L1', 'L', '10uH', 'L_Coilcraft_XAL5050-XXX', {1: 'BUCK_LX', 2: '5V_BUCK'}, mpn='XAL5050-103MEC', note='Shielded, 4.9 A saturation; same part as the ST demo board')
 C('C8', '22uF 25V', '5V_BUCK', fp=C12)
 C('C9', '22uF 25V', '5V_BUCK', fp=C12)
 C('C10', '1uF 16V', '5V_BUCK', note='VBIAS bypass')
@@ -80,7 +87,7 @@ R('R8', '68R 1%', '5V_BUCK', 'BUCK_CS')
 C('C13', '10nF', 'BUCK_CS', 'BUCK_FB')
 block('5 V source selection: battery buck or USB (no back-feed to the ESC)')
 part('Q1', 'PMOS', 'STR2P3LLH6', SOT3, {1: 'VBUS', 2: V5, 3: '5V_BUCK'}, mpn='STR2P3LLH6', note='On without USB, off with USB')
-R('R9', '100k', 'VBUS', G, note='Gate pull-down')
+R('R9', '4.7k', 'VBUS', G, note='Gate pull-down; low value holds VBUS down against the hot leakage of D3')
 part('D3', 'D', 'BAT60JFILM', 'D_SOD-323', {1: V5, 2: 'VBUS'}, mpn='BAT60JFILM', note='USB to 5 V')
 C('C14', '10uF 16V', V5, fp=C08)
 block('3.3 V digital: DCP3601NMR, 1 MHz forced PWM')
@@ -189,7 +196,7 @@ block('IMU 1: LSM6DSV16X on SPI1')
 imu('U5', 'LSM6DSV16XTR', 1, 'C41', 'C42', 'R20', 'R21')
 block('IMU 2: LSM6DSV32X on SPI4')
 imu('U6', 'LSM6DSV32XTR', 2, 'C43', 'C44', 'R22', 'R23')
-C('C45', '4.7uF 10V', VS, fp=C06, note='Sensor island bulk')
+C('C45', '1uF 16V', VS, fp=C06, note='Sensor island bulk')
 block('Barometer LPS22DF (I2C2, 0x5D), under foam')
 ic('U7', 'LPS22DFTR', 'ST_HLGA-10_2x2mm_P0.5mm_LayoutBorder3x2y', {
     1: ('VDD_IO', VS), 2: ('SCL', 'SENS_SCL'), 3: ('GND', G), 4: ('SDA', 'SENS_SDA'), 5: ('SA0', VS), 6: ('CS', VS),
@@ -216,38 +223,48 @@ def esc(ref, name, vbat, s, first, r0, c0):
     for i in range(4):
         R('R%d' % (r0 + i), '100R', m[i] + '_MCU', m[i], note='DShot edge damping, at the MCU')
     R('R%d' % (r0 + 4), '100R', 'TLM_%s_IN' % s, 'TLM_%s' % s)
-    R('R%d' % (r0 + 5), '1k', 'CUR_%s_IN' % s, 'CUR_%s' % s)
-    C(c0, '100nF', 'CUR_%s' % s, note='At the MCU ADC pin')
+    R('R%d' % (r0 + 5), '10k', 'CUR_%s_IN' % s, 'CUR_%s' % s, note='Limits the clamp current if CUR touches VBAT')
+    C(c0, '10nF', 'CUR_%s' % s, note='At the MCU ADC pin')
+    part({'A': 'D7', 'B': 'D8'}[s], 'DD', 'BAT54SFILM', SOT3, {1: G, 2: V3, 3: 'CUR_%s' % s}, mpn='BAT54SFILM', note='ADC pin limit is 4 V')
+    for i in range(4):
+        R('R%d' % (62 + first - 1 + i), '220k', m[i], G, note='Motor line low during reset')
 block('ESC link A: supplies the FC, motors 1-4')
 esc('J1', 'ESC A', 'VBAT_IN', 'A', 1, 26, 'C51')
+C('C74', '100nF', V5, note='Return path for the motor lines across the edge of the 5 V island')
+C('C75', '100nF', V5, note='As C74')
 block('ESC link B: motors 5-8, VBAT not connected')
 esc('J2', 'ESC B', None, 'B', 5, 32, 'C52')
 def qwiic(ref, s, u, d, r0, c0):
     v = 'QW%s_3V3' % s
     ic(ref, 'Qwiic ' + s, SH4, {1: ('GND', G), 2: ('3V3', v), 3: ('SDA', 'QW%s_SDA' % s), 4: ('SCL', 'QW%s_SCL' % s), 'MP': ('MP', G)},
        mpn='SM04B-SRSS-TB(LF)(SN)')
-    ic(u, 'STMPS2151STR', SOT5, {1: ('OUT', v), 2: ('GND', G), 3: ('FAULT', 'QW%s_FLT' % s), 4: ('EN', 'QW%s_EN' % s), 5: ('IN', V3)},
-       mpn='STMPS2151STR', lcsc='C135998', note='Port switch: current limit, fault flag, power cycling of a stuck chain')
+    ic(u, 'LD39050PU33R', 'DFN-6-1EP_3x3mm_P0.95mm_EP1.7x2.6mm', {1: ('EN', 'QW%s_EN' % s), 2: ('GND', G), 3: ('PG', 'QW%s_FLT' % s), 4: ('VOUT', v), 5: ('NC', None), 6: ('VIN', V5), 7: ('EP', G)},
+       mpn='LD39050PU33R', note='Own 3.3 V, 500 mA: a shorted chain cannot pull down the MCU supply. PG low = off or overloaded; pull-up inside the MCU')
     ic(d, 'USBLC6-2SC6', SOT6, {1: ('IO1', 'QW%s_SDA' % s), 2: ('GND', G), 3: ('IO2', 'QW%s_SCL' % s), 4: ('IO2', 'QW%s_SCL' % s),
                                 5: ('VBUS', v), 6: ('IO1', 'QW%s_SDA' % s)}, mpn='USBLC6-2SC6')
     R('R%d' % r0, '2.2k', v, 'QW%s_SDA' % s)
     R('R%d' % (r0 + 1), '2.2k', v, 'QW%s_SCL' % s)
     R('R%d' % (r0 + 2), '100k', 'QW%s_EN' % s, G, note='Port off at reset')
-    C('C%d' % c0, '1uF 16V', V3)
-    C('C%d' % (c0 + 1), '10uF 10V', v, fp=C06)
+    C('C%d' % c0, '1uF 16V', V5)
+    C('C%d' % (c0 + 1), '4.7uF 10V', v)
 block('Expansion chain A (I2C1)')
 qwiic('J3', 'A', 'U9', 'U10', 38, 53)
 block('Expansion chain B (I2C4)')
 qwiic('J4', 'B', 'U11', 'U12', 41, 55)
-def uart(ref, name, n, r0, c):
-    ic(ref, name, SH4, {1: ('GND', G), 2: ('5V', V5), 3: ('RX', n + '_RX'), 4: ('TX', n + '_TX'), 'MP': ('MP', G)}, mpn='SM04B-SRSS-TB(LF)(SN)')
+def uart(ref, name, n, r0, c, u, ci):
+    v = n + '_5V'
+    ic(ref, name, GH4, {1: ('GND', G), 2: ('5V', v), 3: ('RX', n + '_RX'), 4: ('TX', n + '_TX'), 'MP': ('MP', G)}, mpn='SM04B-GHS-TB(LF)(SN)',
+       note='JST-GH: 5 V port, must not mate with the 3.3 V Qwiic cable')
+    ic(u, 'STMPS2151STR', SOT5, {1: ('OUT', v), 2: ('GND', G), 3: ('FAULT', None), 4: ('EN', V5), 5: ('IN', V5)},
+       mpn='STMPS2151STR', lcsc='C135998', note='0.5 A port switch: a shorted cable cannot pull down the 5 V rail')
+    C(ci, '1uF 16V', V5)
     R('R%d' % r0, '100R', n + '_RX', n + '_RX_MCU')
     R('R%d' % (r0 + 1), '100R', n + '_TX_MCU', n + '_TX')
-    C(c, '10uF 16V', V5, fp=C08)
+    C(c, '10uF 16V', v, fp=C08)
 block('ELRS receiver (UART4, CRSF)')
-uart('J5', 'ELRS', 'RC', 44, 'C57')
+uart('J5', 'ELRS', 'RC', 44, 'C57', 'U15', 'C72')
 block('AUX UART (USART2): UWB, GPS or telemetry')
-uart('J6', 'AUX', 'AUX', 46, 'C58')
+uart('J6', 'AUX', 'AUX', 46, 'C58', 'U16', 'C73')
 
 # ============================================================================ 5. BLE, USB, SD, LED
 sheet('BLE_USB_SD_LED')
@@ -290,8 +307,7 @@ for i, n in enumerate(('CMD', 'D0', 'D1', 'D2', 'D3')):
 C('C63', '10uF 10V', V3, fp=C06)
 C('C64', '100nF', V3)
 block('Orientation LEDs: 2 front, 2 rear')
-part('D4', 'DD', 'BAT54SFILM', SOT3, {1: V5, 2: 'VLED', 3: None}, mpn='BAT54SFILM',
-     note='Two diodes in series: LED supply about 4.3 V, so 3.3 V data is a valid high level')
+part('FB4', 'FB', '220R@100MHz 2A', 'L_0805_2012Metric', {1: V5, 2: 'VLED'}, mpn='BLM21PG221SN1D', note='LED supply 5 V: data threshold of this LED is 0.5 VDD, so 3.3 V is a valid high level')
 C('C65', '10uF 16V', 'VLED', fp=C08)
 R('R56', '330R', 'LED_DIN', 'LED1_DIN')
 for i in range(4):
@@ -312,3 +328,6 @@ part('TP10', 'TP', 'BUZ-', 'TestPoint_Pad_2.0x2.0mm', {1: 'BUZZ_N'})
 block('Mounting holes (isolated)')
 for i in range(4):
     part('H%d' % (i + 1), 'HOLE', 'M3 grommet', 'MountingHole_4.0mm_M3_Grommet', {})
+block('Fiducials: three per side')
+for i in range(6):
+    part('FID%d' % (i + 1), 'HOLE', 'Fiducial', 'Fiducial_1mm_Mask2mm', {})

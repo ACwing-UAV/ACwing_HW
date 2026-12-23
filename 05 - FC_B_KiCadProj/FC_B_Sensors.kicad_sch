@@ -3652,7 +3652,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4.7uF 10V"
+		(property "Value" "1uF 16V"
 			(at 22.52 181.74 0)
 			(show_name no)
 			(do_not_autoplace no)

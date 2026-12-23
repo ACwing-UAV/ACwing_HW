@@ -1,122 +1,114 @@
-# ACwing FC rev B – Specification (draft 4, 2026-12-23)
+# ACwing FC rev B – Specification (draft 5, 2026-12-23)
 
-Status: **draft for approval**. No schematic or layout yet. Only one prototype will be built: this design is released as the **new FC rev A**, and the current rev A (STM32WB55) is archived unbuilt; "rev B" is the working name until then. Supersedes the H562 + ST67W feasibility study (2026-11-13).
+Status: **schematic and layout complete, not yet ordered**. Project: `05 - FC_B_KiCadProj`. Only one prototype will be built: this design is released as the **new FC rev A**; the current rev A (STM32WB55) is archived unbuilt. "Rev B" is the working name until then; the board already carries "REV A".
 
-Draft 4 changes: **brushed motors and 1S are dropped** (owner, 2026-12-23); the FC supply is 2S–6S, so an ST buck (L7987) replaces the LTC3115-1 and the ST-only rule has no exception left.
-
-Draft 3 changes (expert review + owner decisions 2026-12-23): ACwing firmware is the primary target; LTC3115-1 replaces the ST two-stage chain; front = ESC edge; MCU at the board centre; ESC pin order fixed to rev A; IMU 2 = LSM6DSV32X; IMUs beside the MCU, all parts on the top side.
-
-Draft 2 changes: ST-only active silicon, board 55 × 55 mm with 45 × 45 mm M3 mounting, ST power chain, ST sensors, microSD logging.
+| Draft | Change |
+|---|---|
+| 5 | As designed: input fuse and voltage ramp, one 3.3 V regulator per Qwiic chain, protected 5 V ports on JST-GH, LEDs at 5 V, passives on the bottom side, plane slot round the magnetometer |
+| 4 | Brushed motors and 1S dropped (owner); L7987 replaces the LTC3115-1 |
+| 3 | ACwing firmware primary; front = ESC edge; MCU at the centre; ESC pin order of rev A |
+| 2 | ST-only active silicon; 55 × 55 mm, 45 × 45 mm M3; microSD |
 
 ## 1. Use cases
 
-| # | Vehicle | Propulsion | Battery | Sensors | Positioning |
-|---|---|---|---|---|---|
-| 2 | Mini-UAV, outdoor | brushless, 4-in-1 ESC | 2S–6S | flow, baro, GPS + mag | GPS |
-| 3 | Mini-UAV, indoor | brushless, 4-in-1 ESC | 2S–6S | flow, baro | Qorvo UWB |
-| 4 | UAV, outdoor | brushless, ESC(s) | 2S–6S | flow, baro, GPS + mag | GPS |
+| # | Vehicle | Battery | Sensors | Positioning |
+|---|---|---|---|---|
+| 2 | Mini-UAV, outdoor, 4-in-1 ESC | 2S–6S | flow, baro, GPS + mag | GPS |
+| 3 | Mini-UAV, indoor, 4-in-1 ESC | 2S–6S | flow, baro | Qorvo UWB |
+| 4 | UAV, outdoor, one or two ESCs (4–8 motors) | 2S–6S | flow, baro, GPS + mag | GPS |
 
-Firmware targets: **ACwing firmware (IEKF) is primary**; ArduPilot is kept as a compatibility goal. Betaflight / INAV compatibility is not a goal (ST IMUs, 45 mm mount).
+Firmware: **ACwing firmware (IEKF) is primary**; ArduPilot is a compatibility goal. Betaflight / INAV are not goals.
 
-## 2. Architecture decisions (agreed 2026-12-22)
+## 2. Architecture
 
-- **Component constraint: all active silicon from STMicroelectronics where ST offers the function.** Passives, crystals, connectors and the microSD socket are free. Any non-ST active part needs a documented exception (none at draft 4).
-- **Flight MCU: STM32H743VIT6** (Cortex-M7 480 MHz, 2 MB flash, 1 MB RAM, LQFP-100, 8 U(S)ARTs). Native ArduPilot target (ChibiOS hwdef). LCSC C114409.
-- **BLE: STM32WB5MMG module** (STM32WB55 inside, integrated antenna, certified) as a coprocessor on a UART of the H7. The H7 drives WB NRST and BOOT0 → WB firmware update through the H7. Every STM32WB55 has only 1 USART + 1 LPUART, hence the H7 for flight.
-- **Format: 55 × 55 mm, M3 holes on 45 × 45 mm** (frame provision also used by "mini APM" class controllers), grommet-isolated, holes isolated from GND. The extra area is used for antenna, magnetometer and power isolation, not for more features.
-- **Power: ST L7987 buck, 2S–6S → 5 V** (see §4). 61 V rating against a 42.1 V TVS clamp.
-- **Front of the board = the edge with the two ESC connectors** (rev A flew corner-first, 45°).
-- **UWB: external Qorvo DWM3001C module on a UART connector** (module computes the position).
-- **Layers: 4, 1.0 mm** (signal / GND / power+signal / signal). L2 is an unbroken GND plane under the IMUs, the H7, the converters and the WB5MMG; no signal on L2.
+- **Active silicon from ST wherever ST offers the function.** Exceptions: D6 (12 V Zener), RGB LEDs.
+- **Flight MCU STM32H743VIT6** (LQFP-100) at the board centre.
+- **BLE module STM32WB5MMG** on USART3 with flow control: configuration and telemetry, never the flight link. The H7 drives its NRST and BOOT0.
+- **55 × 55 mm, M3 on 45 × 45 mm**, 4.0 mm isolated holes for grommets. Front = the edge with the ESC connectors.
+- **4 layers, 1.0 mm**: F.Cu signals / In1 solid GND / In2 GND with +5V and 3V3_D islands / B.Cu signals.
+- UWB: external module on the AUX UART.
 
-## 3. Design rules (all boards)
+## 3. Design rules
 
-PCBWay standard class: different-net clearance ≥ 0.11 mm, track ≥ 0.105 mm, **every non-touching copper pair ≥ 0.106 mm including same-net**, no via in SMD pads (exposed thermal pads excepted, documented), min hole 0.2 mm, 1.0 mm board, 4 layers, ENIG recommended (LGA, QFN, LQFP 0.5 mm). Blue mask, white legend.
+PCBWay standard class: clearance ≥ 0.11 mm, track ≥ 0.105 mm, **every separate copper pair ≥ 0.106 mm including same-net**, no via within 0.11 mm of an SMD pad (exposed pad of U1 excepted; its vias sit between the paste openings), hole 0.2 mm, ENIG, blue mask, white legend.
 
-## 4. Power tree
+## 4. Power
 
-| Rail | Source | Load (est.) | Part (ST) |
+| Rail | Source | Load (est.) | Parts |
 |---|---|---|---|
-| VBAT 6.0–25.2 V (2S–6S) | **only through ESC A link pin 2** (no battery or extra supply pads) | – | 26 V unidirectional TVS (clamp 42.1 V), ferrite, input ceramics + bulk. Reverse-polarity protection on the ESC board |
-| 5V | **L7987** asynchronous buck, 4.5–61 V in, 3 A, low-dropout mode (≈ 92 % effective duty) | external loads + 3V3_D buck: ≈ 0.92 A all loads (≈ 0.9 A from a 2S pack at 6 V) | L7987TR (HTSSOP16) + ST Schottky |
-| 3V3_D | synchronous **buck** from 5V, 1 A (a linear LDO would dissipate ≈ 1 W) | H7 250 mA, microSD 100, UWB 150, WB module 15, expansion bus | ST part to be selected |
-| 3V3_S | ultra-low-noise LDO from 5V through a ferrite, 250 mA | IMUs, baro, mag | LDLN025 |
-| VBUS | USB-C | FC-only bench power ORed into 5V; motors inhibited | ST ideal diode / P-FET |
+| VBAT 6.0–25.2 V | **only ESC A link, pin 2** | 0.93 A at 2S with every load on | F1 2 A 63 V fuse → D1 SMAJ26A → Q3 STN3P6F6 input ramp → FB1 |
+| +5V | U1 L7987, 516 kHz, about 2.4 A peak limit | 1.24 A | L1 XAL5050-103 (as on the ST demo board), D2 STPS2L60A |
+| 3V3_D | U2 DCP3601NMR buck, 1 A | 0.41 A | MCU, WB module, microSD |
+| 3V3_S | U3 LDLN025 | 30 mA | IMUs, barometer, magnetometer |
+| QWA_3V3, QWB_3V3 | U9, U11 LD39050PU33R from +5V, 500 mA each | 0.15 A each | one per Qwiic chain, enable and power-good to the MCU |
+| RC_5V, AUX_5V | U15, U16 STMPS2151 from +5V | 0.15 / 0.10 A | current-limited 5 V ports, always on |
+| VBUS | USB-C through D3 | bench only | Q1 separates the battery buck when USB is present |
 
-Notes:
-- LED strips are not powered from the FC 5V.
-- One JST-SH contact is rated 1 A: worst case is 2S at 6 V with every load on, ≈ 0.9 A (estimate, measure on the prototype).
-- 5V regulation must hold down to 6.0 V input (3.0 V/cell); check L7987 dropout at 1 A and 85 °C in the schematic phase.
+- **Input ramp**: ST limits VIN and VCC of the L7987 to 0.5 V/µs. Q3 with C70, C71, R61 gives 0.04 V/µs at 6S; FET peak 8 W for 1.4 ms, 4.7 mJ (simulated, threshold 2–4 V). At 6 V input and the highest threshold Q3 drops about 0.4 V.
+- **R9 = 4.7 kΩ** holds VBUS down against the hot leakage of D3; with 100 kΩ, Q1 could turn off in flight.
+- There is no reverse-polarity protection on the FC: the ESC must provide it.
+- One JST-SH contact is rated 1 A: measure the 2S current with every load on.
+- Measurements: VBAT (36 V full scale), 5V, VBUS, CUR A, CUR B. CUR inputs: 10 kΩ + 10 nF and a BAT54S clamp; at most 3.3 V from the ESC.
 
-Measurements: VBAT divider up to 30 V, ESC current input (CUR pin), 5V and VBUS monitor.
-
-## 5. Sensors (ST)
+## 5. Sensors
 
 | Function | Part | Bus | Note |
 |---|---|---|---|
-| IMU 1 | LSM6DSV16X | SPI1 | ArduPilot driver exists; the ACwing driver is I2C-based and needs an SPI port |
-| IMU 2 | **LSM6DSV32X** | SPI4 | ±32 g headroom against vibration clipping; same driver family as IMU 1 |
-| Baro | LPS22DF | I2C4 (internal) | ST lists drones as a target; no ArduPilot driver; ACwing driver to be written |
-| Mag (FC) | IIS2MDC | I2C4 (internal) | farthest corner from converters and ESC connectors; GPS-module mag preferred in cases 2 and 4 |
-| Logging | microSD socket (SDMMC1, 4-bit) | SDMMC | ST makes no serial flash; microSD is the ArduPilot default |
+| IMU 1 | LSM6DSV16X | SPI1 | right of the MCU |
+| IMU 2 | LSM6DSV32X | SPI4 | ±32 g, common sampling trigger IMU_SYNC on INT2 of both |
+| Baro | LPS22DF, 0x5D | I2C2 | rear-left corner, under foam |
+| Mag | IIS2MDC, 0x1E | I2C2 | rear-left corner |
+| Logging | microSD | SDMMC1, 4 bit | bottom side, slot to the rear |
 
-## 6. Interfaces and connectors
+## 6. Connectors
 
-| Connector | Signals | H7 resource |
+| Connector | Pins | MCU |
 |---|---|---|
-| ESC A, JST-SH 8 p, **rev A pin order** | **1 GND, 2 VBAT**, 3 CUR, 4 TLM, 5–8 M1–M4 | TIM (DShot / PWM, DMA), UART RX, ADC |
-| ESC B, JST-SH 8 p, rev A pin order | 1 GND, 2 NC, 3 CUR, 4 TLM, 5–8 M5–M8 | TIM, UART RX, ADC |
-| RC (ELRS / CRSF), JST-SH 4 p | 5V, GND, TX, RX | UART |
-| GPS + mag, JST-GH 6 p (Pixhawk-style) | 5V, TX, RX, SCL, SDA, GND | UART + I2C1 |
-| TELEM / companion, JST-GH 6 p | 5V, TX, RX, CTS, RTS, GND | UART with flow control |
-| FLOW + ToF, JST-SH 4 p | 5V, GND, TX, RX (MSP) | UART |
-| UWB, JST-SH 6 p | 5V, 3V3, TX, RX, RST, GND | UART8 + GPIO |
-| I2C aux (Qwiic), JST-SH 4 p | 3V3, GND, SCL, SDA | I2C1 |
-| USB-C | USB FS, USBLC6-2SC6 ESD | OTG FS |
-| LEDs (proposal) | 4 × RGB 2020 (WS2812 type): two at the ends of the front edge, two at the ends of the rear edge; plus power and status LEDs near USB. Supplied from 5V through a silicon diode so that 3.3 V data meets the logic threshold without a level shifter | TIM + DMA |
-| Buzzer pads | buzzer (ST low-side FET) | TIM |
-| SWD | H7 SWD + NRST, pads on the **top** side | – |
+| J1 ESC A, JST-SH 8 | 1 GND, **2 VBAT**, 3 CUR, 4 TLM, 5–8 M1–M4 | TIM3, UART5 RX, ADC |
+| J2 ESC B, JST-SH 8 | 1 GND, 2 NC, 3 CUR, 4 TLM, 5–8 M5–M8 | TIM5, USART1 RX, ADC |
+| J3 Qwiic A, J4 Qwiic B, JST-SH 4 | 1 GND, 2 3V3, 3 SDA, 4 SCL | I2C1, I2C4 |
+| J5 ELRS, J6 AUX, **JST-GH 4** | 1 GND, 2 5V, 3 RX (MCU input), 4 TX (MCU output) | UART4, USART2 |
+| J7 USB-C | USB FS, DFU | OTG FS |
+| Debug pads | H7: DIO CLK RST 3V3; BLE module: G bDIO bCLK bRST | SWD |
+| Buzzer pads, BOOT button | left pad + (5 V), right pad − | |
+| LEDs | 4 RGB in the corners (front, rear), power and status LED near USB | TIM4 CH3 |
 
-UART count: RC, GPS, TELEM, FLOW, BLE link, ESC A TLM, ESC B TLM, UWB = 8 → all H7 U(S)ARTs used, none shared. 8 DShot outputs; timer and DMA allocation taken from an existing ArduPilot H743 hwdef.
+J5 and J6 are JST-GH on purpose: with JST-SH a swapped cable would put 5 V on a 3.3 V Qwiic sensor. JST-GH also latches.
 
-**Under review with the owner (2026-12-23):** keep the Qwiic daisy chain as the main expansion bus. Proposal: two Qwiic ports on separate I2C buses (right edge), ELRS and one AUX UART (UWB, or GPS / telemetry for ArduPilot; same pin order as ELRS) on the rear edge. It replaces the GPS / TELEM / FLOW / UWB / I2C rows above.
+Pin allocation: [ACwing_FC_B_pinmap.csv](ACwing_FC_B_pinmap.csv), generated from the design and checked against the ST pin data.
 
-Pin allocation: [ACwing_FC_B_pinmap.csv](ACwing_FC_B_pinmap.csv) (checked against ST open pin data; expansion connectors will change it).
+## 7. Layout
 
-## 7. Layout constraints
+- Top: power, MCU, sensors, connectors. **Bottom: microSD and low passives** (series, pull-up and filter parts); nothing taller than the card socket.
+- **Slot in all planes round the magnetometer corner**, open on one side: supply return current cannot flow under U8. Calculated DC field at U8 with 1.24 A of 5 V load: about 1 µT with the slot, about 15 µT without (first layout, 1.0 A). Inductors, ESC cables and motors are not included.
+- No tracks or vias under U7, U8; none on the top layer under U5, U6. Only sensor nets enter the corner of U7 and U8.
+- **Non-magnetic screws** (nylon, brass or titanium), above all at the hole beside U8 (8.9 mm away).
+- Some B.Cu signals cross the edges of the In2 islands (motor lines with 100 Ω, slow signals); C74 and C75 give the return path. USB and SD do not cross.
+- Silkscreen: connector pin names, brand, orientation marks, artwork; no reference designators. Three fiducials per side.
 
-- MCU at the board centre. IMUs beside it on the top side, opposite to the power stage, ≥ 30 mm from the inductor; no tracks or vias under them on the top layer. Lever arm (≈ 13–16 mm) corrected in firmware.
-- All parts on the top side except the **microSD socket (bottom, slot toward the rear edge)**; bottom also carries GND fill, logo and front arrow. The SDMMC bus changes layer once, with GND vias beside it, and runs over GND on L3.
-- L4 is referenced to L3, not L2: L3 is mostly GND with compact power islands, and no L4 track crosses an island edge. No split or slot in L2.
-- Silkscreen: connector pin names, brand, orientation marks and artwork only; no reference designators.
-- WB5MMG on one board edge with the module keep-out on all layers; no cable connectors next to it.
-- Power entry and both converters along the edge opposite the IMUs and the mag.
-- Mag (if fitted) on the farthest corner from converters, ESC connectors and LED data line.
-- Baro under a foam cover, shaded from light, not next to LEDs.
-- ≥ 1 mm from any pad to the M3 hole annular ring; holes not connected to GND.
-- No via in pads, ≥ 0.106 mm between all non-touching copper (same net included), checked with the island script before each export.
+## 8. Checks done
 
-## 8. Impact on the other boards
+| Check | Result |
+|---|---|
+| Pins against ST data, netlist against design, ERC, DRC | clean; two library notices (module and card socket footprints) without effect |
+| Same-net gaps, vias near pads | none below the limit |
+| Voltage drop with every load on | at most about 35 mV on +5V |
+| Independent reviews (layout, electronics) | findings applied, except those in section 9 |
 
-- **ESC 1S**: cancelled (2026-12-23).
-- **ESC 4-in-1 (new)**: 2S–6S, 35 A per motor, 55 × 55 / 45 × 45, STM32G071 + STDRIVE101 + 60 V ST MOSFETs, AM32; one for quad, two (links A + B) for hexa / octo → `05 - ESC_4in1_Docs/ACwing_ESC4in1_A_spec.md`.
-- Commercial 4-in-1 ESCs (30.5 / 20 mm) remain usable by cable, mounted separately.
-- **Mech A1** (1S brushed frame) is retired; a new brushless frame is needed.
-- **GPS board**: rev C with UART to the FC (ArduPilot), ST mag.
-- **Flow board**: firmware to MSP-over-UART (hardware mostly reusable).
+Nothing has been measured on hardware yet.
 
-## 9. Firmware
+## 9. Open points
 
-- ArduPilot hwdef (H743), bootloader, defaults per use case.
-- **ArduPilot drivers for LSM6DSV16X, ISM330DHCX and LPS22DF** if missing upstream (first task: check upstream, then develop and submit).
-- WB5MMG firmware: BLE ↔ UART MAVLink bridge (configuration and telemetry; never the flight link).
-- ACwing custom firmware: port to the H7 as an alternative build.
+1. Order codes and stock: crystal Y1 (16 MHz, 2016, 9 pF), status LEDs, soft-termination 4.7 µF 50 V capacitors, WB5MMG (consigned).
+2. Compare the antenna area of the WB5MMG with the drawing in its datasheet; measure RSSI on the prototype.
+3. DMA: all 16 streams are taken when every UART, both IMUs, the ADC and 8 DShot outputs use DMA. Bidirectional DShot must reuse the timer streams. SDMMC1 reaches only AXI SRAM, I2C4 only SRAM4.
+4. Q1 and Q3 temperature, current limit of U1 and 2S current: measure.
+5. Feedback of both converters is taken a few millimetres from the output capacitors (a few mV of error).
+6. ESC motor inputs must not carry 5 V pull-ups: PA7 and PB1 are not 5 V tolerant.
 
-## 10. Open points
+## 10. Other boards and firmware
 
-1. Expansion connectors: Qwiic chain and UART ports (owner).
-2. New brushless mini frame on the 45 × 45 mount (Mech A1 is brushed-only); target take-off mass < 250 g.
-3. WB5MMG antenna keep-out: read the dimensions in the datasheet figures before placement.
-4. Part numbers with stock check: 3V3_D buck, VBUS OR device, TVS.
-5. WB5MMG sourcing for PCBWay assembly (consigned parts).
-6. GPS rev B carries a Teseo-LIV4F (I2C 0x3A, NMEA); the firmware has only a u-blox M10 driver (0x42).
+- **ESC 4-in-1**: 2S–6S, 35 A per motor → `05 - ESC_4in1_Docs/ACwing_ESC4in1_A_spec.md`. It needs reverse-polarity protection, CUR ≤ 3.3 V and link pin order as above. The FC can fly first with a commercial 4-in-1 ESC.
+- **New brushless frame** on the 45 × 45 mount; target below 250 g.
+- **GPS board**: Teseo-LIV4F (I2C 0x3A) needs a driver; the firmware only has the u-blox one.
+- **Firmware**: SPI port of the IMU driver, LSM6DSV32X, LPS22DF and IIS2MDC drivers, H7 port, BLE bridge on the WB5MMG.

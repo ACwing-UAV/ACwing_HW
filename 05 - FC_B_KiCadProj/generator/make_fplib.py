@@ -16,6 +16,14 @@ for fp in sorted({p['fp'] for p in d.PARTS.values()}):
   (fp_circle (center 0 0) (end 4 0) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
   (fp_circle (center 0 0) (end 4 0) (stroke (width 0.05) (type solid)) (fill none) (layer "B.CrtYd"))
   (pad "" np_thru_hole circle (at 0 0) (size 4 4) (drill 4) (layers "*.Cu" "*.Mask") (clearance 0.5)))\n''' % (fp, fp)); print(fp, 'own'); continue
+    if fp.startswith('Fiducial'):
+        open(dst, 'w').write('''(footprint "%s" (version 20240108) (generator "acwing") (layer "F.Cu")
+  (descr "1 mm fiducial, 2 mm mask opening") (attr smd exclude_from_pos_files exclude_from_bom)
+  (fp_text reference "REF**" (at 0 -2) (layer "F.Fab") hide (effects (font (size 1 1) (thickness 0.15))))
+  (fp_text value "%s" (at 0 2) (layer "F.Fab") hide (effects (font (size 1 1) (thickness 0.15))))
+  (fp_circle (center 0 0) (end 1.1 0) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
+  (pad "" smd circle (at 0 0) (size 1 1) (layers "F.Cu") (clearance 0.65))
+  (pad "" smd circle (at 0 0) (size 2 2) (layers "F.Mask") (solder_mask_margin 0)))\n''' % (fp, fp)); continue
     assert src, fp
     shutil.copy(src, dst); print(fp, origin)
 
@@ -26,6 +34,7 @@ edit('TestPoint_Pad_D1.0mm', lambda t: re.sub(r'\(clearance [^)]*\)', '(clearanc
 # BLE module: 0.15 mm pad gaps need a smaller mask opening to keep a 0.11 mm solder mask web
 edit('ST-SiP-LGA-86-11x7.3mm', lambda t: t.replace('(attr smd)', '(attr smd)\n\t(solder_mask_margin 0.02)', 1))
 # clean silkscreen: passives, debug pads and the parts redrawn by silk.py carry no outline
+edit('DFN-6-1EP_3x3mm_P0.95mm_EP1.7x2.6mm', lambda t: t.replace('(attr smd)', '(attr smd)\n\t(solder_mask_margin 0.02)', 1))
 BARE = {p['fp'] for r, p in d.PARTS.items() if re.match(r'(R|C|FB|L|TP|D)\d+$', r) or r == 'J8'}
 def bare(t, kinds=('fp_line', 'fp_arc', 'fp_poly', 'fp_circle', 'fp_rect')):
     for s in kinds:

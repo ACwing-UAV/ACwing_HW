@@ -6,6 +6,7 @@ The KiCad project in the parent folder is built from these files.
 |---|---|
 | `design.py` | circuit: parts, pins, nets, order codes |
 | `placement.json` | position of every part, board frame in mm (u right, v to the front) |
+| `place_opt.py` | finds places for the small parts, both sides (rewrites `placement.json`) |
 | `prelayout.py` | hand-planned copper: pours, power islands, slot round the magnetometer, USB pair, supply vias |
 | `route_plan.py` | nets to route, with priority, width and layer cost |
 | `router.c`, `negotiate.py` | two-layer router with rip-up and re-route; keeps vias off the pads and signals away from the sensors |

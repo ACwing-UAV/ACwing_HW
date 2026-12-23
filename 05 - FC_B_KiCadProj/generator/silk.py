@@ -23,16 +23,15 @@ def chevron(u, v, w, h, t, ly=F): poly([(u - w, v), (u, v + h), (u + w, v), (u +
 
 PINS = {'J1': ('GND', 'BAT', 'CUR', 'TLM', 'M1', 'M2', 'M3', 'M4'), 'J2': ('GND', 'NC', 'CUR', 'TLM', 'M5', 'M6', 'M7', 'M8'),
         'J3': ('GND', '3V3', 'SDA', 'SCL'), 'J4': ('GND', '3V3', 'SDA', 'SCL'), 'J5': ('GND', '5V', 'RX', 'TX'), 'J6': ('GND', '5V', 'RX', 'TX')}
-SHORT = {'GND': 'G', '3V3': '3V', 'SDA': 'DA', 'SCL': 'CL'}
 def connectors():
     for j, names in PINS.items():
         for k, u, v, w, h, _ in pads(j, pos[j]):
             if k == 'MP': continue
             s = names[int(k) - 1]
             if j in ('J1', 'J2'): text(s, u, v - h / 2 - .15, 90, ly=F, just='right', w=.5, t=.12); text(s, u, v - h / 2 - .15, 270, ly=B, just='left')
-            elif j in ('J3', 'J4'): text(SHORT[s], u - w / 2 - .08, v, 0, just='right', w=.45, t=.12); text(s, u - w / 2 - .15, v, 0, ly=B, just='left')
+            elif j in ('J3', 'J4'): text(s, u - w / 2 - .12, v, 0, just='right', w=.52, t=.12); text(s, u - w / 2 - .15, v, 0, ly=B, just='left')
             else: text(s, u, v + h / 2 + .15, 90, just='left', w=.5 if len(s) > 2 else .6, t=.12)
-    for s, u, v, r in (('ESC A', -12.95, 23.93, 90), ('ESC B', 13.0, 23.93, 90), ('ELRS', -13.4, -22.6, 90), ('AUX', -5.0, -22.6, 90)): text(s, u, v, r, .8, .55 if s[0] == 'E' and s[1] == 'S' else .75, .14)
+    for s, u, v, r in (('ESC A', -12.95, 23.93, 90), ('ESC B', 13.0, 23.93, 90), ('ELRS', pos['J5'][0], -19.6, 0), ('AUX', pos['J6'][0], -19.6, 0)): text(s, u, v, r, .8, .55 if s[0] == 'E' and s[1] == 'S' else .75, .14)
     for s, u, v in (('QWIIC A', 23.7, 14.5), ('QWIIC B', 23.7, -3.5)): text(s, u, v, 0, .9, .65, .15)
     for s, u, v in (('ESC A', -7, 25), ('ESC B', 7, 25)): text(s, u, v, 0, 1.2, 1.1, .2, B)
     for s, u, v in (('A', 24.4, 10), ('B', 24.4, 1)): text(s, u, v, 0, 1.4, 1.3, .24, B)
@@ -48,21 +47,21 @@ def polarity():
         q = pads(r, pos[r])
         if len(q) != 2: continue
         (_, u, v, w, h, _), (_, a, b, *_) = sorted(q)
-        if abs(a - u) > abs(b - v): x = u + math.copysign(w / 2 + .2, u - a); line((x, v - h / 2), (x, v + h / 2), .2)
+        if abs(a - u) > abs(b - v): x = u + math.copysign(w / 2 + .2, u - a); line((x, v - h * .32), (x, v + h * .32), .2)
         else: y = v + math.copysign(h / 2 + .2, v - b); line((u - w / 2, y), (u + w / 2, y), .2)
 
 
 def brand():
     chevron(0, 24.0, 1.5, 1.1, .45); chevron(0, 25.0, 1.5, 1.1, .45)                 # flight direction
     logo(*LOGO_TOP)
-    logo(0, 6.2, 13, B); text('FLIGHT CONTROLLER', 0, -2.6, 0, 1.3, 1.25, .2, B); text('STM32H7  /  2S-6S  /  REV A', 0, -4.9, 0, .95, .85, .15, B)
-    for s in (-1, 1):                                                             # swept speed lines beside the logo
+    logo(0, 2.0, 10.5, B); text('FLIGHT CONTROLLER', 0, -5.2, 0, 1.2, 1.1, .18, B); text('STM32H7  /  2S-6S  /  REV A', 0, -7.2, 0, .85, .64, .13, B)
+    for s in (-1,):                                                               # swept speed lines, under the 5 V converter
         for i in range(5):
             x, y, l = 11.4 + 1.7 * i, 13.6 - 1.5 * i, 9.0 - 1.4 * i; poly([(s * x, y), (s * (x + .7), y), (s * (x + .7 + l * .45), y - l), (s * (x + l * .45), y - l)], B)
     chevron(0, 24.0, 1.5, 1.1, .45, B); chevron(0, 25.0, 1.5, 1.1, .45, B)
 
 
-LOGO_TOP = (-14.9, -18.4, 4.7)
+LOGO_TOP = (-15.8, -18.4, 4.6)
 connectors(); polarity(); pads_text(); brand()
 i = T.rindex('\n)'); m = T.rfind('\n\t(embedded_fonts'); i = m if m > 0 else i
 open(BOARD, 'w').write(T[:i] + '\n' + '\n'.join(out) + T[i:]); print('silkscreen items', len(out))

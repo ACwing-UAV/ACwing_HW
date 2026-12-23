@@ -416,6 +416,14 @@
       },
       {
         "netclass": "HV",
+        "pattern": "VBAT_F"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "VBAT_SW"
+      },
+      {
+        "netclass": "HV",
         "pattern": "VBAT_DMP"
       },
       {
@@ -461,6 +469,14 @@
       {
         "netclass": "Power",
         "pattern": "QW?_3V3"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "RC_5V"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "AUX_5V"
       },
       {
         "netclass": "USB",
