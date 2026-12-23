@@ -35,6 +35,9 @@ edit('TestPoint_Pad_D1.5mm', lambda t: re.sub(r'\(clearance [^)]*\)', '(clearanc
 edit('ST-SiP-LGA-86-11x7.3mm', lambda t: t.replace('(attr smd)', '(attr smd)\n\t(solder_mask_margin 0.02)', 1))
 # clean silkscreen: passives, debug pads and the parts redrawn by silk.py carry no outline
 edit('DFN-6-1EP_3x3mm_P0.95mm_EP1.7x2.6mm', lambda t: t.replace('(attr smd)', '(attr smd)\n\t(solder_mask_margin 0.02)', 1))
+# 0.5 mm pitch parts: solder mask web of at least 0.13 mm
+for f in ('LQFP-100_14x14mm_P0.5mm', 'LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y', 'ST_HLGA-10_2x2mm_P0.5mm_LayoutBorder3x2y', 'LGA-12_2x2mm_P0.5mm'):
+    edit(f, lambda t: t.replace('(attr smd)', '(attr smd)\n\t(solder_mask_margin 0.03)', 1))
 BARE = {p['fp'] for r, p in d.PARTS.items() if re.match(r'(R|C|FB|L|TP|D)\d+$', r) or r == 'J8'}
 def bare(t, kinds=('fp_line', 'fp_arc', 'fp_poly', 'fp_circle', 'fp_rect')):
     for s in kinds:

@@ -1,4 +1,4 @@
-# ACwing ESC 4-in-1 rev A – Specification (draft 2, 2026-12-23)
+# ACwing ESC 4-in-1 rev A – Specification (draft 3, 2026-12-23)
 
 Status: **draft for approval**. New board. Brushless 4-in-1 ESC for 2S–6S; one board for quad, two boards (ESC link A + B) for hexa / octo.
 
@@ -9,7 +9,7 @@ Status: **draft for approval**. New board. Brushless 4-in-1 ESC for 2S–6S; one
 | Battery | 2S–6S (7.4–25.2 V), design limit 30 V continuous |
 | Current | **35 A continuous per motor**, 45 A burst (10 s), with airflow |
 | Outline | **55 × 55 mm, M3 holes on 45 × 45 mm**, stacks under the FC with the same screws |
-| Interface to FC | JST-SH 8 p, rev A pin order: 1 GND, 2 VBAT, 3 CUR, 4 TLM, 5–8 M1–M4 |
+| Interface to FC | JST-SH 8 p, **Betaflight order: 1 VBAT, 2 GND**, 3 CUR, 4 TLM, 5–8 M1–M4 |
 | Signal | DShot300/600 bidirectional (eRPM), PWM fallback |
 | Telemetry | KISS serial telemetry on TLM (4 MCUs, one line) + EDT |
 | Firmware | **AM32** (open source, supports STM32G071 and STM32G431) |

@@ -9,6 +9,7 @@ and the stack check of the boards with all connectors mated.
 
 | File | What |
 |---|---|
+| [`ACwing_frame_B1_mechanical_handover.md`](ACwing_frame_B1_mechanical_handover.md) | **new brushless frame**: handover to the mechanical design (FC rev B, ESC 4-in-1, 45 × 45 mm stack, below 250 g) |
 | [`ACwing_mechanical_handoff.md`](ACwing_mechanical_handoff.md) | electronics → frame handoff: hole patterns, stack heights, board outlines, connectors, cables, keep-outs (started with FC draft E, updated through the rev A boards) |
 | [`ACwing_frame_preliminary_draft_mechanical_answer.md`](ACwing_frame_preliminary_draft_mechanical_answer.md) | mechanical answer on the preliminary draft frame: stack hardware, cables wire by wire, flow board mounting, vibration, weight budget |
 | [`ACwing_frame_preliminary_draft_electronics_reply.md`](ACwing_frame_preliminary_draft_electronics_reply.md) | electronics reply: checks confirmed, non-magnetic stack screws requested |

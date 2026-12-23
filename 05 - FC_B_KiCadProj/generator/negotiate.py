@@ -36,7 +36,7 @@ for (r, k), qs in PAD.items():
     for u, v, w, h, ls in qs:
         b = (u - w / 2, v - h / 2, u + w / 2, v + h / 2)
         if r[0] == 'H':
-            for l in (0, 1): P('K', l, 2, 0, u, v, u, v, 2.65)
+            for l in (0, 1): P('K', l, 2, 0, u, v, u, v, 3.9)      # screw head and washer
             continue
         if r[:3] == 'FID':
             l = 0 if 0 in list(ls) else 1; P('K', l, 2, 0, u, v, u, v, w / 2 + .66); continue

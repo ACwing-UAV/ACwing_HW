@@ -66,7 +66,7 @@ def chevron(u, v, w, h, t, ly=F): poly([(u - w, v), (u, v + h), (u + w, v), (u +
 
 
 # connectors
-PINS = {'J1': ('GND', 'BAT', 'CUR', 'TLM', 'M1', 'M2', 'M3', 'M4'), 'J2': ('GND', 'NC', 'CUR', 'TLM', 'M5', 'M6', 'M7', 'M8'),
+PINS = {'J1': ('BAT', 'GND', 'CUR', 'TLM', 'M1', 'M2', 'M3', 'M4'), 'J2': ('NC', 'GND', 'CUR', 'TLM', 'M5', 'M6', 'M7', 'M8'),
         'J3': ('GND', '3V3', 'SDA', 'SCL'), 'J4': ('GND', '3V3', 'SDA', 'SCL'), 'J5': ('GND', '5V', 'RX', 'TX'), 'J6': ('GND', '5V', 'RX', 'TX')}
 NAME = {'J1': 'ESC A', 'J2': 'ESC B', 'J3': 'QWIIC A', 'J4': 'QWIIC B', 'J5': 'ELRS', 'J6': 'AUX'}
 def pin_names():
@@ -84,7 +84,7 @@ def tags_top():
 def tags_bottom():
     """Connector name, bracket over the pins, pin names: the same block for the four connectors seen through the board."""
     for j in ('J1', 'J2'):
-        u = pos[j][0]; tag(NAME[j], u, 24.9, 0, 1.7, B, 7.8); path([(u - 3.9, 22.9), (u - 3.9, 23.3), (u + 3.9, 23.3), (u + 3.9, 22.9)], FINE, B)
+        u = pos[j][0]; tag(NAME[j], u, 24.9, 0, 1.7, B, 7.8); path([(u - 4.05, 22.9), (u - 4.05, 23.3), (u + 4.05, 23.3), (u + 4.05, 22.9)], FINE, B)
     for j in ('J3', 'J4'):
         v = pos[j][1]; tag(NAME[j], 24.0, v, 90, 1.7, B, 7.0); path([(21.9, v - 1.9), (22.3, v - 1.9), (22.3, v + 1.9), (21.9, v + 1.9)], FINE, B)
 
@@ -92,9 +92,10 @@ def tags_bottom():
 def pads_text():
     """Buzzer pads on the top edge; fixture pads on the bottom."""
     text('+', 25.15, -4.75, 0, .9, .8, .16); text('BUZZ', 25.15, -8.4, 0, .8, .5, .13); text('-', 25.15, -11.95, 0, .9, .8, .16)
-    for r, s, dv in (('TP1', 'DIO', 1), ('TP2', 'CLK', 1), ('TP3', 'RST', 1), ('TP4', '3V3', 1), ('TP6', 'DIO', -1), ('TP7', 'CLK', -1), ('TP8', 'RST', -1), ('TP5', 'GND', -1), ('TP9', '5V', -1), ('TP10', 'GND', -1)):
+    for r, s, dv in (('TP1', 'DIO', 1), ('TP2', 'CLK', 1), ('TP3', 'RST', 1), ('TP4', '3V3', 1), ('TP6', 'DIO', -1), ('TP7', 'CLK', -1), ('TP8', 'RST', -1), ('TP5', 'GND', -1), ('TP9', '5V', -1), ('TP10', 'GND', -1), ('TP13', 'TX', 1), ('TP14', 'RX', 1)):
         text(s, pos[r][0], pos[r][1] + dv * 1.4, 0, .85, .65, .13, B)
     for s, r in (('H7', 'TP1'), ('BLE', 'TP6')): tag(s, -12.35, pos[r][1], 0, 1.5, B, 3.4)
+    tag('UART', (pos['TP13'][0] + pos['TP14'][0]) / 2, -4.7, 0, 1.5, B, 4.6)
 
 
 def polarity():

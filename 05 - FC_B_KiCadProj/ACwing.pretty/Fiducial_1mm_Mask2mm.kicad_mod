@@ -8,7 +8,7 @@
 		(at 0 -2 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "36f5aa62-4616-474e-bafb-4bf83c276a64")
+		(uuid "e72f97af-ee57-46cc-9256-137b47357daa")
 		(effects
 			(font
 				(size 1 1)
@@ -20,7 +20,7 @@
 		(at 0 2 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "9b853d25-4239-46e2-8a88-ce52e23c996b")
+		(uuid "3148c651-9787-4842-b753-daf75cae0470")
 		(effects
 			(font
 				(size 1 1)
@@ -32,7 +32,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "d1c33e42-e1b7-488a-8588-fdbddae1409b")
+		(uuid "7a3b6184-f22c-4ec2-ae87-16bfe3b5a2ab")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -43,7 +43,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "c9a0a056-6ffd-4b07-9695-d157671659bd")
+		(uuid "2fa99c7b-74f3-4c32-98d9-83d0bb09c1d0")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -61,20 +61,20 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "b8628fdd-549c-409c-952f-f0c75cb6d8c7")
+		(uuid "4d040551-e8c2-4708-9ece-0a2ac4a011dc")
 	)
 	(pad "" smd circle
 		(at 0 0)
 		(size 1 1)
 		(layers "F.Cu")
 		(clearance 0.65)
-		(uuid "560e8126-4ec3-42fb-b658-efdc689be465")
+		(uuid "0caeefe5-07b8-417f-8b01-4ee08c68fff6")
 	)
 	(pad "" smd circle
 		(at 0 0)
 		(size 2 2)
 		(layers "F.Mask")
-		(uuid "a853e2e1-d67e-4ce1-a36a-86e52151a1fd")
+		(uuid "b83e178e-05ad-4990-ae16-e6757a2dc7b2")
 	)
 	(embedded_fonts no)
 )

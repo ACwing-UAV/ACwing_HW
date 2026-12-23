@@ -12,7 +12,7 @@ STEPS = [
     ('ESC', n(*['M%d_MCU' % i for i in (8, 7, 6, 5, 1, 2, 3, 4)], *['M%d' % i for i in range(1, 9)], layers={F: 1.3, B: 1}) + n('CUR_A', 'CUR_B', 'VBAT_SNS', '5V_SNS', 'CUR_A_IN', 'CUR_B_IN', 'TLM_A_IN', 'TLM_B_IN', 'TLM_A', 'TLM_B', layers=FB)),
     ('BLE', n('LED_DIN', 'WB_SWCLK', 'WB_SWDIO', 'BLE_TX', 'BLE_RX', 'BLE_CTS', 'BLE_RTS', 'WB_NRST', 'WB_BOOT0', layers=FB)),
     ('chains', n('QWB_EN', 'QWA_EN', layers=FB) + n('QWA_3V3', 'QWB_3V3', width=0.4, layers=FB) + n('QWA_FLT', 'QWB_FLT', layers=FB)),
-    ('UART and debug', n('RC_RX', 'RC_TX', 'AUX_RX', 'AUX_TX', layers=FB)),
+    ('UART and debug', n('RC_RX', 'RC_TX', 'AUX_RX', 'AUX_TX', 'UART6_TX', 'UART6_RX', layers=FB)),
     ('5 V ports', n('RC_5V', 'AUX_5V', width=0.4, layers=FB) + n('HS_GATE', width=0.2, layers=FB)),
     ('LED and buzzer', n('VLED', width=0.3, layers=FB) + n('LED1_DIN', 'LED2_DIN', 'LED3_DIN', 'LED4_DIN', 'LED_STAT_A', 'LED_PWR_A', 'BUZZER', 'BUZZ_G', layers=FB) + n('BUZZ_N', width=0.3, layers=FB)),
     ('supplies', n('USB_CC1', 'USB_CC2', layers=FB) + n('VBUS', width=0.4, layers=FB) + n('VBUS_SNS', layers=FB) + n('5V_BUCK', '+5V', width=0.3, layers=FB) + n('3V3_D', width=0.2, layers=FB)),

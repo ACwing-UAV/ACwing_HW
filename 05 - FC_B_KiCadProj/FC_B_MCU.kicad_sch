@@ -2616,7 +2616,7 @@
 					)
 				)
 			)
-			(property "Description" "16MHz 9pF"
+			(property "Description" "16MHz 8pF"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2874,10 +2874,6 @@
 		(uuid "274da9ef-7162-52ec-b68b-931282ef0d9d")
 	)
 	(no_connect
-		(at 73.66 127)
-		(uuid "3b4705cf-5874-58a6-8e38-a6c8d899e63a")
-	)
-	(no_connect
 		(at 43.18 129.54)
 		(uuid "43529c40-8162-5922-b7dd-f0f27c8c6b0e")
 	)
@@ -2888,10 +2884,6 @@
 	(no_connect
 		(at 73.66 119.38)
 		(uuid "67c59ea1-acb3-50b5-83c4-f584c61deb53")
-	)
-	(no_connect
-		(at 73.66 129.54)
-		(uuid "7724d8a0-74d8-5825-a331-8a130468933d")
 	)
 	(no_connect
 		(at 73.66 116.84)
@@ -4451,6 +4443,28 @@
 			)
 		)
 	)
+	(global_label "UART6_RX"
+		(shape passive)
+		(at 73.66 127 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "6a577a48-8fa3-5e10-8542-f672fab0caae")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 73.66 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "QWA_SCL"
 		(shape passive)
 		(at 73.66 48.26 0)
@@ -5881,6 +5895,28 @@
 			)
 		)
 	)
+	(global_label "UART6_TX"
+		(shape passive)
+		(at 73.66 129.54 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "e499c83e-6b3f-535d-bad1-cfadae9ae163")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 73.66 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "3V3_D"
 		(shape passive)
 		(at 101.6 187.96 90)
@@ -6342,7 +6378,7 @@
 				)
 			)
 		)
-		(property "Value" "16MHz 9pF"
+		(property "Value" "16MHz 8pF"
 			(at 58.42 309.08 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6376,6 +6412,28 @@
 		)
 		(property "Description" ""
 			(at 58.42 314.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "NX2016SA-16MHZ-EXS00A-CS07826"
+			(at 58.42 314.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "ESR 200 ohm max: needs about 0.8 mA/V, the MCU allows 1.5"
+			(at 58.42 314.96 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6462,6 +6520,17 @@
 		)
 		(property "Description" ""
 			(at 40.64 193.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71C104KA88D"
+			(at 40.64 193.04 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6638,6 +6707,17 @@
 				)
 			)
 		)
+		(property "MPN" "CL10A106KP8NNNC"
+			(at 20.32 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "VDD bulk"
 			(at 20.32 226.06 0)
 			(hide yes)
@@ -6721,6 +6801,17 @@
 		)
 		(property "Description" ""
 			(at 60.96 193.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71C104KA88D"
+			(at 60.96 193.04 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6820,6 +6911,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0402FR-0747KL"
+			(at 152.4 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "65c84fbb-5aa9-53d1-ba80-c0749a3c372a")
 		)
@@ -6892,6 +6994,17 @@
 		)
 		(property "Description" ""
 			(at 101.6 271.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71C104KA88D"
+			(at 101.6 271.78 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6980,6 +7093,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0402FR-0747KL"
+			(at 233.68 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "461dd3ab-70ed-5480-a734-772fcc21f64c")
 		)
@@ -7060,6 +7184,17 @@
 				)
 			)
 		)
+		(property "MPN" "GRM155R71C104KA88D"
+			(at 190.5 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "cb56ea79-26a7-5f37-b79a-49b66740b927")
 		)
@@ -7132,6 +7267,17 @@
 		)
 		(property "Description" ""
 			(at 81.28 193.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71C104KA88D"
+			(at 81.28 193.04 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7223,6 +7369,17 @@
 		)
 		(property "Description" ""
 			(at 172.72 73.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-0747KL"
+			(at 172.72 73.66 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7465,6 +7622,17 @@
 				)
 			)
 		)
+		(property "MPN" "CL05A105KO5NNNC"
+			(at 60.96 271.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4e5a93ae-2e1a-5d40-824a-4e6f46e19a5a")
 		)
@@ -7537,6 +7705,17 @@
 		)
 		(property "Description" ""
 			(at 81.28 335.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-0710KL"
+			(at 81.28 335.28 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7625,6 +7804,17 @@
 				)
 			)
 		)
+		(property "MPN" "GRM155R71C104KA88D"
+			(at 60.96 335.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "21f19395-8277-57dd-a671-6871d28c15d5")
 		)
@@ -7697,6 +7887,17 @@
 		)
 		(property "Description" ""
 			(at 40.64 226.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R61A225KE95D"
+			(at 40.64 226.06 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7873,6 +8074,17 @@
 				)
 			)
 		)
+		(property "MPN" "GRM1555C1H100JA01D"
+			(at 20.32 335.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c84e44a8-88af-56c4-b1f6-666f01f4cf1c")
 		)
@@ -8030,6 +8242,17 @@
 				)
 			)
 		)
+		(property "MPN" "GRM155R71C104KA88D"
+			(at 190.5 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "cecd9238-e63f-5ed4-993d-064201ca2146")
 		)
@@ -8102,6 +8325,17 @@
 		)
 		(property "Description" ""
 			(at 20.32 193.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71C104KA88D"
+			(at 20.32 193.04 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8394,6 +8628,17 @@
 				)
 			)
 		)
+		(property "MPN" "GRM155R71C104KA88D"
+			(at 254 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a3d78937-0d87-563d-9124-829763572e13")
 		)
@@ -8466,6 +8711,17 @@
 		)
 		(property "Description" ""
 			(at 40.64 271.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71C104KA88D"
+			(at 40.64 271.78 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8631,6 +8887,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0402FR-0747KL"
+			(at 213.36 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "01cc989e-4cd9-5273-9c1a-03d45b51abe3")
 		)
@@ -8703,6 +8970,17 @@
 		)
 		(property "Description" ""
 			(at 101.6 193.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71C104KA88D"
+			(at 101.6 193.04 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8879,6 +9157,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0402FR-07100KL"
+			(at 152.4 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "25.2 V gives 2.29 V"
 			(at 152.4 40.64 0)
 			(hide yes)
@@ -9039,6 +9328,17 @@
 		)
 		(property "Description" ""
 			(at 121.92 193.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71C104KA88D"
+			(at 121.92 193.04 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9215,6 +9515,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0402FR-0710KL"
+			(at 172.72 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "29b2df9f-3528-5268-89bd-4a767eab32e5")
 		)
@@ -9287,6 +9598,17 @@
 		)
 		(property "Description" ""
 			(at 60.96 226.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R61A225KE95D"
+			(at 60.96 226.06 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9780,6 +10102,17 @@
 				)
 			)
 		)
+		(property "MPN" "CL05A105KO5NNNC"
+			(at 121.92 271.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "9e6d0e9b-d5d4-5d43-9d63-9959c3db7a28")
 		)
@@ -9937,6 +10270,17 @@
 				)
 			)
 		)
+		(property "MPN" "GRM1555C1H100JA01D"
+			(at 40.64 335.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "2facfe9b-44df-529a-af14-2aeb71203222")
 		)
@@ -10009,6 +10353,17 @@
 		)
 		(property "Description" ""
 			(at 81.28 271.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-0747RL"
+			(at 81.28 271.78 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

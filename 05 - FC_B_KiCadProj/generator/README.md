@@ -12,6 +12,8 @@ The KiCad project in the parent folder is built from these files.
 | `router.c`, `negotiate.py` | two-layer router with rip-up and re-route; keeps vias off the pads and signals away from the sensors |
 | `finish.py` | removes dangling copper, adds ground stitching |
 | `silk.py` | silkscreen |
+| `fab.py` | production files for PCBWay: Gerber zip, BoM, centroid, assembly drawing |
+| `mech_dxf.py` | mechanical outline (DXF) for the frame design |
 | `copper_check.py` | PCBWay rules the DRC does not cover (same-net gaps, vias in pads) |
 | `dc_check.py` | voltage drop, current density, field at the magnetometer |
 | `emi_check.py` | copper under the sensors, fast nets nearby |

@@ -56,10 +56,10 @@ C('C70', '100nF 50V', 'VBAT_F', 'HS_GATE', note='Holds the gate off at the plug-
 C('C71', '4.7nF 50V', 'VBAT_SW', 'HS_GATE', note='Sets the output ramp')
 part('D6', 'D', 'BZT52C12S', 'D_SOD-323', {1: 'VBAT_F', 2: 'HS_GATE'}, mpn='BZT52C12S', note='12 V Zener, gate-source limit')
 part('FB1', 'FB', '120R@100MHz 3A', 'L_0805_2012Metric', {1: 'VBAT_SW', 2: VB}, mpn='BLM21PG121SN1D')
-C('C1', '4.7uF 50V', VB, fp=C12, mpn='CGA5L1X7R1H475K160AE', note='L7987 input loop')
-C('C2', '4.7uF 50V', VB, fp=C12, mpn='CGA5L1X7R1H475K160AE', note='L7987 input loop')
+C('C1', '4.7uF 50V', VB, fp=C12, mpn='CGA5L3X7R1H475K160AE', note='L7987 input loop')
+C('C2', '4.7uF 50V', VB, fp=C12, mpn='CGA5L3X7R1H475K160AE', note='L7987 input loop')
 C('C3', '100nF 50V', VB, note='At L7987 VIN pins')
-C('C4', '4.7uF 50V', 'VBAT_DMP', fp=C12, mpn='CGA5L1X7R1H475K160AE', note='Damping branch for cable inductance')
+C('C4', '4.7uF 50V', 'VBAT_DMP', fp=C12, mpn='CGA5L3X7R1H475K160AE', note='Damping branch for cable inductance')
 R('R1', '1R', VB, 'VBAT_DMP', fp=R08, note='Damping branch for cable inductance')
 block('5 V buck: L7987, fSW 516 kHz, peak current limit about 2.4 A')
 ic('U1', 'L7987TR', 'HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3x3mm', {
@@ -72,7 +72,7 @@ C('C5', '1uF 50V', 'BUCK_VCC', fp=C06)
 C('C6', '22nF', 'BUCK_SS', note='Soft start about 3.5 ms')
 C('C7', '100nF 50V', 'BUCK_BOOT', 'BUCK_LX')
 R('R3', '47k 1%', 'BUCK_FSW', G, note='250 kHz + 12500/47k = 516 kHz')
-R('R4', '33k 1%', 'BUCK_ILIM', G, note='Peak current limit about 2.4 A typical')
+R('R4', '27k 1%', 'BUCK_ILIM', G, note='Peak current limit about 3.0 A typical, 2.4 A minimum: a shorted 5 V port must not pull down the rail')
 part('D2', 'D', 'STPS2L60A', 'D_SMA', {1: 'BUCK_LX', 2: G}, mpn='STPS2L60A', note='Freewheel diode, 60 V 2 A')
 part('L1', 'L', '10uH', 'L_Coilcraft_XAL5050-XXX', {1: 'BUCK_LX', 2: '5V_BUCK'}, mpn='XAL5050-103MEC', note='Shielded, 4.9 A saturation; same part as the ST demo board')
 C('C8', '22uF 25V', '5V_BUCK', fp=C12)
@@ -123,7 +123,7 @@ MCU = {
     45: ('PE15', None), 46: ('PB10', 'SENS_SCL'), 47: ('PB11', 'SENS_SDA'), 48: ('VCAP', 'VCAP'), 49: ('VSS', G), 50: ('VDD', V3),
     51: ('PB12', 'TLM_A'), 52: ('PB13', None), 53: ('PB14', 'WB_BOOT0'), 54: ('PB15', 'TLM_B'), 55: ('PD8', 'BLE_TX'),
     56: ('PD9', 'BLE_RX'), 57: ('PD10', 'WB_NRST'), 58: ('PD11', 'BLE_CTS'), 59: ('PD12', 'BLE_RTS'), 60: ('PD13', 'BARO_INT'),
-    61: ('PD14', 'LED_DIN'), 62: ('PD15', 'MAG_DRDY'), 63: ('PC6', None), 64: ('PC7', None), 65: ('PC8', 'SD_D0'),
+    61: ('PD14', 'LED_DIN'), 62: ('PD15', 'MAG_DRDY'), 63: ('PC6', 'UART6_TX'), 64: ('PC7', 'UART6_RX'), 65: ('PC8', 'SD_D0'),
     66: ('PC9', 'SD_D1'), 67: ('PA8', None), 68: ('PA9', None), 69: ('PA10', None), 70: ('PA11', 'USB_DM'), 71: ('PA12', 'USB_DP'),
     72: ('PA13', 'SWDIO'), 73: ('VCAP', 'VCAP'), 74: ('VSS', G), 75: ('VDD', V3), 76: ('PA14', 'SWCLK'), 77: ('PA15', None),
     78: ('PC10', 'SD_D2'), 79: ('PC11', 'SD_D3'), 80: ('PC12', 'SD_CK_MCU'), 81: ('PD0', 'RC_RX_MCU'), 82: ('PD1', 'RC_TX_MCU'),
@@ -160,7 +160,7 @@ R('R12', '47R', '3V3_A', 'VREF')
 C('C33', '100nF', 'VREF')
 C('C34', '1uF 16V', 'VREF')
 block('16 MHz crystal, reset, boot')
-part('Y1', 'XTAL', '16MHz 9pF', 'Crystal_SMD_2016-4Pin_2.0x1.6mm', {1: 'HSE_IN', 2: G, 3: 'HSE_OUT', 4: G})
+part('Y1', 'XTAL', '16MHz 8pF', 'Crystal_SMD_2016-4Pin_2.0x1.6mm', {1: 'HSE_IN', 2: G, 3: 'HSE_OUT', 4: G}, mpn='NX2016SA-16MHZ-EXS00A-CS07826', note='ESR 200 ohm max: needs about 0.8 mA/V, the MCU allows 1.5')
 C('C35', '10pF C0G', 'HSE_IN')
 C('C36', '10pF C0G', 'HSE_OUT')
 C('C37', '100nF', 'NRST')
@@ -210,6 +210,8 @@ ic('U8', 'IIS2MDCTR', 'LGA-12_2x2mm_P0.5mm', {
 C('C48', '220nF', 'MAG_C1', note='Set / reset pulse capacitor')
 C('C49', '100nF', VS)
 C('C50', '1uF 16V', VS, note='Local reservoir for the measurement pulses')
+for i in range(3):
+    C('C%d' % (76 + i), '100pF C0G', G, note='Bridges the plane slot round the magnetometer at 2.4 GHz; open at DC')
 R('R24', '4.7k', VS, 'SENS_SCL')
 R('R25', '4.7k', VS, 'SENS_SDA')
 
@@ -217,7 +219,7 @@ R('R25', '4.7k', VS, 'SENS_SDA')
 sheet('Connectors')
 def esc(ref, name, vbat, s, first, r0, c0):
     m = ['M%d' % (first + i) for i in range(4)]
-    ic(ref, name, SH8, dict([(1, ('GND', G)), (2, ('VBAT', vbat)), (3, ('CUR', 'CUR_%s_IN' % s)), (4, ('TLM', 'TLM_%s_IN' % s))]
+    ic(ref, name, SH8, dict([(1, ('VBAT', vbat)), (2, ('GND', G)), (3, ('CUR', 'CUR_%s_IN' % s)), (4, ('TLM', 'TLM_%s_IN' % s))]
                             + [(5 + i, (m[i], m[i])) for i in range(4)] + [('MP', ('MP', G))]),
        mpn='SM08B-SRSS-TB(LF)(SN)', lcsc='C160407')
     for i in range(4):
@@ -239,7 +241,7 @@ def qwiic(ref, s, u, d, r0, c0):
     ic(ref, 'Qwiic ' + s, SH4, {1: ('GND', G), 2: ('3V3', v), 3: ('SDA', 'QW%s_SDA' % s), 4: ('SCL', 'QW%s_SCL' % s), 'MP': ('MP', G)},
        mpn='SM04B-SRSS-TB(LF)(SN)')
     ic(u, 'LD39050PU33R', 'DFN-6-1EP_3x3mm_P0.95mm_EP1.7x2.6mm', {1: ('EN', 'QW%s_EN' % s), 2: ('GND', G), 3: ('PG', 'QW%s_FLT' % s), 4: ('VOUT', v), 5: ('NC', None), 6: ('VIN', V5), 7: ('EP', G)},
-       mpn='LD39050PU33R', note='Own 3.3 V, 500 mA: a shorted chain cannot pull down the MCU supply. PG low = off or overloaded; pull-up inside the MCU')
+       mpn='LD39050PU33R', note='Own 3.3 V, 500 mA: a shorted chain cannot pull down the MCU supply. PG is valid only while EN is high; pull-up inside the MCU')
     ic(d, 'USBLC6-2SC6', SOT6, {1: ('IO1', 'QW%s_SDA' % s), 2: ('GND', G), 3: ('IO2', 'QW%s_SCL' % s), 4: ('IO2', 'QW%s_SCL' % s),
                                 5: ('VBUS', v), 6: ('IO1', 'QW%s_SDA' % s)}, mpn='USBLC6-2SC6')
     R('R%d' % r0, '2.2k', v, 'QW%s_SDA' % s)
@@ -314,11 +316,14 @@ for i in range(4):
     ic('LED%d' % (i + 1), 'XL-2020RGBC-WS2812B', 'LED_WS2812B-2020_PLCC4_2.0x2.0mm', {
         1: ('DO', 'LED%d_DIN' % (i + 2) if i < 3 else None), 2: ('GND', G), 3: ('DI', 'LED%d_DIN' % (i + 1)), 4: ('VDD', 'VLED')}, mpn='XL-2020RGBC-WS2812B')
     C('C%d' % (66 + i), '100nF', 'VLED', note='At LED%d' % (i + 1))
+block('Spare serial port USART6 on pads (GND: TP10)')
+part('TP13', 'TP', 'UART6 TX', 'TestPoint_Pad_D1.5mm', {1: 'UART6_TX'})
+part('TP14', 'TP', 'UART6 RX', 'TestPoint_Pad_D1.5mm', {1: 'UART6_RX'})
 block('Status LEDs and buzzer')
 R('R57', '2.2k', V3, 'LED_PWR_A')
-part('LED5', 'LED', 'green', 'LED_0402_1005Metric', {1: G, 2: 'LED_PWR_A'}, note='Power')
+part('LED5', 'LED', 'green', 'LED_0402_1005Metric', {1: G, 2: 'LED_PWR_A'}, mpn='LTST-C281KGKT', note='Power')
 R('R58', '1k', 'LED_STAT', 'LED_STAT_A')
-part('LED6', 'LED', 'blue', 'LED_0402_1005Metric', {1: G, 2: 'LED_STAT_A'}, note='Status')
+part('LED6', 'LED', 'yellow', 'LED_0402_1005Metric', {1: G, 2: 'LED_STAT_A'}, mpn='LTST-C281KSKT', note='Status')
 part('Q2', 'NMOS', 'STR2N2VH5', SOT3, {1: 'BUZZ_G', 2: G, 3: 'BUZZ_N'}, mpn='STR2N2VH5')
 R('R59', '100R', 'BUZZER', 'BUZZ_G')
 R('R60', '100k', 'BUZZ_G', G)
@@ -331,3 +336,25 @@ for i in range(4):
 block('Fiducials: three per side')
 for i in range(6):
     part('FID%d' % (i + 1), 'HOLE', 'Fiducial', 'Fiducial_1mm_Mask2mm', {})
+
+
+# ============================================================================ ORDER CODES OF THE PASSIVES (equivalents allowed)
+MPN = {
+    ('C', '100nF 50V', C04): 'GRM155R71H104KE14D', ('C', '4.7nF 50V', C04): 'GRM155R71H472KA01D', ('C', '1uF 50V', C06): 'CL10A105KB8NNNC',
+    ('C', '22nF', C04): 'GRM155R71H223KA12D', ('C', '22uF 25V', C12): 'CL31A226KAHNNNE', ('C', '1uF 16V', C04): 'CL05A105KO5NNNC',
+    ('C', '33nF', C04): 'GRM155R71C333KA01D', ('C', '1nF', C04): 'GRM155R71H102KA01D', ('C', '10nF', C04): 'GRM155R71H103KA88D',
+    ('C', '10uF 16V', C08): 'CL21A106KAYNNNE', ('C', '100nF', C04): 'GRM155R71C104KA88D', ('C', '22uF 10V', C08): 'CL21A226MAQNNNE',
+    ('C', '4.7uF 10V', C06): 'CL10A475KO8NNNC', ('C', '10uF 10V', C06): 'CL10A106KP8NNNC', ('C', '2.2uF 10V', C04): 'GRM155R61A225KE95D',
+    ('C', '10pF C0G', C04): 'GRM1555C1H100JA01D', ('C', '100pF C0G', C04): 'GRM1555C1H101JA01D', ('C', '1uF 16V', C06): 'CL10B105KO8NNNC',
+    ('C', '220nF', C04): 'GRM155R71C224KA12D', ('C', '4.7uF 10V', C04): 'CL05A475MP5NRNC'}
+
+
+def resistor(value, fp):
+    """Yageo RC series, 1 %: 4.7k -> RC0402FR-074K7L"""
+    v = value.split()[0].upper(); u = v[-1]; n = v[:-1]
+    return 'RC%sFR-07%sL' % ('0402' if fp == R04 else '0805', n.replace('.', u) if '.' in n else n + u)
+
+
+for _p in PARTS.values():
+    if not _p['mpn'] and _p['kind'] == 'R': _p['mpn'] = resistor(_p['value'], _p['fp'])
+    if not _p['mpn'] and _p['kind'] == 'C': _p['mpn'] = MPN[_p['kind'], _p['value'], _p['fp']]

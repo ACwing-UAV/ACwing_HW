@@ -1825,28 +1825,6 @@
 			)
 		)
 	)
-	(global_label "3V3_S"
-		(shape passive)
-		(at 187.96 63.5 90)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "175dfffd-d7f3-5358-b0f2-909fe85d11d5")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 187.96 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
 	(global_label "IMU1_SCK_S"
 		(shape passive)
 		(at 83.82 38.1 0)
@@ -1913,6 +1891,28 @@
 			)
 		)
 	)
+	(global_label "3V3_S"
+		(shape passive)
+		(at 167.64 96.52 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "259d4c0a-f092-5f8b-b64d-6c1eae06cbef")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 167.64 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "SENS_SCL"
 		(shape passive)
 		(at 43.18 223.52 180)
@@ -1969,6 +1969,28 @@
 		(uuid "396d97b0-8e3a-5a3d-b588-aa2f9707b59a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 83.82 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "3V3_S"
+		(shape passive)
+		(at 187.96 96.52 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "3e0b8bac-f3de-5975-9d5d-32454e293657")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 187.96 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2287,6 +2309,28 @@
 			)
 		)
 	)
+	(global_label "GND"
+		(shape passive)
+		(at 187.96 63.5 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "699529fe-3d20-5338-a738-f734673a57e1")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 187.96 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "3V3_S"
 		(shape passive)
 		(at 83.82 220.98 0)
@@ -2387,28 +2431,6 @@
 		(uuid "804efc75-49cd-5e97-8a4d-2ae9bf03e847")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 40.64 256.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "3V3_S"
-		(shape passive)
-		(at 124.46 96.52 90)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "827fd9d9-0b0e-5285-9af5-1a1a609de02f")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 124.46 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2551,29 +2573,7 @@
 			)
 		)
 	)
-	(global_label "SENS_SCL"
-		(shape passive)
-		(at 187.96 73.66 270)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right)
-		)
-		(uuid "934deb36-ccc4-585a-9364-59797fe27215")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 187.96 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "SENS_SDA"
+	(global_label "GND"
 		(shape passive)
 		(at 124.46 106.68 270)
 		(effects
@@ -2582,7 +2582,7 @@
 			)
 			(justify right)
 		)
-		(uuid "947b435e-1859-5a90-81c5-af9569c090fa")
+		(uuid "936829c3-5580-5ae2-b65c-b4f90eb77d31")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 124.46 106.68 0)
 			(hide yes)
@@ -2717,6 +2717,28 @@
 		(uuid "a6c2e769-97e7-58d6-807f-90c844549eaf")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 81.28 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 144.78 96.52 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "aba3f544-dc7b-5e88-a004-a5b587839da6")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 144.78 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2937,6 +2959,28 @@
 		(uuid "c88e8cd0-9604-5e11-ad80-7d14e8edbaf8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 43.18 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "SENS_SCL"
+		(shape passive)
+		(at 167.64 106.68 270)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right)
+		)
+		(uuid "cd0f9c1b-91b9-5e0d-b308-d7b5619e310d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 167.64 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3211,6 +3255,28 @@
 			)
 		)
 	)
+	(global_label "GND"
+		(shape passive)
+		(at 187.96 73.66 270)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right)
+		)
+		(uuid "f260f95e-8332-5e50-9e61-13ba138ee768")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 187.96 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "3V3_S"
 		(shape passive)
 		(at 83.82 127 0)
@@ -3255,6 +3321,50 @@
 			)
 		)
 	)
+	(global_label "SENS_SDA"
+		(shape passive)
+		(at 187.96 106.68 270)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right)
+		)
+		(uuid "f65116d1-e303-5fb6-84a0-450564f27711")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 187.96 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 124.46 96.52 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "fab4fe3b-e3fe-5d08-b27b-0ce7401662db")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 124.46 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "GND"
 		(shape passive)
 		(at 40.64 76.2 270)
@@ -3273,6 +3383,130 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 144.78 106.68 270)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right)
+		)
+		(uuid "fc2a1b10-7a2a-51d1-aad6-f2e01c0d7feb")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 144.78 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ACwing:C")
+		(at 124.46 101.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "15168762-9887-53c2-accd-b621f653cf8c")
+		(property "Reference" "C77"
+			(at 126.66 101 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100pF C0G"
+			(at 126.66 103 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "ACwing:C_0402_1005Metric"
+			(at 124.46 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 124.46 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 124.46 101.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM1555C1H101JA01D"
+			(at 124.46 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "Bridges the plane slot round the magnetometer at 2.4 GHz; open at DC"
+			(at 124.46 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2727c6da-3753-5349-a50b-6141b3b6834a")
+		)
+		(pin "2"
+			(uuid "88656ffd-cd3f-58ea-99dc-c6929fe07515")
+		)
+		(instances
+			(project "ACwing_FC_B"
+				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cd78d46e-43d1-5f47-94b7-f9022bd6d892"
+					(reference "C77")
+					(unit 1)
 				)
 			)
 		)
@@ -3334,6 +3568,17 @@
 		)
 		(property "Description" ""
 			(at 40.64 147.32 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71C104KA88D"
+			(at 40.64 147.32 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3433,6 +3678,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0402FR-0733RL"
+			(at 60.96 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "At the MCU"
 			(at 60.96 71.12 0)
 			(hide yes)
@@ -3460,8 +3716,8 @@
 		)
 	)
 	(symbol
-		(lib_id "ACwing:R")
-		(at 124.46 101.6 0)
+		(lib_id "ACwing:C")
+		(at 187.96 68.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3469,9 +3725,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "3881b906-8d8e-57bd-990a-10d0efe91118")
-		(property "Reference" "R25"
-			(at 126.66 101 0)
+		(uuid "3407305e-2abc-5ebb-a340-e567e1d69491")
+		(property "Reference" "C76"
+			(at 190.16 67.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3481,8 +3737,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4.7k"
-			(at 126.66 103 0)
+		(property "Value" "100pF C0G"
+			(at 190.16 69.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3492,8 +3748,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "ACwing:R_0402_1005Metric"
-			(at 124.46 101.6 0)
+		(property "Footprint" "ACwing:C_0402_1005Metric"
+			(at 187.96 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3504,7 +3760,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 124.46 101.6 0)
+			(at 187.96 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3515,7 +3771,120 @@
 			)
 		)
 		(property "Description" ""
-			(at 124.46 101.6 0)
+			(at 187.96 68.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM1555C1H101JA01D"
+			(at 187.96 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "Bridges the plane slot round the magnetometer at 2.4 GHz; open at DC"
+			(at 187.96 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b3f0e0ee-9165-52b0-a04b-f74242e14434")
+		)
+		(pin "2"
+			(uuid "02be7c47-f295-527b-8271-c6dc739f5b8d")
+		)
+		(instances
+			(project "ACwing_FC_B"
+				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cd78d46e-43d1-5f47-94b7-f9022bd6d892"
+					(reference "C76")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ACwing:R")
+		(at 187.96 101.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3881b906-8d8e-57bd-990a-10d0efe91118")
+		(property "Reference" "R25"
+			(at 190.16 101 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 190.16 103 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "ACwing:R_0402_1005Metric"
+			(at 187.96 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 187.96 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 187.96 101.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-074K7L"
+			(at 187.96 101.6 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3596,6 +3965,17 @@
 		)
 		(property "Description" ""
 			(at 40.64 251.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL05A105KO5NNNC"
+			(at 40.64 251.46 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3695,6 +4075,17 @@
 				)
 			)
 		)
+		(property "MPN" "CL10B105KO8NNNC"
+			(at 20.32 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "Sensor island bulk"
 			(at 20.32 180.34 0)
 			(hide yes)
@@ -3778,6 +4169,17 @@
 		)
 		(property "Description" ""
 			(at 20.32 147.32 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71C104KA88D"
+			(at 20.32 147.32 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3877,6 +4279,17 @@
 				)
 			)
 		)
+		(property "MPN" "CL05A105KO5NNNC"
+			(at 167.64 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "Local reservoir for the measurement pulses"
 			(at 167.64 68.58 0)
 			(hide yes)
@@ -3898,6 +4311,108 @@
 			(project "ACwing_FC_B"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cd78d46e-43d1-5f47-94b7-f9022bd6d892"
 					(reference "C50")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ACwing:C")
+		(at 144.78 101.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "620dd76f-ab91-5999-99dc-498b2e3dce57")
+		(property "Reference" "C78"
+			(at 146.98 101 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100pF C0G"
+			(at 146.98 103 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "ACwing:C_0402_1005Metric"
+			(at 144.78 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 144.78 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 144.78 101.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM1555C1H101JA01D"
+			(at 144.78 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "Bridges the plane slot round the magnetometer at 2.4 GHz; open at DC"
+			(at 144.78 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "eb000a1b-ade3-5e58-8ada-5044accbbda8")
+		)
+		(pin "2"
+			(uuid "c9c6e9c6-8d00-5c68-b352-abd8591b6f84")
+		)
+		(instances
+			(project "ACwing_FC_B"
+				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cd78d46e-43d1-5f47-94b7-f9022bd6d892"
+					(reference "C78")
 					(unit 1)
 				)
 			)
@@ -4079,6 +4594,17 @@
 		)
 		(property "Description" ""
 			(at 124.46 68.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71C224KA12D"
+			(at 124.46 68.58 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4303,6 +4829,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0402FR-0733RL"
+			(at 60.96 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "At the MCU"
 			(at 60.96 147.32 0)
 			(hide yes)
@@ -4386,6 +4923,17 @@
 		)
 		(property "Description" ""
 			(at 144.78 68.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71C104KA88D"
+			(at 144.78 68.58 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4599,6 +5147,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0402FR-071KL"
+			(at 81.28 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "Common sampling trigger / DRDY"
 			(at 81.28 71.12 0)
 			(hide yes)
@@ -4682,6 +5241,17 @@
 		)
 		(property "Description" ""
 			(at 81.28 147.32 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-071KL"
+			(at 81.28 147.32 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4894,6 +5464,17 @@
 				)
 			)
 		)
+		(property "MPN" "GRM155R71C104KA88D"
+			(at 40.64 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "VDD"
 			(at 40.64 71.12 0)
 			(hide yes)
@@ -4985,6 +5566,17 @@
 				)
 			)
 		)
+		(property "MPN" "GRM155R71C104KA88D"
+			(at 20.32 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "aa459e51-3cf4-52c5-83a2-7ac17502c9b3")
 		)
@@ -5065,6 +5657,17 @@
 				)
 			)
 		)
+		(property "MPN" "GRM155R71C104KA88D"
+			(at 20.32 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "VDDIO"
 			(at 20.32 71.12 0)
 			(hide yes)
@@ -5093,7 +5696,7 @@
 	)
 	(symbol
 		(lib_id "ACwing:R")
-		(at 187.96 68.58 0)
+		(at 167.64 101.6 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5103,7 +5706,7 @@
 		(dnp no)
 		(uuid "ff05e0e1-2d91-5977-985e-d257e7c086c8")
 		(property "Reference" "R24"
-			(at 190.16 67.98 0)
+			(at 169.84 101 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5114,7 +5717,7 @@
 			)
 		)
 		(property "Value" "4.7k"
-			(at 190.16 69.98 0)
+			(at 169.84 103 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5125,7 +5728,7 @@
 			)
 		)
 		(property "Footprint" "ACwing:R_0402_1005Metric"
-			(at 187.96 68.58 0)
+			(at 167.64 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5136,7 +5739,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 187.96 68.58 0)
+			(at 167.64 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5147,7 +5750,18 @@
 			)
 		)
 		(property "Description" ""
-			(at 187.96 68.58 0)
+			(at 167.64 101.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-074K7L"
+			(at 167.64 101.6 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

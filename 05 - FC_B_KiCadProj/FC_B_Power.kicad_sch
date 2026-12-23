@@ -4860,6 +4860,17 @@
 				)
 			)
 		)
+		(property "MPN" "GRM155R71H104KE14D"
+			(at 81.28 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "Holds the gate off at the plug-in step"
 			(at 81.28 58.42 0)
 			(hide yes)
@@ -4943,6 +4954,17 @@
 		)
 		(property "Description" ""
 			(at 238.76 124.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71C104KA88D"
+			(at 238.76 124.46 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5133,6 +5155,17 @@
 				)
 			)
 		)
+		(property "MPN" "CL21A106KAYNNNE"
+			(at 218.44 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "Input loop"
 			(at 218.44 124.46 0)
 			(hide yes)
@@ -5224,6 +5257,17 @@
 				)
 			)
 		)
+		(property "MPN" "CL10A475KO8NNNC"
+			(at 279.4 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e83e099b-f50f-5473-9de0-5c4750e4c649")
 		)
@@ -5296,6 +5340,17 @@
 		)
 		(property "Description" ""
 			(at 187.96 142.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-076K8L"
+			(at 187.96 142.24 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5529,6 +5584,17 @@
 				)
 			)
 		)
+		(property "MPN" "CL31A226KAHNNNE"
+			(at 144.78 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "f3968d6f-222a-53cc-a621-d57044f8ed1f")
 		)
@@ -5609,7 +5675,7 @@
 				)
 			)
 		)
-		(property "MPN" "CGA5L1X7R1H475K160AE"
+		(property "MPN" "CGA5L3X7R1H475K160AE"
 			(at 20.32 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -5780,7 +5846,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "33k 1%"
+		(property "Value" "27k 1%"
 			(at 146.98 110.62 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5823,7 +5889,18 @@
 				)
 			)
 		)
-		(property "Note" "Peak current limit about 2.4 A typical"
+		(property "MPN" "RC0402FR-0727KL"
+			(at 144.78 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "Peak current limit about 3.0 A typical, 2.4 A minimum: a shorted 5 V port must not pull down the rail"
 			(at 144.78 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -5914,6 +5991,17 @@
 				)
 			)
 		)
+		(property "MPN" "GRM155R71C333KA01D"
+			(at 167.64 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3b54bb48-0b88-586a-9696-b7e85e862423")
 		)
@@ -5986,6 +6074,17 @@
 		)
 		(property "Description" ""
 			(at 124.46 175.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-071K3L"
+			(at 124.46 175.26 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6278,7 +6377,7 @@
 				)
 			)
 		)
-		(property "MPN" "CGA5L1X7R1H475K160AE"
+		(property "MPN" "CGA5L3X7R1H475K160AE"
 			(at 81.28 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -6380,6 +6479,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0402FR-07620RL"
+			(at 144.78 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "Type III network of the ST demo board (same L, C, fSW, R5)"
 			(at 144.78 175.26 0)
 			(hide yes)
@@ -6463,6 +6573,17 @@
 		)
 		(property "Description" ""
 			(at 238.76 157.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-0786K6L"
+			(at 238.76 157.48 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6562,6 +6683,17 @@
 				)
 			)
 		)
+		(property "MPN" "GRM155R71H223KA12D"
+			(at 167.64 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "Soft start about 3.5 ms"
 			(at 167.64 76.2 0)
 			(hide yes)
@@ -6653,6 +6785,17 @@
 				)
 			)
 		)
+		(property "MPN" "GRM155R71H102KA01D"
+			(at 187.96 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e1088775-49a2-5e9f-8b39-e96a35b87167")
 		)
@@ -6725,6 +6868,17 @@
 		)
 		(property "Description" ""
 			(at 60.96 58.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-07100KL"
+			(at 60.96 58.42 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6816,6 +6970,17 @@
 		)
 		(property "Description" ""
 			(at 218.44 157.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21A226MAQNNNE"
+			(at 218.44 157.48 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6995,6 +7160,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0805FR-071RL"
+			(at 81.28 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "Damping branch for cable inductance"
 			(at 81.28 124.46 0)
 			(hide yes)
@@ -7086,6 +7262,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0402FR-0730KL"
+			(at 261.62 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "eacafaf2-6f7b-5b5d-a8ff-3feba53077ae")
 		)
@@ -7158,6 +7345,17 @@
 		)
 		(property "Description" ""
 			(at 218.44 58.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-074K7L"
+			(at 218.44 58.42 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7462,6 +7660,17 @@
 				)
 			)
 		)
+		(property "MPN" "GRM155R71H103KA88D"
+			(at 144.78 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d29213c1-52d9-5ef5-92fe-6b3acf0045cc")
 		)
@@ -7534,6 +7743,17 @@
 		)
 		(property "Description" ""
 			(at 279.4 124.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21A226MAQNNNE"
+			(at 279.4 124.46 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7622,7 +7842,7 @@
 				)
 			)
 		)
-		(property "MPN" "CGA5L1X7R1H475K160AE"
+		(property "MPN" "CGA5L3X7R1H475K160AE"
 			(at 60.96 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -7724,6 +7944,17 @@
 				)
 			)
 		)
+		(property "MPN" "CL10A105KB8NNNC"
+			(at 144.78 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "270a1b10-1e82-5182-b578-a91dfbd8e806")
 		)
@@ -7796,6 +8027,17 @@
 		)
 		(property "Description" ""
 			(at 167.64 142.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL05A105KO5NNNC"
+			(at 167.64 142.24 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7887,6 +8129,17 @@
 		)
 		(property "Description" ""
 			(at 124.46 208.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-0768RL"
+			(at 124.46 208.28 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8058,6 +8311,17 @@
 		)
 		(property "Description" ""
 			(at 124.46 76.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-0710RL"
+			(at 124.46 76.2 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8470,6 +8734,17 @@
 				)
 			)
 		)
+		(property "MPN" "GRM155R71H104KE14D"
+			(at 40.64 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "At L7987 VIN pins"
 			(at 40.64 124.46 0)
 			(hide yes)
@@ -8561,6 +8836,17 @@
 				)
 			)
 		)
+		(property "MPN" "CL31A226KAHNNNE"
+			(at 124.46 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b677c954-a7a7-51f7-aa1a-559048814fa6")
 		)
@@ -8633,6 +8919,17 @@
 		)
 		(property "Description" ""
 			(at 20.32 91.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71H472KA01D"
+			(at 20.32 91.44 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8732,6 +9029,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0402FR-0747KL"
+			(at 124.46 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "250 kHz + 12500/47k = 516 kHz"
 			(at 124.46 109.22 0)
 			(hide yes)
@@ -8823,6 +9131,17 @@
 				)
 			)
 		)
+		(property "MPN" "CL05A105KO5NNNC"
+			(at 238.76 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "477c2af4-0e93-58fd-9d93-5bbd94b9bf37")
 		)
@@ -8895,6 +9214,17 @@
 		)
 		(property "Description" ""
 			(at 261.62 58.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21A106KAYNNNE"
+			(at 261.62 58.42 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9085,6 +9415,17 @@
 				)
 			)
 		)
+		(property "MPN" "CL05A105KO5NNNC"
+			(at 261.62 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "96633ae2-0cde-524d-ac9e-49f7f404cea4")
 		)
@@ -9260,6 +9601,17 @@
 		)
 		(property "Description" ""
 			(at 187.96 76.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71H104KE14D"
+			(at 187.96 76.2 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
