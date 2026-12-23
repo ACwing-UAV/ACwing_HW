@@ -1,6 +1,8 @@
 """Silkscreen: connector pin names, brand, orientation marks and artwork. No component names. usage: silk.py <board>"""
 import math, re, sys, uuid
-from geom import pads
+from geom import court, pads
+from shapely.geometry import LineString, box
+from shapely.ops import unary_union
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__)); BOARD = sys.argv[1]; NS = uuid.UUID('5b0e1f0c-7c55-4a63-9f43-51a4f1f0a003')
 pos = json.load(open(HERE + '/placement.json')); T = open(BOARD).read(); out = []
@@ -38,6 +40,7 @@ def connectors():
 
 
 def pads_text():
+    for t, u in (('+', 13.5), ('BUZZ', 15.5), ('-', 17.6)): text(t, u, 21.2, 0, .8, .6, .13)
     for i, s in enumerate(('DIO', 'CLK', 'RST', '3V3')): text(s, -15.95 + 2.03 * i, 5.03, 0, .8, .5, .11)
     for i, s in enumerate(('G', 'bDIO', 'bCLK', 'bRST')): text(s, -15.95 + 2.03 * i + (.16 if i == 1 else 0), .86, 0, .8, .4, .11)   # b: radio core
 
@@ -51,6 +54,25 @@ def polarity():
         else: y = v + math.copysign(h / 2 + .2, v - b); line((u - w / 2, y), (u + w / 2, y), .2)
 
 
+def border():
+    """Frame along the board edge on both sides, open where a connector or a part stands."""
+    def ring(e, r):
+        p = []
+        for cx, cy, a in ((e - r, e - r, 0), (r - e, e - r, 90), (r - e, r - e, 180), (e - r, r - e, 270)): p += [(cx + r * math.cos(math.radians(a + i * 7.5)), cy + r * math.sin(math.radians(a + i * 7.5))) for i in range(13)]
+        return LineString(p + p[:1])
+    for side, ly in (('T', F), ('B', B)):
+        busy = [box(*court(r, p)).buffer(.3) for r, p in pos.items() if r[0] != 'H' and (p[3] == side or r == 'J7')]
+        if side == 'T': busy.append(box(-27.5, -8.6, -24.5, .6))                    # radio module antenna
+        busy = unary_union(busy)
+        for e, r, w, keep in ((26.75, 2.75, .25, 0), (26.1, 2.1, .15, 1)):          # full frame, then a second line on the corners only
+            g = ring(e, r).difference(busy)
+            if keep: g = g.intersection(unary_union([box(min(sx * 19.2, sx * 27.5), min(sy * 19.2, sy * 27.5), max(sx * 19.2, sx * 27.5), max(sy * 19.2, sy * 27.5)) for sx in (-1, 1) for sy in (-1, 1)]))
+            for part in getattr(g, 'geoms', [g]):
+                if part.length < 4: continue
+                q = list(part.coords)
+                for a, b in zip(q, q[1:]): line(a, b, w, ly)
+
+
 def brand():
     chevron(0, 24.0, 1.5, 1.1, .45); chevron(0, 25.0, 1.5, 1.1, .45)                 # flight direction
     logo(*LOGO_TOP)
@@ -62,6 +84,6 @@ def brand():
 
 
 LOGO_TOP = (-15.8, -18.4, 4.6)
-connectors(); polarity(); pads_text(); brand()
+connectors(); polarity(); pads_text(); border(); brand()
 i = T.rindex('\n)'); m = T.rfind('\n\t(embedded_fonts'); i = m if m > 0 else i
 open(BOARD, 'w').write(T[:i] + '\n' + '\n'.join(out) + T[i:]); print('silkscreen items', len(out))

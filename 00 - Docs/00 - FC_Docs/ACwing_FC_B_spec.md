@@ -70,7 +70,7 @@ PCBWay standard class: clearance ≥ 0.11 mm, track ≥ 0.105 mm, **every separa
 | J5 ELRS, J6 AUX, **JST-GH 4** | 1 GND, 2 5V, 3 RX (MCU input), 4 TX (MCU output) | UART4, USART2 |
 | J7 USB-C | USB FS, DFU | OTG FS |
 | Debug pads | H7: DIO CLK RST 3V3; BLE module: G bDIO bCLK bRST | SWD |
-| Buzzer pads, BOOT button | left pad + (5 V), right pad − | |
+| Buzzer pads "+ BUZZ −", BOOT button | left pad + (5 V), right pad − | |
 | LEDs | 4 RGB in the corners (front, rear), power and status LED near USB | TIM4 CH3 |
 
 J5 and J6 are JST-GH on purpose: with JST-SH a swapped cable would put 5 V on a 3.3 V Qwiic sensor. JST-GH also latches.
