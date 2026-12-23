@@ -2779,7 +2779,7 @@
 	)
 	(rectangle
 		(start 144.78 99.06)
-		(end 266.7 172.72)
+		(end 269.24 172.72)
 		(stroke
 			(width 0.15)
 			(type dash)
@@ -2788,6 +2788,18 @@
 			(type none)
 		)
 		(uuid "a67f9726-42bf-53f6-9258-d50e45c997d6")
+	)
+	(text "Fixture pads on the bottom: first programming of both cores, board supplied through VBUS"
+		(exclude_from_sim no)
+		(at 145.98 102.26 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "08f8bbd0-52e5-5d92-80f9-f450f4d5b151")
 	)
 	(text "Core supply decoupling, one 100 nF per VDD pin"
 		(exclude_from_sim no)
@@ -2848,18 +2860,6 @@
 			(justify left bottom)
 		)
 		(uuid "c5e056ce-e709-591d-aaef-4b901fa4b32b")
-	)
-	(text "Debug pads"
-		(exclude_from_sim no)
-		(at 145.98 102.26 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "ecbb1a81-d259-5fb5-ab59-e6011524e156")
 	)
 	(no_connect
 		(at 43.18 124.46)
@@ -3033,6 +3033,28 @@
 		(uuid "0a640f6c-485f-5ca6-95ec-d32205b94a0c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 81.28 276.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "VBUS"
+		(shape passive)
+		(at 190.5 147.32 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "0afb5ce1-548b-5da3-b022-7f6e05f3d6f9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 190.5 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5597,6 +5619,28 @@
 	)
 	(global_label "GND"
 		(shape passive)
+		(at 213.36 147.32 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "d175f85f-2ee8-5fe9-806a-225b7fd9ad3e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 213.36 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape passive)
 		(at 60.96 340.36 270)
 		(effects
 			(font
@@ -6485,7 +6529,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "ACwing:TestPoint_Pad_D1.0mm"
+		(property "Footprint" "ACwing:TestPoint_Pad_D1.5mm"
 			(at 172.72 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -7235,7 +7279,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "ACwing:TestPoint_Pad_D1.0mm"
+		(property "Footprint" "ACwing:TestPoint_Pad_D1.5mm"
 			(at 172.72 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -7312,7 +7356,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "ACwing:TestPoint_Pad_D1.0mm"
+		(property "Footprint" "ACwing:TestPoint_Pad_D1.5mm"
 			(at 152.4 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -7688,6 +7732,83 @@
 		)
 	)
 	(symbol
+		(lib_id "ACwing:TP")
+		(at 190.5 152.4 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7b1ccef7-b1f4-5fca-bbe9-9cd0a0ac1820")
+		(property "Reference" "TP9"
+			(at 192.7 151.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "VBUS"
+			(at 192.7 153.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "ACwing:TestPoint_Pad_D1.5mm"
+			(at 190.5 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 190.5 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 190.5 152.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "330a15b6-144b-586d-b90d-b0b4e8dee701")
+		)
+		(instances
+			(project "ACwing_FC_B"
+				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/09cd6487-e946-5dc6-93b4-3611394277a8"
+					(reference "TP9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "ACwing:C")
 		(at 20.32 335.28 0)
 		(unit 1)
@@ -7762,6 +7883,83 @@
 			(project "ACwing_FC_B"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/09cd6487-e946-5dc6-93b4-3611394277a8"
 					(reference "C35")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ACwing:TP")
+		(at 213.36 152.4 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8397796e-6c89-5f91-bf40-39c0a7116a18")
+		(property "Reference" "TP10"
+			(at 215.56 151.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 215.56 153.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "ACwing:TestPoint_Pad_D1.5mm"
+			(at 213.36 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 213.36 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 213.36 152.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b9feddf7-80cc-5e2a-bc2b-aa10501b7284")
+		)
+		(instances
+			(project "ACwing_FC_B"
+				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/09cd6487-e946-5dc6-93b4-3611394277a8"
+					(reference "TP10")
 					(unit 1)
 				)
 			)
@@ -8324,7 +8522,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "ACwing:TestPoint_Pad_D1.0mm"
+		(property "Footprint" "ACwing:TestPoint_Pad_D1.5mm"
 			(at 233.68 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -8572,7 +8770,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "ACwing:TestPoint_Pad_D1.0mm"
+		(property "Footprint" "ACwing:TestPoint_Pad_D1.5mm"
 			(at 254 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -8740,7 +8938,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "ACwing:TestPoint_Pad_D1.0mm"
+		(property "Footprint" "ACwing:TestPoint_Pad_D1.5mm"
 			(at 213.36 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -8908,7 +9106,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "ACwing:TestPoint_Pad_D1.0mm"
+		(property "Footprint" "ACwing:TestPoint_Pad_D1.5mm"
 			(at 152.4 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -9630,7 +9828,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "ACwing:TestPoint_Pad_D1.0mm"
+		(property "Footprint" "ACwing:TestPoint_Pad_D1.5mm"
 			(at 190.5 119.38 0)
 			(hide yes)
 			(show_name no)

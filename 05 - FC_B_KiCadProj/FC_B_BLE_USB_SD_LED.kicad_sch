@@ -7353,6 +7353,83 @@
 		)
 	)
 	(symbol
+		(lib_id "ACwing:TP")
+		(at 20.32 543.56 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1a6c8f5c-cf0a-5f0f-a345-29b56b5ec9be")
+		(property "Reference" "TP12"
+			(at 22.52 542.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "BUZ-"
+			(at 22.52 544.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "ACwing:TestPoint_Pad_2.0x2.0mm"
+			(at 20.32 543.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 20.32 543.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 20.32 543.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9fc4bf5f-22ec-5aaf-8fee-ce4712fb0fc9")
+		)
+		(instances
+			(project "ACwing_FC_B"
+				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2"
+					(reference "TP12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "ACwing:HOLE")
 		(at 436.88 86.36 0)
 		(unit 1)
@@ -9003,83 +9080,6 @@
 		)
 	)
 	(symbol
-		(lib_id "ACwing:TP")
-		(at 81.28 510.54 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7b1ccef7-b1f4-5fca-bbe9-9cd0a0ac1820")
-		(property "Reference" "TP9"
-			(at 83.48 509.94 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "BUZ+"
-			(at 83.48 511.94 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "ACwing:TestPoint_Pad_2.0x2.0mm"
-			(at 81.28 510.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 81.28 510.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 81.28 510.54 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "330a15b6-144b-586d-b90d-b0b4e8dee701")
-		)
-		(instances
-			(project "ACwing_FC_B"
-				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2"
-					(reference "TP9")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "ACwing:HOLE")
 		(at 375.92 40.64 0)
 		(unit 1)
@@ -9222,83 +9222,6 @@
 			(project "ACwing_FC_B"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2"
 					(reference "H3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "ACwing:TP")
-		(at 20.32 543.56 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "8397796e-6c89-5f91-bf40-39c0a7116a18")
-		(property "Reference" "TP10"
-			(at 22.52 542.96 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "BUZ-"
-			(at 22.52 544.96 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "ACwing:TestPoint_Pad_2.0x2.0mm"
-			(at 20.32 543.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 20.32 543.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 20.32 543.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b9feddf7-80cc-5e2a-bc2b-aa10501b7284")
-		)
-		(instances
-			(project "ACwing_FC_B"
-				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2"
-					(reference "TP10")
 					(unit 1)
 				)
 			)
@@ -10281,6 +10204,83 @@
 			(project "ACwing_FC_B"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2"
 					(reference "C62")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ACwing:TP")
+		(at 81.28 510.54 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b466468b-5ac9-5e1c-83dc-52fdc24de632")
+		(property "Reference" "TP11"
+			(at 83.48 509.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "BUZ+"
+			(at 83.48 511.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "ACwing:TestPoint_Pad_2.0x2.0mm"
+			(at 81.28 510.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 81.28 510.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 81.28 510.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d74d06ac-d1ab-55af-a087-cb6893aa40e5")
+		)
+		(instances
+			(project "ACwing_FC_B"
+				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2"
+					(reference "TP11")
 					(unit 1)
 				)
 			)

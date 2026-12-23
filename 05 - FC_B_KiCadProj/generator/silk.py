@@ -40,9 +40,11 @@ def connectors():
 
 
 def pads_text():
-    for t, u in (('+', 13.5), ('BUZZ', 15.5), ('-', 17.6)): text(t, u, 21.2, 0, .8, .6, .13)
-    for i, s in enumerate(('DIO', 'CLK', 'RST', '3V3')): text(s, -15.95 + 2.03 * i, 5.03, 0, .8, .5, .11)
-    for i, s in enumerate(('G', 'bDIO', 'bCLK', 'bRST')): text(s, -15.95 + 2.03 * i + (.16 if i == 1 else 0), .86, 0, .8, .4, .11)   # b: radio core
+    """Buzzer pads on the top edge; fixture pads on the bottom."""
+    text('+', 25.15, -5.0, 0, .9, .8, .16); text('BUZZ', 25.15, -8.4, 0, .8, .5, .13); text('-', 25.15, -11.75, 0, .9, .8, .16)
+    for r, s, dv in (('TP1', 'DIO', 1), ('TP2', 'CLK', 1), ('TP3', 'RST', 1), ('TP4', '3V3', 1), ('TP6', 'DIO', -1), ('TP7', 'CLK', -1), ('TP8', 'RST', -1), ('TP5', 'GND', -1), ('TP9', '5V', -1), ('TP10', 'GND', -1)):
+        text(s, pos[r][0], pos[r][1] + dv * 1.4, 0, .85, .65, .13, B)
+    for s, v in (('H7', pos['TP1'][1]), ('BLE', pos['TP6'][1])): text(s, -13.1, v, 0, 1.0, .85, .17, B)
 
 
 def polarity():
@@ -50,8 +52,8 @@ def polarity():
         q = pads(r, pos[r])
         if len(q) != 2: continue
         (_, u, v, w, h, _), (_, a, b, *_) = sorted(q)
-        if abs(a - u) > abs(b - v): x = u + math.copysign(w / 2 + .2, u - a); line((x, v - h * .32), (x, v + h * .32), .2)
-        else: y = v + math.copysign(h / 2 + .2, v - b); line((u - w / 2, y), (u + w / 2, y), .2)
+        if abs(a - u) > abs(b - v): x = u + math.copysign(w / 2 + .2, u - a); line((x, v - h * .32), (x, v + h * .32), .2, B if pos[r][3] == 'B' else F)
+        else: y = v + math.copysign(h / 2 + .2, v - b); line((u - w / 2, y), (u + w / 2, y), .2, B if pos[r][3] == 'B' else F)
 
 
 def border():
@@ -79,7 +81,7 @@ def brand():
     logo(0, 2.0, 10.5, B); text('FLIGHT CONTROLLER', 0, -5.2, 0, 1.2, 1.1, .18, B); text('STM32H7  /  2S-6S  /  REV A', 0, -7.2, 0, .85, .64, .13, B)
     for s in (-1,):                                                               # swept speed lines, under the 5 V converter
         for i in range(5):
-            x, y, l = 11.4 + 1.7 * i, 13.6 - 1.5 * i, 9.0 - 1.4 * i; poly([(s * x, y), (s * (x + .7), y), (s * (x + .7 + l * .45), y - l), (s * (x + l * .45), y - l)], B)
+            x, y, l = 11.6 + 1.7 * i, 16.8 - 1.1 * i, 7.4 - 1.1 * i; poly([(s * x, y), (s * (x + .7), y), (s * (x + .7 + l * .45), y - l), (s * (x + l * .45), y - l)], B)
     chevron(0, 24.0, 1.5, 1.1, .45, B); chevron(0, 25.0, 1.5, 1.1, .45, B)
 
 

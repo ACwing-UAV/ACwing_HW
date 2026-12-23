@@ -181,7 +181,7 @@ def main():
     order = sorted(big, key=lambda k: -big[k]) + [(q[0], q[1]) for q in PADS if q[6] in ('GND', '3V3_D', '+5V')]
     seen = set()
     for k in order:
-        if k in seen or k in skip or k[0] in ('TP9', 'D5') or k in (('U9', '7'), ('U11', '7')) or PAD[k][0][7] == 'FB': continue
+        if k in seen or k in skip or k[0] in ('TP11', 'D5') or k in (('U9', '7'), ('U11', '7')) or PAD[k][0][7] == 'FB': continue
         seen.add(k); pref = {('U11', '6'): (17.3, 7.15), ('C55', '1'): (17.3, 8.75), ('U15', '5'): (-8.0, -16.5)}.get(k, (0, 0) if k[0] == 'U4' else None)
         drop(*k, count=big.get(k, 1), prefer=pref, w=0.2 if k[0] in ('U4', 'U13') else None)
     txt = [zone(*z) for z in ZONES]

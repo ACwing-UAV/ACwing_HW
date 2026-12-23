@@ -10,7 +10,7 @@ STEPS = [
     ('sensor supply', n('MAG_C1', layers=[F]) + n('SENS_SDA', 'SENS_SCL', layers=FB) + n('3V3_S', '5V_S', width=0.2, layers=FB) + n('BARO_INT', 'MAG_DRDY', layers=FB)),
     ('card', n('SWDIO', 'SWCLK', layers=FB) + n('RC_RX_MCU', 'RC_TX_MCU', 'AUX_RX_MCU', 'AUX_TX_MCU', 'SD_CK_MCU', 'SD_CK', 'SD_CMD', 'SD_D0', 'SD_D1', 'SD_D2', 'SD_D3', 'SD_DET', layers=FB)),
     ('ESC', n(*['M%d_MCU' % i for i in (8, 7, 6, 5, 1, 2, 3, 4)], *['M%d' % i for i in range(1, 9)], layers={F: 1.3, B: 1}) + n('CUR_A', 'CUR_B', 'VBAT_SNS', '5V_SNS', 'CUR_A_IN', 'CUR_B_IN', 'TLM_A_IN', 'TLM_B_IN', 'TLM_A', 'TLM_B', layers=FB)),
-    ('BLE', n('LED_DIN', 'WB_SWCLK', 'WB_SWDIO', 'BLE_TX', 'BLE_RX', 'BLE_CTS', 'BLE_RTS', 'WB_NRST', 'WB_BOOT0', layers=FB) + [dict(net='WB33', pads=('U13.32', 'C59.1'), layers=FB, width=0.2), dict(net='TP33', pads=('TP4.1', 'C24.1'), layers=FB, width=0.2)]),
+    ('BLE', n('LED_DIN', 'WB_SWCLK', 'WB_SWDIO', 'BLE_TX', 'BLE_RX', 'BLE_CTS', 'BLE_RTS', 'WB_NRST', 'WB_BOOT0', layers=FB)),
     ('chains', n('QWB_EN', 'QWA_EN', layers=FB) + n('QWA_3V3', 'QWB_3V3', width=0.4, layers=FB) + n('QWA_FLT', 'QWB_FLT', layers=FB)),
     ('UART and debug', n('RC_RX', 'RC_TX', 'AUX_RX', 'AUX_TX', layers=FB)),
     ('5 V ports', n('RC_5V', 'AUX_5V', width=0.4, layers=FB) + n('HS_GATE', width=0.2, layers=FB)),

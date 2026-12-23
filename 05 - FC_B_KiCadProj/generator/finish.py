@@ -35,7 +35,7 @@ for k, qs in PAD.items():
     for u, v, w, h, ls in qs: obs.append(box(u - w / 2, v - h / 2, u + w / 2, v + h / 2).buffer(R + (3.2 if k[0][0] == 'H' else .7 if k[0][:3] == 'FID' else .125 if net_of(k) == 'GND' else .22 if net_of(k)[:4] in ('VBAT', 'BUCK') else .15)))
 for a, c, w, l, n in TR:
     if n != 'GND': obs.append(LineString([uv(a), uv(c)]).buffer(R + w / 2 + (.21 if n[:4] in ('VBAT', 'BUCK') else .15)))
-for p, n in VI: obs.append(Point(uv(p)).buffer(R * 2 + (.15 if n != 'GND' else .25)))
+for p, n in VI: obs.append(Point(uv(p)).buffer(R * 2 + (.25 if n == 'GND' else .21 if n[:4] in ('VBAT', 'BUCK') else .15)))
 for r, hu, hv in ns['SENS']: u, v = pos[r][:2]; obs.append(box(u - hu, v - hv, u + hu, v + hv).buffer(R))
 for x0, y0, x1, y1 in ns['CARD_KO']: obs.append(box(x0, y0, x1, y1).buffer(R))
 for m in ns['MOAT']: obs.append(Polygon(m).buffer(R + .1))
@@ -70,7 +70,7 @@ for p, n in VI:
     for k, qs in PAD.items():
         if net_of(k) != n or k[0] == 'U1': continue
         for u, v, w, h, ls in qs:
-            if k[0][:2] == 'TP' and w < 1.5: g = math.dist((u, v), (x, y)) - w / 2; a = (u + (x - u) * .7, v + (y - v) * .7)
+            if k[0][:2] == 'TP' and w < 1.9: g = math.dist((u, v), (x, y)) - w / 2; a = (u + (x - u) * .7, v + (y - v) * .7)
             else: a = (min(max(x, u - w / 2 + .1), u + w / 2 - .1), min(max(y, v - h / 2 + .1), v + h / 2 - .1)); g = math.hypot(max(abs(x - u) - w / 2, 0), max(abs(y - v) - h / 2, 0))
             if 0 < g - .225 < .107 and len(list(ls)) == 1: q += 1; txt += '\n\t(segment\n\t\t(start %.4f %.4f)\n\t\t(end %.4f %.4f)\n\t\t(width 0.2)\n\t\t(layer "%s")\n\t\t(net "%s")\n\t\t(uuid "%s")\n\t)' % (*p, 150 + a[0], 100 - a[1], FB[list(ls)[0]], n, uuid.uuid5(NS, 'q%d' % q))
 open(BOARD, 'w').write(T[:i] + txt + T[i:]); print('dangling vias removed', len(bad), '| ground vias added', len(new), '| via-pad slots filled', q, '| signal vias without a near ground via', miss)

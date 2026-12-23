@@ -176,10 +176,10 @@ C('C39', '100nF', '5V_SNS')
 R('R18', '47k 1%', 'VBUS', 'VBUS_SNS')
 R('R19', '47k 1%', 'VBUS_SNS', G)
 C('C40', '100nF', 'VBUS_SNS')
-block('Debug pads')
+block('Fixture pads on the bottom: first programming of both cores, board supplied through VBUS')
 for i, (n, net) in enumerate((('SWDIO', 'SWDIO'), ('SWCLK', 'SWCLK'), ('NRST', 'NRST'), ('3V3', V3), ('GND', G),
-                              ('BLE SWDIO', 'WB_SWDIO'), ('BLE SWCLK', 'WB_SWCLK'), ('BLE NRST', 'WB_NRST')), 1):
-    part('TP%d' % i, 'TP', n, 'TestPoint_Pad_D1.0mm', {1: net})
+                              ('BLE SWDIO', 'WB_SWDIO'), ('BLE SWCLK', 'WB_SWCLK'), ('BLE NRST', 'WB_NRST'), ('VBUS', 'VBUS'), ('GND', G)), 1):
+    part('TP%d' % i, 'TP', n, 'TestPoint_Pad_D1.5mm', {1: net})
 
 # ============================================================================ 3. SENSORS
 sheet('Sensors')
@@ -323,8 +323,8 @@ part('Q2', 'NMOS', 'STR2N2VH5', SOT3, {1: 'BUZZ_G', 2: G, 3: 'BUZZ_N'}, mpn='STR
 R('R59', '100R', 'BUZZER', 'BUZZ_G')
 R('R60', '100k', 'BUZZ_G', G)
 part('D5', 'D', 'BAT60JFILM', 'D_SOD-323', {1: V5, 2: 'BUZZ_N'}, mpn='BAT60JFILM', note='Freewheel')
-part('TP9', 'TP', 'BUZ+', 'TestPoint_Pad_2.0x2.0mm', {1: V5})
-part('TP10', 'TP', 'BUZ-', 'TestPoint_Pad_2.0x2.0mm', {1: 'BUZZ_N'})
+part('TP11', 'TP', 'BUZ+', 'TestPoint_Pad_2.0x2.0mm', {1: V5})
+part('TP12', 'TP', 'BUZ-', 'TestPoint_Pad_2.0x2.0mm', {1: 'BUZZ_N'})
 block('Mounting holes (isolated)')
 for i in range(4):
     part('H%d' % (i + 1), 'HOLE', 'M3 grommet', 'MountingHole_4.0mm_M3_Grommet', {})

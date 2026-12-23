@@ -30,7 +30,7 @@ for fp in sorted({p['fp'] for p in d.PARTS.values()}):
 def edit(name, f):
     p = os.path.join(OUT, 'ACwing.pretty', name + '.kicad_mod'); t = f(open(p).read()); open(p, 'w').write(t)
 # debug pads: normal clearance (the 1 mm of rev A served a pogo fixture)
-edit('TestPoint_Pad_D1.0mm', lambda t: re.sub(r'\(clearance [^)]*\)', '(clearance 0.2)', t))
+edit('TestPoint_Pad_D1.5mm', lambda t: re.sub(r'\(clearance [^)]*\)', '(clearance 0.2)', t))
 # BLE module: 0.15 mm pad gaps need a smaller mask opening to keep a 0.11 mm solder mask web
 edit('ST-SiP-LGA-86-11x7.3mm', lambda t: t.replace('(attr smd)', '(attr smd)\n\t(solder_mask_margin 0.02)', 1))
 # clean silkscreen: passives, debug pads and the parts redrawn by silk.py carry no outline

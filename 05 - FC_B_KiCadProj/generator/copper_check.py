@@ -17,7 +17,7 @@ P = []
 for (r, k), qs in PAD.items():
     n = d.PARTS[r]['pins'].get(k) or '%s-%s' % (r, k)
     for u, v, w, h, ls in qs:
-        b = box(u - w / 2, v - h / 2, u + w / 2, v + h / 2) if r[:2] != 'TP' or w > 1.5 else Point(u, v).buffer(w / 2, 32); [S[l, n].append(b) for l in ls]
+        b = box(u - w / 2, v - h / 2, u + w / 2, v + h / 2) if r[:2] != 'TP' or w > 1.9 else Point(u, v).buffer(w / 2, 32); [S[l, n].append(b) for l in ls]
         if len(list(ls)) == 1: P.append((r, k, b))
 bad = []
 for (l, n), g in sorted(S.items()):

@@ -69,11 +69,16 @@ PCBWay standard class: clearance ≥ 0.11 mm, track ≥ 0.105 mm, **every separa
 | J3 Qwiic A, J4 Qwiic B, JST-SH 4 | 1 GND, 2 3V3, 3 SDA, 4 SCL | I2C1, I2C4 |
 | J5 ELRS, J6 AUX, **JST-GH 4** | 1 GND, 2 5V, 3 RX (MCU input), 4 TX (MCU output) | UART4, USART2 |
 | J7 USB-C | USB FS, DFU | OTG FS |
-| Debug pads | H7: DIO CLK RST 3V3; BLE module: G bDIO bCLK bRST | SWD |
-| Buzzer pads "+ BUZZ −", BOOT button | left pad + (5 V), right pad − | |
+| Fixture pads, bottom, 1.5 mm, 2.54 mm pitch | H7: DIO CLK RST 3V3; BLE: DIO CLK RST GND; near the USB connector: 5V (VBUS) GND | SWD |
+| Buzzer pads "+ BUZZ −", right edge | + is 5 V, − is switched by Q2 | |
+| BOOT button | hold at power-up for USB DFU | |
 | LEDs | 4 RGB in the corners (front, rear), power and status LED near USB | TIM4 CH3 |
 
 J5 and J6 are JST-GH on purpose: with JST-SH a swapped cable would put 5 V on a 3.3 V Qwiic sensor. JST-GH also latches.
+
+**Programming.** First time: pogo-pin fixture on the bottom pads, located by the four 4.0 mm holes; power through the 5V pad (VBUS), so that Q1 keeps the battery converter apart. Later: H7 through USB (DFU or own bootloader), BLE module through the H7 (it drives NRST and BOOT0 and is wired to the module's USART1, pins of the ROM bootloader). Debug: the same fixture, or thin enamelled wires on the pads.
+
+A magnetic buzzer contains a magnet: mount it away from the rear-left corner (U8).
 
 Pin allocation: [ACwing_FC_B_pinmap.csv](ACwing_FC_B_pinmap.csv), generated from the design and checked against the ST pin data.
 
@@ -108,6 +113,7 @@ Nothing has been measured on hardware yet.
 
 ## 10. Other boards and firmware
 
+- **ROS 2**: the MCU cannot run a full ROS 2 node (Linux and DDS needed). It can run a micro-ROS / Micro XRCE-DDS client on FreeRTOS and appear as a ROS 2 node through an agent on a companion computer or ground station. Link: AUX UART (no flow control) or USB. The companion computer needs its own 5 V supply: the AUX port gives 0.5 A at most. With USB in flight use a cable without the 5 V wire, otherwise the FC switches to USB power.
 - **ESC 4-in-1**: 2S–6S, 35 A per motor → `05 - ESC_4in1_Docs/ACwing_ESC4in1_A_spec.md`. It needs reverse-polarity protection, CUR ≤ 3.3 V and link pin order as above. The FC can fly first with a commercial 4-in-1 ESC.
 - **New brushless frame** on the 45 × 45 mount; target below 250 g.
 - **GPS board**: Teseo-LIV4F (I2C 0x3A) needs a driver; the firmware only has the u-blox one.

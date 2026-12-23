@@ -40,7 +40,7 @@ for (r, k), qs in PAD.items():
             continue
         if r[:3] == 'FID':
             l = 0 if 0 in list(ls) else 1; P('K', l, 2, 0, u, v, u, v, w / 2 + .66); continue
-        if r[:2] == 'TP' and w < 1.5: P('O', 0, nid(n), 0, u, v, u, v, w / 2, .205); P('K', 0, 1, 0, u, v, u, v, w / 2 + .11); continue
+        if r[:2] == 'TP' and w < 1.9: l = 0 if 0 in list(ls) else 1; P('O', l, nid(n), 0, u, v, u, v, w / 2, .205); P('K', l, 1, 0, u, v, u, v, w / 2 + .11); continue
         if len(list(ls)) == 1:
             l = 0 if 0 in list(ls) else 1; P('O', l, nid(n), 1, *b, 0.0, clr(n))
             if not (r == 'U1' and w > 2): P('K', l, 1, 1, *b, .11)
@@ -80,7 +80,7 @@ for n, ly, _, poly in ZONES:
 
 # ---- terminals: copper already joined is one group
 for n, e in plan.items():
-    items = [(l // 3 if l != 3 else 1, box(u - w / 2, v - h / 2, u + w / 2, v + h / 2), ('b', u, v, *((w, h) if r[:2] != 'TP' or w > 1.5 else (.5, .5)))) for (r, k), qs in PAD.items() if d.PARTS[r]['pins'].get(k) == n for u, v, w, h, ls in qs for l in ([0] if 0 in list(ls) else [3])]
+    items = [(l // 3 if l != 3 else 1, box(u - w / 2, v - h / 2, u + w / 2, v + h / 2), ('b', u, v, *((w, h) if r[:2] != 'TP' or w > 1.9 else (.9, .9)))) for (r, k), qs in PAD.items() if d.PARTS[r]['pins'].get(k) == n for u, v, w, h, ls in qs for l in ([0] if 0 in list(ls) else [3])]
     items += [(l // 3, LineString([uv(a), uv(c)]).buffer(w / 2), ('s', *uv(a), *uv(c))) for a, c, w, l, m in TR if m == n and l in (0, 3)]
     items += [(l, Point(uv(p)).buffer(.225), ('s', *uv(p), *uv(p))) for p, m in VI if m == n for l in (0, 1)]
     par = list(range(len(items)))
