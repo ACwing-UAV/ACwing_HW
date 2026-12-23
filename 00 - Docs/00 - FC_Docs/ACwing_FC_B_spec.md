@@ -36,7 +36,7 @@ PCBWay standard class: different-net clearance ≥ 0.11 mm, track ≥ 0.105 mm, 
 
 | Rail | Source | Load (est.) | Part (ST) |
 |---|---|---|---|
-| VBAT 3.0–25.2 V (1S–6S) | ESC A link **pin 2**; battery entry for 1S under discussion (§10) | – | 26 V unidirectional TVS (clamp 42.1 V < 45 V), ferrite, input ceramics + bulk. Reverse-polarity protection on the ESC boards; FC-side P-FET to be decided in the schematic (gate clamp needed at 6S, Vds > TVS clamp) |
+| VBAT 3.0–25.2 V (1S–6S) | ESC A link **pin 2**; plus optional VBAT / GND solder pads fed from the ESC 1S (1S only) | – | 26 V unidirectional TVS (clamp 42.1 V < 45 V), ferrite, input ceramics + bulk. Reverse-polarity protection on the ESC boards; FC-side P-FET to be decided in the schematic (gate clamp needed at 6S, Vds > TVS clamp) |
 | 5V | **LTC3115-1**, 2.7–40 V in, 45 V abs. max, forced PWM; 1 A for VIN ≥ 3.6 V, 2 A for VIN ≥ 6 V | external loads + 3V3_D buck: ≈ 0.92 A all loads, ≈ 0.57 A in use case 1 | LTC3115-1 (non-ST exception) |
 | 3V3_D | synchronous **buck** from 5V, 1 A (a linear LDO would dissipate ≈ 1 W) | H7 250 mA, microSD 100, UWB 150, WB module 15, expansion bus | ST part to be selected |
 | 3V3_S | ultra-low-noise LDO from 5V through a ferrite, 250 mA | IMUs, baro, mag | LDLN025 |
@@ -113,7 +113,7 @@ Pin allocation: [ACwing_FC_B_pinmap.csv](ACwing_FC_B_pinmap.csv) (checked agains
 ## 10. Open points
 
 1. Expansion connectors: Qwiic chain and UART ports (owner).
-2. Battery entry for 1S (owner).
+2. 1S thrust margin with the 55 × 55 boards (about 3 g more bare board each than 40 × 40).
 3. WB5MMG antenna keep-out: read the dimensions in the datasheet figures before placement.
 4. Part numbers with stock check: 3V3_D buck, VBUS OR device, TVS.
 5. WB5MMG sourcing for PCBWay assembly (consigned parts).
