@@ -9,7 +9,7 @@ Status: **draft for approval**. New board. Brushless 4-in-1 ESC for 2S–6S; one
 | Battery | 2S–6S (7.4–25.2 V), design limit 30 V continuous |
 | Current | **35 A continuous per motor**, 45 A burst (10 s), with airflow |
 | Outline | **55 × 55 mm, M3 holes on 45 × 45 mm**, stacks under the FC with the same screws |
-| Interface to FC | JST-SH 8 p, standard 4-in-1 pinout: VBAT, GND, CUR, TLM, M1–M4 |
+| Interface to FC | JST-SH 8 p, rev A pin order: 1 GND, 2 VBAT, 3 CUR, 4 TLM, 5–8 M1–M4 |
 | Signal | DShot300/600 bidirectional (eRPM), PWM fallback |
 | Telemetry | KISS serial telemetry on TLM (4 MCUs, one line) + EDT |
 | Firmware | **AM32** (open source, supports STM32G071 and STM32G431) |
@@ -28,7 +28,7 @@ Shared:
 
 | Function | Part (ST) | Note |
 |---|---|---|
-| 3.3 V for the 4 MCUs | L6983C33 buck (3.5–38 V in) | an LDO from 25 V would burn > 1 W |
+| 3.3 V for the 4 MCUs | **to be reselected** (≥ 45 V abs. max) | the L6983 (42 V abs. max) is not protected by a 26 V TVS (42.1 V clamp) |
 | Current sense | 0.25 mΩ shunt (or 2 × 0.5 mΩ) + TSC2011 / TSC213-class ST amplifier | CUR output ≈ 20 mV/A (≈ 165 A full scale at 3.3 V) |
 | VBAT sense | divider to each MCU ADC | low-voltage cut-off in AM32 |
 | Input protection | Transil + 35 V low-ESR bulk on the battery leads + ceramics at each half-bridge | bulk electrolytic supplied loose, soldered on the leads |

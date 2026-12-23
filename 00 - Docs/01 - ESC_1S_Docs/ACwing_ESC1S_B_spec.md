@@ -9,7 +9,7 @@ Status: **draft for approval**. Replaces ESC 1S rev A (40 × 40, 20 × 20 holes)
 | Battery | 1S LiPo / LiHV (3.2–4.35 V) |
 | Motors | 4 × brushed coreless (8520 class), ≤ 3 A continuous each |
 | Outline | **55 × 55 mm, M3 holes on 45 × 45 mm**, stacks under the FC (same screws) |
-| Interface to FC | JST-SH 8 p, standard 4-in-1 pinout: VBAT, GND, CUR, TLM (NC), M1–M4 |
+| Interface to FC | JST-SH 8 p, rev A pin order: 1 GND, 2 VBAT, 3 CUR, 4 TLM (NC), 5–8 M1–M4 |
 | Motor control | no MCU: FC PWM drives the low-side MOSFET gates (ArduPilot brushed output) |
 | Components | all active silicon ST; single-side assembly |
 
@@ -28,7 +28,7 @@ Status: **draft for approval**. Replaces ESC 1S rev A (40 × 40, 20 × 20 holes)
 | Bulk | 470 µF polymer (out of stock) | in-stock 470 µF / ≥ 6.3 V polymer 7343 |
 | Assembly | both sides | **top side only** |
 
-The FC buck chain runs from 1S (L6983 in dropout + STBB1 buck-boost); the FC stays up down to ~3.2 V, so the low-voltage warning / cut-off in ArduPilot must be set above that.
+The FC buck chain runs from 1S (LTC3115-1 buck-boost, 2.7 V minimum input); set the low-voltage cut-off at 3.3 V under load.
 
 ## 3. PCB
 
