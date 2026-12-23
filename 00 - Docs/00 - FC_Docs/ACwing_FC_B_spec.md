@@ -88,7 +88,7 @@ Pin allocation: [ACwing_FC_B_pinmap.csv](ACwing_FC_B_pinmap.csv), generated from
 - **Slot in all planes round the magnetometer corner**, open on one side: supply return current cannot flow under U8. Calculated DC field at U8 with 1.24 A of 5 V load: about 1 µT with the slot, about 15 µT without (first layout, 1.0 A). Inductors, ESC cables and motors are not included.
 - No tracks or vias under U7, U8; none on the top layer under U5, U6. Only sensor nets enter the corner of U7 and U8.
 - **Non-magnetic screws** (nylon, brass or titanium), above all at the hole beside U8 (8.9 mm away).
-- Some B.Cu signals cross the edges of the In2 islands (motor lines with 100 Ω, slow signals, and the SPI data lines of IMU 2); C74 and C75 give the return path. USB, the SD bus and the SPI clocks do not cross.
+- Some B.Cu signals cross the edges of the In2 islands: motor lines with 100 Ω, slow signals, MISO of IMU 1 and one microSD data line (SD_D3). C74, C75 and the ground stitching give the return path. USB and the SD and SPI clocks do not cross.
 - Silkscreen: connector tags and pin names, brand, orientation marks, artwork; no reference designators. Gold corner accents are mask openings over the GND pour (exposed GND 0.65 mm from the edge: keep a conductive frame off them); `copper_check.py` verifies them. Three fiducials per side.
 
 ## 8. Checks done
