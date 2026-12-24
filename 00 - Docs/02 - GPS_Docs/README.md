@@ -1,5 +1,7 @@
 # ACwing GPS rev B – ST Teseo GNSS + compass expansion board for the ACwing FC
 
+> **2026-12-24: rev C** (55 × 55 mm, Teseo-LIV3FL, passive antenna) is the board for the Mech B1 frame: [`ACwing_GPS_C_spec.md`](ACwing_GPS_C_spec.md). The text below describes rev A and rev B.
+
 **Project:** ACwing · **Author:** Andrea Cirillo · **Overview:** [repository README](../../Readme.md)
 
 ![ACwing_GPS_B](ACwing_GPS_B_pcb.png)

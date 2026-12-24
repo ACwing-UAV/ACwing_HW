@@ -101,7 +101,7 @@ def drawing(out, parts, place):
         page.setFont('Helvetica', 8)
         page.drawString(12 * mm, A4[1] - 19 * mm, 'Filled pad = pin 1 (cathode of diodes and LED5, LED6). Front edge (ESC connectors) up. Scale 3.4 : 1. The board has no reference designators on purpose.')
         page.setLineWidth(1)
-        page.roundRect(X(-HALF) if sign > 0 else X(HALF), Y(-HALF), 2 * HALF * k, 2 * HALF * k, 5 * k)
+        page.roundRect(X(-HALF) if sign > 0 else X(HALF), Y(-HALF), 2 * HALF * k, 2 * HALF * k, 3.5 * k)
         page.setLineWidth(.4)
         for u in (-22.5, 22.5):
             for v in (-22.5, 22.5):

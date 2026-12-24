@@ -11,7 +11,7 @@ import ezdxf
 import geom
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-HALF, RADIUS, HOLE = 27.5, 5.0, 22.5
+HALF, RADIUS, HOLE = 27.5, 3.5, 22.5
 TALL = {'L1': 5.1, 'J5': 4.25, 'J6': 4.25, 'J7': 3.2, 'L2': 3.0, 'J1': 2.95, 'J2': 2.95, 'J3': 2.95, 'J4': 2.95, 'D1': 2.3, 'D2': 2.3, 'Q3': 1.8, 'U4': 1.6, 'SW1': 1.6, 'U13': 1.4, 'J8': 1.9}
 SENSORS = {'U5': 'IMU1', 'U6': 'IMU2', 'U7': 'BARO', 'U8': 'MAG'}
 PLUGS = {'PLUG ESC A': (-12.5, 27.5, -1.5, 37.5), 'PLUG ESC B': (1.5, 27.5, 12.5, 37.5), 'PLUG QWIIC A': (27.5, 6.5, 37.5, 13.5), 'PLUG QWIIC B': (27.5, -2.5, 37.5, 4.5),

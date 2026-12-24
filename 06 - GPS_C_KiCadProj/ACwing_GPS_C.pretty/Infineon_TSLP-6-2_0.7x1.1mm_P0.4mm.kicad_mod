@@ -1,0 +1,126 @@
+(footprint "Infineon_TSLP-6-2_0.7x1.1mm_P0.4mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.99")
+	(layer "F.Cu")
+	(descr "Infineon TSLP-6-2, 0.7 x 1.1 mm, pads 0.25 mm on 0.4 mm")
+	(property "Reference" "REF**"
+		(at 0 -2 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c0047486-8614-4f9a-adc2-02be68c5d4a7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Infineon_TSLP-6-2_0.7x1.1mm_P0.4mm"
+		(at 0 2 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a5fc788b-450d-4d41-b763-503f2e6807fd")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f9713dcf-e305-4dc9-b2fa-e24fe346ee19")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "fbb1052f-9103-47b6-ab98-ba392a676a47")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(solder_mask_margin 0.02)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -0.6 -0.8)
+		(end 0.6 0.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "47ff5c93-868d-4750-af86-d5e147ffb378")
+	)
+	(fp_rect
+		(start -0.35 -0.55)
+		(end 0.35 0.55)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "ba6ab7f9-8003-4a97-9215-739e0083f4e0")
+	)
+	(pad "1" smd rect
+		(at -0.2 -0.4)
+		(size 0.25 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "6db1d113-9db8-4f2e-8f32-2c330defe213")
+	)
+	(pad "2" smd rect
+		(at -0.2 0)
+		(size 0.25 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "f3e6413e-2692-4a8a-ac8e-c057cbcd514a")
+	)
+	(pad "3" smd rect
+		(at -0.2 0.4)
+		(size 0.25 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "7588c7ee-4b67-40cb-86ae-292e87b8d203")
+	)
+	(pad "4" smd rect
+		(at 0.2 0.4)
+		(size 0.25 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "9ff1c60c-6b61-4c4f-9261-93e6ff6687f4")
+	)
+	(pad "5" smd rect
+		(at 0.2 0)
+		(size 0.25 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "b8609f33-d22e-4c71-9719-1e49d5ef04d2")
+	)
+	(pad "6" smd rect
+		(at 0.2 -0.4)
+		(size 0.25 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "4f0b3980-5fd7-4f3f-bfbd-dd32eb808da2")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/3d/lna.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

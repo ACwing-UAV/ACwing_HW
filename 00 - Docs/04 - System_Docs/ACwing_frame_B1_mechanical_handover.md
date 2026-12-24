@@ -38,7 +38,7 @@ Not in scope: vehicles with 6–8 motors (they use the same FC with two ESCs in 
 
 ## 3. Flight controller [M]
 
-- 55.0 × 55.0 mm, corner radius 5 mm, **1.0 mm thick**. The farthest corner point is 36.8 mm from the centre.
+- 55.0 × 55.0 mm, corner radius **3.5 mm** (corrected 2026-12-24, it said 5 mm), **1.0 mm thick**. The farthest corner point is **37.4 mm** from the centre.
 - 4 holes **Ø4.0 mm, not plated and isolated**, at (±22.5, ±22.5): M3 through soft grommets.
 - Hardware on both faces: keep washers and grommet flanges within **Ø7.8 mm** round each hole. Inside that circle there is only ground copper; the nearest part starts at r 4.4 mm.
 - Mass about 13 g [E], weigh the first board.
@@ -98,13 +98,13 @@ The horizontal earth field is about 20 µT. So:
 
 **5.5 Vibration.** The FC on its grommets should resonate **well below the rotation frequency of the propellers in hover** (goal: at most half) and above about 40 Hz. The bare board, supported at its corners, has a first bending mode estimated at 360–560 Hz: do not let blade-pass or rotation frequency sit there in hover. Report hover speed, first frame modes and grommet stiffness.
 
-**5.6 Cooling.** The ESC loses up to 10–12 W at full current [E]; the FC about 1.5 W, mostly at the front-left (L1, U1, D2). Leave air paths under and between the boards.
+**5.6 Cooling.** The ESC loses about 2 W at full throttle with the motors of Mech B1 [E] (corrected 2026-12-24); the FC about 1.5 W, mostly at the front-left (L1, U1, D2). Leave air paths under and between the boards.
 
 ## 6. Other parts to mount
 
 | Part | Size | Mass | Rules |
 |---|---|---|---|
-| GPS board rev B (compass included) | 40 × 40 × 1.0 mm, M2 holes on 20 × 20; 8.6 mm antenna on top, small parts below | about 12 g | open sky above, no carbon over it, see 5.1. Front edge toward the front. A lighter rev C is planned: make this mount a separate part |
+| GPS board **rev C** (compass included), since 2026-12-24 | **55 × 55 × 1.0 mm, holes Ø3.2 on 45 × 45**; 4.3 mm antenna on top, 3 mm parts and both Qwiic connectors below | about 18 g | open sky above, no carbon over it, see 5.1. Front edge toward the front |
 | Flow board rev A | 21 × 25 × 1.0 mm, 2 × M2 at (±8.0, +0.4); parts 2.9 mm on the sensor side | 1.5 g | looks down, parallel to the propeller plane, no window; free cones 42° (flow) and 27° (height); lens at least 5 mm above the ground when landed |
 | ELRS receiver | up to 20 × 13 × 5 mm [E] | 1–3 g [E] | antenna clear of carbon and at least 30 mm from the GPS and the Bluetooth antenna |
 | UWB module (indoor only) | up to 45 × 30 × 8 mm [E], model not chosen | up to 6 g [E] | antenna vertical and free all round |
@@ -115,7 +115,7 @@ Qwiic cables: use the two chains for GPS and flow, one each. Standard lengths 50
 
 ## 7. Propulsion: starting point for the trade study [E]
 
-The stack sets the size. With the board square to the drone and the propellers at the level of the electronics, the motor radius must be at least 36.8 mm + propeller radius + 3 mm:
+The stack sets the size. With the board square to the drone and the propellers at the level of the electronics, the motor radius must be at least 37.4 mm + propeller radius + 3 mm (the table was made with 36.8 mm, add 0.6 mm; with 78 mm and 3" propellers 2.5 mm of clearance remain):
 
 | Propeller | Motor radius | Wheelbase (diagonal) |
 |---|---|---|
@@ -129,6 +129,8 @@ Our suggestion is **3" on 3S or 4S** as the first case to size, with 3.5" as the
 Goals [P]: static thrust to weight **at least 3** at the full outdoor mass; hover at 30–35 % thrust; flight time at least 8 minutes. Take motor data from manufacturers' test tables, not from shop titles, and name the source.
 
 ### Mass budget, outdoor version [E]
+
+Made with a GPS of 12 g. GPS rev C weighs about 18 g: subtract 6 g from what is left.
 
 | Item | Mass |
 |---|---|

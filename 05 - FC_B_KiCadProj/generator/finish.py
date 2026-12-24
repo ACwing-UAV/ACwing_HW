@@ -8,7 +8,7 @@ from boardfile import *
 BOARD = sys.argv[1]; R = .225; NS = uuid.UUID('5b0e1f0c-7c55-4a63-9f43-51a4f1f0a002')
 src = open(HERE + '/prelayout.py').read()
 ns = {'box': lambda x0, y0, x1, y1: [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 'ALL': []}
-for name in ('SENS', 'CARD_KO', 'MOAT'): exec(re.search(r'^%s = .*' % name, src, re.M)[0], ns)
+for name in ('SENS', 'CARD_KO', 'MOAT', 'ARTWORK', 'LOGO_BACK'): exec(re.search(r'^%s = .*' % name, src, re.M)[0], ns)
 exec(src[src.index('ZONES = ['):src.index('\n]\n', src.index('ZONES = [')) + 2], ns)
 
 # ---- dangling vias reported by the DRC
@@ -39,6 +39,7 @@ for p, n in VI: obs.append(Point(uv(p)).buffer(R * 2 + (.25 if n == 'GND' else .
 for r, hu, hv in ns['SENS']: u, v = pos[r][:2]; obs.append(box(u - hu, v - hv, u + hu, v + hv).buffer(R))
 for x0, y0, x1, y1 in ns['CARD_KO']: obs.append(box(x0, y0, x1, y1).buffer(R))
 for m in ns['MOAT']: obs.append(Polygon(m).buffer(R + .1))
+for x0, y0, x1, y1 in ns['ARTWORK'] + ns['LOGO_BACK']: obs.append(box(x0, y0, x1, y1).buffer(R))   # logo and name tags
 obs.append(box(-1.9, 23.2, 1.9, 25.4))                                    # gold arrow on the bottom
 obs.append(box(-30, -8.2, -24.6, -.1))                                   # antenna area of the radio module
 for n, l, _, poly in ns['ZONES']:

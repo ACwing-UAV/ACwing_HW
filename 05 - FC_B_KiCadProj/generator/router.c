@@ -99,12 +99,12 @@ int main(void) {
             for (int g = 0; g < q->ngroup; g++) { int np; vec_t v = {0}; if (scanf("%d", &np) != 1) return 2; while (np--) { if (scanf("%d %d %lf %lf %lf %lf", &l, &box, &x0, &y0, &x1, &y1) != 6) return 2; mepoch++;
                     if (box) each(l, 1, x0, y0, x1, y1, 1e-3, stamp, 0, &v); else each(l, 0, x0, y0, x1, y1, h * .75, stamp, 0, &v); } q->cells[g] = v.a; q->ncell[g] = v.n; if (!v.n) fprintf(stderr, "no cells: %s group %d\n", q->name, g); } } }
     pres = .6; int best = 1 << 30, stall = 0;
-    for (int it = 0; it < 90; it++) {
+    for (int it = 0; it < 200; it++) {
         int nr = 0, bad = 0, badnets = 0, fail = 0;
         for (int k = 1; k <= NN; k++) if (net[k].ngroup > 1 && (it == 0 || net[k].fail || conflict(&net[k], 0))) { route_net(&net[k], k); nr++; }
         for (int k = 1; k <= NN; k++) if (net[k].ngroup > 1) { int c = conflict(&net[k], 1); bad += c; badnets += c > 0; fail += net[k].fail; }
         fprintf(stderr, "iteration %d rerouted %d conflict nets %d cells %d unreachable %d\n", it, nr, badnets, bad, fail);
-        if (!bad) break; if (bad < best) { best = bad; stall = 0; } else stall++; pres = fmin(pres * 1.35, 60); if (stall > 40) break; }
+        if (!bad) break; if (bad < best) { best = bad; stall = 0; } else stall++; pres = fmin(pres * 1.35, 60); if (stall > 70) break; }
     pres = 1e4; memset(hist, 0, N * 4);                                         /* tidy up: every net once more, others fixed */
     for (int r = 0; r < 2; r++) for (int k = 1; k <= NN; k++) if (net[k].ngroup > 1 && !net[k].fail) {
         net_t *n = &net[k]; int *old = malloc((n->npath + 1) * sizeof(int)), no = n->npath, was = total(); memcpy(old, n->path, no * sizeof(int)); route_net(n, k);

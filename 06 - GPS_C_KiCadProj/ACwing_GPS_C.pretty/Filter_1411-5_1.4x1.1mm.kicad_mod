@@ -1,0 +1,218 @@
+(footprint "Filter_1411-5_1.4x1.1mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.99")
+	(layer "F.Cu")
+	(descr "5-pin filter package - 1.4x1.1 mm Body; (see https://global.kyocera.com/prdct/electro/product/pdf/sf14_tdlte.pdf)")
+	(tags "Filter 5")
+	(property "Reference" "REF**"
+		(at 0 1.6 0)
+		(layer "F.SilkS")
+		(uuid "668484c9-bef6-40e9-b305-53937cab4044")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Filter_1411-5_1.4x1.1mm"
+		(at 0 -1.4 0)
+		(layer "F.Fab")
+		(uuid "6bd1c0dd-4a2c-4dbe-9e4f-aa3ded931e3e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2cb1a33f-1757-49d8-b695-5cea931adb72")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "02066215-1cea-48e0-a906-123c20bb180c")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(solder_mask_margin 0.02)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -0.9 -0.7)
+		(end 0.9 -0.7)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "19ed8e8c-1697-40d7-86df-bd1acf9cb9cf")
+	)
+	(fp_line
+		(start -0.9 0.7)
+		(end -0.9 -0.7)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "532ab7f5-d780-4823-aa99-681e222a3330")
+	)
+	(fp_line
+		(start 0.9 -0.7)
+		(end 0.9 0.7)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "3a35148b-07d5-47ee-957e-2dfeb09ac502")
+	)
+	(fp_line
+		(start 0.9 0.7)
+		(end -0.9 0.7)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "7f8a3a23-2d9c-48c0-ae97-bc0b8633fbb0")
+	)
+	(fp_line
+		(start -0.7 -0.55)
+		(end -0.7 -0.15)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "d1305ccb-90ec-4ef1-a6d5-4e24a8162057")
+	)
+	(fp_line
+		(start -0.7 -0.55)
+		(end 0.7 -0.55)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "2722aed0-5290-41d6-bdaf-86dde6fd7a46")
+	)
+	(fp_line
+		(start -0.7 -0.15)
+		(end -0.55 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c2b16dca-7306-45e4-b55b-896e027c8cea")
+	)
+	(fp_line
+		(start -0.7 0.15)
+		(end -0.7 0.55)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "5cea87e6-53a8-4990-ae3b-321b9c880af6")
+	)
+	(fp_line
+		(start -0.55 0)
+		(end -0.7 0.15)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "d72950a4-e25f-4618-aae2-f0d56be7c657")
+	)
+	(fp_line
+		(start 0.7 -0.55)
+		(end 0.7 0.55)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "ad75a4c4-37e1-49f9-902f-e92224d738fa")
+	)
+	(fp_line
+		(start 0.7 0.55)
+		(end -0.7 0.55)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "76b2c825-a4e7-4100-9f0c-859bd932cd5a")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 -2.7 0)
+		(layer "F.Fab")
+		(uuid "a0d5aa43-31b9-464d-a994-a845b994b668")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -0.5 0 90)
+		(size 0.325 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "af2e3988-85a0-4f27-b052-5806671d69c3")
+	)
+	(pad "2" smd rect
+		(at 0 0.2875 90)
+		(size 0.325 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "d418634f-1c7e-423e-9320-b8a5925e7d8c")
+	)
+	(pad "3" smd rect
+		(at 0.5 0.2875 90)
+		(size 0.325 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "9da07537-271b-462c-a2d9-af5c4994d8c6")
+	)
+	(pad "4" smd rect
+		(at 0.5 -0.2875 90)
+		(size 0.325 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "0275f18f-6bdb-410a-b6ec-c6d99d815b89")
+	)
+	(pad "5" smd rect
+		(at 0 -0.2875 90)
+		(size 0.325 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "f3a781d9-8873-4207-a1dc-24aa6e52177a")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/3d/saw.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

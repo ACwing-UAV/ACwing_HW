@@ -8,7 +8,7 @@ from route_plan import STEPS
 assert TR and VI, 'save the board with KiCad first (refill.py)'
 NS = uuid.UUID('5b0e1f0c-7c55-4a63-9f43-51a4f1f0a004'); H = 0.05; uv = lambda p: (p[0] - 150, 100 - p[1]); LY = {'F.Cu': 0, 'B.Cu': 1}
 src = open(HERE + '/prelayout.py').read(); ns = {'box': lambda x0, y0, x1, y1: [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 'ALL': []}
-for name in ('SENS', 'CARD_KO', 'MOAT'): exec(re.search(r'^%s = .*' % name, src, re.M)[0], ns)
+for name in ('SENS', 'CARD_KO', 'MOAT', 'ARTWORK', 'LOGO_BACK'): exec(re.search(r'^%s = .*' % name, src, re.M)[0], ns)
 exec(src[src.index('ZONES = ['):src.index('\n]\n', src.index('ZONES = [')) + 2], ns); ZONES = [z for z in ns['ZONES'] if z[0] != 'GND']
 HV = {'VBAT', 'VBAT_IN', 'VBAT_F', 'VBAT_SW', 'VBAT_DMP', 'BUCK_LX', 'BUCK_BOOT', 'BUCK_VCC'}
 def clr(n): return .205 if n in HV else .155 if n.startswith('USB_') and 'CC' not in n else .135 if n.startswith(('IMU1', 'IMU2', 'SENS', 'MAG_C')) else .118
@@ -29,6 +29,11 @@ def cls(hw, c, via=0):
     if (hw, c, via) not in combos: combos.append((hw, c, via))
     return combos.index((hw, c, via))
 P = lambda *a: out.append(' '.join(str(round(x, 4)) if isinstance(x, float) else str(x) for x in a))
+
+def logo_ink(u=-10.95, v=-11.65, k=4.9 / 9):
+    t = open(HERE + '/logo_9mm.kicad_mod').read()
+    return [Polygon([(u + k * float(x), v - k * float(y)) for x, y in re.findall(r'\(xy ([-\d.]+) ([-\d.]+)\)', m[1])]).buffer(0) for m in re.finditer(r'\(fp_poly\s+\(pts(.*?)\)\s+\(stroke', t, re.S)]
+
 
 # ---- obstacles
 for (r, k), qs in PAD.items():
@@ -65,6 +70,11 @@ for a, c in zip(ring, ring[1:] + ring[:1]):
 for l in (0, 1): P('K', l, 2, 1, -27.5, -8.2, -24.9, -.1, 0.0)                       # antenna
 P('K', 0, 2, 1, 4.7, -27.4, 14.1, -21.45, 0.0)                                        # no copper under the USB shell
 P('K', 1, 2, 1, -1.95, 23.1, 1.95, 25.5, 0.0)                                        # gold arrow on the bottom
+for g in logo_ink():                                                                  # no via through the ink of the logo
+    x0, y0, x1, y1 = g.bounds
+    for i in range(int((x1 - x0) / .1) + 1):
+        for j in range(int((y1 - y0) / .1) + 1):
+            if g.buffer(.03).contains(Point(x0 + i * .1, y0 + j * .1)): P('K', 0, 1, 0, x0 + i * .1, y0 + j * .1, x0 + i * .1, y0 + j * .1, .05)
 P('Q', -27.3, -17.8, -12.2, -9.3)
 for n, ly, _, poly in ZONES:
     if ly == 'In2.Cu':                                                              # crossing a split of the reference plane costs extra

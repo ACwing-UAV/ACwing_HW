@@ -36,6 +36,7 @@ flight and an **optical-flow + ToF** board for indoor position and height hold.
 | **ACwing FC** | A | 40 × 40 mm, 20 × 20 holes (grommets) | 4, 1.0 mm | flight controller, 1S–6S input, up to 8 motors, BLE | [FC docs](00%20-%20Docs/00%20-%20FC_Docs/) | [project](01%20-%20FC_KiCadProj/) |
 | **ACwing ESC 1S** | A | 40 × 40 mm, 20 × 20 holes | 4, 1.0 mm | 1S power board: 4 brushed motor stages, current sensor, USB-C charger | [ESC docs](00%20-%20Docs/01%20-%20ESC_1S_Docs/) | [project](02%20-%20ESC_1S_KiCadProj/) |
 | **ACwing GPS** | B | 40 × 40 mm, 20 × 20 holes | 2, 1.0 mm | GNSS (ST Teseo-LIV4F + Taoglas 18 mm active patch on U.FL) + compass, stacked above the FC (rev A: u-blox SAM-M10Q, 30 × 30 mm) | [GPS docs](00%20-%20Docs/02%20-%20GPS_Docs/) | [project](03%20-%20GPS_KiCadProj/) |
+| **ACwing GPS** | **C** (for Mech B1, not built) | 55 × 55 mm, 45 × 45 holes | 2, 1.0 mm | GNSS (ST Teseo-LIV3FL, soldered passive patch 25 × 25 mm, LNA + SAW) + compass, two Qwiic connectors | [GPS rev C spec](00%20-%20Docs/02%20-%20GPS_Docs/ACwing_GPS_C_spec.md) |
 | **ACwing Flow** | A | 21 × 25 mm, 2 × M2 | 2, 1.0 mm | optical flow (PMW3901) + ToF height (VL53L1X), under the frame | [Flow docs](00%20-%20Docs/03%20-%20FLOW_Docs/) | [project](04%20-%20FLOW_KiCadProj/) |
 
 No PCB has been produced yet. The revision letter moves on with the first change made after a board has been built
@@ -110,6 +111,8 @@ Qwiic in / out; all parts on the sensor side.
 02 - ESC_1S_KiCadProj/
 03 - GPS_KiCadProj/
 04 - FLOW_KiCadProj/
+05 - FC_B_KiCadProj/      new flight controller (STM32H743 + STM32WB5MMG), 55 x 55 mm
+06 - GPS_C_KiCadProj/     GPS rev C, 55 x 55 mm
 ```
 
 Logos, silkscreen logo footprints and the brand and silkscreen tools are in
