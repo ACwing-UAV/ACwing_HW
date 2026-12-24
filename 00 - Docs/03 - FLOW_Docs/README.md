@@ -10,6 +10,8 @@
 > **New layout and artwork (2026-12-24, after a joint design and electronics review).**
 > - **The connector edge is the front of the drone.** Chevrons on both sides point to it.
 > - Logo, title, data line, test pad names and chevrons stand on the same axis (u = 0). No via under any of them, no track under logo and title.
+> - The back repeats the connector blocks of the FC: QWIIC tag, bracket and pin names behind each connector. All pin names, both sides,
+>   are centred on their pins.
 > - Every supply pin now has its own capacitor at 0.8 to 2.4 mm (some were 11 to 24 mm away).
 > - No via in or under the ground pad of the PMW3901; clean ground on the back below it.
 > - **The bridge pins are again those of the firmware** (`ACwing_FW`, `01 - FLOW_FW`): ToF XSHUT on PA0, LED on PA8. The old
@@ -69,7 +71,7 @@ KiCad sources in [`04 - FLOW_KiCadProj/`](../../04%20-%20FLOW_KiCadProj/):
 | PA6 | SPI MISO | others | not connected |
 
 - **SWD pads on the back**, named on the board. Seen from the back, front edge up, from the left: CLK, DIO, GND, RST, 3V3
-  (TP1 to TP5). Program the board before mounting it.
+  (TP1 to TP5), in one row at v = +5.7. Program the board before mounting it.
 - **Bus map.** GPS 0x42, GPS compass 0x1E, ToF 0x29, flow bridge 0x3B: no clash.
 
 ## Mechanics
@@ -83,7 +85,7 @@ KiCad sources in [`04 - FLOW_KiCadProj/`](../../04%20-%20FLOW_KiCadProj/):
 ## PCB
 - 2 layers, 1 oz, 1.0 mm, blue mask. Clearance ≥ 0.11 mm everywhere, also between copper of the same net; tracks ≥ 0.13 mm; vias 0.45 / 0.2 mm,
   all outside SMD pads and outside the artwork.
-- The back is ground: 445 mm² in one piece, plus one 3 mm² area near the MCU tied to the top.
+- The back is ground in one piece.
 
 | Check (2026-12-24) | Result |
 |---|---|

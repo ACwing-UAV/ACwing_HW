@@ -135,7 +135,9 @@ def chevron(u, v, w, h, t, ly=F): poly([(u - w, v), (u, v + h), (u + w, v), (u +
 def connectors():
     for j in ('J1', 'J2'):
         q = [p for p in PART[j][2] if p[0] != 'MP']
-        for k, u, v, w, h in q: text(('GND', '3V3', 'SDA', 'SCL')[int(k) - 1], u - (.32 if j == 'J1' else 0), v - h / 2 - .15, 90, just='right', w=.55, t=.12)
+        for k, u, v, w, h in q:
+            n = ('GND', '3V3', 'SDA', 'SCL')[int(k) - 1]; text(n, u, v - h / 2 - .15, 90, just='right', w=.55, t=.12); text(n, u, 9.2, 270, ly=B, just='right', w=.6)
+        c = sum(p[1] for p in q) / 4; tag('QWIIC', c, 10.72, 0, 1.4, B, 4.9); path([(c - 2.15, 9.2), (c - 2.15, 9.6), (c + 2.15, 9.6), (c + 2.15, 9.2)], FINE, B)      # same block as on the FC: name, bracket, pins
     tag('QWIIC', 0, 11.3, 0, 1.25, F, 4.6)
     for r, n in (('TP1', 'CLK'), ('TP2', 'DIO'), ('TP3', 'GND'), ('TP4', 'RST'), ('TP5', '3V3')):
         _, u, v, *_ = PART[r][2][0]; text(n, u, v - 1.3, 0, .85, .65, .13, B)
