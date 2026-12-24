@@ -1,13 +1,14 @@
 """ACwing Flow rev A: silkscreen and gold in the graphic language of the FC and of the GPS rev C. Signal copper is not touched.
 
 usage: silk.py <board> [library.pretty]      safe to repeat: the old artwork is removed first
-Removes the old silkscreen (outlines of passives, test pad names, logo footprint) and the ground stitching vias under the new artwork, then draws the
-frame, the gold corners, the rotors, tags, pin names, logo and title. Refill the zones and run the DRC afterwards.
+Everything stands on the axis u = 0. Chevrons point to the front of the drone (connector edge). The router keeps vias out of the areas in silk_areas.py.
+Refill the zones and run the DRC afterwards.
 """
 import glob, math, os, re, sys, uuid
 from shapely.affinity import rotate, scale, translate
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
+import silk_areas as A
 HERE = os.path.dirname(os.path.abspath(__file__)); BOARD = sys.argv[1]; NS = uuid.UUID('5b0e1f0c-7c55-4a63-9f43-51a4f1f0f001')
 T = open(BOARD).read(); out = []
 def uid(): return str(uuid.uuid5(NS, str(len(out))))
@@ -15,9 +16,10 @@ XY = lambda u, v: '%.4f %.4f' % (150 + u, 100 - v)
 F, B, GF, GB = 'F.SilkS', 'B.SilkS', 'F.Mask', 'B.Mask'
 W, H, RC = 10.5, 12.5, 1.5                                                        # half sizes and corner radius of the board
 HOLES = [(-8.0, .4), (8.0, .4)]
+TITLE = 11.6                                                                      # width of the two text lines
 FINE, EDGE = .15, .25                                                             # line weights
 TAGS = {F: [], B: []}
-BARE = re.compile(r'(R|C|TP|D)\d+$')                                              # parts without outline
+BARE = re.compile(r'(R|C|TP|D|FID)\d+$|U2$')                                              # parts without outline
 
 
 # board file
@@ -33,6 +35,10 @@ def drop(t, spans):
     for a, b in sorted(spans, reverse=True): t = t[:a] + t[b:]
     return t
 def bare(b): return drop(b, [(m.start(), end(b, m.start())) for m in re.finditer(r'\(fp_\w+', b) if '.SilkS"' in b[m.start():end(b, m.start())]])
+def trim(ref, f):
+    """No outline on small parts; the ToF sensor keeps its pin 1 mark only, no ink beside the optics."""
+    if BARE.match(ref): return bare(f)
+    return drop(f, [(m.start(), end(f, m.start())) for m in re.finditer(r'\(fp_line', f) if '.SilkS"' in f[m.start():end(f, m.start())]]) if ref == 'U3' else f
 def clean(t):
     """Old artwork out: drawings on silkscreen and mask, logo footprint, outlines of the small parts, visible names."""
     spans = [s for g in ('gr_text', 'gr_line', 'gr_poly', 'gr_arc') for s in items(t, g) if re.search(r'\(layer "[FB]\.(SilkS|Mask)"', t[slice(*s)])]
@@ -40,16 +46,21 @@ def clean(t):
     for a, b in reversed(items(t, 'footprint')):
         f = t[a:b]; ref = re.search(r'"Reference" "([^"]*)', f)[1]
         if ref.startswith('LOGO'): t = t[:a] + t[b:]; continue
-        if BARE.match(ref): f = bare(f)
+        f = trim(ref, f)
         i = f.index('(property "Reference"'); j = end(f, i)
         if '(hide yes)' not in f[i:j]: f = f[:i] + f[i:j].replace('(layer ', '(hide yes)\n\t\t\t(layer ', 1) + f[j:]
         t = t[:a] + f + t[b:]
     return t
+def placed(f):
+    """Position and rotation of a footprint, in the format of KiCad 10 or 11."""
+    m = re.search(r'\n\t\t\(at ([^)]*)\)', f)
+    if m: return [float(x) for x in m[1].split()] + [0]
+    r = re.search(r'\n\t\t\t\(rotate ([^)]*)\)', f); return [float(x) for x in re.search(r'\n\t\t\t\(translate ([^)]*)\)', f)[1].split()] + [float(r[1]) if r else 0]
 def courts(t):
     """Courtyard boxes and pads of every footprint: {ref: (side, box, [(number, u, v, w, h)])}"""
     res = {}
     for a, b in items(t, 'footprint'):
-        f = t[a:b]; ref = re.search(r'"Reference" "([^"]*)', f)[1]; at = [float(x) for x in re.search(r'\n\t\t\(at ([^)]*)\)', f)[1].split()] + [0]
+        f = t[a:b]; ref = re.search(r'"Reference" "([^"]*)', f)[1]; at = placed(f)
         c, s = math.cos(math.radians(at[2])), math.sin(math.radians(at[2])); g = lambda x, y: (at[0] + x * c + y * s - 150, 100 - (at[1] - x * s + y * c)); q, pad = [], []
         for m in re.finditer(r'\(fp_\w+', f):
             z = f[m.start():end(f, m.start())]
@@ -68,8 +79,8 @@ def courts(t):
 T = clean(T); PART = courts(T)
 if len(sys.argv) > 2:                                                             # the library follows the board
     for r in PART:
-        if BARE.match(r):
-            n = re.search(r'\(footprint "[^":]*:([^"]*)"(?:(?!\n\t\(footprint ).)*?"Reference" "%s"' % r, T, re.S)[1]; p = os.path.join(sys.argv[2], n + '.kicad_mod'); s = open(p).read(); open(p, 'w').write(bare(s))
+        if BARE.match(r) or r == 'U3':
+            n = re.search(r'\(footprint "[^":]*:([^"]*)"(?:(?!\n\t\(footprint ).)*?"Reference" "%s"' % r, T, re.S)[1]; p = os.path.join(sys.argv[2], n + '.kicad_mod'); s = open(p).read(); open(p, 'w').write(trim(r, s))
 
 
 # primitives
@@ -91,9 +102,10 @@ def place(g, u, v, rot=0, ly=F):
     """Shape drawn as seen by the reader, put on its side of the board (the bottom is mirrored)."""
     g = rotate(g, rot, origin=(0, 0)); return translate(scale(g, -1, 1, origin=(0, 0)) if ly in (B, GB) else g, u, v)
 def logo(u, v, h, ly=F):
-    k = h / 9; s = -1 if ly == B else 1; t = open(HERE + '/../../05 - FC_B_KiCadProj/generator/logo_9mm.kicad_mod').read()
-    for m in re.finditer(r'\(fp_poly\s+\(pts(.*?)\)\s+\(stroke', t, re.S):
-        poly([(u + s * k * float(x), v - k * float(y)) for x, y in re.findall(r'\(xy ([-\d.]+) ([-\d.]+)\)', m[1])], ly)
+    s = -1 if ly == B else 1; t = open(HERE + '/logo_9mm.kicad_mod').read()
+    ps = [[(float(x), float(y)) for x, y in re.findall(r'\(xy ([-\d.]+) ([-\d.]+)\)', m[1])] for m in re.finditer(r'\(fp_poly\s+\(pts(.*?)\)\s+\(stroke', t, re.S)]
+    xs, ys = zip(*(q for p in ps for q in p)); k = h / (max(ys) - min(ys)); x0, y0 = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2; print('logo %.2f x %.2f mm, was off its centre by %.3f' % (k * (max(xs) - min(xs)), h, k * x0))
+    for p in ps: poly([(u + s * k * (x - x0), v - k * (y - y0)) for x, y in p], ly)
 
 
 # display letters: strokes on a 4 x 6 grid, corners cut at 45 degrees like the wordmark, '/' lifts the pen
@@ -124,10 +136,9 @@ def connectors():
     for j in ('J1', 'J2'):
         q = [p for p in PART[j][2] if p[0] != 'MP']
         for k, u, v, w, h in q: text(('GND', '3V3', 'SDA', 'SCL')[int(k) - 1], u - (.32 if j == 'J1' else 0), v - h / 2 - .15, 90, just='right', w=.55, t=.12)
-    tag('QWIIC', 0, 11.35, 0, 1.25, F, 5.0)
-    for s in (-1, 1): line((s * 2.2, 10.35), (s * 2.7, 9.85), FINE)               # one bus: the tag belongs to both connectors
-    for r, s, du, dv in (('TP1', '3V3', 0, -1.35), ('TP2', 'RST', 0, -1.35), ('TP3', 'GND', 0, -1.35), ('TP4', 'DIO', 0, -1.35), ('TP5', 'CLK', 0, -1.35)):
-        _, u, v, *_ = PART[r][2][0]; text(s, u + du, v + dv, 0, .85, .65, .13, B)
+    tag('QWIIC', 0, 11.3, 0, 1.25, F, 4.6)
+    for r, n in (('TP1', 'CLK'), ('TP2', 'DIO'), ('TP3', 'GND'), ('TP4', 'RST'), ('TP5', '3V3')):
+        _, u, v, *_ = PART[r][2][0]; text(n, u, v - 1.3, 0, .85, .65, .13, B)
 
 
 # frame
@@ -164,28 +175,36 @@ def rotors(ly):
             if g is not None and g.area > .25: emit(g, ly)
 
 
+def justified(words, h, t, w, v):
+    """Words over the full width w, equal gaps, slash between the words when there are three."""
+    g = [word(x, h, t, .2, .92) for x in words]; n = [x.bounds[2] - x.bounds[0] for x in g]; gap = (w - sum(n)) / max(len(n) - 1, 1); x = -w / 2; assert gap > .5 or len(n) == 1, (words, sum(n))
+    for i, (q, k) in enumerate(zip(g, n)):
+        emit(place(q, -(x + k / 2), v, 0, B), B)
+        if len(n) > 2 and i < len(n) - 1: emit(place(LineString([(-h * .3, -h * .4), (h * .3, h * .4)]).buffer(t / 2, cap_style='flat'), -(x + k + gap / 2), v, 0, B), B)
+        x += k + gap
+
+
 def brand():
-    logo(-4.15, -6.95, 6.0, B)
-    g = [word(x, .85, .14, .2, .92) for x in ('OPTICAL FLOW + TOF', 'REV A')]; w = [x.bounds[2] * 2 for x in g]; x0 = -(sum(w) + 1.3) / 2       # data line, centred
-    emit(place(g[0], -(x0 + w[0] / 2), -10.95, 0, B), B); emit(place(g[1], x0 + w[1] / 2, -10.95, 0, B), B)
-    emit(place(LineString([(-.27, -.35), (.27, .35)]).buffer(.08, cap_style='flat'), -(x0 + w[0] + .65), -10.95, 0, B), B)
+    logo(*A.LOGO, B)
+    justified(['OPTICAL', 'FLOW'], 1.15, .19, TITLE, -9.45); justified(['TOF', 'I2C', 'REV A'], .85, .14, TITLE, -10.95)
+    chevron(0, 10.93, 1.28, .8, .36, B); chevron(0, 10.05, 1.28, .8, .36, GB)                                                                       # front, back side: white over gold
+    chevron(0, -10.6, 1.2, .8, .35, F); chevron(0, -11.3, 1.2, .8, .35, F)                                                                              # flight direction, top side
 
 
-def free_artwork(t):
-    """Ground stitching vias under ink or gold go away; vias of signals and under the sensors and the MCU stay."""
-    ink = {}; BODY = [PART[r][1] for r in ('U1', 'U3', 'U4')]
+def under_artwork(t):
+    """Vias that touch ink or gold: none is wanted, the router works around the artwork."""
+    ink = {}
     for s in out:
         if 'gr_poly' in s: ly = re.search(r'\(layer "([^"]*)', s)[1]; ink.setdefault(ly, []).append(Polygon([(float(x) - 150, 100 - float(y)) for x, y in re.findall(r'\(xy ([-\d.]+) ([-\d.]+)\)', s)]))
     ink.setdefault(F, []).extend(box(u - .45, v - 1.6, u + .45, v) for j in ('J1', 'J2') for k, u, w, *_ in PART[j][2] if k != 'MP' for v in (w - .9,))
-    silk = unary_union([g.buffer(0) for l in (F, B) for g in ink.get(l, [])]); gold = unary_union([g.buffer(.12) for l in (GF, GB) for g in ink.get(l, [])]); gone, left = [], []
+    silk = unary_union([g.buffer(0) for l in (F, B) for g in ink.get(l, [])]); gold = unary_union([g.buffer(.12) for l in (GF, GB) for g in ink.get(l, [])]); left = []
     for a, b in items(t, 'via'):
         z = t[a:b]; u, v = (float(x) for x in re.search(r'\(at ([-\d.]+) ([-\d.]+)\)', z).groups()); d = Point(u - 150, 100 - v).buffer(float(re.search(r'\(size ([\d.]+)', z)[1]) / 2)
         if not (d.intersects(silk) or d.intersects(gold)): continue
-        alone = '(net "GND")' in z and not any(q.contains(Point(u - 150, 100 - v)) for q in BODY)
-        (gone if alone else left).append(((a, b), (round(u - 150, 2), round(100 - v, 2))))
-    print('ground vias removed:', [q for _, q in gone], '| vias still under the artwork:', [q for _, q in left]); return drop(t, [s for s, _ in gone])
+        left.append((round(u - 150, 2), round(100 - v, 2)))
+    print('vias under the artwork:', left)
 
 
-connectors(); frame(); rotors(F); rotors(B); brand(); T = free_artwork(T)
+connectors(); frame(); rotors(F); rotors(B); brand(); under_artwork(T)
 i = T.rindex('\n)'); m = T.rfind('\n\t(embedded_fonts'); i = m if m > 0 else i
 open(BOARD, 'w').write(T[:i] + '\n' + '\n'.join(out) + T[i:]); print('silkscreen items', len(out))

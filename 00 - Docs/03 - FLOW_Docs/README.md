@@ -4,55 +4,23 @@
 
 ![ACwing_Flow_A](ACwing_Flow_A_pcb.png)
 
-> **Revisions.** Rev A is the first released revision.
+> **Revisions.** Rev A is the first released revision. It was never built, so it is still rev A after the new layout below.
+> Older layout notes are in the git history of this file.
 
-> **Same look as the FC and the GPS rev C (2026-12-24, still rev A, never built).** New silkscreen and gold corners
-> (`generator/silk.py`): frame, rotors round the holes, one QWIIC tag for the two equal connectors (it was IN / OUT), plain pin
-> names, test pads named by function (3V3, RST, GND, DIO, CLK), logo clear of vias. No more outlines on passives and no
-> part names. **Parts, tracks and connections are unchanged**; four ground stitching vias under the artwork were removed.
-> DRC: no findings. Gerber, STEP and pictures regenerated; BoM and CPL unchanged. No direction arrow: the board can be
-> mounted in more than one direction.
+> **New layout and artwork (2026-12-24, after a joint design and electronics review).**
+> - **The connector edge is the front of the drone.** Chevrons on both sides point to it.
+> - Logo, title, data line, test pad names and chevrons stand on the same axis (u = 0). No via and no track under them.
+> - Every supply pin now has its own capacitor at 0.8 to 2.4 mm (some were 11 to 24 mm away).
+> - No via in or under the ground pad of the PMW3901; clean ground below it and below the ToF sensor.
+> - **The bridge pins are again those of the firmware** (`ACwing_FW`, `01 - FLOW_FW`): ToF XSHUT on PA0, LED on PA8. The old
+>   layout had XSHUT on PA8, where the firmware drives the LED: the ToF sensor would have stayed in reset.
+> - Removed: MOTION and ToF interrupt lines with their pull-ups R3 and R10 (not used by the firmware). Added: R12 33 Ω in the
+>   SPI clock, two fiducials, connector shells tied to ground.
+> - **Moved, tell mechanics:** LED D1 is now at (0, +9.45), it was at (+2.15, +4.45). Outline, holes, connectors and both
+>   sensors are where they were.
 
-> **Pin names, blue mask, PCBWay rules (2026-12-21, still rev A).** Qwiic J1 / J2 pin names now 0.8 × 0.65 mm, 0.15 mm
-> stroke (were 0.508 mm bold, below the 0.8 mm legend minimum), typo `SCA` → **`SDA`**; the J1 group 0.15 mm left to
-> clear C13. Stack-up mask colour **blue** (as FC, ESC 1S, GPS B). Copper already meets PCBWay 4 layer-class 4/4 mil:
-> DRC clean at 0.11 mm clearance / 0.105 mm track (actual minimum 0.12 mm / 0.15 mm), vias 0.2 / 0.45 and 0.3 / 0.5 mm.
-> Only `F_Silkscreen.gto` and the job file (mask colour) changed in the Gerber zip; DRC all severities 0.
-
-> **Flow board cover (2026-11-13, mechanics, board unchanged).** Frame A1 rev R adds a PETG cover over the sensor side:
-> only the PMW3901 lens, the VL53L1X window and LED D1 stay open; the J1 / J2 edge is open. The two board screws become
-> **M2 × 6 nylon from below** through the cover. Keep-outs for a future revision: [mechanical handoff §0.24](../04%20-%20System_Docs/ACwing_mechanical_handoff.md).
-
-> **Silkscreen with connector pin names (2026-11-12, still rev A).** The connector labels now carry the pin names (commit 568e74d). Layout and copper unchanged. `ACwing_Flow_A_pcb.png` and `ACwing_Flow_A_3D.png` regenerated with the KiCad 10.0.6 raytracer (`99 - Tools/outputs/k10_renders.sh`, `compose_board_renders.py`).
-
-> **45° routing (2026-11-08, still rev A).** Every track is now at 0 / 45 / 90° (house rule for all ACwing boards):
-> 165 off-angle runs replaced by octilinear doglegs, same end points, pads and vias; 0 segments off 45° left; 170 duplicated segments left by the router removed.
-> Checked and saved with KiCad 10.0.6: DRC 0 / 0, ERC unchanged; Gerber, drill, STEP, schematic PDF, DRC report and renders regenerated.
-
-> **Back to 1.0 mm (2026-11-07 evening, still rev A).** To save weight, all ACwing boards are **1.0 mm** again (the
-> 1.6 mm step of the same morning is reverted): 2 layers, 0.91 mm core, KiCad 10 files, vias unchanged. Layout unchanged.
-> The board back is 0.6 mm closer to the tray face again (M2 × 4 nylon screws). Board mass −0.6 g. DRC 0 / 0.
-
-> **Layout and routing update (2026-11-02, still rev A).**
-> - **Both Qwiic connectors on the top edge** (they were on the left and right edges): J1 IN at (−6.3, +8.95), J2 OUT
->   at (+6.3, +8.95), mouth +t, labels QWIIC IN / QWIIC OUT under them. The cables to the FC and to the GPS board now
->   leave from the same edge: update cable C in the mechanical handoff.
-> - **SWD test pads on the back side (2026-11-03), along the top edge, symmetric**, behind the Qwiic connectors and
->   close to the bridge MCU: TP1 3.3 V (−8.4, +7.9), TP2 NRST (−5.6, +10.9), TP3 GND (0, +10.9), TP4 SWDIO (+5.2, +10.9),
->   TP5 SWCLK (+8.3, +7.8) (sensor-side view; the layout chosen by A. Cirillo mirrored to the top edge). SWD lines
->   SWDIO 7 mm, SWCLK 6 mm (they were 41 / 17 mm with the pads on the bottom edge). The board is programmed off the
->   drone. Schematic numbering as 2026-11-02.
-> - **Plated mounting holes (2026-11-03):** H1 / H2 are now Ø2.2 mm PTH with a 3.6 mm copper ring on both sides,
->   tied to GND (as the FC holes).
-> - **Bridge MCU pins changed for the routing:** ToF XSHUT on **PA8** (pin 13, was PA0), status LED on **PA10**
->   (pin 15, was PA8). Firmware must follow.
-> - No via in an SMD pad (the STM32C011 exposed pad keeps its ground vias); DRC 0.
-> - Solder mask expansion 0.05 mm, minimum web 0.09 mm: every pad gap ≥ 0.19 mm, except the LDK130 DFN-6 (0.4 mm
->   pitch, 0.12 mm gaps, "allow solder mask bridges" on the footprint: JLC opens the mask over the pad row).
-
-KiCad 10 project (2026-11-07). A 21 × 25 mm board for indoor flight: it measures ground motion
-(optical flow) and height (time of flight). It sits under the battery tray, sensor side down, and connects to the
-FC expansion bus (Qwiic) with a standard JST SH 4-pin cable.
+A 21 × 25 mm board that measures ground motion (optical flow) and height (time of flight). It is mounted sensor side down and
+connects to the FC expansion bus (Qwiic) with a standard JST SH 4-pin cable.
 
 ## Decisions (2026-10-17)
 | Topic | Choice | Why |
@@ -69,9 +37,9 @@ FC expansion bus (Qwiic) with a standard JST SH 4-pin cable.
 |---|---|
 | `ACwing_Flow_A_pcb.png` | top and bottom renders of the assembled board |
 | [`ACwing_Flow_A_schematic.pdf`](ACwing_Flow_A_schematic.pdf) | schematic |
-| `ACwing_Flow_A_BoM.xlsx` | assembly BoM (sheet `BoM`) and costing (sheet `Costing`) |
-| `ACwing_Flow_A_BoM_JLCPCB.xlsx`, `ACwing_Flow_A_CPL.xlsx` | JLCPCB BoM (LCSC part numbers) and pick-and-place with rotation corrections (30 parts) |
-| `ACwing_Flow_A_gerber.zip` | Gerber (2 copper layers) + Excellon drill files, origin at the lower-left corner: upload as is to JLCPCB |
+| `ACwing_Flow_A_BoM.xlsx` | BoM, 29 parts on 16 lines, with LCSC numbers |
+| `ACwing_Flow_A_CPL.xlsx`, `ACwing_Flow_A_assembly.pdf` | positions (origin = lower left corner, KiCad rotations) and assembly drawing |
+| `ACwing_Flow_A_gerber.zip` | Gerber (2 copper layers), Excellon drill files, IPC-D-356 netlist, origin at the lower left corner |
 | `ACwing_Flow_A_DRC.rpt` | KiCad DRC report (0 violations, 0 unconnected pads) |
 | `ACwing_Flow_A.step`, `ACwing_Flow_A_3D.png` | STEP of the assembled board; 3D renders (top, isometric, bottom) |
 | `ACwing_Flow_A_mech_outline.dxf` | mechanical outline for the frame design |
@@ -82,74 +50,56 @@ KiCad sources in [`04 - FLOW_KiCadProj/`](../../04%20-%20FLOW_KiCadProj/):
 |---|---|
 | `ACwing_Flow_A.kicad_pro / .kicad_sch / .kicad_pcb` | KiCad 10 project, schematic, routed PCB |
 | `ACwing_Flow.pretty/`, `3d/` | project library (symbols, footprints incl. the ACwing logos) and STEP models |
-| `generator/` | scripts that generated and checked the design (see Regeneration) |
+| `generator/` | scripts that build and check the design (see Regeneration) |
 
 ## Circuit
-- **J1, J2 (Qwiic).** JST SM04B-SRSS-TB, both on the top edge (J1 IN left, J2 OUT right), wired in parallel: 1 GND, 2 3.3 V,
-  3 SDA, 4 SCL. No pull-ups here (they are on the FC).
-- **Power.** +3V3 from the bus (FC U11, 300 mA shared with the GPS board). The board draws about 35 mA (flow 9 mA,
-  ToF up to 20 mA peak, MCU 3 mA).
-  - U2 LDK130PU-R (DFN-6) set to 2.0 V by R5/R6 (15k/10k: 0.8 V × 2.5).
-  - PMW3901 VDD through R1 3 Ω with C1/C2 22 µF + C3 100 nF; VDDIO on 3.3 V (C4 10 µF + C5 100 nF); VREG C6 4.7 µF +
-    C7 100 nF. This is the datasheet reference circuit (Fig. 8).
-- **U1 PMW3901MB.** SPI mode 3, 2 MHz, to the bridge: NCS PA4, SCK PA5, MISO PA6, MOSI PA7, MOTION PA3, NRESET PA2.
-  R2/R3/R4 10 k pull-ups keep it deselected and out of reset while the bridge boots.
-- **U3 VL53L1X.** On the Qwiic bus at 0x29. XSHUT (PA8) and GPIO1/INT (PA1) go to the bridge, with 10 k pull-ups.
-  The bridge can hold the ToF in reset, which allows an address change if a second ToF is ever added.
-- **U4 STM32C011F4U6 (flow bridge).** I2C1 target at **0x3B** on PB6/PB7. Planned firmware: read the PMW3901 motion
-  burst at 100 Hz, accumulate dX/dY and publish them with SQUAL and shutter, plus a data-ready counter. The register
-  map is part of the indoor firmware work.
-  - SWD on test pads TP1 3.3 V, TP2 NRST, TP3 GND, TP4 SWDIO, TP5 SWCLK (first programming; later updates through the
-    FC are possible with an I2C bootloader).
-  - D1 green status LED on PA10 (low = on).
-- **Bus map (whole drone).** GPS 0x42, GPS compass 0x1E, ToF 0x29, flow bridge 0x3B: no clash.
+- **J1, J2 (Qwiic).** JST SM04B-SRSS-TB on the front edge, wired in parallel, either one can be used: 1 GND, 2 3.3 V, 3 SDA, 4 SCL.
+  No pull-ups here (they are on the FC). Do not plug or unplug under power: 21 µF on 3.3 V and 45 µF behind the regulator charge at once.
+- **Power.** +3V3 from the bus. About 35 mA typical; the ToF sensor takes up to 40 mA in its laser pulses (local 4.7 µF).
+  - U2 LDK130PU-R set to 2.0 V by R5 / R6 (0.8 V × 2.5).
+  - PMW3901: VDD through R1 3 Ω with C1 / C2 22 µF and C3 100 nF; VDDIO 3.3 V with C4 10 µF and C5 100 nF; VREG C6 4.7 µF and C7 100 nF.
+- **U4 STM32C011F4U6 (flow bridge)**, I2C target **0x3B**:
+
+| Pin | Net | Pin | Net |
+|---|---|---|---|
+| PA0 | ToF XSHUT (10 k pull-up: sensor on) | PA7 | SPI MOSI |
+| PA2 | PMW3901 NRESET (10 k pull-up) | PA8 | LED D1, low = on |
+| PA4 | PMW3901 NCS (10 k pull-up) | PA13 / PA14 | SWDIO / SWCLK |
+| PA5 | SPI SCK, 33 Ω in series | PB6 / PB7 | I2C SCL / SDA |
+| PA6 | SPI MISO | others | not connected |
+
+- **SWD pads on the back**, named on the board. Seen from the back, front edge up, from the left: CLK, DIO, GND, RST, 3V3
+  (TP1 to TP5). Program the board before mounting it.
+- **Bus map.** GPS 0x42, GPS compass 0x1E, ToF 0x29, flow bridge 0x3B: no clash.
 
 ## Mechanics
-- 21.0 × 25.0 × 1.0 mm (1.6 mm on 2026-11-07 only), R1.5 corners, 2 layers. Two M2 holes (Ø2.2 PTH, 3.6 mm GND ring both sides) at (±8.0, +0.4), keep-out r 2.4 mm.
-- **All parts on one side** (the sensor side). Tallest: Qwiic connectors ≈ 2.9 mm, PMW3901 lens 2.28 mm, VL53L1X 1.56 mm.
-  The back side has no parts: board name, logo and the five flat SWD test pads (program the board before mounting it).
-- Sensor axes (sensor-side view): PMW3901 at (0, −6.2), field of view 42°; VL53L1X at (0, +0.8), 27°.
-- Mount it parallel to the propeller plane, no window in front of the sensors. Everything for the frame designer is
-  in [`ACwing_mechanical_handoff.md`](../04%20-%20System_Docs/ACwing_mechanical_handoff.md) and the DXF.
+- 21.0 × 25.0 × 1.0 mm, R1.5 corners, 2 layers. Two M2 holes (Ø2.2 PTH, 3.6 mm GND ring both sides) at (±8.0, +0.4), keep-out r 2.4 mm.
+- All parts on the sensor side: Qwiic connectors 2.9 mm, PMW3901 with lens 2.28 mm, VL53L1X 1.56 mm, rest ≤ 1 mm. The back is flat.
+- Coordinates are seen from the sensor side, +v = front. **Mounted sensor side down, +u points to the left of the drone.** The
+  firmware must turn the flow axes accordingly; check the signs on the bench before the first hold flight.
+- PMW3901 package centre (0, −6.2), field of view 42°; VL53L1X (0, +0.8), 27°. LED D1 (0, +9.45).
+- Mount it parallel to the propeller plane, no window in front of the sensors.
 
 ## PCB
-- Rules: 0.15 mm tracks / 0.12 mm clearance (Default), 0.3 mm for power; vias 0.45/0.2 mm; copper to edge 0.3 mm.
-- GND pours on both layers. Every small GND pad has its own via (the sensor side is crowded and its pour breaks up),
-  4 vias at the PMW3901 ground pad corners, GND stitching on a grid, and a final check that joins any isolated
-  ground island with a via.
-- The LDK130 DFN-6 (0.4 mm pitch) escape is pre-routed and locked: IN/EN joined outside pin 5, GND via, short stubs.
-- Routing: 733 tracks, 88 vias (92 before 2026-12-24) (2026-11-03: SWD lines re-routed to the back-side test pads), no via in an SMD or test pad.
+- 2 layers, 1 oz, 1.0 mm, blue mask. Clearance ≥ 0.11 mm everywhere, also between copper of the same net; tracks ≥ 0.13 mm; vias 0.45 / 0.2 mm,
+  all outside SMD pads and outside the artwork.
+- The back is ground: 445 mm² in one piece, plus one 3 mm² area near the MCU tied to the top. Signals cross on the back beside the logo only.
 
-## Checks
-- Netlist: 0 errors (`check_net.py`, 44 nets).
-- KiCad DRC (`ACwing_Flow_A_DRC.rpt`): 0 violations, 0 unconnected pads, 0 footprint errors.
-- Silkscreen: QWIIC tag and pin names on the sensor side; pad functions, logo and board name on the back; no part references.
-
-## Fabrication (JLCPCB)
-- 2 layers, **1.0 mm** FR-4 (0.91 mm core), 1 oz. All parts on the top (sensor) side: single-sided assembly.
-- BoM `ACwing_Flow_A_BoM_JLCPCB.xlsx`; every line has an LCSC number (PMW3901 C43496881, VL53L1X C190004,
-  STM32C011F4U6TR C5456188, LDK130PU-R C157446).
-- **PMW3901 lens.** The LN03-ZSZ lens is a separate item in the PixArt ordering table. Check that the LCSC/JLC part
-  includes it; otherwise order the lens separately and press it on after reflow (it is not reflow-safe if it is a
-  plastic lens).
-- CPL rotations: the corrections learned on the FC are applied (DFN-6 +270°). Check U1 pin 1, U2, U3 and U4 in the JLC
-  preview before ordering.
-- Cost: about **11.1 USD per board at 10 boards, 9.4 USD at 100** (components only). The PMW3901 is about half of it.
+| Check (2026-12-24) | Result |
+|---|---|
+| ERC, DRC (all severities), unconnected pads | 0, 0, 0 |
+| Netlist against `design.py`; pads against library and placement | 0 errors; 133 pads, 0 wrong |
+| Same-net gaps < 0.106 mm, vias touching SMD pads, vias under the artwork | 0, 0, 0 |
+| Pin to capacitor | PMW3901 1.2 to 1.3 mm, ToF 1.5 / 2.4 mm, MCU 2.2 mm, regulator 0.8 / 1.8 mm |
 
 ## To check before ordering
-1. ERC: **done with KiCad 10.0.6 (2026-11-07)**. The 1 error is a power-flag case: PMW_VDD is fed through R1 (a
-   passive pin), so add a PWR_FLAG on it. The library warnings come from the KiCad setup.
-2. PMW3901 land pattern: COB-28, 6 × 6 mm, 28 pads at 0.65 mm pitch on rows ±2.625 mm, centre pad 2.4 × 1.9 mm.
-   The optical axis is at the footprint centre, which the mechanics use (t = −6.2 on the board, frame centre).
-3. Lens: LCSC stocks the PMW3901MB-TXQT (C43496881, 162 pcs on 2026-11-07), not the LM19-LSI lens. JLC does not list
-   lens fitting during assembly. Buy the LM19-LSI from a PixArt distributor and fit it by hand after assembly, following the PixArt
-   lens mounting note.
-4. JLC preview of the CPL.
-5. The STM32C011 bridge firmware is not written yet: the board can be tested first with the ToF only (direct on the bus).
+1. **PMW3901 land pattern and optical axis, against the PixArt package drawing of the part you buy.** The STEP model has the lens
+   0.45 mm off the package centre, while the frame uses the package centre; this could not be confirmed. If the drawing shows the offset,
+   only the opening in the frame has to move.
+2. **PMW3901 lens.** LN03-ZSZ is a separate item: check that it comes with the part. It is fitted by hand after reflow.
+3. Pin 1 and rotations of U1 to U4 and D1 in the assembler's preview. The CPL holds plain KiCad rotations: JLCPCB needs its own
+   corrections (U2 +270°).
 
 ## Regeneration
-`generator/run_sch.sh`, `gen_pcb_flow.py`, `loop_route.sh`, `post_route.sh`. Uses `kisch.py`, `sexp.py`, `silk_refs.py`,
-`step_mesh.py` from the FC generator and `make_3d_e.py` for the missing STEP models. Freerouting is not deterministic:
-`loop_route.sh` reruns it until the DRC has no unconnected item.
-
-> The generator scripts were run in the original build environment: absolute paths inside them (`/home/claude/...`) must be adapted before running them again. The ACwing logos and silkscreen labels were added afterwards with the tools in [`brand/tools`](https://github.com/ACwing-UAV/ACwing/tree/main/brand/tools) of the ACwing system repository.
+`generator/make.sh` builds schematic and board from `design.py` (circuit) and `place.py` (placement) and checks them;
+`generator/publish.sh` writes the files of this folder. Needs the text-to-cad CLI, gcc, shapely, ezdxf, reportlab and openpyxl.

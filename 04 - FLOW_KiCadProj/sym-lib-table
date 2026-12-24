@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "ACwing_Flow")(type "KiCad")(uri "${KIPRJMOD}/ACwing_Flow.kicad_sym")(options "")(descr "ACwing project symbols"))
+)

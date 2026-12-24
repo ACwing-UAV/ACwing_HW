@@ -1,0 +1,1352 @@
+(kicad_symbol_lib
+	(version 20220914)
+	(generator kicad_symbol_editor)
+	(symbol "C"
+		(pin_numbers hide)
+		(pin_names
+			(offset 0.762) hide)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "C"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "C"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "ki_description" "Capacitor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -1.8 0.6)
+					(xy 1.8 0.6))
+				(stroke
+					(width 0.254)
+					(type default))
+				(fill
+					(type none)))
+			(polyline
+				(pts
+					(xy -1.8 -0.6)
+					(xy 1.8 -0.6))
+				(stroke
+					(width 0.254)
+					(type default))
+				(fill
+					(type none)))
+			(polyline
+				(pts
+					(xy 0 0.6)
+					(xy 0 2.54))
+				(stroke
+					(width 0.254)
+					(type default))
+				(fill
+					(type none)))
+			(polyline
+				(pts
+					(xy 0 -0.6)
+					(xy 0 -2.54))
+				(stroke
+					(width 0.254)
+					(type default))
+				(fill
+					(type none))))
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 5.08 270)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1 1))))
+				(number "1"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 0 -5.08 90)
+				(length 2.54)
+				(name "2"
+					(effects
+						(font
+							(size 1 1))))
+				(number "2"
+					(effects
+						(font
+							(size 1 1)))))))
+	(symbol "CONN"
+		(pin_names
+			(offset 0.762))
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "CONN"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "ki_description" "Qwiic"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(symbol "CONN_0_1"
+			(rectangle
+				(start -17.78 7.62)
+				(end 17.78 -2.54)
+				(stroke
+					(width 0.254)
+					(type default))
+				(fill
+					(type background))))
+		(symbol "CONN_1_1"
+			(pin passive line
+				(at -20.32 5.08 0)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1 1))))
+				(number "1"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -20.32 2.54 0)
+				(length 2.54)
+				(name "3V3"
+					(effects
+						(font
+							(size 1 1))))
+				(number "2"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -20.32 0 0)
+				(length 2.54)
+				(name "SDA"
+					(effects
+						(font
+							(size 1 1))))
+				(number "3"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 20.32 2.54 180)
+				(length 2.54)
+				(name "SCL"
+					(effects
+						(font
+							(size 1 1))))
+				(number "4"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 20.32 5.08 180)
+				(length 2.54)
+				(name "SHIELD"
+					(effects
+						(font
+							(size 1 1))))
+				(number "MP"
+					(effects
+						(font
+							(size 1 1)))))))
+	(symbol "HOLE"
+		(pin_numbers hide)
+		(pin_names
+			(offset 0.762) hide)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "H"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "HOLE"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "ki_description" "Mounting hole"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(symbol "HOLE_0_1"
+			(circle
+				(center 0 0)
+				(radius 1.6)
+				(stroke
+					(width 0.254)
+					(type default))
+				(fill
+					(type none))))
+		(symbol "HOLE_1_1"))
+	(symbol "LDK130PU-R"
+		(pin_names
+			(offset 0.762))
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "LDK130PU-R"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "ki_description" "LDK130PU-R"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(symbol "LDK130PU-R_0_1"
+			(rectangle
+				(start -12.7 7.62)
+				(end 12.7 -2.54)
+				(stroke
+					(width 0.254)
+					(type default))
+				(fill
+					(type background))))
+		(symbol "LDK130PU-R_1_1"
+			(pin passive line
+				(at -15.24 5.08 0)
+				(length 2.54)
+				(name "OUT"
+					(effects
+						(font
+							(size 1 1))))
+				(number "1"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -15.24 2.54 0)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1 1))))
+				(number "2"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -15.24 0 0)
+				(length 2.54)
+				(name "ADJ"
+					(effects
+						(font
+							(size 1 1))))
+				(number "3"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 15.24 0 180)
+				(length 2.54)
+				(name "EN"
+					(effects
+						(font
+							(size 1 1))))
+				(number "4"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 15.24 2.54 180)
+				(length 2.54)
+				(name "NC"
+					(effects
+						(font
+							(size 1 1))))
+				(number "5"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 15.24 5.08 180)
+				(length 2.54)
+				(name "IN"
+					(effects
+						(font
+							(size 1 1))))
+				(number "6"
+					(effects
+						(font
+							(size 1 1)))))))
+	(symbol "LED"
+		(pin_names
+			(offset 0.762))
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "LED"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "LED"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "ki_description" "LED, pin 1 = cathode"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(symbol "LED_0_1"
+			(polyline
+				(pts
+					(xy -1.4 1.2)
+					(xy 1.4 1.2))
+				(stroke
+					(width 0.254)
+					(type default))
+				(fill
+					(type none)))
+			(polyline
+				(pts
+					(xy -1.4 -1.2)
+					(xy 1.4 -1.2)
+					(xy 0 1.2)
+					(xy -1.4 -1.2))
+				(stroke
+					(width 0.254)
+					(type default))
+				(fill
+					(type none)))
+			(polyline
+				(pts
+					(xy 0 1.2)
+					(xy 0 2.54))
+				(stroke
+					(width 0.254)
+					(type default))
+				(fill
+					(type none)))
+			(polyline
+				(pts
+					(xy 0 -1.2)
+					(xy 0 -2.54))
+				(stroke
+					(width 0.254)
+					(type default))
+				(fill
+					(type none)))
+			(polyline
+				(pts
+					(xy 1.6 0.2)
+					(xy 2.6 1.2))
+				(stroke
+					(width 0.254)
+					(type default))
+				(fill
+					(type none)))
+			(polyline
+				(pts
+					(xy 2 -0.6)
+					(xy 3 0.4))
+				(stroke
+					(width 0.254)
+					(type default))
+				(fill
+					(type none))))
+		(symbol "LED_1_1"
+			(pin passive line
+				(at 0 5.08 270)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1 1))))
+				(number "1"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 0 -5.08 90)
+				(length 2.54)
+				(name "2"
+					(effects
+						(font
+							(size 1 1))))
+				(number "2"
+					(effects
+						(font
+							(size 1 1)))))))
+	(symbol "PMW3901MB-TXQT"
+		(pin_names
+			(offset 0.762))
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "PMW3901MB-TXQT"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "ki_description" "PMW3901MB-TXQT"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(symbol "PMW3901MB-TXQT_0_1"
+			(rectangle
+				(start -17.78 22.86)
+				(end 17.78 -17.78)
+				(stroke
+					(width 0.254)
+					(type default))
+				(fill
+					(type background))))
+		(symbol "PMW3901MB-TXQT_1_1"
+			(pin passive line
+				(at -20.32 20.32 0)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1 1))))
+				(number "1"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -20.32 17.78 0)
+				(length 2.54)
+				(name "VDD"
+					(effects
+						(font
+							(size 1 1))))
+				(number "2"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -20.32 15.24 0)
+				(length 2.54)
+				(name "VDDIO"
+					(effects
+						(font
+							(size 1 1))))
+				(number "3"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -20.32 12.7 0)
+				(length 2.54)
+				(name "VREG"
+					(effects
+						(font
+							(size 1 1))))
+				(number "4"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -20.32 10.16 0)
+				(length 2.54)
+				(name "NC"
+					(effects
+						(font
+							(size 1 1))))
+				(number "5"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -20.32 7.62 0)
+				(length 2.54)
+				(name "NC"
+					(effects
+						(font
+							(size 1 1))))
+				(number "6"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -20.32 5.08 0)
+				(length 2.54)
+				(name "NRESET"
+					(effects
+						(font
+							(size 1 1))))
+				(number "7"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -20.32 2.54 0)
+				(length 2.54)
+				(name "NC"
+					(effects
+						(font
+							(size 1 1))))
+				(number "8"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -20.32 0 0)
+				(length 2.54)
+				(name "NC"
+					(effects
+						(font
+							(size 1 1))))
+				(number "9"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -20.32 -2.54 0)
+				(length 2.54)
+				(name "NC"
+					(effects
+						(font
+							(size 1 1))))
+				(number "10"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -20.32 -5.08 0)
+				(length 2.54)
+				(name "NC"
+					(effects
+						(font
+							(size 1 1))))
+				(number "11"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -20.32 -7.62 0)
+				(length 2.54)
+				(name "NC"
+					(effects
+						(font
+							(size 1 1))))
+				(number "12"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -20.32 -10.16 0)
+				(length 2.54)
+				(name "NC"
+					(effects
+						(font
+							(size 1 1))))
+				(number "13"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -20.32 -12.7 0)
+				(length 2.54)
+				(name "NC"
+					(effects
+						(font
+							(size 1 1))))
+				(number "14"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -20.32 -15.24 0)
+				(length 2.54)
+				(name "MOTION"
+					(effects
+						(font
+							(size 1 1))))
+				(number "15"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 20.32 -12.7 180)
+				(length 2.54)
+				(name "MOSI"
+					(effects
+						(font
+							(size 1 1))))
+				(number "16"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 20.32 -10.16 180)
+				(length 2.54)
+				(name "SCLK"
+					(effects
+						(font
+							(size 1 1))))
+				(number "17"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 20.32 -7.62 180)
+				(length 2.54)
+				(name "MISO"
+					(effects
+						(font
+							(size 1 1))))
+				(number "18"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 20.32 -5.08 180)
+				(length 2.54)
+				(name "NCS"
+					(effects
+						(font
+							(size 1 1))))
+				(number "19"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 20.32 -2.54 180)
+				(length 2.54)
+				(name "NC"
+					(effects
+						(font
+							(size 1 1))))
+				(number "20"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 20.32 0 180)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1 1))))
+				(number "21"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 20.32 2.54 180)
+				(length 2.54)
+				(name "NC"
+					(effects
+						(font
+							(size 1 1))))
+				(number "22"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 20.32 5.08 180)
+				(length 2.54)
+				(name "NC"
+					(effects
+						(font
+							(size 1 1))))
+				(number "23"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 20.32 7.62 180)
+				(length 2.54)
+				(name "NC"
+					(effects
+						(font
+							(size 1 1))))
+				(number "24"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 20.32 10.16 180)
+				(length 2.54)
+				(name "NC"
+					(effects
+						(font
+							(size 1 1))))
+				(number "25"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 20.32 12.7 180)
+				(length 2.54)
+				(name "NC"
+					(effects
+						(font
+							(size 1 1))))
+				(number "26"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 20.32 15.24 180)
+				(length 2.54)
+				(name "NC"
+					(effects
+						(font
+							(size 1 1))))
+				(number "27"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 20.32 17.78 180)
+				(length 2.54)
+				(name "NC"
+					(effects
+						(font
+							(size 1 1))))
+				(number "28"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 20.32 20.32 180)
+				(length 2.54)
+				(name "PAD"
+					(effects
+						(font
+							(size 1 1))))
+				(number "29"
+					(effects
+						(font
+							(size 1 1)))))))
+	(symbol "R"
+		(pin_numbers hide)
+		(pin_names
+			(offset 0.762) hide)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "R"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "R"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "ki_description" "Resistor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(symbol "R_0_1"
+			(rectangle
+				(start -1 2.54)
+				(end 1 -2.54)
+				(stroke
+					(width 0.254)
+					(type default))
+				(fill
+					(type none))))
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 5.08 270)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1 1))))
+				(number "1"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 0 -5.08 90)
+				(length 2.54)
+				(name "2"
+					(effects
+						(font
+							(size 1 1))))
+				(number "2"
+					(effects
+						(font
+							(size 1 1)))))))
+	(symbol "STM32C011F4U6"
+		(pin_names
+			(offset 0.762))
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "STM32C011F4U6"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "ki_description" "STM32C011F4U6"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(symbol "STM32C011F4U6_0_1"
+			(rectangle
+				(start -12.7 15.24)
+				(end 12.7 -12.7)
+				(stroke
+					(width 0.254)
+					(type default))
+				(fill
+					(type background))))
+		(symbol "STM32C011F4U6_1_1"
+			(pin passive line
+				(at -15.24 12.7 0)
+				(length 2.54)
+				(name "PC15"
+					(effects
+						(font
+							(size 1 1))))
+				(number "1"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -15.24 10.16 0)
+				(length 2.54)
+				(name "VDD"
+					(effects
+						(font
+							(size 1 1))))
+				(number "2"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -15.24 7.62 0)
+				(length 2.54)
+				(name "VSS"
+					(effects
+						(font
+							(size 1 1))))
+				(number "3"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -15.24 5.08 0)
+				(length 2.54)
+				(name "NRST"
+					(effects
+						(font
+							(size 1 1))))
+				(number "4"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -15.24 2.54 0)
+				(length 2.54)
+				(name "PA0"
+					(effects
+						(font
+							(size 1 1))))
+				(number "5"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -15.24 0 0)
+				(length 2.54)
+				(name "PA1"
+					(effects
+						(font
+							(size 1 1))))
+				(number "6"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -15.24 -2.54 0)
+				(length 2.54)
+				(name "PA2"
+					(effects
+						(font
+							(size 1 1))))
+				(number "7"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -15.24 -5.08 0)
+				(length 2.54)
+				(name "PA3"
+					(effects
+						(font
+							(size 1 1))))
+				(number "8"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -15.24 -7.62 0)
+				(length 2.54)
+				(name "PA4"
+					(effects
+						(font
+							(size 1 1))))
+				(number "9"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -15.24 -10.16 0)
+				(length 2.54)
+				(name "PA5"
+					(effects
+						(font
+							(size 1 1))))
+				(number "10"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 15.24 -10.16 180)
+				(length 2.54)
+				(name "PA6"
+					(effects
+						(font
+							(size 1 1))))
+				(number "11"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 15.24 -7.62 180)
+				(length 2.54)
+				(name "PA7"
+					(effects
+						(font
+							(size 1 1))))
+				(number "12"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 15.24 -5.08 180)
+				(length 2.54)
+				(name "PA8"
+					(effects
+						(font
+							(size 1 1))))
+				(number "13"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 15.24 -2.54 180)
+				(length 2.54)
+				(name "PA11"
+					(effects
+						(font
+							(size 1 1))))
+				(number "14"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 15.24 0 180)
+				(length 2.54)
+				(name "PA12"
+					(effects
+						(font
+							(size 1 1))))
+				(number "15"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 15.24 2.54 180)
+				(length 2.54)
+				(name "PA13"
+					(effects
+						(font
+							(size 1 1))))
+				(number "16"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 15.24 5.08 180)
+				(length 2.54)
+				(name "PA14"
+					(effects
+						(font
+							(size 1 1))))
+				(number "17"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 15.24 7.62 180)
+				(length 2.54)
+				(name "PB6"
+					(effects
+						(font
+							(size 1 1))))
+				(number "18"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 15.24 10.16 180)
+				(length 2.54)
+				(name "PB7"
+					(effects
+						(font
+							(size 1 1))))
+				(number "19"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 15.24 12.7 180)
+				(length 2.54)
+				(name "PC14"
+					(effects
+						(font
+							(size 1 1))))
+				(number "20"
+					(effects
+						(font
+							(size 1 1)))))))
+	(symbol "TP"
+		(pin_numbers hide)
+		(pin_names
+			(offset 0.762) hide)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "TP"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "TP"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "ki_description" "Test point"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(symbol "TP_0_1"
+			(circle
+				(center 0 0)
+				(radius 0.9)
+				(stroke
+					(width 0.254)
+					(type default))
+				(fill
+					(type none))))
+		(symbol "TP_1_1"
+			(pin passive line
+				(at 0 5.08 270)
+				(length 4.18)
+				(name "1"
+					(effects
+						(font
+							(size 1 1))))
+				(number "1"
+					(effects
+						(font
+							(size 1 1)))))))
+	(symbol "VL53L1CXV0FY/1"
+		(pin_names
+			(offset 0.762))
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "VL53L1CXV0FY/1"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "ki_description" "VL53L1CXV0FY/1"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(symbol "VL53L1CXV0FY/1_0_1"
+			(rectangle
+				(start -17.78 10.16)
+				(end 17.78 -7.62)
+				(stroke
+					(width 0.254)
+					(type default))
+				(fill
+					(type background))))
+		(symbol "VL53L1CXV0FY/1_1_1"
+			(pin passive line
+				(at -20.32 7.62 0)
+				(length 2.54)
+				(name "AVDDVCSEL"
+					(effects
+						(font
+							(size 1 1))))
+				(number "1"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -20.32 5.08 0)
+				(length 2.54)
+				(name "AVSSVCSEL"
+					(effects
+						(font
+							(size 1 1))))
+				(number "2"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -20.32 2.54 0)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1 1))))
+				(number "3"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -20.32 0 0)
+				(length 2.54)
+				(name "GND2"
+					(effects
+						(font
+							(size 1 1))))
+				(number "4"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -20.32 -2.54 0)
+				(length 2.54)
+				(name "XSHUT"
+					(effects
+						(font
+							(size 1 1))))
+				(number "5"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -20.32 -5.08 0)
+				(length 2.54)
+				(name "GND3"
+					(effects
+						(font
+							(size 1 1))))
+				(number "6"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 20.32 -5.08 180)
+				(length 2.54)
+				(name "GPIO1"
+					(effects
+						(font
+							(size 1 1))))
+				(number "7"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 20.32 -2.54 180)
+				(length 2.54)
+				(name "DNC"
+					(effects
+						(font
+							(size 1 1))))
+				(number "8"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 20.32 0 180)
+				(length 2.54)
+				(name "SDA"
+					(effects
+						(font
+							(size 1 1))))
+				(number "9"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 20.32 2.54 180)
+				(length 2.54)
+				(name "SCL"
+					(effects
+						(font
+							(size 1 1))))
+				(number "10"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 20.32 5.08 180)
+				(length 2.54)
+				(name "AVDD"
+					(effects
+						(font
+							(size 1 1))))
+				(number "11"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 20.32 7.62 180)
+				(length 2.54)
+				(name "GND4"
+					(effects
+						(font
+							(size 1 1))))
+				(number "12"
+					(effects
+						(font
+							(size 1 1))))))))

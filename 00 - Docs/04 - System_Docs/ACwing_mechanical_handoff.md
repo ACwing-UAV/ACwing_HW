@@ -398,6 +398,9 @@ Supersedes the patch, height, mass and keep-out rows of §0.26. Board outline, h
 
 ## 2. Flow board – ACwing Flow rev A
 
+> **2026-12-24 layout.** The connector (+t) edge is the **front** of the drone. LED D1 moved to (0, +9.45), it was at (+2.15, +4.45): move the Ø1.2 opening.
+> SWD pads on the back in one row at t = +8.4. Outline, holes, connectors and sensors unchanged.
+
 ### 2.1 Board
 | Item | Value |
 |---|---|

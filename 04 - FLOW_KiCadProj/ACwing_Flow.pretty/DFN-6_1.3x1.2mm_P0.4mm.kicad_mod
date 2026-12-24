@@ -51,38 +51,9 @@
 	)
 	(attr smd allow_soldermask_bridges)
 	(duplicate_pad_numbers_are_jumpers no)
-	(fp_line
-		(start -0.65 0.81)
-		(end 0.65 0.81)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "67589e4e-31ff-4bb5-8cf9-6a15a21b714f")
-	)
-	(fp_line
-		(start -0.49 -0.81)
-		(end 0.65 -0.81)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "81f6cf93-e521-42a2-b5e9-b0a6f7285060")
-	)
-	(fp_poly
-		(pts
-			(xy -0.82 -0.73) (xy -1.1 -0.73) (xy -0.82 -1.01) (xy -0.82 -0.73)
-		)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(fill yes)
-		(layer "F.SilkS")
-		(uuid "280b1ba9-f713-4c02-8b13-cfa6412d61a9")
-	)
+	
+	
+	
 	(fp_line
 		(start -0.8 -0.7)
 		(end -0.8 0.75)

@@ -105,7 +105,7 @@ The horizontal earth field is about 20 µT. So:
 | Part | Size | Mass | Rules |
 |---|---|---|---|
 | GPS board **rev C** (compass included), since 2026-12-24 | **55 × 55 × 1.0 mm, holes Ø3.2 on 45 × 45**; 8.3 mm antenna on top, 3 mm parts and both Qwiic connectors below | about 26 g | open sky above, no carbon over it, see 5.1. Front edge toward the front |
-| Flow board rev A | 21 × 25 × 1.0 mm, 2 × M2 at (±8.0, +0.4); parts 2.9 mm on the sensor side | 1.5 g | looks down, parallel to the propeller plane, no window; free cones 42° (flow) and 27° (height); lens at least 5 mm above the ground when landed |
+| Flow board rev A | 21 × 25 × 1.0 mm, 2 × M2 at (±8.0, +0.4); parts 2.9 mm on the sensor side; **connector edge to the front of the drone**; LED at (0, +9.45), Ø1.2 opening | 1.5 g | looks down, parallel to the propeller plane, no window; free cones 42° (flow) and 27° (height); lens at least 5 mm above the ground when landed |
 | ELRS receiver | up to 20 × 13 × 5 mm [E] | 1–3 g [E] | antenna clear of carbon and at least 30 mm from the GPS and the Bluetooth antenna |
 | UWB module (indoor only) | up to 45 × 30 × 8 mm [E], model not chosen | up to 6 g [E] | antenna vertical and free all round |
 | Buzzer, 5 V magnetic | up to Ø12 × 9 mm | 1–2 g | 40 mm from U8 and from the external compass |
