@@ -6,6 +6,13 @@
 
 > **Revisions.** Rev A is the first released revision.
 
+> **Same look as the FC and the GPS rev C (2026-12-24, still rev A, never built).** New silkscreen and gold corners
+> (`generator/silk.py`): frame, rotors round the holes, one QWIIC tag for the two equal connectors (it was IN / OUT), plain pin
+> names, test pads named by function (3V3, RST, GND, DIO, CLK), logo clear of vias. No more outlines on passives and no
+> part names. **Parts, tracks and connections are unchanged**; four ground stitching vias under the artwork were removed.
+> DRC: no findings. Gerber, STEP and pictures regenerated; BoM and CPL unchanged. No direction arrow: the board can be
+> mounted in more than one direction.
+
 > **Pin names, blue mask, PCBWay rules (2026-12-21, still rev A).** Qwiic J1 / J2 pin names now 0.8 × 0.65 mm, 0.15 mm
 > stroke (were 0.508 mm bold, below the 0.8 mm legend minimum), typo `SCA` → **`SDA`**; the J1 group 0.15 mm left to
 > clear C13. Stack-up mask colour **blue** (as FC, ESC 1S, GPS B). Copper already meets PCBWay 4 layer-class 4/4 mil:
@@ -111,12 +118,12 @@ KiCad sources in [`04 - FLOW_KiCadProj/`](../../04%20-%20FLOW_KiCadProj/):
   4 vias at the PMW3901 ground pad corners, GND stitching on a grid, and a final check that joins any isolated
   ground island with a via.
 - The LDK130 DFN-6 (0.4 mm pitch) escape is pre-routed and locked: IN/EN joined outside pin 5, GND via, short stubs.
-- Routing: 733 tracks, 92 vias (2026-11-03: SWD lines re-routed to the back-side test pads), no via in an SMD or test pad.
+- Routing: 733 tracks, 88 vias (92 before 2026-12-24) (2026-11-03: SWD lines re-routed to the back-side test pads), no via in an SMD or test pad.
 
 ## Checks
 - Netlist: 0 errors (`check_net.py`, 44 nets).
 - KiCad DRC (`ACwing_Flow_A_DRC.rpt`): 0 violations, 0 unconnected pads, 0 footprint errors.
-- Silkscreen: QWIIC IN / QWIIC OUT on the sensor side; TP1–TP5, logo and board name on the back; no part references.
+- Silkscreen: QWIIC tag and pin names on the sensor side; pad functions, logo and board name on the back; no part references.
 
 ## Fabrication (JLCPCB)
 - 2 layers, **1.0 mm** FR-4 (0.91 mm core), 1 oz. All parts on the top (sensor) side: single-sided assembly.

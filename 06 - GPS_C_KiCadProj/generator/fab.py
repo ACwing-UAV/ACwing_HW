@@ -27,13 +27,12 @@ BOARD = os.path.join(HERE, '..', 'ACwing_GPS_C.kicad_pcb')
 NAME = 'ACwing_GPS_C'
 LAYERS = 'F.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts'
 HALF = 27.5                                   # board half size: the centroid origin is the lower left corner
-MAKERS = [('SGGP', 'Taoglas'), ('0402CS', 'Coilcraft'), ('BGA', 'Infineon'), ('B3916', 'Qualcomm RF360'), ('GRM|BLM', 'Murata'), ('CL[0-9]', 'Samsung Electro-Mechanics'), ('CGA', 'TDK'), ('RC0', 'Yageo'), ('0437', 'Littelfuse'), ('XAL', 'Coilcraft'), ('SWPA', 'Sunlord'),
+MAKERS = [('GVLB', 'Taoglas'), ('GRM|BLM', 'Murata'), ('CL[0-9]', 'Samsung Electro-Mechanics'), ('CGA', 'TDK'), ('RC0', 'Yageo'), ('0437', 'Littelfuse'), ('XAL', 'Coilcraft'), ('SWPA', 'Sunlord'),
           ('NX2', 'NDK'), ('B3U', 'Omron'), ('SM0', 'JST'), ('TYPE-C', 'HRO (Korean Hroparts)'), ('DM3', 'Hirose'), ('XL-', 'Xinglight'), ('LTST', 'Lite-On'), ('BZT', 'Diodes Inc.')]
 KINDS = {'ANT': 'GNSS patch antenna', 'CONN': 'Connector', 'C': 'Capacitor MLCC', 'R': 'Resistor 1 %', 'FB': 'Ferrite bead', 'L': 'RF inductor', 'F': 'Fuse', 'D': 'Diode', 'DD': 'Dual diode', 'TVS': 'TVS diode', 'PMOS': 'P-channel MOSFET',
          'NMOS': 'N-channel MOSFET', 'XTAL': 'Crystal', 'SW': 'Tact switch', 'LED': 'LED', 'IC': 'Integrated circuit / connector'}
 POLAR = ('IC', 'ANT', 'CONN', 'D', 'DD', 'TVS', 'PMOS', 'NMOS', 'LED')      # pin 1 is marked on the drawing
-NOTES = {'ANT1': 'Ceramic, 10 g: solder last (top side), no board flex while hot. Alternative: DSGP.1575.25.4.A.02', 'U1': 'MSL 3: bake if the bag was open', 'U2': 'Exact part, RF', 'FL1': 'Exact part, RF', 'U3': 'Magnetometer: no magnetic tools',
-         'L1': 'Exact part, RF', 'C10': 'C0G only, RF', 'C14': 'C0G only', 'R5': 'Only with the Teseo-LIV3FL', 'R8': 'Only with the Teseo-LIV3FL'}
+NOTES = {'ANT1': 'By hand after reflow: glue on the top, solder the pin on the bottom. Not in the position files', 'U1': 'MSL 3: bake if the bag was open. Pins 7, 13, 15 stay open', 'U3': 'Magnetometer: no magnetic tools', 'C10': 'C0G only, RF'}
 
 
 def natural(ref):
@@ -76,7 +75,7 @@ def bom(out, parts, place):
         p = parts[refs[0]]
         sides = {place[r][3] for r in refs}
         note = NOTES.get(refs[0], 'Equivalent allowed: same value, size, voltage and dielectric' if p['kind'] in 'CR' else '')
-        rows.append([i, len(refs), ', '.join(refs), mpn if p['kind'] == 'IC' else p['value'], mpn, maker(mpn), p['fp'], KINDS[p['kind']], 'SMD', '+'.join({'T': 'Top', 'B': 'Bottom'}[s] for s in sorted(sides, reverse=True)), note])
+        rows.append([i, len(refs), ', '.join(refs), mpn if p['kind'] == 'IC' else p['value'], mpn, maker(mpn), p['fp'], KINDS[p['kind']], 'THT, manual' if p['kind'] == 'ANT' else 'SMD', '+'.join({'T': 'Top', 'B': 'Bottom'}[s] for s in sorted(sides, reverse=True)), note])
     sheet(os.path.join(out, NAME + '_BoM.xlsx'), 'BoM', ['Item', 'Qty', 'Designator', 'Value', 'Manufacturer part number', 'Manufacturer', 'Package', 'Description', 'Type', 'Side', 'Notes'],
           rows, [6, 6, 36, 20, 30, 24, 34, 24, 8, 12, 46])
     return len(rows)
@@ -84,7 +83,7 @@ def bom(out, parts, place):
 
 def centroid(out, parts, place):
     for side, name in (('T', 'Top'), ('B', 'Bottom')):
-        rows = [[r, round(place[r][0] + HALF, 3), round(place[r][1] + HALF, 3), name, place[r][2] % 360, parts[r]['mpn']] for r in sorted(parts, key=natural) if place[r][3] == side]
+        rows = [[r, round(place[r][0] + HALF, 3), round(place[r][1] + HALF, 3), name, place[r][2] % 360, parts[r]['mpn']] for r in sorted(parts, key=natural) if place[r][3] == side and parts[r]['kind'] != 'ANT']
         sheet(os.path.join(out, '%s_CPL_%s.xlsx' % (NAME, name.lower())), name, ['Designator', 'Mid X (mm)', 'Mid Y (mm)', 'Layer', 'Rotation', 'Part number'], rows, [12, 12, 12, 10, 10, 32])
 
 

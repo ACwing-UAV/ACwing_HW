@@ -4,7 +4,7 @@ from geom import pads
 HERE = os.path.dirname(os.path.abspath(__file__)); T = open(sys.argv[1]).read(); LAY = ['F.Cu', 'In1.Cu', 'In2.Cu', 'B.Cu']
 pos = json.load(open(HERE + '/placement.json')); PAD = {}
 for r, p in pos.items():
-    for num, u, v, w, h, typ in pads(r, p): PAD.setdefault((r, num), []).append((u, v, w, h, range(4) if typ != 'smd' else ([0] if p[3] == 'T' else [3])))
+    for num, u, v, w, h, typ in pads(r, p): PAD.setdefault((r, num), []).append((u, v, w, h, ([3] if p[3] == 'T' else [0]) if typ == 'far' else range(4) if typ != 'smd' else ([0] if p[3] == 'T' else [3])))
 
 
 def blocks(tag):

@@ -1,11 +1,11 @@
 # Indoor flight over Bluetooth only – handover to the app and the firmware
 
 **Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-24 · **For:** the agents that own ACwing Pilot (app) and the flight-controller firmware
-**Extends:** `ACwing_Pilot_HANDOVER_FW.md` (protocol 2), sections 6, 7, 8, 11 and 16. App code read at commit d74609b.
+**Extends:** `HANDOVER_FW.md` of ACwing Pilot (protocol 2), sections 6, 7, 8, 11 and 16. App code read at commit d74609b.
 
 ## 1. Decision and what it costs
 
-The indoor drone flies **without an ELRS receiver**. Phone, app and Bluetooth carry both the control and the kill command (owner, 2026-12-24).
+The indoor drone flies **without an ELRS receiver**. Phone, app and Bluetooth carry both the control and the kill command. A second phone as a kill switch was considered and rejected (owner, 2026-12-24).
 
 There is then no second way to stop the motors when the phone fails. The drone must therefore make itself safe, and the app must never leave without telling it. Rules for both sides:
 
@@ -80,13 +80,7 @@ A background Bluetooth mode is **not** the answer: it would keep a link that nob
 
 New event codes to assign (free numbers, firmware owner): `CRASH_STOP` (CRITICAL, tilt or saturation), `BRIDGE_RESET` (ERROR, count).
 
-## 6. Recommended addition: a second phone that can only kill
-
-Not required for the first flight. The Bluetooth module can accept a second connection. A second phone, held by a helper, opens the app in **Safety observer** mode: telemetry, LAND and KILL, no RC, no ARM. It adds no hardware and covers cases 2, 4, 5 and 7. It does not cover case 11, because it shares the module of the drone.
-
-Firmware work: two connections in the bridge, a source field on the serial link, RC and ARM accepted from the first one only, and silence timers that look at the pilot's phone only.
-
-## 7. Acceptance tests
+## 6. Acceptance tests
 
 Propellers off, except test 12. Each test 10 times, all must pass.
 

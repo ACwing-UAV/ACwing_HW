@@ -22,7 +22,7 @@ def footprint(name):
         if not any('Cu' in x for x in sub(p, 'layers')[0][1:]): continue        # paste or mask opening only
         at = [float(v) for v in sub(p, 'at')[0][1:]]; sz = [float(v) for v in sub(p, 'size')[0][1:]]
         if len(at) > 2 and round(at[2]) % 180 == 90: sz = sz[::-1]
-        pads.append((p[1], at[0], at[1], sz[0], sz[1], p[2]))
+        pads.append((p[1], at[0], at[1], sz[0], sz[1], 'far' if p[2] == 'smd' and not any(x[0] in 'F*' for x in sub(p, 'layers')[0][1:]) else p[2]))   # far: pad on the opposite side
     for k in ('fp_line', 'fp_rect', 'fp_circle', 'fp_poly', 'fp_arc'):
         for g in sub(n, k):
             if any('CrtYd' in x for l in sub(g, 'layer') for x in l[1:]):

@@ -1,4 +1,4 @@
-# ACwing ESC 4-in-1 rev A – Specification (draft 4, 2026-12-24)
+# ACwing ESC 4-in-1 rev A – Specification (draft 5, 2026-12-24)
 
 Status: **draft for approval**. New board. Brushless 4-in-1 ESC for 2S–6S; one board for quad, two boards (ESC link A + B) for hexa / octo.
 
@@ -7,7 +7,7 @@ Status: **draft for approval**. New board. Brushless 4-in-1 ESC for 2S–6S; one
 | Item | Value |
 |---|---|
 | Battery | 2S–6S (7.4–25.2 V), design limit 30 V continuous |
-| Current | **35 A continuous per motor**, 45 A burst (10 s), with airflow. Proposed: 25 A continuous (open point 7) |
+| Current | **25 A continuous per motor** with airflow, **45 A for 10 s** (owner, 2026-12-24; it was 35 A continuous) |
 | Outline | **55 × 55 mm, M3 holes on 45 × 45 mm**, stacks under the FC with the same screws |
 | Interface to FC | JST-SH 8 p, **Betaflight order: 1 VBAT, 2 GND**, 3 CUR, 4 TLM, 5–8 M1–M4 |
 | Signal | DShot300/600 bidirectional (eRPM), PWM fallback |
@@ -44,7 +44,7 @@ ESC link VBAT: only the ESC on link A powers the FC; on link B the VBAT pin is s
 
 ## 4. Thermal and mechanical
 
-- Estimated loss per board: 0.15 W in hover and about 2 W at 6.4 A per motor (Mech B1, full throttle). At 35 A on all four channels: about 27 W with 1.4 mΩ MOSFETs, about 50 W with 3 mΩ (the 10–12 W of drafts 1–3 were wrong). 35 A continuous is not possible in the closed stack of Mech B1. In a hexa / octo stack, ≥ 8 mm between the two ESCs and the FC on top.
+- Estimated loss per board: 0.15 W in hover and about 2 W at 6.4 A per motor (Mech B1, full throttle). At 25 A on all four channels: about 15 W with 1.4 mΩ MOSFETs, about 26 W with 3 mΩ. That is not possible in the closed stack of Mech B1. In a hexa / octo stack, ≥ 8 mm between the two ESCs and the FC on top.
 - Estimated mass 15–20 g without leads.
 - **Mech B1 (2026-12-24):** no copper, parts, pads or wires at u < −24.9, v −14 … +6 (Bluetooth antenna of the FC above); battery pads front right, capacitor pads right edge, motor pads near the corners; bottom parts ≤ 1.5 mm, top parts ≤ 3.5 mm.
 
@@ -54,8 +54,8 @@ ESC link VBAT: only the ESC on link A powers the FC; on link B the VBAT pin is s
 2. 2 oz all layers vs 1 oz + soldered bars (cost and PCBWay class).
 3. STM32G071 vs STSPIN32G4 (G431 + gate driver in one 9 × 9 QFN: 4 chips instead of 8); depends on AM32 support for that part.
 4. AM32 target definition (pins, dead time, sensing dividers) and bootloader; flashing through the FC passthrough.
-5. CUR scale agreed with the FC ADC (two ESCs read separately by the FC, no averaging).
+5. CUR scale agreed with the FC ADC (two ESCs read separately by the FC, no averaging). 4 × 45 A = 180 A is above the 165 A full scale: use about 16 mV/A (206 A).
 6. 2S operation: STDRIVE101 needs ≥ 5.5 V and its gate supply follows VBAT, so the MOSFETs must be fully on at VGS ≈ 5 V.
-7. Current class, **proposal: 25 A continuous with airflow, 45 A for 10 s** (instead of 35 A continuous). The largest planned case is 2 kg per motor with a 12" propeller: about 23 A on 4S, 16 A on 6S at full throttle, 6–9 A in hover [calculated from T-Motor tables: 1.6 kg at 16.8 A, 14.8 V]. At 25 A on all four channels the loss is about 15 W with 1.4 mΩ MOSFETs. Waits for the owner.
+7. ~~Current class~~: closed, 25 A continuous and 45 A for 10 s. It covers 2 kg per motor with a 12" propeller: about 23 A on 4S, 16 A on 6S at full throttle [calculated from T-Motor tables: 1.6 kg at 16.8 A, 14.8 V]. At 25 A on all four channels the loss is about 15 W with 1.4 mΩ MOSFETs. **2 oz copper may no longer be needed:** decide together with point 2.
 8. MOSFETs of about 1.2–1.4 mΩ instead of ≤ 3 mΩ; 1.0 mm board (about −3 g) instead of 1.6 mm.
 9. Zero the current sensor when disarmed: 100 µV of offset on 0.25 mΩ is 0.4 A.

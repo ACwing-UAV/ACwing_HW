@@ -2,7 +2,7 @@
 import json, os, sys
 import ezdxf, geom
 HERE = os.path.dirname(os.path.abspath(__file__)); HALF, RADIUS, HOLE = 27.5, 3.5, 22.5
-TALL = {'ANT1': 4.3, 'U1': 2.5, 'J1': 2.95, 'J2': 2.95}
+TALL = {'ANT1': 8.3, 'U1': 2.5, 'J1': 2.95, 'J2': 2.95}
 place = json.load(open(HERE + '/placement.json')); doc = ezdxf.new('R2010', setup=True); doc.units = ezdxf.units.MM
 for name, colour in (('OUTLINE', 7), ('HOLES_D3_2', 1), ('HARDWARE_MAX_D7_8', 8), ('PARTS_TOP', 5), ('PARTS_BOTTOM', 4), ('COMPASS', 3), ('CABLE_ENVELOPES', 6)): doc.layers.add(name, color=colour)
 page = doc.modelspace(); a, b = HALF, HALF - RADIUS

@@ -2,7 +2,7 @@
 
 **Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-24 · **Answers:** `ACwing_Mech_B1_weight_study.md` and `ACwing_Mech_B1_review_A.md`
 
-Basis: the two documents, the 3D model of rev B, and a review by an electronics / UAV specialist. Nothing has been measured. **[C]** = calculated, **[E]** = estimate, **[O]** = waits for the owner (section 5).
+Basis: the two documents, the 3D model of rev B, and a review by an electronics / UAV specialist. Nothing has been measured. **[C]** = calculated, **[E]** = estimate, **[O]** = waits for the owner.
 
 **Update, same day:** the owner has decided (section 5). The GPS board becomes 55 × 55 mm (rev C), so **no GPS adapter is needed**. The FC corner radius given earlier was wrong: it is 3.5 mm, not 5 mm.
 
@@ -10,7 +10,7 @@ Basis: the two documents, the 3D model of rev B, and a review by an electronics 
 
 - **The flight controller needs no copper change for this frame.** It can be ordered when the points in section 4 are closed.
 - The critical path to the first flight is the **H7 firmware**, not the frame.
-- The outdoor mass (225 g) is credible; GPS rev C brings it to about 229 g. The indoor mass (240 g) is not yet: with missing wiring it comes to about 247 g, and the spread is 9 g.
+- The outdoor mass (225 g) is credible; GPS rev C brings it to about 237 g. The indoor mass (240 g) is not yet: with missing wiring it comes to about 247 g, and the spread is 9 g.
 
 ## 2. Answers to the mechanical requests
 
@@ -20,8 +20,8 @@ Basis: the two documents, the 3D model of rev B, and a review by an electronics 
 | ESC pad positions | **accepted** | battery front right, capacitor right edge, motors near the corners, all outside the antenna zone |
 | ESC bottom height | **modified** | bottom parts ≤ 1.5 mm; top parts ≤ 3.5 mm under the microSD socket of the FC |
 | ESC 15–20 A, 1.0 mm | **split** | 1.0 mm board now (about −3 g [C]); lower current class later |
-| GPS: thinner antenna, 0.8 mm board | **rejected** | the antenna is already 18 mm; the thinner board saves only 0.6 g [C] and needs a new RF line |
-| GPS 55 × 55 mm, holes 45 × 45 mm | **accepted** | **GPS rev C**: holes Ø3.2, passive antenna 25 × 25 × 4 mm, connectors on the bottom at the left and right edge. **About 18 g [C], 4 g more than your 14 g.** Nylon screws; the compass is 22.5 mm from the front holes |
+| GPS: thinner antenna, 0.8 mm board | **rejected** | GPS rev C needs the 25 mm antenna for L5; a 6 mm version on the same pin saves 3 g (GVLB256.A), a 0.8 mm board about 1 g [C] |
+| GPS 55 × 55 mm, holes 45 × 45 mm | **accepted** | **GPS rev C**: holes Ø3.2, passive L1 + L5 antenna 25 × 25 mm, **8.3 mm above the board**, connectors on the bottom at the left and right edge. **About 26 g [C], 12 g more than your 14 g.** Nylon screws; the compass is 22.5 mm from the front holes |
 
 ## 3. Requests to the mechanics
 
@@ -47,11 +47,11 @@ Notes for the build: flash the board on the fixture before it goes into the fram
 
 | # | Question | Decision |
 |---|---|---|
-| 1 | Independent ELRS kill switch indoors? | **No.** Phone and Bluetooth only. The app and the firmware must cover the failures of the phone: `ACwing_Indoor_Control_HANDOVER_APP_FW.md` |
+| 1 | Independent ELRS kill switch indoors? | **No**, and no second phone as a kill switch either. Phone and Bluetooth only. The app and the firmware must cover the failures of the phone: `ACwing_Indoor_Control_HANDOVER_APP_FW.md` |
 | 2 | Commercial 4-in-1 ESC for the first flights? | **Yes**, 20 × 20 mm, AM32, 2S–6S |
-| 3 | Current class of the ACwing ESC | **Open.** Proposal: 25 A continuous with airflow, 45 A for 10 s. A 12" propeller at 2 kg needs about 23 A on 4S or 16 A on 6S [C] |
+| 3 | Current class of the ACwing ESC | **25 A continuous with airflow, 45 A for 10 s.** A 12" propeller at 2 kg needs about 23 A on 4S or 16 A on 6S [C] |
 | 4 | Two assembled FCs? | **Yes** |
-| 5 | GPS board | **55 × 55 mm with Teseo III and a passive antenna** (rev C) |
+| 5 | GPS board | **55 × 55 mm with Teseo IV and a passive L1 + L5 antenna** (rev C) |
 
 ## 6. Plan
 
@@ -59,7 +59,7 @@ Notes for the build: flash the board on the fixture before it goes into the fram
 
 | # | Who | Step | After | Accepted when |
 |---|---|---|---|---|
-| 1 | Owner | decisions of section 5 | – | done, except the ESC current class |
+| 1 | Owner | decisions of section 5 | – | done |
 | 2 ★ | Electronics | close section 4, order two FCs | 1 | order placed |
 | 3 ★ | Firmware | H7 port on an STM32H743 development board: control loop, DShot, drivers, link through the BLE module | – | 30 min without a fault |
 | 4 ★ | Electronics | buy ESC, motors, named propellers, packs | 1 | weighed, pin order checked with a meter |
@@ -68,7 +68,7 @@ Notes for the build: flash the board on the fixture before it goes into the fram
 | 7 ★ | Firmware | app life cycle, kill path, failsafes (indoor handover) | 3, 6 | tests 1–11 of the indoor handover pass, props off |
 | 8 ★ | All | assembled drone: mass, vibration, range, thrust | 5–7 | below 250 g; no link gap above 0.25 s in 10 min at room distance |
 | 9 ★ | All | first flight, indoors, netted or tethered, without UWB | 8 | 10 hovers of 60 s, every kill and landing correct |
-| 10 | Electronics | in parallel: GPS rev C (check the antenna pads, order); then ACwing ESC, UWB choice | – | ESC spec corrected before the layout |
+| 10 | Electronics | in parallel: GPS rev C (secure the Teseo-LIV4F, order, measure the antenna); then ACwing ESC, UWB choice | – | ESC spec corrected before the layout |
 
 ## 7. Failsafe settings for the indoor version
 

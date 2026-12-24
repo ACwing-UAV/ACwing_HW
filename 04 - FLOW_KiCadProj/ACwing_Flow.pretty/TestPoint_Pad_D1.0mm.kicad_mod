@@ -51,17 +51,7 @@
 	)
 	(attr exclude_from_pos_files exclude_from_bom)
 	(duplicate_pad_numbers_are_jumpers no)
-	(fp_circle
-		(center 0 0)
-		(end 0 0.7)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(fill no)
-		(layer "F.SilkS")
-		(uuid "c36d3cbb-178b-44ed-9c2a-7ea965a0b84b")
-	)
+	
 	(fp_circle
 		(center 0 0)
 		(end 1 0)

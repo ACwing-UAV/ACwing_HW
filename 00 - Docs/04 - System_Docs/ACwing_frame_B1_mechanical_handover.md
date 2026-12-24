@@ -68,7 +68,7 @@ Not in scope: vehicles with 6–8 motors (they use the same FC with two ESCs in 
 
 ## 4. ESC 4-in-1 and stack
 
-- The ACwing ESC 4-in-1 rev A is **specified but not drawn yet**: 55 × 55 mm, 45 × 45 mm holes, 1.6 mm, 15–20 g [E], 35 A per motor. Its battery and motor pad positions can still follow the frame: **tell us where you want them.**
+- The ACwing ESC 4-in-1 rev A is **specified but not drawn yet**: 55 × 55 mm, 45 × 45 mm holes, 1.6 mm, 15–20 g [E], 25 A per motor continuous, 45 A for 10 s. Its battery and motor pad positions can still follow the frame: **tell us where you want them.**
 - Wanted from our side: battery leads **away from the rear-left corner of the FC** (magnetometer), best at the right or front-right.
 - The first flights may use a **commercial ESC with 30.5 × 30.5 mm or 20 × 20 mm holes**. Provide a way to mount it in the same stack (adapter plate or extra holes) without a new frame.
 - ESC at the bottom, fixed rigidly and in the airflow; FC above on soft grommets.
@@ -104,7 +104,7 @@ The horizontal earth field is about 20 µT. So:
 
 | Part | Size | Mass | Rules |
 |---|---|---|---|
-| GPS board **rev C** (compass included), since 2026-12-24 | **55 × 55 × 1.0 mm, holes Ø3.2 on 45 × 45**; 4.3 mm antenna on top, 3 mm parts and both Qwiic connectors below | about 18 g | open sky above, no carbon over it, see 5.1. Front edge toward the front |
+| GPS board **rev C** (compass included), since 2026-12-24 | **55 × 55 × 1.0 mm, holes Ø3.2 on 45 × 45**; 8.3 mm antenna on top, 3 mm parts and both Qwiic connectors below | about 26 g | open sky above, no carbon over it, see 5.1. Front edge toward the front |
 | Flow board rev A | 21 × 25 × 1.0 mm, 2 × M2 at (±8.0, +0.4); parts 2.9 mm on the sensor side | 1.5 g | looks down, parallel to the propeller plane, no window; free cones 42° (flow) and 27° (height); lens at least 5 mm above the ground when landed |
 | ELRS receiver | up to 20 × 13 × 5 mm [E] | 1–3 g [E] | antenna clear of carbon and at least 30 mm from the GPS and the Bluetooth antenna |
 | UWB module (indoor only) | up to 45 × 30 × 8 mm [E], model not chosen | up to 6 g [E] | antenna vertical and free all round |
@@ -130,7 +130,7 @@ Goals [P]: static thrust to weight **at least 3** at the full outdoor mass; hove
 
 ### Mass budget, outdoor version [E]
 
-Made with a GPS of 12 g. GPS rev C weighs about 18 g: subtract 6 g from what is left.
+Made with a GPS of 12 g. GPS rev C weighs about 26 g: subtract 14 g from what is left.
 
 | Item | Mass |
 |---|---|

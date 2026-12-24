@@ -25,27 +25,17 @@ def ic(ref, value, fp, table, **kw): part(ref, 'IC', value, fp, {k: v[1] for k, 
 
 
 sheet('GPS')
-block('Passive patch antenna, L1/E1 1575.42 MHz, on the 55 x 55 mm ground plane of the board')
-part('ANT1', 'ANT', 'SGGP.25.4.A.02', 'Taoglas_Patch_25x25mm_SMD', {'1': 'RF_ANT', 'MP': G}, mpn='SGGP.25.4.A.02',
-     names={'1': 'FEED', 'MP': 'GND'}, note='25 x 25 x 4 mm, tuned by the maker on 50 x 50 mm. Alternative on the same pads: DSGP.1575.25.4.A.02')
+block('Passive stacked patch antenna, L1/E1/B1/G1 and L5/E5a, and matching places')
+part('ANT1', 'ANT', 'GVLB258.A', 'Taoglas_GVLB25x.A_25x25mm_Pin', {'1': 'RF_ANT'}, mpn='GVLB258.A', names={'1': 'FEED'},
+     note='25 x 25 x 8.1 mm, 18 g, glued on the top, pin soldered by hand on the bottom. Lighter alternative on the same pin: GVLB256.A (6 mm, 15 g)')
 C('C12', 'DNP', 'RF_ANT', G, dnp=True, note='Tuning place: fit after the measurement on the first board')
-C('C10', '120pF', 'RF_ANT', 'RF_LNA', mpn='GRM1555C1H121JA01D', note='C0G, series; place for tuning')
-block('Low-noise amplifier and SAW filter, beside the antenna feed')
-L('L1', '5.6nH', 'RF_LNA', 'LNA_IN', mpn='0402CS-5N6XJLU', note='LNA input match, ST reference design; start value')
-ic('U2', 'BGA725L6', 'Infineon_TSLP-6-2_0.7x1.1mm_P0.4mm', {1: ('GND', G), 2: ('VCC', 'VLNA'), 3: ('AO', 'LNA_OUT'), 4: ('GNDRF', G), 5: ('AI', 'LNA_IN'), 6: ('PON', 'VLNA')},
-   mpn='BGA725L6E6327FTSA1', note='ST makes no discrete GNSS LNA; part of the ST reference design')
-ic('FL1', 'B4327', 'Filter_1411-5_1.4x1.1mm', {1: ('IN', 'LNA_OUT'), 2: ('GND', G), 3: ('GND', G), 4: ('OUT', 'RF_SAW'), 5: ('GND', G)}, mpn='B39162B4327P810', note='1559-1606 MHz, part of the ST reference design')
-C('C11', '120pF', 'RF_SAW', 'RF_IN', mpn='GRM1555C1H121JA01D', note='C0G. Needed with the LIV4F: its RF_IN carries the supply voltage')
-part('FB1', 'FB', '600R@100MHz', L04, {1: V3, 2: 'VLNA'}, mpn='BLM15AG601SN1D')
-C('C13', '100nF', 'VLNA', mpn='GRM155R71C104KA88D')
-C('C14', '56pF', 'VLNA', mpn='GRM1555C1H560JA01D', note='C0G, at U2 pin 2')
-block('GNSS receiver ST Teseo-LIV3FL (Teseo III); the Teseo-LIV4F fits the same pads')
-ic('U1', 'Teseo-LIV3FL', 'ST_Teseo_LCC-18_9.7x10.1mm_P1.1mm', {
-    1: ('GND', G), 2: ('TX', 'GPS_TX'), 3: ('RX', 'GPS_RX'), 4: ('PPS', 'PPS'), 5: ('WAKEUP', None), 6: ('VBAT', V3), 7: ('VCC_IO', 'VIO'), 8: ('VCC', V3), 9: ('RESETn', 'RESET_N'),
-    10: ('GND_RF', G), 11: ('RF_IN', 'RF_IN'), 12: ('GND_RF', G), 13: ('ANTOFF', 'ANTOFF'), 14: ('VCC_RF', None), 15: ('RES', None), 16: ('SDA', 'SDA'), 17: ('SCL', 'SCL'), 18: ('GPIO/PRG', 'PRG')},
-   mpn='TESEO-LIV3FL', note='I2C 0x3A. With the LIV4F: leave out R5 and R8')
-R('R5', '0R', V3, 'VIO', mpn='RC0402JR-070RL', note='Fitted for the LIV3FL (VCC_IO). Leave open with the LIV4F (pin reserved)')
-R('R8', '10k', 'ANTOFF', G, mpn='RC0402FR-0710KL', note='Fitted for the LIV3FL. Leave open with the LIV4F (pin reserved)')
+C('C10', '56pF', 'RF_ANT', 'RF_IN', mpn='GRM1555C1H560JA01D', note='C0G. Blocks the supply voltage that the Teseo-LIV4F puts on RF_IN')
+C('C11', 'DNP', 'RF_IN', G, dnp=True, note='Tuning place')
+block('GNSS receiver ST Teseo-LIV4F (Teseo IV), L1 + L5; amplifier and SAW filter inside')
+ic('U1', 'Teseo-LIV4F', 'ST_Teseo_LCC-18_9.7x10.1mm_P1.1mm', {
+    1: ('GND', G), 2: ('TX', 'GPS_TX'), 3: ('RX', 'GPS_RX'), 4: ('PPS', 'PPS'), 5: ('WAKEUP', None), 6: ('VBAT', V3), 7: ('RES', None), 8: ('VCC', V3), 9: ('RESETn', 'RESET_N'),
+    10: ('GND_RF', G), 11: ('RF_IN', 'RF_IN'), 12: ('GND_RF', G), 13: ('RES', None), 14: ('VCC_RF', None), 15: ('RES', None), 16: ('SDA', 'SDA'), 17: ('SCL', 'SCL'), 18: ('PRG', 'PRG')},
+   mpn='TESEO-LIV4FTR', note='I2C 0x3A, 4.7 k pull-ups inside. Pins 7, 13, 15 must stay open')
 C('C2', '4.7uF', V3, fp=C06, mpn='GRM188R61C475KAAJD')
 C('C3', '100nF', V3, mpn='GRM155R71C104KA88D', note='VCC pin 8')
 C('C4', '100nF', V3, mpn='GRM155R71C104KA88D', note='VBAT pin 6')

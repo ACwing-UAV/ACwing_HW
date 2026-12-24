@@ -43,7 +43,7 @@ def logo(u, v, h, ly=F):
 GLYPH = {'A': '00 05 16 36 45 40/02 42', 'B': '00 06 36 45 44 33 42 41 30 00/03 33', 'C': '45 36 16 05 01 10 30 41', 'E': '40 00 06 46/03 33', 'F': '00 06 46/03 33',
          'G': '45 36 16 05 01 10 30 41 43 23', 'H': '00 06/40 46/03 43', 'I': '00 06', 'L': '06 00 40', 'M': '00 06 23 46 40', 'N': '00 06 40 46', 'O': '20 30 41 45 36 16 05 01 10 20',
          'P': '00 06 36 45 44 33 03', 'D': '00 06 36 45 41 30 00', '1': '15 26 20', '+': '03 43/25 21', 'Q': '20 30 41 45 36 16 05 01 10 20/22 40', 'R': '00 06 36 45 44 33 03/23 40', 'S': '45 36 16 05 04 13 33 42 41 30 10 01', 'T': '06 46/26 20', 'U': '06 01 10 30 41 46',
-         'V': '06 20 46', 'W': '06 10 34 50 66', 'X': '00 46/06 40', '2': '05 16 36 45 44 00 40', '3': '05 16 36 45 44 33 42 41 30 10 01/13 33', '6': '45 36 16 05 01 10 30 41 42 33 03', '7': '06 46 10', '-': '03 33', ' ': ''}
+         'V': '06 20 46', 'W': '06 10 34 50 66', 'X': '00 46/06 40', '2': '05 16 36 45 44 00 40', '3': '05 16 36 45 44 33 42 41 30 10 01/13 33', '5': '46 06 04 34 43 41 30 10 01', '6': '45 36 16 05 01 10 30 41 42 33 03', '7': '06 46 10', '-': '03 33', ' ': ''}
 def word(s, h, t, gap=.32, asp=1.0):
     """Word as an area, centred on the origin; h = height over the strokes, t = stroke, gap = clear space between letters in units of h."""
     k = (h - t) / 6; x = 0; g = []
@@ -134,8 +134,8 @@ def antenna():
 def brand():
     for v in (24.0, 25.0): chevron(0, v, 1.5, 1.1, .45)                            # flight direction
     chevron(4.2, 25.0, 1.5, 1.1, .45, B); chevron(4.2, 24.0, 1.5, 1.1, .45, B)
-    logo(0, 18.6, 5.6); logo(0, 12.6, 9.0, B)
-    title(0, -19.6, 16.5, F); title(2.4, -8.2, 14.5, B)
+    logo(0, 18.6, 5.6); logo(-10.9, 4.4, 9.0, B)
+    title(0, -19.6, 16.5, F); title(-10.9, -3.9, 16.4, B)
 
 
 def fitted(s, h, t, w):
@@ -144,7 +144,7 @@ def fitted(s, h, t, w):
 def title(u, v, w, ly):
     """Product name and data line, both set to the same width."""
     m = -1 if ly == B else 1; emit(place(fitted('GNSS + COMPASS', 1.15, .19, w), u, v, 0, ly), ly)
-    g = [word(x, .85, .14, .24) for x in ('TESEO III', 'L1', 'REV C')]; n = [x.bounds[2] * 2 for x in g]; gap = (w - sum(n)) / 2; x = -w / 2
+    g = [word(x, .85, .14, .24) for x in ('TESEO IV', 'L1 + L5', 'REV C')]; n = [x.bounds[2] * 2 for x in g]; gap = (w - sum(n)) / 2; x = -w / 2
     for i, q in enumerate(g):
         emit(place(q, u + m * (x + n[i] / 2), v - 1.95, 0, ly), ly); x += n[i]
         if i < 2: emit(place(LineString([(-.3, -.35), (.3, .35)]).buffer(.07, cap_style='flat'), u + m * (x + gap / 2), v - 1.95, 0, ly), ly)
