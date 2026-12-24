@@ -24,7 +24,7 @@ Firmware: **ACwing firmware (IEKF) is primary**; ArduPilot is a compatibility go
 
 - **Active silicon from ST wherever ST offers the function.** Exceptions: D6 (12 V Zener), RGB LEDs.
 - **Flight MCU STM32H743VIT6** (LQFP-100) at the board centre.
-- **BLE module STM32WB5MMG** on USART3 with flow control: configuration and telemetry, never the flight link. The H7 drives its NRST and BOOT0.
+- **BLE module STM32WB5MMG** on USART3 with flow control: configuration and telemetry; **on the indoor version also the control link (owner, 2026-12-24)**, with the failsafes of `04 - System_Docs/ACwing_B1_electronics_reply_and_plan.md`. The H7 drives its NRST and BOOT0.
 - **55 × 55 mm, M3 on 45 × 45 mm**, 4.0 mm isolated holes for grommets. Front = the edge with the ESC connectors.
 - **4 layers, 1.0 mm**: F.Cu signals / In1 solid GND / In2 GND with +5V and 3V3_D islands / B.Cu signals.
 - UWB: external module on the AUX UART.

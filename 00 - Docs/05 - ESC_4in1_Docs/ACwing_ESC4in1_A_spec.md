@@ -1,4 +1,4 @@
-# ACwing ESC 4-in-1 rev A – Specification (draft 3, 2026-12-23)
+# ACwing ESC 4-in-1 rev A – Specification (draft 4, 2026-12-24)
 
 Status: **draft for approval**. New board. Brushless 4-in-1 ESC for 2S–6S; one board for quad, two boards (ESC link A + B) for hexa / octo.
 
@@ -44,8 +44,9 @@ ESC link VBAT: only the ESC on link A powers the FC; on link B the VBAT pin is s
 
 ## 4. Thermal and mechanical
 
-- Estimated loss ≈ 2.5–3 W per channel at 35 A → ~10–12 W per board; needs prop airflow. In a hexa / octo stack, ≥ 8 mm between the two ESCs and the FC on top.
+- Estimated loss per board: 0.15 W in hover and about 2 W at 6.4 A per motor (Mech B1, full throttle). At 35 A on all four channels: about 27 W with 1.4 mΩ MOSFETs, about 50 W with 3 mΩ (the 10–12 W of drafts 1–3 were wrong). 35 A continuous is not possible in the closed stack of Mech B1. In a hexa / octo stack, ≥ 8 mm between the two ESCs and the FC on top.
 - Estimated mass 15–20 g without leads.
+- **Mech B1 (2026-12-24):** no copper, parts, pads or wires at u < −24.9, v −14 … +6 (Bluetooth antenna of the FC above); battery pads front right, capacitor pads right edge, motor pads near the corners; bottom parts ≤ 1.5 mm, top parts ≤ 3.5 mm.
 
 ## 5. Open points
 
@@ -55,4 +56,6 @@ ESC link VBAT: only the ESC on link A powers the FC; on link B the VBAT pin is s
 4. AM32 target definition (pins, dead time, sensing dividers) and bootloader; flashing through the FC passthrough.
 5. CUR scale agreed with the FC ADC (two ESCs read separately by the FC, no averaging).
 6. 2S operation: STDRIVE101 needs ≥ 5.5 V and its gate supply follows VBAT, so the MOSFETs must be fully on at VGS ≈ 5 V.
-7. Continuous current class: 35 A covers use case 4; a < 250 g mini-UAV needs far less.
+7. Continuous current class: 35 A covers use case 4; a < 250 g mini-UAV needs 6.4 A per motor. Owner to decide if 35 A becomes a 10 s burst.
+8. MOSFETs of about 1.2–1.4 mΩ instead of ≤ 3 mΩ; 1.0 mm board (about −3 g) instead of 1.6 mm.
+9. Zero the current sensor when disarmed: 100 µV of offset on 0.25 mΩ is 0.4 A.
