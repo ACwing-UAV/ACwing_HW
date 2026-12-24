@@ -9,9 +9,9 @@
 
 > **New layout and artwork (2026-12-24, after a joint design and electronics review).**
 > - **The connector edge is the front of the drone.** Chevrons on both sides point to it.
-> - Logo, title, data line, test pad names and chevrons stand on the same axis (u = 0). No via and no track under them.
+> - Logo, title, data line, test pad names and chevrons stand on the same axis (u = 0). No via under any of them, no track under logo and title.
 > - Every supply pin now has its own capacitor at 0.8 to 2.4 mm (some were 11 to 24 mm away).
-> - No via in or under the ground pad of the PMW3901; clean ground below it and below the ToF sensor.
+> - No via in or under the ground pad of the PMW3901; clean ground on the back below it.
 > - **The bridge pins are again those of the firmware** (`ACwing_FW`, `01 - FLOW_FW`): ToF XSHUT on PA0, LED on PA8. The old
 >   layout had XSHUT on PA8, where the firmware drives the LED: the ToF sensor would have stayed in reset.
 > - Removed: MOTION and ToF interrupt lines with their pull-ups R3 and R10 (not used by the firmware). Added: R12 33 Ω in the
@@ -83,7 +83,7 @@ KiCad sources in [`04 - FLOW_KiCadProj/`](../../04%20-%20FLOW_KiCadProj/):
 ## PCB
 - 2 layers, 1 oz, 1.0 mm, blue mask. Clearance ≥ 0.11 mm everywhere, also between copper of the same net; tracks ≥ 0.13 mm; vias 0.45 / 0.2 mm,
   all outside SMD pads and outside the artwork.
-- The back is ground: 445 mm² in one piece, plus one 3 mm² area near the MCU tied to the top. Signals cross on the back beside the logo only.
+- The back is ground: 445 mm² in one piece, plus one 3 mm² area near the MCU tied to the top.
 
 | Check (2026-12-24) | Result |
 |---|---|
