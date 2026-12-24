@@ -1,0 +1,86 @@
+(footprint "MountingHole_3.2mm_Keepout"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.99")
+	(layer "F.Cu")
+	(descr "3.2 mm hole, no copper, 7.8 mm keep-out for a nylon screw head")
+	(property "Reference" "REF**"
+		(at 0 -2 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "25efea75-f31f-4e66-a71c-db7bc2dd1264")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "MountingHole_3.2mm_Keepout"
+		(at 0 2 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1ebf3916-0e2a-4351-a4c2-9b7415f55eb8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9470e3b8-c6c3-4524-b64d-d2982d12c69d")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "80f5e3e7-d7a2-4818-acc6-0f1be82aa618")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr exclude_from_pos_files exclude_from_bom)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_circle
+		(center 0 0)
+		(end 3.9 0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "B.CrtYd")
+		(uuid "33b55327-d71c-4cd8-98c8-21fc5efb73b5")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 3.9 0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "2d5a95d7-e023-4a05-8452-f3a76afe91bd")
+	)
+	(pad "" np_thru_hole circle
+		(at 0 0)
+		(size 3.2 3.2)
+		(drill 3.2)
+		(layers "*.Cu" "*.Mask")
+		(clearance 0.5)
+		(uuid "5c0225b9-9e54-4a92-9557-342a8340b634")
+	)
+	(embedded_fonts no)
+)
