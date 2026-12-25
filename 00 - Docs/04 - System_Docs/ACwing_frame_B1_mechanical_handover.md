@@ -98,7 +98,7 @@ The horizontal earth field is about 20 µT. So:
 
 **5.5 Vibration.** The FC on its grommets should resonate **well below the rotation frequency of the propellers in hover** (goal: at most half) and above about 40 Hz. The bare board, supported at its corners, has a first bending mode estimated at 360–560 Hz: do not let blade-pass or rotation frequency sit there in hover. Report hover speed, first frame modes and grommet stiffness.
 
-**5.6 Cooling.** The ESC loses about 2 W at full throttle with the motors of Mech B1 [E] (corrected 2026-12-24); the FC about 1.5 W, mostly at the front-left (L1, U1, D2). Leave air paths under and between the boards.
+**5.6 Cooling.** The ESC loses about 4–5 W at full throttle with the 3.5" propellers of rev B, 2–3 W at the proposed limit of 85 % [E] (corrected 2026-12-25); the FC about 1.5 W, mostly at the front-left (L1, U1, D2). Leave air paths under and between the boards.
 
 ## 6. Other parts to mount
 
@@ -115,7 +115,7 @@ Qwiic cables: use the two chains for GPS and flow, one each. Standard lengths 50
 
 ## 7. Propulsion: starting point for the trade study [E]
 
-The stack sets the size. With the board square to the drone and the propellers at the level of the electronics, the motor radius must be at least 37.4 mm + propeller radius + 3 mm (the table was made with 36.8 mm, add 0.6 mm; with 78 mm and 3" propellers 2.5 mm of clearance remain):
+The stack sets the size. With the board square to the drone and the propellers at the level of the electronics, the motor radius must be at least 37.4 mm + propeller radius + 3 mm (the table was made with 36.8 mm, add 0.6 mm). **Built in rev B: 3.5" propellers, motor radius 85.5 mm, clearance 3.65 mm.** Performance: `ACwing_B1_electronics_reply_and_plan.md`, section 8.
 
 | Propeller | Motor radius | Wheelbase (diagonal) |
 |---|---|---|

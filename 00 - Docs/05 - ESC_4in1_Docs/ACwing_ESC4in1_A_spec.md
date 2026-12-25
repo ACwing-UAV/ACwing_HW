@@ -44,7 +44,7 @@ ESC link VBAT: only the ESC on link A powers the FC; on link B the VBAT pin is s
 
 ## 4. Thermal and mechanical
 
-- Estimated loss per board: 0.15 W in hover and about 2 W at 6.4 A per motor (Mech B1, full throttle). At 25 A on all four channels: about 15 W with 1.4 mΩ MOSFETs, about 26 W with 3 mΩ. That is not possible in the closed stack of Mech B1. In a hexa / octo stack, ≥ 8 mm between the two ESCs and the FC on top.
+- Estimated loss per board: 0.2 W in hover and 3.6 W (1.4 mΩ) to 5.0 W (3 mΩ) at 8.5 A per motor (Mech B1 rev B, 3.5" propellers, full throttle; recalculated 2026-12-25). At 25 A on all four channels: about 15 W with 1.4 mΩ MOSFETs, about 26 W with 3 mΩ. That is not possible in the closed stack of Mech B1. In a hexa / octo stack, ≥ 8 mm between the two ESCs and the FC on top.
 - Estimated mass 15–20 g without leads.
 - **Mech B1 (2026-12-24):** no copper, parts, pads or wires at u < −24.9, v −14 … +6 (Bluetooth antenna of the FC above); battery pads front right, capacitor pads right edge, motor pads near the corners; bottom parts ≤ 1.5 mm, top parts ≤ 3.5 mm.
 
