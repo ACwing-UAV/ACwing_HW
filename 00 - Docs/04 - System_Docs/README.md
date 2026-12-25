@@ -9,6 +9,7 @@ and the stack check of the boards with all connectors mated.
 
 | File | What |
 |---|---|
+| [`ACwing_board_rules.md`](ACwing_board_rules.md) | **layout and artwork rules of all boards** for PCBWay, measured values, how to check them |
 | [`ACwing_frame_B1_mechanical_handover.md`](ACwing_frame_B1_mechanical_handover.md) | **new brushless frame**: handover to the mechanical design (FC rev B, ESC 4-in-1, 45 × 45 mm stack, below 250 g) |
 | [`ACwing_B1_electronics_reply_and_plan.md`](ACwing_B1_electronics_reply_and_plan.md) | reply to the first design of Mech B1, requests to the mechanics, plan to the first flight |
 | [`ACwing_Indoor_Control_HANDOVER_APP_FW.md`](ACwing_Indoor_Control_HANDOVER_APP_FW.md) | **indoor flight over Bluetooth only**: requirements and tests for the app and the firmware |

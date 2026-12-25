@@ -1,7 +1,7 @@
 (footprint "DFN-6-1EP_3x3mm_P0.95mm_EP1.7x2.6mm"
 	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "10.99")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(descr "DFN6 3*3 MM, 0.95 PITCH; CASE 506AH-01 (see ON Semiconductor 506AH.PDF)")
 	(tags "DFN 0.95")
@@ -53,14 +53,14 @@
 			)
 		)
 	)
-	(solder_mask_margin 0.02)
 	(attr smd)
+	(solder_mask_margin 0.017)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
 		(start -1.5 -1.61)
 		(end 1.5 -1.61)
 		(stroke
-			(width 0.12)
+			(width 0.15)
 			(type solid)
 		)
 		(layer "F.SilkS")
@@ -70,7 +70,7 @@
 		(start -1.5 1.61)
 		(end 1.5 1.61)
 		(stroke
-			(width 0.12)
+			(width 0.15)
 			(type solid)
 		)
 		(layer "F.SilkS")
@@ -78,10 +78,10 @@
 	)
 	(fp_poly
 		(pts
-			(xy -1.84 -1.36) (xy -2.32 -1.36) (xy -1.84 -1.84)
+			(xy -1.84 -1.36) (xy -2.32 -1.36) (xy -1.84 -1.84) (xy -1.84 -1.36)
 		)
 		(stroke
-			(width 0.12)
+			(width 0.15)
 			(type solid)
 		)
 		(fill yes)

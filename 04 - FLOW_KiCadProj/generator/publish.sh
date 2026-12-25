@@ -13,10 +13,11 @@ from PIL import Image
 def clear(n):
     """Render on white: shadows off, via drills dark instead of see-through."""
     x = np.array(Image.open('/tmp/fl2/%s.png' % n).convert('RGBA')); hole = (x[..., 3] < 250).astype('uint8'); k, lab, st, _ = cv2.connectedComponentsWithStats(hole)
-    x[hole == 1] = 255
+    x[hole == 1] = (236, 240, 244, 255)
     for i in range(1, k):
         if st[i, cv2.CC_STAT_AREA] < 900: x[lab == i] = (24, 30, 66, 255)
     return x[..., :3]
 for a, b, n in (('t', 'b', '_pcb.png'), ('i', 'j', '_3D.png')): Image.fromarray(np.hstack([clear(a), clear(b)])).save(sys.argv[1] + n)
 P
 tail -4 "$O/${N}_DRC.rpt"
+rm -rf $W/$N; mkdir -p $W/$N; unzip -qo "$O/${N}_gerber.zip" -d $W/$N; python3 "$P/../99 - Tools/board_audit/audit.py" $W/$N > "$O/${N}_audit.txt" || { grep BAD "$O/${N}_audit.txt"; exit 1; }

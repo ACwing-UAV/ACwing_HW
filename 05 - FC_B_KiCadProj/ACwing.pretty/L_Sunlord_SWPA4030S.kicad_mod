@@ -1,14 +1,12 @@
 (footprint "L_Sunlord_SWPA4030S"
 	(version 20260206)
-	(generator "pcbnew")
-	(generator_version "10.99")
+	(generator "kicad-footprint-generator")
 	(layer "F.Cu")
 	(descr "Inductor, Sunlord, SWPA4030S, 4.0x4.0x3.0mm, (https://www.sunlordinc.com/UploadFiles/PDF_Cat/20120704094224784.pdf)")
 	(tags "swpa")
 	(property "Reference" "REF**"
 		(at 0 -2.95 0)
 		(layer "F.SilkS")
-		(uuid "4e8611e8-ceab-45c4-835b-62d6d161661f")
 		(effects
 			(font
 				(size 1 1)
@@ -19,7 +17,6 @@
 	(property "Value" "L_Sunlord_SWPA4030S"
 		(at 0 2.95 0)
 		(layer "F.Fab")
-		(uuid "68d63426-7ce1-493d-acca-023bd7eb6af3")
 		(effects
 			(font
 				(size 1 1)
@@ -27,33 +24,10 @@
 			)
 		)
 	)
-	(property "Datasheet" ""
-		(at 0 0 0)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "9cafe375-4327-4077-aae6-cab6de5e548b")
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-	)
-	(property "Description" ""
-		(at 0 0 0)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "0807648b-0ec4-4e79-a16c-a6242da687f5")
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-	)
 	(property "KiLib_Generator" "inductor/SMD"
 		(at 0 0 0)
 		(layer "F.SilkS")
 		(hide yes)
-		(uuid "f33878bb-04c8-439a-b80c-da3736c1be08")
 		(effects
 			(font
 				(size 1 1)
@@ -63,6 +37,8 @@
 	)
 	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
+	
+	
 	(fp_line
 		(start -2.3 -2.1)
 		(end -2.25 -2.1)
@@ -71,7 +47,6 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "584cb951-12db-43fb-9bd1-436ddef550e1")
 	)
 	(fp_line
 		(start -2.3 2.1)
@@ -81,7 +56,6 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "6b399fdc-ae23-48d5-86a6-5f6f205401b0")
 	)
 	(fp_line
 		(start -2.25 -2.25)
@@ -91,7 +65,6 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "73e50575-4ec6-40a7-9af4-f86394f41c7e")
 	)
 	(fp_line
 		(start -2.25 -2.1)
@@ -101,7 +74,6 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "06f535e9-021d-4003-9051-f683745ccd31")
 	)
 	(fp_line
 		(start -2.25 2.1)
@@ -111,7 +83,6 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "cedebbad-2226-4a4a-9b08-95d446a23fa5")
 	)
 	(fp_line
 		(start -2.25 2.25)
@@ -121,7 +92,6 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "561b6d1a-63bb-4e4f-b080-fe40426e0119")
 	)
 	(fp_line
 		(start 2.25 -2.25)
@@ -131,7 +101,6 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "93504c24-f68a-4d89-ba9f-95bdc4a7456c")
 	)
 	(fp_line
 		(start 2.25 -2.1)
@@ -141,7 +110,6 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "15b89955-e781-4299-b9c7-9e485cb70e6e")
 	)
 	(fp_line
 		(start 2.25 2.1)
@@ -151,7 +119,6 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "0abb6250-e66f-4ce1-b097-f9ae7d6d3884")
 	)
 	(fp_line
 		(start 2.25 2.25)
@@ -161,7 +128,6 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "c0bb0fbb-653d-491f-bc3c-d8809dd1cf8f")
 	)
 	(fp_line
 		(start 2.3 -2.1)
@@ -171,7 +137,6 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "fee0a4a1-4b5d-438a-bfde-2f8c12d791f9")
 	)
 	(fp_line
 		(start 2.3 2.1)
@@ -181,7 +146,6 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "e9da3f48-55c4-4756-9a39-8a6f76d03da7")
 	)
 	(fp_rect
 		(start -2 -2)
@@ -192,12 +156,10 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "1f8c0930-8874-4d5d-bb38-d81fb80651b8")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(layer "F.Fab")
-		(uuid "4368560b-94ac-460a-98ad-48acdc698865")
 		(effects
 			(font
 				(size 1 1)
@@ -210,14 +172,12 @@
 		(size 1.1 3.7)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.227273)
-		(uuid "48a263dc-95fc-4944-8698-0edd6b7ab8e4")
 	)
 	(pad "2" smd roundrect
 		(at 1.5 0)
 		(size 1.1 3.7)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.227273)
-		(uuid "5df583a8-918d-412e-b82e-a3bf0bb94be4")
 	)
 	(embedded_fonts no)
 	(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Sunlord_SWPA4030S.step"

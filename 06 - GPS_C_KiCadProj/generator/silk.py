@@ -12,16 +12,22 @@ XY = lambda u, v: '%.4f %.4f' % (150 + u, 100 - v)
 F, B, GF, GB = 'F.SilkS', 'B.SilkS', 'F.Mask', 'B.Mask'
 HOLES = [(sx * 22.5, sy * 22.5) for sx in (-1, 1) for sy in (-1, 1)]
 FINE, EDGE = .15, .3                                                              # line weights
+PEN = .15                                                                         # thinnest stroke that PCBWay prints; letters 0.8 mm high or more
 TAGS = {F: [], B: []}
+INK = {F: [], B: [], GF: [], GB: []}                                              # outlines of all artwork in mm, saved for the via placement
 
 
 # primitives
-def text(s, u, v, rot=0, h=0.8, w=0.65, t=0.13, ly=F, just=''):
+def text(s, u, v, rot=0, h=0.8, w=0.65, t=PEN, ly=F, just=''):
+    n = len(s) * w; a = {'left': 0, 'right': -n}.get(just, -n / 2) * (-1 if ly == B else 1); b = a + n * (-1 if ly == B and just else 1); b = -a if not just else b
+    INK[ly].append(list(translate(rotate(box(min(a, b), -h / 2, max(a, b), h / 2), rot, origin=(0, 0)), u, v).exterior.coords))
     j = [x for x in (just, 'mirror' if ly == B else '') if x]
     out.append('\t(gr_text "%s" (at %s %g) (layer "%s") (uuid "%s") (effects (font (size %g %g) (thickness %g))%s))' % (s, XY(u, v), rot, ly, uid(), h, w, t, ' (justify %s)' % ' '.join(j) if j else ''))
-def line(a, b, w=FINE, ly=F): out.append('\t(gr_line (start %s) (end %s) (stroke (width %g) (type solid)) (layer "%s") (uuid "%s"))' % (XY(*a), XY(*b), w, ly, uid()))
+def line(a, b, w=FINE, ly=F):
+    INK[ly].append(list(LineString([a, b]).buffer(w / 2).exterior.coords)); out.append('\t(gr_line (start %s) (end %s) (stroke (width %g) (type solid)) (layer "%s") (uuid "%s"))' % (XY(*a), XY(*b), w, ly, uid()))
 def path(p, w=FINE, ly=F): [line(a, b, w, ly) for a, b in zip(p, p[1:])]
-def poly(p, ly=F): out.append('\t(gr_poly (pts %s) (stroke (width 0) (type solid)) (fill yes) (layer "%s") (uuid "%s"))' % (' '.join('(xy %s)' % XY(*q) for q in p), ly, uid()))
+def poly(p, ly=F):
+    INK[ly].append([tuple(q) for q in p]); out.append('\t(gr_poly (pts %s) (stroke (width 0) (type solid)) (fill yes) (layer "%s") (uuid "%s"))' % (' '.join('(xy %s)' % XY(*q) for q in p), ly, uid()))
 def parts(g): return [p for p in getattr(g, 'geoms', [g]) if not p.is_empty]
 def emit(g, ly):
     """Any shapely area as hole-free polygons: cut through every hole, a 0.01 mm overlap hides the cut."""
@@ -40,10 +46,11 @@ def logo(u, v, h, ly=F):
 
 
 # display letters: strokes on a 4 x 6 grid, corners cut at 45 degrees like the wordmark, '/' lifts the pen
-GLYPH = {'A': '00 05 16 36 45 40/02 42', 'B': '00 06 36 45 44 33 42 41 30 00/03 33', 'C': '45 36 16 05 01 10 30 41', 'E': '40 00 06 46/03 33', 'F': '00 06 46/03 33',
-         'G': '45 36 16 05 01 10 30 41 43 23', 'H': '00 06/40 46/03 43', 'I': '00 06', 'L': '06 00 40', 'M': '00 06 23 46 40', 'N': '00 06 40 46', 'O': '20 30 41 45 36 16 05 01 10 20',
-         'P': '00 06 36 45 44 33 03', 'D': '00 06 36 45 41 30 00', '1': '15 26 20', '+': '03 43/25 21', 'Q': '20 30 41 45 36 16 05 01 10 20/22 40', 'R': '00 06 36 45 44 33 03/23 40', 'S': '45 36 16 05 04 13 33 42 41 30 10 01', 'T': '06 46/26 20', 'U': '06 01 10 30 41 46',
-         'V': '06 20 46', 'W': '06 10 34 50 66', 'X': '00 46/06 40', '2': '05 16 36 45 44 00 40', '3': '05 16 36 45 44 33 42 41 30 10 01/13 33', '5': '46 06 04 34 43 41 30 10 01', '6': '45 36 16 05 01 10 30 41 42 33 03', '7': '06 46 10', '-': '03 33', ' ': ''}
+GLYPH = {' ': '', '+': '03 43/25 21', '-': '03 33', '1': '15 26 20', '2': '05 16 36 45 44 00 40', '3': '05 16 36 45 44 33 42 41 30 10 01/13 33', '4': '16 02 42/30 34', '5': '46 06 04 34 43 41 30 10 01',
+         '6': '45 36 16 05 01 10 30 41 42 33 03', '7': '06 46 10', '8': '10 01 02 13 04 05 16 36 45 44 33 42 41 30 10/13 33', 'A': '00 05 16 36 45 40/02 42', 'B': '00 06 36 45 44 33 42 41 30 00/03 33',
+         'C': '45 36 16 05 01 10 30 41', 'D': '00 06 36 45 41 30 00', 'E': '40 00 06 46/03 33', 'F': '00 06 46/03 33', 'G': '45 36 16 05 01 10 30 41 43 23', 'H': '00 06/40 46/03 43', 'I': '00 06', 'L': '06 00 40',
+         'M': '00 06 23 46 40', 'N': '00 06 40 46', 'O': '20 30 41 45 36 16 05 01 10 20', 'P': '00 06 36 45 44 33 03', 'Q': '20 30 41 45 36 16 05 01 10 20/22 40', 'R': '00 06 36 45 44 33 03/23 40',
+         'S': '45 36 16 05 04 13 33 42 41 30 10 01', 'T': '06 46/26 20', 'U': '06 01 10 30 41 46', 'V': '06 20 46', 'W': '06 10 34 50 66', 'X': '00 46/06 40'}
 def word(s, h, t, gap=.32, asp=1.0):
     """Word as an area, centred on the origin; h = height over the strokes, t = stroke, gap = clear space between letters in units of h."""
     k = (h - t) / 6; x = 0; g = []
@@ -51,14 +58,23 @@ def word(s, h, t, gap=.32, asp=1.0):
         st = [[(int(p[0]) * k * asp, int(p[1]) * k) for p in q.split()] for q in GLYPH[c].split('/')] if GLYPH[c] else []
         g += [translate(LineString(q), x).buffer(t / 2, cap_style='square', join_style='mitre', mitre_limit=1.6) for q in st]
         x += (max(p[0] for q in st for p in q) + t if st else h * .22) + gap * h
-    g = unary_union(g); a, b, c, d = g.bounds; return translate(g, -(a + c) / 2, -h / 2)
+    g = unary_union(g); a, b, c, d = g.bounds; return translate(g, -(a + c) / 2, -(b + d) / 2)
 def plate(w, h, c):
     """Tag body, cut at 45 degrees on two opposite corners."""
     return Polygon([(-w / 2, -h / 2), (w / 2 - c, -h / 2), (w / 2, -h / 2 + c), (w / 2, h / 2), (-w / 2 + c, h / 2), (-w / 2, h / 2 - c)])
-def tag(s, u, v, rot=0, h=1.25, ly=F, w=None, asp=1.0):
-    """Reversed label: white plate, letters left open."""
-    g = word(s, max(.8, h * .64), max(.15, h * .125), asp=asp); w = w or g.bounds[2] - g.bounds[0] + h * .75
-    p = place(plate(w, h, h * .28), u, v, rot, ly); TAGS[ly].append(p); emit(p.difference(place(g, u, v, rot, ly)), ly)
+def fit(s, h, t, w):
+    """Word that fills at most the width w: closer letters first, then narrower ones."""
+    for gap, asp in [(.32, 1.0), (.26, 1.0), (.2, 1.0)] + [(.2, 1 - i * .03) for i in range(1, 18)]:
+        g = word(s, h, t, gap, asp)
+        if g.bounds[2] * 2 <= w: return g
+    raise ValueError((s, h, w))
+def tag(s, u, v, rot=0, h=1.25, ly=F, w=5.0):
+    """Connector name. From 1.5 mm on: white plate with open letters, 1.25 mm high and 0.25 mm wide, the PCBWay minimum for negative text.
+    Smaller: white letters between the two ends of the plate."""
+    solid = h >= 1.5; h = max(h, 1.6) if solid else h; full = plate(w, h, h * .28); p = place(full, u, v, rot, ly); TAGS[ly].append(p)
+    if solid: emit(p.difference(place(fit(s, 1.25, .25, w - .7), u, v, rot, ly)), ly)
+    else:
+        emit(place(full.difference(box(.42 - w / 2, -h, w / 2 - .42, h)), u, v, rot, ly), ly); emit(place(fit(s, .95, .18, w - 1.3), u, v, rot, ly), ly)
 def chevron(u, v, w, h, t, ly=F): poly([(u - w, v), (u, v + h), (u + w, v), (u + w, v - t), (u, v + h - t), (u - w, v - t)], ly)
 
 
@@ -68,12 +84,12 @@ def connectors():
         for k, u, v, w, h, _ in pads(j, pos[j]):
             if k == 'MP': continue
             n = ('GND', '3V3', 'SDA', 'SCL')[int(k) - 1]
-            text(n, u - s * (w / 2 + .15), v, 0, ly=B, w=.55, t=.12, just='left' if s > 0 else 'right')
+            text(n, u - s * (w / 2 + .15), v, 0, ly=B, w=.6, t=PEN, just='left' if s > 0 else 'right')
             text(n, s * 21.75, v, 0, ly=F, w=.6, just='right' if s > 0 else 'left')
-        tag('QWIIC', s * 24.0, 0, 90 * s, 1.7, F, 7.0); path([(s * 21.9, -1.9), (s * 22.3, -1.9), (s * 22.3, 1.9), (s * 21.9, 1.9)], FINE, F)
+        tag('QWIIC', s * 24.0, 0, 90, 1.7, F, 7.0); path([(s * 21.9, -1.9), (s * 22.3, -1.9), (s * 22.3, 1.9), (s * 21.9, 1.9)], FINE, F)
         tag('QWIIC', s * 23.6, 5.0, 0, 1.25, B, 5.5)
-    for r, s in zip(('TP1', 'TP2', 'TP3', 'TP4', 'TP5', 'TP6'), ('PRG', 'RST', 'GND', 'TX', 'RX', '3V3')): text(s, pos[r][0], pos[r][1] + 1.4, 0, .85, .65, .13, B)
-    text('FIX', pos['D1'][0], pos['D1'][1] + 1.3, 0, .9, .75, .14)
+    for r, s in zip(('TP1', 'TP2', 'TP3', 'TP4', 'TP5', 'TP6'), ('PRG', 'RST', 'GND', 'TX', 'RX', '3V3')): text(s, pos[r][0], pos[r][1] + 1.4, 0, .85, .65, PEN, B)
+    text('FIX', pos['D1'][0], pos['D1'][1] + 1.3, 0, .85, .65, PEN)
 
 
 def polarity():
@@ -113,7 +129,7 @@ def frame():
 # artwork
 def swoosh(hu, hv, r, t, a0, a1, n=40):
     """Arc of a rotor, pointed at both ends and t wide in the middle, angles in degrees."""
-    p = [(math.radians(a0 + (a1 - a0) * i / n), t / 2 * math.sin(math.pi * i / n) ** .7 * .8 + .06) for i in range(n + 1)]
+    p = [(math.radians(a0 + (a1 - a0) * i / n), t / 2 * math.sin(math.pi * i / n) ** .7 * .8 + PEN / 2) for i in range(n + 1)]
     return Polygon([(hu + (r + w) * math.cos(a), hv + (r + w) * math.sin(a)) for a, w in p] + [(hu + (r - w) * math.cos(a), hv + (r - w) * math.sin(a)) for a, w in reversed(p)])
 def rotors(ly):
     """A broken rotor disc around every hole and the arm that leaves through the gap."""
@@ -133,7 +149,7 @@ def antenna():
 
 def brand():
     for v in (24.0, 25.0): chevron(0, v, 1.5, 1.1, .45)                            # flight direction
-    chevron(4.2, 25.0, 1.5, 1.1, .45, B); chevron(4.2, 24.0, 1.5, 1.1, .45, B)
+    chevron(0, 25.0, 1.5, 1.1, .45, B); chevron(0, 24.0, 1.5, 1.1, .45, GB)
     logo(0, 18.6, 5.6); logo(-10.9, 4.4, 9.0, B)
     title(0, -19.6, 16.5, F); title(-10.9, -3.9, 16.4, B)
 
@@ -144,13 +160,14 @@ def fitted(s, h, t, w):
 def title(u, v, w, ly):
     """Product name and data line, both set to the same width."""
     m = -1 if ly == B else 1; emit(place(fitted('GNSS + COMPASS', 1.15, .19, w), u, v, 0, ly), ly)
-    g = [word(x, .85, .14, .24) for x in ('TESEO IV', 'L1 + L5', 'REV C')]; n = [x.bounds[2] * 2 for x in g]; gap = (w - sum(n)) / 2; x = -w / 2
+    g = [word(x, .85, PEN, .24) for x in ('TESEO IV', 'L1 + L5', 'REV C')]; n = [x.bounds[2] * 2 for x in g]; gap = (w - sum(n)) / 2; x = -w / 2
     for i, q in enumerate(g):
         emit(place(q, u + m * (x + n[i] / 2), v - 1.95, 0, ly), ly); x += n[i]
-        if i < 2: emit(place(LineString([(-.3, -.35), (.3, .35)]).buffer(.07, cap_style='flat'), u + m * (x + gap / 2), v - 1.95, 0, ly), ly)
+        if i < 2: emit(place(LineString([(-.3, -.35), (.3, .35)]).buffer(PEN / 2, cap_style='flat'), u + m * (x + gap / 2), v - 1.95, 0, ly), ly)
         x += gap
 
 
 connectors(); polarity(); frame(); rotors(F); rotors(B); antenna(); brand()
 i = T.rindex('\n)'); m = T.rfind('\n\t(embedded_fonts'); i = m if m > 0 else i
 open(BOARD, 'w').write(T[:i] + '\n' + '\n'.join(out) + T[i:]); print('silkscreen items', len(out))
+json.dump(INK, open(HERE + '/ink.json', 'w'))

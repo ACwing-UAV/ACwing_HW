@@ -1,6 +1,6 @@
 # ACwing FC rev B – Specification (draft 6, 2026-12-23)
 
-Status: **schematic and layout complete, not yet ordered**. Project: `05 - FC_B_KiCadProj`. Two assembled boards will be ordered (owner, 2026-12-24); vias moved off the logo and the labels the same day, corner radius 3.5 mm: this design is released as the **new FC rev A**; the current rev A (STM32WB55) is archived unbuilt. "Rev B" is the working name until then; the board already carries "REV A".
+Status: **schematic and layout complete, not yet ordered**. Project: `05 - FC_B_KiCadProj`. Two assembled boards will be ordered (owner, 2026-12-24); all vias moved off the artwork and the legend made printable on 2026-12-25 (Gerbers of an earlier date are obsolete), corner radius 3.5 mm: this design is released as the **new FC rev A**; the current rev A (STM32WB55) is archived unbuilt. "Rev B" is the working name until then; the board already carries "REV A".
 
 | Draft | Change |
 |---|---|
@@ -31,7 +31,7 @@ Firmware: **ACwing firmware (IEKF) is primary**; ArduPilot is a compatibility go
 
 ## 3. Design rules
 
-PCBWay standard class: clearance ≥ 0.11 mm, track ≥ 0.105 mm, **every separate copper pair ≥ 0.106 mm including same-net**, no via within 0.11 mm of an SMD pad (exposed pad of U1 excepted; its vias sit between the paste openings), hole 0.2 mm, ENIG, blue mask, white legend.
+PCBWay standard class: clearance ≥ 0.11 mm, track ≥ 0.105 mm, **every separate copper pair ≥ 0.106 mm including same-net**, no via within 0.11 mm of an SMD pad (exposed pad of U1 excepted; its vias sit between the paste openings), hole 0.2 mm, ENIG, blue mask, white legend. Common rules of all boards: [ACwing_board_rules.md](../04%20-%20System_Docs/ACwing_board_rules.md); measured on the Gerber files in `ACwing_FC_B_audit.txt`.
 
 ## 4. Power
 
@@ -88,13 +88,13 @@ Pin allocation: [ACwing_FC_B_pinmap.csv](ACwing_FC_B_pinmap.csv), generated from
 ## 7. Layout
 
 - Top: power, MCU, sensors, connectors. **Bottom: microSD and low passives** (series, pull-up and filter parts); nothing taller than the card socket.
-- **Slot in all planes round the magnetometer corner**, open on one side: supply return current cannot flow under U8. Calculated DC field at U8 with 1.24 A of 5 V load: about 1.6 µT with the slot, about 15 µT without (first layout, 1.0 A). Inductors, ESC cables and motors are not included.
+- **Slot in all planes round the magnetometer corner**, open on one side: supply return current cannot flow under U8. Calculated DC field at U8 with 1.24 A of 5 V load: about 1.2 µT with the slot, about 15 µT without (first layout, 1.0 A). Inductors, ESC cables and motors are not included.
 - No tracks or vias under U7, U8; none on the top layer under U5, U6. Only sensor nets enter the corner of U7 and U8.
 - **C76–C78 (100 pF) bridge the slot at 2.4 GHz** (it is about 24 mm long, near a quarter wave) and stay open at DC. Never replace them with 0 Ω.
 - Antenna area of the WB5MMG: no copper on any layer, sizes as in the ST placement drawing (7.6 × 2.5 mm). The module sits at mid-edge, not in a corner as ST prefers: range is lower than the best case, enough for configuration and telemetry; measure RSSI.
 - No signal copper within 3.9 mm of the screw hole centres.
 - **Non-magnetic screws** (nylon, brass or titanium), above all at the hole beside U8 (8.9 mm away).
-- Some B.Cu signals cross the edges of the In2 islands: motor lines with 100 Ω, slow signals, one UART and one microSD data line (SD_D3). C74, C75 and the ground stitching give the return path. USB and the SD and SPI clocks do not cross.
+- Some B.Cu signals cross the edges of the In2 islands: motor lines with 100 Ω, slow signals, one UART, IMU data lines (no clock) and one microSD data line (SD_D3). C74, C75 and the ground stitching give the return path. USB and the SD and SPI clocks do not cross.
 - Silkscreen: connector tags and pin names, brand, orientation marks, the same artwork on both sides; no reference designators. Gold corner accents are mask openings over the GND pour (exposed GND 0.65 mm from the edge: keep a conductive frame off them); `copper_check.py` verifies them. Three fiducials per side.
 
 ## 8. Checks done

@@ -49,15 +49,16 @@ All active parts are from ST again. The module has its own 4.7 kΩ I²C pull-ups
 
 - Outline and heights: `ACwing_GPS_C_mech_outline.dxf`, `ACwing_GPS_C.step`.
 - Top: antenna **8.3 mm** with the glue. Bottom: connectors 2.95 mm, module 2.5 mm, antenna pin about 1 mm.
-- Screw heads up to Ø7.8 mm. **Nylon or brass, no steel**: the compass is 22.5 mm from the front holes.
+- Screw heads up to Ø7.8 mm. **Nylon or brass, no steel**: the compass is at (0, +20.9), 22.6 mm from the front holes (moved 2 mm to the rear on 2026-12-25, for the chevrons on the axis).
 - Keep 10 mm free beside each connector for the plug. Nothing above the antenna; a thin plastic cover needs a new check of the reception.
 
 ## 5. Checks done
 
 - KiCad DRC and ERC: no findings. 74 pads compared with the circuit description: no difference.
+- Common rules of all boards: [ACwing_board_rules.md](../04%20-%20System_Docs/ACwing_board_rules.md), measured on the Gerber files in `ACwing_GPS_C_audit.txt`.
 - PCBWay rules: gaps ≥ 0.106 mm also inside one net, holes 0.2 mm, no via in a pad.
 - Antenna pin: 2.5 mm from the centre, hole 1.0 mm. Two independent public footprints agree; one of them was checked by its author against the Taoglas DXF.
-- Compass: with 0.3 A through the supply tracks, below 0.6 µT, return current ignored [C].
+- Compass: with 0.3 A through the supply tracks, below 0.9 µT, return current ignored [C].
 
 ## 6. Open points before the order
 

@@ -1,0 +1,29 @@
+== ACwing_GPS_C  55.00 x 55.00 mm
+  ok   F_Cu gap between nets              min 0.200
+  ok   F_Cu gap inside a net              min 0.200
+  ok   F_Cu track width                   min 0.150
+  ok   F_Cu copper to edge                min 0.299
+  ok   B_Cu gap between nets              min 0.133
+  ok   B_Cu gap inside a net              min 0.200
+  ok   B_Cu track width                   min 0.150
+  ok   B_Cu copper to edge                min 0.299
+  ok   F_Cu via at an SMD pad             
+  ok   B_Cu via at an SMD pad             
+  ok   via ring                           min 0.125
+  ok   drill                              min 0.200
+  ok   wall between holes                 min 0.525
+  ok   F legend on open copper (mm2)      
+  ok   F legend stroke                    min 0.150
+  ok   F legend thin artwork              
+  ok   F vias under the artwork           0 
+  ok   F solder mask web                  min 0.200
+  ok   F legend to edge 0.15              
+  ok   B legend on open copper (mm2)      
+  ok   B legend stroke                    min 0.150
+  ok   B legend thin artwork              
+  ok   B vias under the artwork           0 
+  ok   B solder mask web                  min 0.140
+  ok   B legend to edge 0.15              
+  vias 372, holes {0.2: 372, 1.0: 1, 3.2: 4}
+
+boards with findings: none
