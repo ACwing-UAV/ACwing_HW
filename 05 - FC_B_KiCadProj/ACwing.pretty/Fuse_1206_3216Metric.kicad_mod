@@ -1,14 +1,12 @@
 (footprint "Fuse_1206_3216Metric"
 	(version 20260206)
-	(generator "pcbnew")
-	(generator_version "10.99")
+	(generator "kicad-footprint-generator")
 	(layer "F.Cu")
 	(descr "Fuse SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 	(tags "fuse")
 	(property "Reference" "REF**"
 		(at 0 -1.83 0)
 		(layer "F.SilkS")
-		(uuid "f0974b8c-d03e-4016-826e-6f282ccae834")
 		(effects
 			(font
 				(size 1 1)
@@ -19,7 +17,6 @@
 	(property "Value" "Fuse_1206_3216Metric"
 		(at 0 1.83 0)
 		(layer "F.Fab")
-		(uuid "330d0e8b-5b84-4747-9506-8ff15b4595bc")
 		(effects
 			(font
 				(size 1 1)
@@ -27,33 +24,10 @@
 			)
 		)
 	)
-	(property "Datasheet" ""
-		(at 0 0 0)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "dde0131e-0acf-4637-87b1-18c9b7f79424")
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-	)
-	(property "Description" ""
-		(at 0 0 0)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "60f8f16e-bcbf-4908-95e7-d4682d00504d")
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-	)
 	(property "KiLib_Generator" "SMD_2terminal_chip_molded"
 		(at 0 0 0)
 		(layer "F.SilkS")
 		(hide yes)
-		(uuid "4b363082-005b-40fd-8820-e6c9b1ed2c93")
 		(effects
 			(font
 				(size 1 1)
@@ -63,26 +37,6 @@
 	)
 	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
-	(fp_line
-		(start -0.602064 -0.91)
-		(end 0.602064 -0.91)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "7c06c9bc-67b1-49ae-8dc4-412a37410db8")
-	)
-	(fp_line
-		(start -0.602064 0.91)
-		(end 0.602064 0.91)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "44262455-73cc-4f74-8a12-b0fe35f27dce")
-	)
 	(fp_rect
 		(start -2.28 -1.13)
 		(end 2.28 1.13)
@@ -92,7 +46,6 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "59ec3020-00b1-48a2-b2d0-699f60ba6ad8")
 	)
 	(fp_rect
 		(start -1.6 -0.8)
@@ -103,12 +56,10 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "e0ad66c1-207a-47c0-9f9a-0e10dd9b14ab")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(layer "F.Fab")
-		(uuid "7dbd27d1-9a39-4a79-8d8d-186e8ab3444d")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -121,14 +72,12 @@
 		(size 1.25 1.75)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.2)
-		(uuid "79c9eb39-6724-4555-8928-d7cee8a7d761")
 	)
 	(pad "2" smd roundrect
 		(at 1.4 0)
 		(size 1.25 1.75)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.2)
-		(uuid "99683147-e73c-45a9-a034-a2f45c89df14")
 	)
 	(embedded_fonts no)
 	(model "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1206_3216Metric.step"

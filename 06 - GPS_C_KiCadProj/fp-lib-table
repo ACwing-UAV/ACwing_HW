@@ -1,3 +1,4 @@
-(fp_lib_table (version 7)
-  (lib (name "ACwing_GPS_C") (type "KiCad") (uri "${KIPRJMOD}/ACwing_GPS_C.pretty") (options "") (descr "ACwing project footprints"))
+(fp_lib_table
+  (version 7)
+  (lib (name "ACwing_GPS_C")(type "KiCad")(uri "${KIPRJMOD}/ACwing_GPS_C.pretty")(options "")(descr "ACwing project footprints"))
 )

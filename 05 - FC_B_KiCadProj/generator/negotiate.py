@@ -30,11 +30,6 @@ def cls(hw, c, via=0):
     return combos.index((hw, c, via))
 P = lambda *a: out.append(' '.join(str(round(x, 4)) if isinstance(x, float) else str(x) for x in a))
 
-def logo_ink(u=-10.95, v=-11.65, k=4.9 / 9):
-    t = open(HERE + '/logo_9mm.kicad_mod').read()
-    return [Polygon([(u + k * float(x), v - k * float(y)) for x, y in re.findall(r'\(xy ([-\d.]+) ([-\d.]+)\)', m[1])]).buffer(0) for m in re.finditer(r'\(fp_poly\s+\(pts(.*?)\)\s+\(stroke', t, re.S)]
-
-
 # ---- obstacles
 for (r, k), qs in PAD.items():
     n = d.PARTS[r]['pins'].get(k) if k else None; n = n or '%s-%s' % (r, k)
@@ -63,6 +58,7 @@ for r, hu, hv in ns['SENS']:
     P('K', 0, 1, 1, u - bu, v - bv, u + bu, v + bv, 0.0); P('K', 0, 2, 1, u - a, v - b, u + a, v + b, 0.0)
     if not imu: P('K', 1, 2, 1, u - bu, v - bv, u + bu, v + bv, 0.0)
     for l in (0, 1): P('M', l, u, v, u, v, {'U8': 9.0, 'U7': 6.0}.get(r, 3.2), {'U8': 3.0, 'U7': 2.5}.get(r, 1.8))
+for l in (0, 1): P('M', l, -12.6, -14.6, -12.6, -2.5, 2.4, 6.0)                       # keeps the 5 V link away from the magnetometer: it goes round the front
 E, R = 27.5, 3.5; ring = []
 for cx, cy, a0 in ((E - R, E - R, 0), (R - E, E - R, 90), (R - E, R - E, 180), (E - R, R - E, 270)): ring += [(cx + R * math.cos(math.radians(a0 + i * 10)), cy + R * math.sin(math.radians(a0 + i * 10))) for i in range(10)]
 for a, c in zip(ring, ring[1:] + ring[:1]):
@@ -70,11 +66,9 @@ for a, c in zip(ring, ring[1:] + ring[:1]):
 for l in (0, 1): P('K', l, 2, 1, -27.5, -8.2, -24.9, -.1, 0.0)                       # antenna
 P('K', 0, 2, 1, 4.7, -27.4, 14.1, -21.45, 0.0)                                        # no copper under the USB shell
 P('K', 1, 2, 1, -1.95, 23.1, 1.95, 25.5, 0.0)                                        # gold arrow on the bottom
-for g in logo_ink():                                                                  # no via through the ink of the logo
-    x0, y0, x1, y1 = g.bounds
-    for i in range(int((x1 - x0) / .1) + 1):
-        for j in range(int((y1 - y0) / .1) + 1):
-            if g.buffer(.03).contains(Point(x0 + i * .1, y0 + j * .1)): P('K', 0, 1, 0, x0 + i * .1, y0 + j * .1, x0 + i * .1, y0 + j * .1, .05)
+INK = {(round(x / .1), round(y / .1)) for q in json.load(open(HERE + '/ink.json')).values() for p in q if len(p) > 3 for g in [Polygon(p).buffer(.03)] for x0, y0, x1, y1 in [g.bounds]
+       for x in [x0 + i * .1 for i in range(int((x1 - x0) / .1) + 2)] for y in [y0 + j * .1 for j in range(int((y1 - y0) / .1) + 2)] if g.contains(Point(x, y))}
+for i, j in sorted(INK): P('K', 0, 1, 0, i * .1, j * .1, i * .1, j * .1, -.125)         # no via drill through logo, names, frame or gold, both sides (ink.json from silk.py)
 P('Q', -27.3, -17.8, -12.2, -9.3)
 for n, ly, _, poly in ZONES:
     if ly == 'In2.Cu':                                                              # crossing a split of the reference plane costs extra

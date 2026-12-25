@@ -1,6 +1,6 @@
 # ACwing Mech B1 rev B – electronics reply and plan to the first flight
 
-**Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-24 · **Answers:** `ACwing_Mech_B1_weight_study.md` and `ACwing_Mech_B1_review_A.md`
+**Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-24, section 8 recalculated 2026-12-25 · **Answers:** `ACwing_Mech_B1_weight_study.md` and `ACwing_Mech_B1_review_A.md`
 
 Basis: the two documents, the 3D model of rev B, and a review by an electronics / UAV specialist. Nothing has been measured. **[C]** = calculated, **[E]** = estimate, **[O]** = waits for the owner.
 
@@ -10,7 +10,7 @@ Basis: the two documents, the 3D model of rev B, and a review by an electronics 
 
 - **The flight controller needs no copper change for this frame.** It can be ordered when the points in section 4 are closed.
 - The critical path to the first flight is the **H7 firmware**, not the frame.
-- The outdoor mass (225 g) is credible; GPS rev C brings it to about 237 g. The indoor mass (240 g) is not yet: with missing wiring it comes to about 247 g, and the spread is 9 g.
+- Mass of rev B with motor leads cut to 85 mm: 243 g outdoor, 244 g indoor, likely spread +8 to +9 g (mechanics, 2026-12-25). **The 250 g limit is not safe yet**: weigh the parts first.
 
 ## 2. Answers to the mechanical requests
 
@@ -25,14 +25,14 @@ Basis: the two documents, the 3D model of rev B, and a review by an electronics 
 
 ## 3. Requests to the mechanics
 
-1. **FC corner radius 3.5 mm** (the handover said 5 mm): the farthest corner point is 37.4 mm from the centre, not 36.8 mm: with the 78 mm motor radius and 3" propellers 2.5 mm of clearance remain. Check the arches and the cover. GPS rev C has the same outline: use `ACwing_GPS_C.step`.
+1. **FC corner radius 3.5 mm** (the handover said 5 mm): the farthest corner point is 37.4 mm from the centre, not 36.8 mm: 3.65 mm of clearance with the 85.5 mm motor radius and 3.5" propellers of rev B. Check the arches and the cover. GPS rev C has the same outline: use `ACwing_GPS_C.step`.
 2. ESC adapter 45 × 45 → 20 × 20 mm for a commercial board of about 33 × 46 mm (owner: confirmed).
-3. **Name the propeller.** The 8.5 A in the study belongs to the 3.5" HQ 3520-3 in the motor maker's table; the 3" GF 3028-3 takes 6.4 A at full throttle on 4S. A 3.5" propeller needs a motor radius of 84 mm; the frame has 78 mm.
+3. ~~Name the propeller~~: closed on 2026-12-25. Rev B has 3.5" 3520-3 propellers and a motor radius of 85.5 mm. Our earlier figures assumed 3" and 78 mm.
 4. Holders for XT30, capacitor (Ø10 × 20 mm) and receiver: pulling the plug must not load the ESC pads.
 5. Cover: 3 mm hole for the BOOT button at (18.6, −15.2).
 6. Battery leads twisted, away from the left edge and from the rear-left corner.
 7. Mass table: wiring is 8 g; cables, XT30 and capacitor were estimated at 14 g in the handover. Motor leads cut to 85 mm.
-8. Frame modes against about 230 Hz, the rotation frequency in hover [C].
+8. Frame modes against **188 Hz** (rotation in hover) and **564 Hz** (blade-pass) [C]; it said 230 Hz.
 
 ## 4. Flight controller: points to close before the order
 
@@ -77,10 +77,30 @@ Notes for the build: flash the board on the fixture before it goes into the fram
 - Altitude from ToF and barometer. The on-board magnetometer is not fused in flight: yaw drifts slowly, acceptable for flow hold, not for UWB position control.
 - Outdoor drones with ELRS: the kill channel must act **always**, not only while the radio has the control (today's rule in section 6 of the Pilot handover).
 
-## 8. Performance estimate, 4S 550 mAh, GF 3028-3 [C]
+## 8. Performance and electrical load, rev B as modelled (2026-12-25) [C]
 
-| | 225 g | 240 g |
+T-Motor F1404 2900 KV, 3.5" HQ 3520-3, 4S 550 mAh (53 g), motor radius 85.5 mm. Source: the motor maker's bench table (stiff 16.8 V supply, no frame, no guards), copied at fpv-db.com/motors/t-motor-f1404. Script: `99 - Tools/propulsion/mech_b1.py`. The table starts at 137 g per motor; hover is at 61 g, so **hover power is extrapolated** and given as a range.
+
+| Hover | Outdoor, 243 g | Indoor, 244 g, guards cost 10 % power [E] |
 |---|---|---|
-| Hover thrust per motor | 56 g (19 %) | 60 g (20 %) |
-| Thrust to weight, from the maker's table | 5.2 | 4.9 |
-| Hover time with 80 % of the pack | 7.5–8 min | 7–7.5 min |
+| Thrust per motor | 61 g (17 % of the maximum) | 61 g (17 %) |
+| Pack current | 2.8–3.4 A | 3.1–3.7 A |
+| **Time with 80 % of the pack** | **7.4–9.0 min** | **6.8–8.2 min** |
+| Rotation / blade-pass frequency | 188 Hz / 564 Hz | the same |
+
+| Throttle | Per motor | Pack | Total thrust | Thrust to weight | ESC loss, 1.4 / 3 mΩ MOSFETs [E] |
+|---|---|---|---|---|---|
+| 75 % | 4.8 A | 19 A | 1001 g | 4.1 | 1.7 / 2.1 W |
+| 85 % | 6.2 A | 25 A | 1167 g | 4.8 | 2.3 / 3.1 W |
+| **100 %** | **8.5 A** | **34 A** | 1401 g | 5.8 | 3.6 / 5.0 W |
+
+**What follows**
+
+1. **The battery plug is the weakest part, not the ESC.** An XT30 is rated 15 A continuous and 30 A peak; the table gives 34 A. A real pack sags, so expect 28–34 A [E].
+2. **Limit the motor output to 85 % in the firmware** (about 25 A). Thrust to weight stays at 4.8 against a goal of 3. For the first indoor flights use 75 %. Later, limit on the measured CUR value.
+3. Pack: 34 A is 62 C on 550 mAh. Do not trust the printed C rating: measure the sag at 25 A. A LiHV pack is charged to 4.2 V per cell only.
+4. The goal of 8 min is met outdoors only in the better half of the range, and hardly with guards. Measure the hover current before buying more packs.
+5. **Blade-pass at 564 Hz touches the upper end of the FC board mode (360–560 Hz [E]).** The grommets (40–90 Hz) filter it strongly; the tap test decides.
+6. The arch mode (about 70 Hz) is crossed at 4200 rpm. Set the idle speed above it, about 6000 rpm (17 g per motor), and do not let the motors dwell there.
+7. Gyro notch filters must follow the rotation from about 100 to 450 Hz (26 700 rpm at full throttle).
+8. Clearance from propeller to FC corner: 85.5 − 44.45 − 37.4 = **3.65 mm**, goal 3 mm met. Between neighbouring propellers 32 mm.

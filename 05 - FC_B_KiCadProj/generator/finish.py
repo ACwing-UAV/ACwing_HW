@@ -1,5 +1,5 @@
 """Finishing pass on the routed board: drops dangling vias, adds ground stitching. usage: finish.py <board> <drc.json> [clean]"""
-import json, math, re, sys, uuid
+import json, math, os, re, sys, uuid
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.strtree import STRtree
 from shapely import prepare
@@ -11,8 +11,13 @@ ns = {'box': lambda x0, y0, x1, y1: [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 'A
 for name in ('SENS', 'CARD_KO', 'MOAT', 'ARTWORK', 'LOGO_BACK'): exec(re.search(r'^%s = .*' % name, src, re.M)[0], ns)
 exec(src[src.index('ZONES = ['):src.index('\n]\n', src.index('ZONES = [')) + 2], ns)
 
-# ---- dangling vias reported by the DRC
+# ---- dangling vias reported by the DRC, and free ground vias below the artwork
 bad = []
+if os.path.exists(HERE + '/ink.json') and sys.argv[3:] == ['clean']:
+    INK = [Polygon(p).buffer(0).buffer(.12) for q in json.load(open(HERE + '/ink.json')).values() for p in q if len(p) > 3]; ends = {(round(x, 3), round(y, 3)) for a, c, w, l, n in TR for x, y in (a, c)}
+    for m in re.finditer(r'\n\t\(via\n.*?\n\t\)', T, re.S):
+        x, y = map(float, re.search(r'\(at ([-\d.]+) ([-\d.]+)', m[0]).groups())
+        if '(net "GND")' in m[0] and (round(x, 3), round(y, 3)) not in ends and any(g.contains(Point(x - 150, 100 - y)) for g in INK): bad.append(re.search(r'\(uuid "([^"]*)', m[0])[1])
 def walk(o):
     if isinstance(o, dict):
         if o.get('type') in ('via_dangling', 'track_dangling'): bad.extend(i['uuid'] for i in o['items'])
@@ -40,6 +45,7 @@ for r, hu, hv in ns['SENS']: u, v = pos[r][:2]; obs.append(box(u - hu, v - hv, u
 for x0, y0, x1, y1 in ns['CARD_KO']: obs.append(box(x0, y0, x1, y1).buffer(R))
 for m in ns['MOAT']: obs.append(Polygon(m).buffer(R + .1))
 for x0, y0, x1, y1 in ns['ARTWORK'] + ns['LOGO_BACK']: obs.append(box(x0, y0, x1, y1).buffer(R))   # logo and name tags
+if os.path.exists(HERE + '/ink.json'): obs += [Polygon(p).buffer(0).buffer(R - .06) for q in json.load(open(HERE + '/ink.json')).values() for p in q if len(p) > 3]   # rest of the artwork, saved by silk.py
 obs.append(box(-1.9, 23.2, 1.9, 25.4))                                    # gold arrow on the bottom
 obs.append(box(-30, -8.2, -24.6, -.1))                                   # antenna area of the radio module
 for n, l, _, poly in ns['ZONES']:

@@ -5,6 +5,7 @@ Works on the saved file as text, coordinates in the board frame (u, v). usage: p
 import json, math, os, re, sys, uuid
 import design as d
 from geom import pads
+from shapely.geometry import Point, Polygon
 HERE = os.path.dirname(os.path.abspath(__file__)); BOARD = sys.argv[1]
 pos = {k: tuple(v) for k, v in json.load(open(HERE + '/placement.json')).items()}
 NS = uuid.UUID('5b0e1f0c-7c55-4a63-9f43-51a4f1f0a001'); out = []; n = [0]
@@ -22,6 +23,7 @@ CARD_KO = [(2.475, -19.625, 3.225, -16.025), (2.475, -14.825, 3.225, -11.575), (
 # logo and name tags on the silkscreen: no stitching via through them (routed vias: negotiate.py keeps the ink of the top logo free)
 ARTWORK = [(-13.9, -14.2, -8.0, -9.1), (20.8, -4.2, 26.4, -2.8), (-13.8, 22.6, -12.4, 26.6), (12.4, 22.6, 13.8, 26.6), (20.8, 13.8, 26.4, 15.2), (-12.3, -20.0, -8.0, -18.6), (-2.8, -20.0, 1.5, -18.6), (-11.0, 24.0, -3.0, 25.8), (3.0, 24.0, 11.0, 25.8), (23.1, 6.4, 24.9, 13.6), (23.1, -2.6, 24.9, 4.6), (-14.1, 4.9, -10.6, 6.6), (-14.1, 2.4, -10.6, 4.0), (17.5, -5.5, 22.2, -3.9)]
 LOGO_BACK = [(-6.1, -6.4, 6.1, 7.3)]
+INK = [(g.bounds, g) for q in json.load(open(HERE + '/ink.json')).values() for p in q if len(p) > 3 for g in [Polygon(p).buffer(0).buffer(.12)]]     # outlines saved by silk.py
 VIAS, SEGS = [], []  # (u, v, net), (a, b, w, net, layer)
 
 
@@ -35,6 +37,7 @@ def clr(n1, n2): return 0.16 if 'USB_D' in str(n1) + str(n2) or 'USB_C_' in str(
 
 
 def via_ok(u, v, net, r=0.225):
+    if any(x0 < u < x1 and y0 < v < y1 and g.contains(Point(u, v)) for (x0, y0, x1, y1), g in INK): return False      # drill 0.03 mm clear of the artwork
     if any(x[0][0] - r < u < x[1][0] + r and x[0][1] - r < v < x[2][1] + r for x in MOAT): return False
     if max(abs(u), abs(v)) > 27.5 - 0.35 - r: return False
     if any(x0 - r < u < x1 + r and y0 - r < v < y1 + r for x0, y0, x1, y1 in CARD_KO): return False

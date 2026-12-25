@@ -1,103 +1,11 @@
-(footprint "Taoglas_GVLB25x.A_25x25mm_Pin"
-	(version 20260206)
-	(generator "pcbnew")
-	(generator_version "10.99")
-	(layer "F.Cu")
-	(descr "Taoglas GVLB258.A / GVLB256.A stacked L1/L5 patch, 25 x 25 mm, pin type, adhesive")
-	(property "Reference" "REF**"
-		(at 0 -2 0)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "3bc778d5-2f79-4bed-8554-a67177cb6bba")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Value" "Taoglas_GVLB25x.A_25x25mm_Pin"
-		(at 0 2 0)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "73329ab1-d682-4429-b1ea-280b0c1429b1")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Datasheet" ""
-		(at 0 0 0)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "ef10271a-80bd-4e56-a51f-b389c288c48c")
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-	)
-	(property "Description" ""
-		(at 0 0 0)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "241be08c-6b19-439f-baa4-e6859d2a3231")
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-	)
-	(attr through_hole)
-	(duplicate_pad_numbers_are_jumpers no)
-	(fp_rect
-		(start -12.75 -12.75)
-		(end 12.75 12.75)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(fill no)
-		(layer "F.CrtYd")
-		(uuid "e08c2179-aaa8-4915-bb07-fc14a3258e39")
-	)
-	(fp_rect
-		(start -12.5 -12.5)
-		(end 12.5 12.5)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(fill no)
-		(layer "F.Fab")
-		(uuid "d6eed4ce-add7-4aad-a232-ca923d6cf0de")
-	)
-	(pad "1" thru_hole circle
-		(at 0 2.5)
-		(size 1.4 1.4)
-		(drill 1)
-		(layers "*.Cu" "F.Mask")
-		(remove_unused_layers no)
-		(uuid "3c732a6f-6161-472b-921f-45978ce92af9")
-	)
-	(pad "1" smd circle
-		(at 0 2.5)
-		(size 2.2 2.2)
-		(layers "B.Cu" "B.Mask")
-		(uuid "6d2c6466-5d92-4977-9dab-1f6582542f76")
-	)
-	(embedded_fonts no)
-	(model "${KIPRJMOD}/3d/patch_l1l5.step"
-		(offset
-			(xyz 0 0 0)
-		)
-		(scale
-			(xyz 1 1 1)
-		)
-		(rotate
-			(xyz 0 0 0)
-		)
-	)
+(footprint "Taoglas_GVLB25x.A_25x25mm_Pin" (version 20240108) (generator "acwing") (layer "F.Cu")
+  (descr "Taoglas GVLB258.A / GVLB256.A stacked L1/L5 patch, 25 x 25 mm, pin type, adhesive")
+  (attr through_hole)
+  (fp_text reference "REF**" (at 0 -2) (layer "F.Fab") hide (effects (font (size 1 1) (thickness 0.15))))
+  (fp_text value "Taoglas_GVLB25x.A_25x25mm_Pin" (at 0 2) (layer "F.Fab") hide (effects (font (size 1 1) (thickness 0.15))))
+  (fp_rect (start -12.5 -12.5) (end 12.5 12.5) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab"))
+  (fp_rect (start -12.75 -12.75) (end 12.75 12.75) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
+  (pad "1" thru_hole circle (at 0 2.5) (size 1.4 1.4) (drill 1) (layers "*.Cu" "F.Mask"))
+  (pad "1" smd circle (at 0 2.5) (size 2.2 2.2) (layers "B.Cu" "B.Mask"))
+  (model "${KIPRJMOD}/3d/patch_l1l5.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

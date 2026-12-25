@@ -42,6 +42,7 @@ connects to the FC expansion bus (Qwiic) with a standard JST SH 4-pin cable.
 | `ACwing_Flow_A_BoM.xlsx` | BoM, 29 parts on 16 lines, with LCSC numbers |
 | `ACwing_Flow_A_CPL.xlsx`, `ACwing_Flow_A_assembly.pdf` | positions (origin = lower left corner, KiCad rotations) and assembly drawing |
 | `ACwing_Flow_A_gerber.zip` | Gerber (2 copper layers), Excellon drill files, IPC-D-356 netlist, origin at the lower left corner |
+| `ACwing_Flow_A_audit.txt` | rules of [ACwing_board_rules.md](../04%20-%20System_Docs/ACwing_board_rules.md) measured on the Gerber files |
 | `ACwing_Flow_A_DRC.rpt` | KiCad DRC report (0 violations, 0 unconnected pads) |
 | `ACwing_Flow_A.step`, `ACwing_Flow_A_3D.png` | STEP of the assembled board; 3D renders (top, isometric, bottom) |
 | `ACwing_Flow_A_mech_outline.dxf` | mechanical outline for the frame design |
@@ -71,7 +72,7 @@ KiCad sources in [`04 - FLOW_KiCadProj/`](../../04%20-%20FLOW_KiCadProj/):
 | PA6 | SPI MISO | others | not connected |
 
 - **SWD pads on the back**, named on the board. Seen from the back, front edge up, from the left: CLK, DIO, GND, RST, 3V3
-  (TP1 to TP5), in one row at v = +5.7. Program the board before mounting it.
+  (TP1 to TP5), in one row at v = +5.65. Program the board before mounting it.
 - **Bus map.** GPS 0x42, GPS compass 0x1E, ToF 0x29, flow bridge 0x3B: no clash.
 
 ## Mechanics

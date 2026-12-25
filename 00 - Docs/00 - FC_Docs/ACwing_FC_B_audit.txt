@@ -1,0 +1,38 @@
+== ACwing_FC_B  55.00 x 55.00 mm
+  ok   F_Cu gap between nets              min 0.118
+  ok   F_Cu gap inside a net              min 0.118
+  ok   F_Cu track width                   min 0.130
+  ok   F_Cu copper to edge                min 0.299
+  ok   In1_Cu gap between nets            min 0.130
+  ok   In1_Cu gap inside a net            min 0.150
+  ok   In1_Cu track width                 
+  ok   In1_Cu copper to edge              min 0.299
+  ok   In2_Cu gap between nets            min 0.130
+  ok   In2_Cu gap inside a net            min 0.131
+  ok   In2_Cu track width                 
+  ok   In2_Cu copper to edge              min 0.299
+  ok   B_Cu gap between nets              min 0.118
+  ok   B_Cu gap inside a net              min 0.109
+  ok   B_Cu track width                   min 0.130
+  ok   B_Cu copper to edge                min 0.299
+  ok   F_Cu via at an SMD pad             
+       thermal pads with vias: {'U1,17,EP_17': 9}
+  ok   B_Cu via at an SMD pad             
+  ok   via ring                           min 0.125
+  ok   drill                              min 0.200
+  ok   wall between holes                 min 0.350
+  ok   F legend on open copper (mm2)      
+  ok   F legend stroke                    min 0.150
+  ok   F legend thin artwork              
+  ok   F vias under the artwork           0 
+  ok   F solder mask web                  min 0.116
+  ok   F legend to edge 0.15              
+  ok   B legend on open copper (mm2)      
+  ok   B legend stroke                    min 0.150
+  ok   B legend thin artwork              
+  ok   B vias under the artwork           0 
+  ok   B solder mask web                  min 0.180
+  ok   B legend to edge 0.15              
+  vias 579, holes {0.2: 579, 0.6: 8, 0.65: 2, 4.0: 4}
+
+boards with findings: none

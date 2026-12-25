@@ -1,5 +1,5 @@
 """Planned copper (antenna line), ground pours, router.c for the other nets, ground stitching. usage: route.py <board> plan|route|stitch"""
-import math, re, subprocess, sys, uuid
+import json, math, os, re, subprocess, sys, uuid
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 import design as d
@@ -52,6 +52,8 @@ if STEP == 'route':
     for p, n in VI: [P('O', l, nid(n), 0, *uv(p), *uv(p), .225, max(clr(n), .135)) for l in (0, 1)]
     P('K', 0, 2, 1, -PATCH, -PATCH - 1.5, PATCH, PATCH, 0.0); P('K', 1, 1, 1, -PATCH, -PATCH - 1.5, PATCH, PATCH, 0.0)   # solid ground plane under and beside the patch
     mu, mv = pos['U1'][:2]; P('K', 1, 2, 1, mu - 3.4, mv - 4.8, mu + 3.4, mv + 4.8, 0.0)                                   # ground only under the GNSS module
+    P('K', 1, 2, 1, *map(float, silk_areas.GOLD), 0.0)
+    for l, b in silk_areas.CLEAN: P('K', l, 2, 1, *map(float, b), 0.0)
     for b in silk_areas.AREAS + silk_areas.TEXT: P('K', 0, 1, 1, *map(float, b), 0.0)       # no via in the artwork
     E, R0 = 27.5, 3.5; ring = []
     for cx, cy, a0 in ((E - R0, E - R0, 0), (R0 - E, E - R0, 90), (R0 - E, R0 - E, 180), (E - R0, R0 - E, 270)): ring += [(cx + R0 * math.cos(math.radians(a0 + i * 10)), cy + R0 * math.sin(math.radians(a0 + i * 10))) for i in range(10)]
@@ -81,8 +83,11 @@ if STEP == 'route':
         else: cur.append((int(l), float(x), float(y)))
     save(); print('routed items', len(new)); sys.exit()
 
+def ink():
+    """Artwork of both sides as obstacles for a via: outlines saved by the last run of silk.py."""
+    f = os.path.join(HERE, 'ink.json'); return [Polygon(p).buffer(0).buffer(R - .06) for q in json.load(open(f)).values() for p in q if len(p) > 3] if os.path.exists(f) else []
 # stitching: a ground via wherever both pours are free, never in a pad, in the artwork or in the antenna window
-R = .225; obs = [Point(PIN).buffer(1.75 + R)] + [box(*b).buffer(R) for b in silk_areas.AREAS + silk_areas.TEXT]
+R = .225; obs = [Point(PIN).buffer(1.75 + R)] + [box(*b).buffer(R) for b in silk_areas.AREAS + silk_areas.TEXT] + ink()
 for k, qs in PAD.items():
     for u, v, w, h, ls in qs: obs.append(box(u - w / 2, v - h / 2, u + w / 2, v + h / 2).buffer(R + (3.2 if k[0][0] == 'H' else .7 if k[0][:3] == 'FID' else .125 if net_of(k) == 'GND' else .22)))
 for a, c, w, l, n in TR: obs.append(LineString([uv(a), uv(c)]).buffer(R + w / 2 + (.11 if n == 'GND' else .22)))
