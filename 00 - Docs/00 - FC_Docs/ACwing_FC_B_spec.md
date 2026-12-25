@@ -16,7 +16,7 @@ Status: **schematic and layout complete, not yet ordered**. Project: `05 - FC_B_
 |---|---|---|---|---|
 | 2 | Mini-UAV, outdoor, 4-in-1 ESC | 2S–6S | flow, baro, GPS + mag | GPS |
 | 3 | Mini-UAV, indoor, 4-in-1 ESC | 2S–6S | flow, baro | Qorvo UWB |
-| 4 | UAV, outdoor, one or two ESCs (4–8 motors) | 2S–6S | flow, baro, GPS + mag | GPS |
+| 4 | UAV, outdoor, one or two ESCs (4–8 motors, flat or coaxial) | 2S–6S | flow, baro, GPS + mag | GPS |
 
 Firmware: **ACwing firmware (IEKF) is primary**; ArduPilot is a compatibility goal. Betaflight / INAV are not goals.
 
@@ -122,7 +122,7 @@ Nothing has been measured on hardware yet.
 ## 10. Other boards and firmware
 
 - **ROS 2**: the MCU cannot run a full ROS 2 node (Linux and DDS needed). It can run a micro-ROS / Micro XRCE-DDS client on FreeRTOS and appear as a ROS 2 node through an agent on a companion computer or ground station. Link: AUX UART (no flow control) or USB. The companion computer needs its own 5 V supply: the AUX port gives 0.5 A at most. With USB in flight use a cable without the 5 V wire, otherwise the FC switches to USB power.
-- **ESC 4-in-1**: 2S–6S, 35 A per motor → `05 - ESC_4in1_Docs/ACwing_ESC4in1_A_spec.md`. It needs reverse-polarity protection, CUR ≤ 3.3 V and link pin order as above. The FC can fly first with a commercial 4-in-1 ESC.
+- **ESC 4-in-1**: 2S–6S, 25 A continuous and 45 A for 10 s per motor; one board for quad, two identical boards for hexa / octo, flat or coaxial (owner, 2026-12-25) → `05 - ESC_4in1_Docs/ACwing_ESC4in1_A_spec.md`. It needs reverse-polarity protection on the VBAT pin of the link, CUR ≤ 3.3 V and link pin order as above. The FC can fly first with a commercial 4-in-1 ESC.
 - **New brushless frame** on the 45 × 45 mount, below 250 g → `04 - System_Docs/ACwing_frame_B1_mechanical_handover.md`.
 - **GPS board**: Teseo-LIV4F (I2C 0x3A) needs a driver; the firmware only has the u-blox one.
-- **Firmware**: SPI port of the IMU driver, LSM6DSV32X, LPS22DF and IIS2MDC drivers, H7 port, BLE bridge on the WB5MMG.
+- **Firmware**: mixer table and motor-to-output map for every frame (ESC specification, section 5), SPI port of the IMU driver, LSM6DSV32X, LPS22DF and IIS2MDC drivers, H7 port, BLE bridge on the WB5MMG.
