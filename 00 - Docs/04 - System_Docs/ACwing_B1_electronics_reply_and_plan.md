@@ -90,17 +90,17 @@ T-Motor F1404 2900 KV, 3.5" HQ 3520-3, 4S 550 mAh (53 g), motor radius 85.5 mm. 
 
 | Throttle | Per motor | Pack | Total thrust | Thrust to weight | ESC loss, 1.4 / 3 mΩ MOSFETs [E] |
 |---|---|---|---|---|---|
-| 75 % | 4.8 A | 19 A | 1001 g | 4.1 | 1.7 / 2.1 W |
-| 85 % | 6.2 A | 25 A | 1167 g | 4.8 | 2.3 / 3.1 W |
-| **100 %** | **8.5 A** | **34 A** | 1401 g | 5.8 | 3.6 / 5.0 W |
+| **80 %, first flights** | 5.5 A | 21.9 A | 1088 g | 4.5 | 2.0 / 2.6 W |
+| **90 %, limit** | 6.9 A | 27.6 A | 1243 g | 5.1 | 2.7 / 3.6 W |
+| 100 %, not used | 8.5 A | 34 A | 1401 g | 5.8 | 3.6 / 5.0 W |
 
 **What follows**
 
 1. **The battery plug is the weakest part, not the ESC.** An XT30 is rated 15 A continuous and 30 A peak; the table gives 34 A. A real pack sags, so expect 28–34 A [E].
-2. **Limit the motor output to 85 % in the firmware** (about 25 A). Thrust to weight stays at 4.8 against a goal of 3. For the first indoor flights use 75 %. Later, limit on the measured CUR value.
-3. Pack: 34 A is 62 C on 550 mAh. Do not trust the printed C rating: measure the sag at 25 A. A LiHV pack is charged to 4.2 V per cell only.
+2. **Motor output limit in the firmware: 90 %, and 80 % for the first flights** (owner, 2026-12-25; requirement F12 of the indoor handover). At 90 % the pack gives 27.6 A: only 8 % below the peak rating of the plug and nearly twice its continuous rating, so full throttle is for short bursts. Feel the plug after the first hard flight. Later, limit on the measured CUR value.
+3. Pack: 27.6 A is 50 C on 550 mAh. Do not trust the printed C rating: measure the sag at 22 A and at 28 A. A LiHV pack is charged to 4.2 V per cell only.
 4. The goal of 8 min is met outdoors only in the better half of the range, and hardly with guards. Measure the hover current before buying more packs.
 5. **Blade-pass at 564 Hz touches the upper end of the FC board mode (360–560 Hz [E]).** The grommets (40–90 Hz) filter it strongly; the tap test decides.
-6. The arch mode (about 70 Hz) is crossed at 4200 rpm. Set the idle speed above it, about 6000 rpm (17 g per motor), and do not let the motors dwell there.
-7. Gyro notch filters must follow the rotation from about 100 to 450 Hz (26 700 rpm at full throttle).
+6. The arch mode (about 70 Hz) is crossed at 4200 rpm. The firmware default for the idle (5 % thrust, 17 g, about 6000 rpm) is above it: do not lower it.
+7. Gyro notch filters must follow the rotation from about 100 to 430 Hz (25 300 rpm at 90 %).
 8. Clearance from propeller to FC corner: 85.5 − 44.45 − 37.4 = **3.65 mm**, goal 3 mm met. Between neighbouring propellers 32 mm.

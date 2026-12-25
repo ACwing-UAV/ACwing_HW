@@ -98,7 +98,7 @@ The horizontal earth field is about 20 µT. So:
 
 **5.5 Vibration.** The FC on its grommets should resonate **well below the rotation frequency of the propellers in hover** (goal: at most half) and above about 40 Hz. The bare board, supported at its corners, has a first bending mode estimated at 360–560 Hz: do not let blade-pass or rotation frequency sit there in hover. Report hover speed, first frame modes and grommet stiffness.
 
-**5.6 Cooling.** The ESC loses about 4–5 W at full throttle with the 3.5" propellers of rev B, 2–3 W at the proposed limit of 85 % [E] (corrected 2026-12-25); the FC about 1.5 W, mostly at the front-left (L1, U1, D2). Leave air paths under and between the boards.
+**5.6 Cooling.** The ESC loses about 4–5 W at full throttle with the 3.5" propellers of rev B, 3–4 W at the firmware limit of 90 % [E] (corrected 2026-12-25); the FC about 1.5 W, mostly at the front-left (L1, U1, D2). Leave air paths under and between the boards.
 
 ## 6. Other parts to mount
 
