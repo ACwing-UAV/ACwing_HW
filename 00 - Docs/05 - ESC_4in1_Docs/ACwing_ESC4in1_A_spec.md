@@ -41,8 +41,8 @@ ESC link VBAT: only the ESC on link A powers the FC; on link B the VBAT pin is s
 ## 3. PCB
 
 - Proposal: **6 layers, 1 oz**, PCBWay standard class with the [common board rules](../04%20-%20System_Docs/ACwing_board_rules.md). Alternative: 4 layers, 2 oz (≥ 0.15 mm track and gap). No via in SMD pads in both cases.
-- Motor pads on the front and rear edges, reachable with a second board in the stack (leads soldered before stacking).
-- Battery and motor pads on the edges; power loop (bulk cap → high side → low side) as short as possible per channel; MCU and driver area on the opposite side of the power loop.
+- Motor pads on the front and rear edges (leads soldered before a second board is stacked), battery and capacitor on the right edge.
+- Power loop (bulk cap → high side → low side) as short as possible per channel; MCUs and drivers in the centre band between the two MOSFET rows.
 
 ## 4. Thermal and mechanical
 
@@ -66,4 +66,4 @@ ESC link VBAT: only the ESC on link A powers the FC; on link B the VBAT pin is s
 6. 3.3 V converter: L7987 is large for about 60 mA; look for a smaller ST part that stands 42 V.
 7. The FC is supplied from link A only: with two ESCs a cut cable on link A stops the FC.
 
-Closed: current class (25 A continuous, 45 A for 10 s); STM32G071 + STDRIVE101 instead of STSPIN32G4 (area, AM32 support); CUR scale 15 mV/A, zeroed when disarmed.
+Closed: current class (25 A continuous, 45 A for 10 s). Proposed by the study, to be confirmed with the schematic: STM32G071 + STDRIVE101 instead of STSPIN32G4 (area, AM32 support); CUR scale 15 mV/A, zeroed when disarmed.
