@@ -6,8 +6,8 @@ Valid for every ACwing board. Fab: PCBWay. Checked by `99 - Tools/board_audit/au
 
 | Rule | Limit | FC | GPS C | Flow A | ESC 4in1 |
 |---|---|---|---|---|---|
-| Gap between nets | ≥ 0.11 mm | 0.118 | 0.133 | 0.120 | 0.120 |
-| Gap between separate pieces of the same net | ≥ 0.106 mm | 0.109 | 0.200 | 0.200 | 0.109 |
+| Gap between nets | ≥ 0.11 mm | 0.118 | 0.133 | 0.120 | 0.126 |
+| Gap between separate pieces of the same net | ≥ 0.106 mm | 0.109 | 0.250 | 0.241 | 0.110 |
 | Track width | ≥ 0.105 mm | 0.130 | 0.150 | 0.130 | 0.130 |
 | Drill | ≥ 0.2 mm | 0.2 | 0.2 | 0.2 | 0.2 |
 | Via at an SMD pad | ≥ 0.106 mm away | ok, exposed pad of U1 excepted | ok | ok | ok |
@@ -19,7 +19,7 @@ Exception: the LDK130 of the flow board has pads 0.12 mm apart; its mask opens o
 
 **Open with PCBWay:** all vias are 0.45 / 0.2 mm, a ring of 0.125 mm. The standard table of PCBWay says 0.15 mm, the advanced table 3 mil (0.076 mm). Ask them to confirm it with the order.
 
-The ESC 4-in-1 follows the same limits (6 layers, 1 oz). A version with 2 oz on In2 and In3 needs the limits of that class, about 0.15 mm, to be confirmed by PCBWay.
+The ESC 4-in-1 has 8 layers with 2 oz inside. On its inner layers the limits are wider: gap ≥ 0.20 mm (measured 0.200), track ≥ 0.15 mm (measured 0.150). Its outer layers (1 oz) follow the table. Stack-up and limits to be confirmed by PCBWay.
 
 ## 2. Artwork
 

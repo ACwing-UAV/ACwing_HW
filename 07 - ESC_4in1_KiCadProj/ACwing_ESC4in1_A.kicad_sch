@@ -5,8 +5,8 @@
 	(uuid "b8a00d65-2e91-59c4-83a4-96bc846c6e0a")
 	(paper "A4")
 	(title_block
-		(title "ACwing ESC 4-in-1 rev A - 4 x STM32G071 + STDRIVE101, 2S-6S")
-		(date "2026-12-25")
+		(title "ACwing ESC 4-in-1 rev A - 4 x STM32G071 + STDRIVE102H, 2S-6S")
+		(date "2026-12-26")
 		(rev "A")
 		(company "ACwing - Andrea Cirillo")
 		(comment 1 "All active parts from STMicroelectronics (Zener D3 excepted)")

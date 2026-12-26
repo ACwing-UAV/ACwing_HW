@@ -44,18 +44,18 @@ own = {}
 def fet():
     it = [pad(i + 1, -1.905 + 1.27 * i, 2.65, .72, 1.1, extra=' (zone_connect 2)' if i < 3 else '') for i in range(4)] + [pad(5, 0, -.83, 4.4, 4.66, '"F.Cu" "F.Mask"', ' (zone_connect 2)', 'rect')]
     it += [pad('', sx * 1.05, y, 1.75, 1.2, '"F.Paste"') for sx in (-1, 1) for y in (-2.35, -.85, .65)]
-    write('ST_PowerFLAT_5x6', 'ST PowerFLAT 5x6 (types B, C, R): pins 1-3 source, 4 gate, tab 5 drain. Land for STL160N6LF7, STL320N4LF8, STL42P4LLF6; compare with the ST drawing before ordering', it, (2.62, 3.35), 'ST_PowerFLAT_5x6')
+    write('ST_PowerFLAT_5x6', 'ST PowerFLAT 5x6 (types B, C, R): pins 1-3 source, 4 gate, tab 5 drain. Land for STL270N6LF7, STL160N6LF7, STL42P4LLF6; compare with the ST drawing before ordering', it, (2.62, 3.35), 'ST_PowerFLAT_5x6')
 def shunt():
     write('R_Shunt_2512_CSS2H', 'Bourns CSS2H-2512R, 0.3 mOhm, 6.35 x 3.05 mm, pads 1.8 x 3.4 mm', [pad(1, -2.575, 0, 1.8, 3.4, shape='rect', extra=' (zone_connect 2)'), pad(2, 2.575, 0, 1.8, 3.4, shape='rect', extra=' (zone_connect 2)')], (3.55, 1.72), 'R_Shunt_2512_CSS2H')
 def wire(w, h):
     write('WirePad_%gx%gmm' % (w, h), 'Solder pad for a wire, no paste', [pad(1, 0, 0, w, h, '"F.Cu" "F.Mask"', ' (zone_connect 2)')], (w / 2 + .1, h / 2 + .1), attr='smd exclude_from_pos_files exclude_from_bom')
 def coil():
     write('L_Coilcraft_LPS4018', 'Coilcraft LPS4018, 3.9 x 3.9 x 1.7 mm', [pad(i + 1, x, 0, 1.3, 3.9) for i, x in enumerate((-1.45, 1.45))], (2.25, 2.1), 'L_Coilcraft_LPS4018')
-coil(); fet(); shunt(); wire(4.4, 2.5); wire(6, 3.4); wire(6, 6.8)
+coil(); fet(); shunt(); wire(4.4, 2.1); wire(6, 3.4); wire(6, 6.8)
 quad('ST_UFQFPN-28_4x4mm_P0.5mm', 'ST UFQFPN28, 4 x 4 x 0.55 mm, no exposed pad', 28, .5, 1.975, .55, .25, 0, 'ST_UFQFPN-28_4x4mm')
-quad('ST_VFQFPN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm', 'ST VFQFPN24, 4 x 4 x 1 mm, exposed pad 2.7 mm = ground', 24, .5, 1.95, .7, .27, 2.6, 'ST_VFQFPN-24_4x4mm')
-GEN = {'L_Coilcraft_LPS4018', 'ST_PowerFLAT_5x6', 'R_Shunt_2512_CSS2H', 'WirePad_4.4x2.5mm', 'WirePad_6x3.4mm', 'WirePad_6x6.8mm', 'ST_UFQFPN-28_4x4mm_P0.5mm', 'ST_VFQFPN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm'}
-NEW = {'MSOP-8_3x3mm_P0.65mm': 'MSOP-8_3x3mm', 'DFN-10-1EP_3x3mm_P0.5mm_EP1.65x2.38mm': 'DFN-10_3x3mm', 'D_SMB': 'D_SMB', 'D_SOD-523': 'D_SOD-523', 'D_SOD-323': 'D_SOD-323'}
+quad('ST_VFQFPN-40-1EP_5x5mm_P0.4mm_EP3.65x3.65mm', 'ST VFQFPN40, 5 x 5 x 1 mm, exposed pad 3.65 mm = ground', 40, .4, 2.425, .7, .2, 3.6, 'ST_VFQFPN-40_5x5mm')
+GEN = {'L_Coilcraft_LPS4018', 'ST_PowerFLAT_5x6', 'R_Shunt_2512_CSS2H', 'WirePad_4.4x2.1mm', 'WirePad_6x3.4mm', 'WirePad_6x6.8mm', 'ST_UFQFPN-28_4x4mm_P0.5mm', 'ST_VFQFPN-40-1EP_5x5mm_P0.4mm_EP3.65x3.65mm'}
+NEW = {'MSOP-8_3x3mm_P0.65mm': 'MSOP-8_3x3mm', 'DFN-10-1EP_3x3mm_P0.5mm_EP1.65x2.38mm': 'DFN-10_3x3mm', 'D_SMB': 'D_SMB', 'D_SOD-323': 'D_SOD-323'}
 
 
 def strip(t, kinds, layers=('SilkS',)):

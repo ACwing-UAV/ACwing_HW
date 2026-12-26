@@ -71,18 +71,18 @@ def current(board, fet, drive, h, t_air, t_max):
     return lo
 
 
-BOARDS = {'6L 1 oz (today)': dict(supply=1.06, phase=1.91, cu=0.21), '6L In2+In3 2 oz': dict(supply=.78, phase=1.26, cu=.28), '6L inner 2 oz': dict(supply=.68, phase=1.25, cu=.35),
+BOARDS = {'rev A as routed': dict(supply=.59, phase=1.07, cu=.49),                           # copper resistances from dc_check.py on the routed board
+          '6L 1 oz (first drawing)': dict(supply=1.06, phase=1.91, cu=0.21), '6L In2+In3 2 oz': dict(supply=.78, phase=1.26, cu=.28), '6L inner 2 oz': dict(supply=.68, phase=1.25, cu=.35),
           '8L inner 2 oz': dict(supply=.54, phase=.92, cu=.49), '8L all 2 oz': dict(supply=.42, phase=.73, cu=.56)}
 FETS = {'STL160N6LF7': dict(r=2.5, qgd=14, qgs=12, qoss=64, qrr=40), 'STL270N6LF7': dict(r=1.3, qgd=25, qgs=20, qoss=147, qrr=85),
         'STL320N4LF8 40 V': dict(r=.8, qgd=6.9, qgs=20, qoss=102, qrr=74)}
-TODAY = dict(vbat=25.2, fsw=48e3, ion=.45, ioff=.22, dead=310e-9)       # STDRIVE101, 10 ohm: only 3 V drive the gate current at turn-off
-STRONG = dict(vbat=25.2, fsw=24e3, ion=.7, ioff=1.0, dead=310e-9)       # STDRIVE102H, about 1 A source and 2 A sink
+FIRST = dict(vbat=25.2, fsw=48e3, ion=.45, ioff=.22, dead=310e-9)       # first drawing: STDRIVE101, 10 ohm, only 3 V drive the gate current at turn-off
+REV_A = dict(vbat=25.2, fsw=24e3, ion=.5, ioff=1.0, dead=310e-9)        # STDRIVE102H, level 7: 0.5 A source, 1 A sink
 
 if __name__ == '__main__':
     O, B = FETS['STL160N6LF7'], BOARDS
-    cases = (('board as drawn, 48 kHz', '6L 1 oz (today)', 'STL160N6LF7', TODAY), ('+ 24 kHz', '6L 1 oz (today)', 'STL160N6LF7', {**TODAY, 'fsw': 24e3}),
-             ('+ STL270N6LF7 only', '6L 1 oz (today)', 'STL270N6LF7', {**TODAY, 'fsw': 24e3}), ('+ STL270N6LF7 and strong driver', '6L 1 oz (today)', 'STL270N6LF7', STRONG),
-             ('+ 6L inner 2 oz', '6L inner 2 oz', 'STL270N6LF7', STRONG), ('+ 8L inner 2 oz', '8L inner 2 oz', 'STL270N6LF7', STRONG), ('same with 40 V', '8L inner 2 oz', 'STL320N4LF8 40 V', STRONG))
+    cases = (('first drawing, 48 kHz', '6L 1 oz (first drawing)', 'STL160N6LF7', FIRST), ('rev A as routed', 'rev A as routed', 'STL270N6LF7', REV_A), ('rev A, prototypes with STL160', 'rev A as routed', 'STL160N6LF7', REV_A),
+             ('rev A at 48 kHz', 'rev A as routed', 'STL270N6LF7', {**REV_A, 'fsw': 48e3}), ('rev A with 40 V MOSFETs', 'rev A as routed', 'STL320N4LF8 40 V', REV_A))
     print('A per motor, all four, 6S / 4S. Limit of the hottest place in the air: 85 C in 40 C | 95 C in 35 C | 115 C in 40 C; h 45 (wash), then h 25 (closed stack)')
     for name, b, q, dr in cases:
         print('%-34s' % name, ' || '.join(' | '.join('/'.join('%.0f' % current(B[b], FETS[q], {**dr, 'vbat': v}, h, ta, tm) for v in (25.2, 16.8)) for tm, ta in ((85, 40), (95, 35), (115, 40))) for h in (45, 25)), flush=True)

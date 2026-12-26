@@ -1,10 +1,10 @@
 """Copper of the saved board (first argument), read as text: tracks TR, vias VI, filled pours FILL, pads PAD."""
 import json, os, re, sys
 from geom import pads
-HERE = os.path.dirname(os.path.abspath(__file__)); T = open(sys.argv[1]).read(); LAY = ['F.Cu', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'B.Cu']
+HERE = os.path.dirname(os.path.abspath(__file__)); T = open(sys.argv[1]).read(); LAY = ['F.Cu', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'B.Cu']
 pos = json.load(open(HERE + '/placement.json')); PAD = {}
 for r, p in pos.items():
-    for num, u, v, w, h, typ in pads(r, p): PAD.setdefault((r, num), []).append((u, v, w, h, range(6) if typ != 'smd' else ([0] if p[3] == 'T' else [5])))
+    for num, u, v, w, h, typ in pads(r, p): PAD.setdefault((r, num), []).append((u, v, w, h, range(8) if typ != 'smd' else ([0] if p[3] == 'T' else [7])))
 
 
 def blocks(tag):
