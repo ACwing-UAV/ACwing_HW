@@ -1,4 +1,4 @@
-"""PCBWay copper rules the DRC does not cover: same-net gaps >= 0.106 mm between separate pieces, no via in an SMD pad.
+"""PCBWay copper rules the DRC does not cover: same-net gaps >= 0.106 mm (inner layers, 2 oz: 0.20 mm) between separate pieces, no via in an SMD pad.
 
 usage: copper_check.py <board> [fix]   fix: puts a small no-pour area on every sliver gap, exit code 1 when it changed the board
 """
@@ -9,10 +9,14 @@ from shapely.ops import unary_union
 from shapely.strtree import STRtree
 import design as d
 from boardfile import *
-uv = lambda p: (p[0] - 150, 100 - p[1]); S = defaultdict(list)
+uv = lambda p: (p[0] - 150, 100 - p[1]); S, V = defaultdict(list), []
 for n, l, p in FILL: S[l, n].append(Polygon([uv(q) for q in p]).buffer(0))
 for a, c, w, l, n in TR: S[l, n].append(LineString([uv(a), uv(c)]).buffer(w / 2, 16))
-for p, n in VI: [S[l, n].append(Point(uv(p)).buffer(.225, 16)) for l in range(6)]
+for p, n in VI:
+    q = Point(uv(p))
+    for l in range(8):
+        if l in (0, 7) or any(x.distance(q) < .1 for x in S[l, n]): V.append((l, n, q.buffer(.225, 16)))               # unused rings are removed on the inner layers
+for l, n, q in V: S[l, n].append(q)
 P = []
 for (r, k), qs in PAD.items():
     n = d.PARTS[r]['pins'].get(k) or '%s-%s' % (r, k)
@@ -23,17 +27,18 @@ bad = []
 for (l, n), g in sorted(S.items()):
     u = unary_union([x.buffer(1e-4) for x in g]); g = list(getattr(u, 'geoms', [u])); t = STRtree(g)
     for i, a in enumerate(g):
-        for j in t.query(a.buffer(.106)):
-            if j > i and a.distance(g[j]) < .1055:
-                c = a.buffer(.106).intersection(g[j]).centroid; bad.append((l, c.x, c.y)); print('gap %.3f' % a.distance(g[j]), LAY[l], n, (round(c.x, 2), round(c.y, 2)))
+        m = .1995 if 0 < l < 7 else .1055
+        for j in t.query(a.buffer(m)):
+            if j > i and a.distance(g[j]) < m:
+                c = a.buffer(m + .001).intersection(g[j]).centroid; bad.append((l, c.x, c.y)); print('gap %.3f' % a.distance(g[j]), LAY[l], n, (round(c.x, 2), round(c.y, 2)))
 t = STRtree([x[2] for x in P]); vip = [(P[i][0], P[i][1]) for p, n in VI for i in t.query(Point(uv(p)).buffer(.225), 'intersects')]
-print('same-net gaps below 0.106 mm:', len(bad), '| vias touching SMD pads:', vip)
+print('same-net gaps too small:', len(bad), '| vias touching SMD pads:', vip)
 # gold artwork: every mask opening drawn on the board must lie on the ground pour, clear of other nets and of vias
 gold = 0
 for t in T.split('(gr_poly')[1:]:
     t = t[:t.index('(uuid')]; m = re.search(r'\(layer "([FB])\.Mask"', t)
     if not m: continue
-    g = Polygon([uv(tuple(map(float, q))) for q in re.findall(r'\(xy ([-\d.]+) ([-\d.]+)\)', t)]); l = 0 if m[1] == 'F' else 5; gold += 1
+    g = Polygon([uv(tuple(map(float, q))) for q in re.findall(r'\(xy ([-\d.]+) ([-\d.]+)\)', t)]); l = 0 if m[1] == 'F' else 7; gold += 1
     other = [x for (k, n), q in S.items() if k == l and n != 'GND' for x in q if x.distance(g) < .3]; hole = [p for p, n in VI if Point(uv(p)).distance(g) < .225 + .1]
     if other or hole or not unary_union(S[l, 'GND']).buffer(.01).contains(g): print('GOLD PROBLEM', m[1], tuple(round(z, 1) for z in g.centroid.coords[0]), 'other nets', len(other), 'vias', hole)
 print('gold openings checked:', gold)

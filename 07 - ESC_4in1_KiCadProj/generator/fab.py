@@ -25,14 +25,14 @@ import geom
 HERE = os.path.dirname(os.path.abspath(__file__))
 BOARD = os.path.join(HERE, '..', 'ACwing_ESC4in1_A.kicad_pcb')
 NAME = 'ACwing_ESC4in1_A'
-LAYERS = 'F.Cu,In1.Cu,In2.Cu,In3.Cu,In4.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts'
+LAYERS = 'F.Cu,In1.Cu,In2.Cu,In3.Cu,In4.Cu,In5.Cu,In6.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts'
 HALF = 27.5                                   # board half size: the centroid origin is the lower left corner
-MAKERS = [('GRM|BLM', 'Murata'), ('CL[0-9]', 'Samsung Electro-Mechanics'), ('RC0', 'Yageo'), ('LPS', 'Coilcraft'), ('CSS2H', 'Bourns'), ('SM0', 'JST'), ('LTST', 'Lite-On'), ('BZT', 'Diodes Inc.')]
+MAKERS = [('GRM|BLM', 'Murata'), ('ERJ', 'Panasonic'), ('CL[0-9]', 'Samsung Electro-Mechanics'), ('RC0', 'Yageo'), ('LPS', 'Coilcraft'), ('CSS2H', 'Bourns'), ('SM0', 'JST'), ('LTST', 'Lite-On'), ('BZT', 'Diodes Inc.')]
 KINDS = {'C': 'Capacitor MLCC', 'R': 'Resistor 1 %', 'L': 'Power inductor', 'D': 'Diode', 'TVS': 'TVS diode', 'FET': 'Power MOSFET', 'BJT': 'Bipolar transistor', 'LED': 'LED', 'IC': 'Integrated circuit',
          'CONN': 'Connector'}
 POLAR = ('IC', 'D', 'TVS', 'FET', 'BJT', 'LED', 'CONN')      # pin 1 is marked on the drawing
 NOTES = {'R1': 'Current shunts, 6 W: no replacement', 'U2': 'Exact version: L7983PU33R (3.3 V output, R = 1 MHz)', 'Q11': 'Thermal pad below the package: check the solder voids by X-ray (< 25 %)',
-         'L1': 'No replacement without approval', 'R131': 'Snubber', 'C131': 'Snubber, C0G only'}
+         'L1': 'No replacement without approval', 'R131': 'Snubber: 0.2 W part, no replacement with a standard 0402', 'C131': 'Snubber'}
 
 
 def natural(ref):

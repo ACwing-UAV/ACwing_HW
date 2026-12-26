@@ -1,0 +1,3 @@
+(version 1)
+(rule "inner layers 2 oz: gap" (layer inner) (constraint clearance (min 0.2mm)))
+(rule "inner layers 2 oz: track" (layer inner) (constraint track_width (min 0.15mm)))
