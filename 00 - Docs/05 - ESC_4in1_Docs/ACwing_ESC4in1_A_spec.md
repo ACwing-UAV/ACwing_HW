@@ -8,7 +8,7 @@ Status: **schematic and board drawn, checked by rules, not ordered, nothing meas
 |---|---|
 | Platform | **no platform constraint**: quad, hexa and octo, flat or coaxial, with the same board and the same stack. One board type, no A / B variant, no jumper; the frame is chosen in the FC firmware |
 | Battery | 2S–6S (7.4–25.2 V), design limit 30 V continuous |
-| Current | **25 A continuous per motor** with airflow, **45 A for 10 s** (owner, 2026-12-24; it was 35 A continuous). **Not reached without a heat sink**: calculated 14–16 A continuous with the 60 V parts in propeller wash, 10–11 A in weak air (design study, section 2) |
+| Current | **25 A continuous per motor** with airflow, **45 A for 10 s** (owner, 2026-12-24; it was 35 A continuous). **Not reached without a heat sink**: board as drawn 12–14 A continuous in propeller wash, 8–10 A in a closed stack (85 °C parts); a redesign can reach about 22 A and 15 A (design study, section 9) |
 | Outline | **55 × 55 mm, M3 holes on 45 × 45 mm**, stacks under the FC with the same screws |
 | Interface to FC | JST-SH 8 p, **Betaflight order: 1 VBAT, 2 GND**, 3 CUR, 4 TLM, 5–8 M1–M4 |
 | Signal | DShot300/600 bidirectional (eRPM), PWM fallback |

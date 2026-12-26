@@ -42,6 +42,7 @@ Whole board, 6S (25.2 V), 25 A per motor on all four channels, worst throttle, w
 | propeller wash, 45 W/m²K | **16 / 14 A** | 17 / 15 A | 20 / 17 A |
 | weak air, 25 W/m²K | 11 / 10 A | 12 / 10 A | 14 / 11 A |
 
+- **These figures are too high for the board as drawn**: its 4.7 µF capacitors are X5R, rated 85 °C, and so is the link connector. With 85 °C as limit in 40 °C air: **12–14 A** in propeller wash, 8–10 A in a closed stack (section 9).
 - **25 A continuous on all four motors needs a heat sink**, with any of these parts. It is not printed on the board. The 2 kg motor example needs 16 A at 6S at full throttle: just reached in propeller wash. 45 A for a short time: 117 W on the whole board, a few seconds at most; the thermal limit of AM32 must be set.
 - A 26 V Transil limits at 42 V at its rated pulse current: it does not protect a 40 V part in the worst case.
 
@@ -105,3 +106,27 @@ Whole board, 6S (25.2 V), 25 A per motor on all four channels, worst throttle, w
 2. Stock and price of the MOSFETs, of the L7983PU33R and of the shunts.
 3. PCBWay: stack-up, 2 oz option, X-ray of the thermal pads.
 4. First power-up with a current-limited supply and no propeller; spikes at 6S on every phase; 2S full throttle step at the lowest voltage; temperature at 10, 15 and 20 A.
+
+## 9. More continuous current without a heat sink (review of 2026-12-26, proposal)
+
+Review by a motor control and power electronics expert, checked with `99 - Tools/esc4in1/thermal_model.py` (losses and temperature of the plate solved together, turn-off gate current 0.22 A instead of 0.45 A). Calculated, not measured. A per motor, all four, 6S:
+
+| Step (each adds to the one before) | 85 °C in 40 °C air, wash | 115 °C in 40 °C air, wash | 115 °C in 40 °C air, closed stack |
+|---|---|---|---|
+| board as drawn, 48 kHz | 12 | 16 (not allowed: 85 °C parts) | 11 |
+| PWM 24 kHz | 14 | 17 | 13 |
+| STL270N6LF7 (60 V, 1.3 mΩ, logic level) and STDRIVE102H (1 A / 2 A) | 16 | 20 | 15 |
+| 6 layers, inner copper 2 oz | 18 | 23 | 16 |
+| **8 layers, inner copper 2 oz** | **19** | **24** | **17** |
+| the same with 40 V STL320N4LF8 | 21 | 27 | 20 |
+
+The model of the expert, with more switching loss, gives 22 A instead of 24 A. **Expected: about 22 A in good propeller wash, 15 A in a closed stack.** The air is the largest unknown (± 4 A).
+
+- **Not the MOSFET alone.** With the STDRIVE101 and 10 Ω the STL270N6LF7 turns off in about 0.36 µs, longer than the dead time: shoot-through.
+- **115 °C needs other parts**: X7S capacitors (GRM21BC71H475KE11K, 1.45 mm), STM32G071 with suffix 3 (stock is a problem), laminate with Tg 170, the link connector in a cool place.
+- PCBWay asks 0.15 mm track and 0.20 mm gap for 2 oz on inner layers; the board has 0.13 mm. The layout must be drawn again.
+- STDRIVE102H: 6–50 V, own charge pump and 12 V regulator, 5 × 5 mm. The by-pass for 2S and the bootstrap capacitors go away; its start at 2S must be checked.
+- FOC gives nothing for the board (three legs switch instead of one); AM32 has no FOC. PWM of 16 kHz gives less than 1 A and more ripple.
+- No use: two MOSFETs in parallel, standard-level parts, dual-side cooling without a heat sink, copper without solder mask.
+- The electrolytic carries most of the 24 kHz ripple: two or three low-ESR parts instead of one.
+- **Thermal limit of AM32: a danger in flight.** One degree over the limit it cuts the duty to about 22 % in one step (`main.c`). The FC must reduce the thrust linearly before that, from 95 to 110 °C, and the limit of AM32 stays above.
