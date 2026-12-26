@@ -70,5 +70,9 @@ def solve(net, h):
 
 
 loss = []; tot = sum(solve(n, .2 if n == 'GND' else .1) for n in LOAD)
-print('field of this copper at the magnetometer of the flight controller, %.0f mm above: %s = %.1f uT (Earth field 25..65 uT); wires not counted' % (GAP_FC, tot.round(1), np.linalg.norm(tot)))
 print('copper loss at full load %.1f W' % sum(loss))
+print('field at the magnetometer of the flight controller, %.0f mm above, while phases A and B of every motor conduct: %.1f uT' % (GAP_FC, np.linalg.norm(tot)))
+# A turning motor: every MOSFET carries a third of the current on average, the phases average to zero. This is what the magnetometer reads.
+LOAD['VBAT'] = {('R1', '2'): -2 * I_M, ('R2', '2'): -2 * I_M, **{('Q%d%d' % (k, q), '5'): I_M / 3 for k in range(1, 5) for q in (1, 3, 5)}}
+LOAD['GND'] = {**{a: b for k in range(1, 5) for q in (2, 4, 6) for a, b in src('Q%d%d' % (k, q), -I_M / 3).items()}, ('J3', '1'): 4 * I_M}
+tot = sum(solve(n, .2 if n == 'GND' else .1) for n in ('VBAT_IN', 'VBAT', 'GND')); print('the same, average over a turn: %s = %.1f uT (Earth field 25..65 uT); wires not counted' % (tot.round(1), np.linalg.norm(tot)))

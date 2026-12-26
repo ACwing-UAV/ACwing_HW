@@ -22,7 +22,7 @@ INK = {F: [], B: [], GF: [], GB: []}                                            
 # primitives
 def text(s, u, v, rot=0, h=0.8, w=0.65, t=PEN, ly=F, just=''):
     n = len(s) * w; a = {'left': 0, 'right': -n}.get(just, -n / 2) * (-1 if ly == B else 1); b = a + n * (-1 if ly == B and just else 1); b = -a if not just else b
-    INK[ly].append(list(translate(rotate(box(min(a, b), -h / 2, max(a, b), h / 2), rot, origin=(0, 0)), u, v).exterior.coords))
+    INK[ly].append(list(translate(rotate(box(min(a, b) - .15, -h / 2 - .1, max(a, b) + .15, h / 2 + .1), rot, origin=(0, 0)), u, v).exterior.coords))
     j = [x for x in (just, 'mirror' if ly == B else '') if x]
     out.append('\t(gr_text "%s" (at %s %g) (layer "%s") (uuid "%s") (effects (font (size %g %g) (thickness %g))%s))' % (s, XY(u, v), rot, ly, uid(), h, w, t, ' (justify %s)' % ' '.join(j) if j else ''))
 def line(a, b, w=FINE, ly=F):
@@ -100,7 +100,7 @@ def signs():
 def motors():
     """Top: motor names on the axis between the pads. Bottom: name, bracket and phase letters below the pads."""
     for k, x, y in ((4, -1, 1), (2, 1, 1), (3, -1, -1), (1, 1, -1)):
-        emit(place(word('M%d' % k, .95, PEN, .2, .74), x * .88, y * 21.9 if y > 0 else y * 21.9), F); c = x * 9.7
+        emit(place(word('M%d' % k, .95, PEN, .2, .74), x * .8, y * 21.9 if y > 0 else y * 21.9), F); c = x * 9.7
         tag('M%d' % k, c, y * 17.75, 0, 1.7, B, 4.4); path([(c - 7.4, y * 25.45), (c - 7.4, y * 25.0), (c + 7.4, y * 25.0), (c + 7.4, y * 25.45)], FINE, B)
         for i in range(3): emit(place(word('ABC'[i], .95, .17), *[pos['J%d%d' % (k, 1 + i)][0], y * 25.85], 0, B), B)
 def programming():

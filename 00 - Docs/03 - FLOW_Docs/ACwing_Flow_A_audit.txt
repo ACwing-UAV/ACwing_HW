@@ -1,10 +1,10 @@
 == ACwing_Flow_A  21.00 x 25.00 mm
   ok   F_Cu gap between nets              min 0.120
-  ok   F_Cu gap inside a net              min 0.200
+  ok   F_Cu gap inside a net              min 0.241
   ok   F_Cu track width                   min 0.130
   ok   F_Cu copper to edge                min 0.300
   ok   B_Cu gap between nets              min 0.133
-  ok   B_Cu gap inside a net              min 0.200
+  ok   B_Cu gap inside a net              min 0.250
   ok   B_Cu track width                   min 0.130
   ok   B_Cu copper to edge                min 0.300
   ok   F_Cu via at an SMD pad             

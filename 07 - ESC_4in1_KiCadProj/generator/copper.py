@@ -42,6 +42,7 @@ if STEP == 'apply':
 if STEP == 'route':
     nets = sorted({n for p in d.PARTS.values() for n in p['pins'].values() if n} - {'VBAT_IN'}); PLANE = ('GND', 'VBAT', '3V3')
     rank = lambda n: (0 if n.startswith(('GH', 'GL')) else 1 if re.match(r'(BT|CP|CN|VG)', n) else 2 if re.match(r'M\d[ABC]$', n) else 3 if n in ('BUCK_LX', 'VBAT_FC') else 4 if n in PLANE else 5 if n.startswith('B') else 6 if n != '3V3' else 7, n)
+    FIXED = {n: q for n, q in json.load(open(sys.argv[3])).items() if not re.match(sys.argv[4], n)} if os.environ.get('ROUTER_FIX') else {}; nets = [n for n in nets if not FIXED or re.match(sys.argv[4], n)]        # only the named nets, the others stand as they are
     nets.sort(key=rank); ids = {n: i + 1 for i, n in enumerate(nets)}; extra = {}; nid = lambda n: ids.get(n) or extra.setdefault(n, len(ids) + 1 + len(extra)); combos, out, lines = [], [], []
     def cls(*c):
         if c not in combos: combos.append(c)
@@ -57,6 +58,10 @@ if STEP == 'route':
             P('O', l, nid(n), 1, *b, 0.0, clr(n)); P('K', l, 1, 1, *b, .11)
     for n, u, v in pl.VIAS + [(n, *p) for n, p in pl.TAP.items()]: [P('O', l, nid(n), 0, u, v, u, v, .225, .2 if l >= 2 else max(clr(n), .13)) for l in (0, 1, 2, 3)]
     for n, w, a, b in pl.SEGS: P('O', 0, nid(n), 0, *a, *b, w / 2, clr(n))
+    for n, rows in FIXED.items():
+        for q in rows:
+            if len(q) == 3: [P('O', l, nid(n), 0, q[1], q[2], q[1], q[2], .225, .2 if l >= 2 else max(clr(n), .13)) for l in (0, 1, 2, 3)]
+            else: P('O', q[0], nid(n), 0, *map(float, q[1:]), max(WIDTH.get(n, .13), .15 if q[0] >= 2 else 0) / 2, .2 if q[0] >= 2 else clr(n))
     for n, l, a, b in pl.KELVIN: P('O', LN.index(l), nid('K' + n), 0, *map(float, a), *map(float, b), .1, .15)
     for n, layers, prio, poly in pl.AREAS:                                              # power areas belong to their net
         if prio < 3: continue
@@ -101,7 +106,7 @@ if STEP == 'route':
                 if len(it) == 2: q.append('%d 0 %.4f %.4f %.4f %.4f' % (it[0], *it[1], *it[1]))
                 else: l, (u, v, x, h), _ = it; a, b = max(x / 2 - w / 2, .03), max(h / 2 - w / 2, .03); q.append('%d 1 %.4f %.4f %.4f %.4f' % (l, u - a, v - b, u + a, v + b))
         lines += q
-    if len(sys.argv) > 3:                                                               # start from the saved routes, except the nets named in the fourth argument
+    if len(sys.argv) > 3 and not FIXED:                                                               # start from the saved routes, except the nets named in the fourth argument
         skip = re.compile(sys.argv[4]) if len(sys.argv) > 4 else None
         for n, rows in json.load(open(sys.argv[3])).items():
             if n not in ids or skip and skip.match(n): continue

@@ -56,8 +56,9 @@ FVIA2 = {2: [('GHC{k}', 8.9, 5.6), ('GHA{k}', 11.1, 6.5)], 4: [('SWDIO{k}', 7.10
 SEGS, READY, ENDS = [], {(r % k, str(q)) for r, l in DONE.items() for q in l for k in CH} | {(r % k, str(q)) for r, l in {'U%d1': (3, 4, 13, 14, 15, 16, 18, 19), 'U%d2': (4, *range(21, 41))}.items() for q in l for k in CH} | {('U%d1' % k, q) for k in (4, 1) for q in ('20', '21')}, []        # ENDS: copper that waits for the router
 for k, (s, dx) in {2: (1, 0.0), 4: (1, -21.5), 3: (-1, 0.0), 1: (-1, -21.5)}.items():
     p = lambda q: (round(s * (q[0] + dx), 4), round(s * q[1], 4))
-    for n, w, pts in DRIVER: SEGS += [(n.format(k=k), w, p(a), p(b)) for a, b in zip(pts, pts[1:])]
-    for n, u, v in DVIA + FVIA + FVIA2[{3: 2, 1: 4}.get(k, k)]: via(n.format(k=k), *p((u, v)))
+    for n, w, pts in DRIVER: SEGS += [(n.format(k=k), w, p(a), p(b)) for a, b in zip(pts, pts[1:]) if k != 1 or b != (16.45, 4.55)]
+    for n, u, v in DVIA + FVIA + FVIA2[{3: 2, 1: 4}.get(k, k)]: via(n.format(k=k), *p((u, v) if k != 1 or (n, v) != ('VBAT', 4.55) else (17.4, 4.2)))         # channel 1: clear of the board text
+    if k == 1: SEGS += [('VBAT', .2, p(a), p(b)) for a, b in (((16.2, 4.3), (17.3, 4.3)), ((17.3, 4.3), (17.4, 4.2)))]
     for n, w, pts in FAN + FAN2[{3: 2, 1: 4}.get(k, k)]:
         n = n.format(k=k, B='B', C='C'); SEGS += [(n, w, p(a), p(b)) for a, b in zip(pts, pts[1:])]
         if n[0] in 'GM' and not any(n == q.format(k=k) for q, *_ in FVIA + FVIA2[{3: 2, 1: 4}.get(k, k)]): ENDS.append((n, *p(pts[-1])))

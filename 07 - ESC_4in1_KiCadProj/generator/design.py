@@ -95,7 +95,7 @@ def channel(k):
         fet('Q%d%d' % (k, 1 + 2 * i), n('GH' + x), ph[i], VB, note='60 V, 1.3 mOhm; same land for STL160N6LF7'); fet('Q%d%d' % (k, 2 + 2 * i), n('GL' + x), G, ph[i], note='60 V, 1.3 mOhm; same land for STL160N6LF7')
         part('J%d%d' % (k, 1 + i), 'PAD', 'M%d %s' % (k, x), 'WirePad_4.4x2.1mm', {1: ph[i]}, names={'1': x})
     block('Snubbers against the switching spikes')
-    for i, x in enumerate(HALF): R('R%d%d' % (k, 31 + i), '1R 0.2W', ph[i], n('SN' + x), mpn='ERJ-PA2F1R00X'); C('C%d%d' % (k, 31 + i), '2.2nF 50V', n('SN' + x))
+    for i, x in enumerate(HALF): R('R%d%d' % (k, 31 + i), '1R 0.2W', ph[i], n('SN' + x), mpn='ERJ-PA2J1R0X'); C('C%d%d' % (k, 31 + i), '2.2nF 50V', n('SN' + x))
     block('Ceramic capacitors at the half-bridges')
     for i in range(3):
         for j in range(3): C('C%d%d' % (k, 11 + 3 * i + j), '4.7uF 50V', VB, fp=C08)

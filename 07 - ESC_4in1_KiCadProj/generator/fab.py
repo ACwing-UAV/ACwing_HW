@@ -32,7 +32,7 @@ KINDS = {'C': 'Capacitor MLCC', 'R': 'Resistor 1 %', 'L': 'Power inductor', 'D':
          'CONN': 'Connector'}
 POLAR = ('IC', 'D', 'TVS', 'FET', 'BJT', 'LED', 'CONN')      # pin 1 is marked on the drawing
 NOTES = {'R1': 'Current shunts, 6 W: no replacement', 'U2': 'Exact version: L7983PU33R (3.3 V output, R = 1 MHz)', 'Q11': 'Thermal pad below the package: check the solder voids by X-ray (< 25 %)',
-         'L1': 'No replacement without approval', 'R131': 'Snubber: 0.2 W part, no replacement with a standard 0402', 'C131': 'Snubber'}
+         'L1': 'No replacement without approval', 'R131': 'Snubber: 5 %, 0.2 W part, no replacement with a standard 0402', 'C131': 'Snubber'}
 
 
 def natural(ref):

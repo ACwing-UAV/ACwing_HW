@@ -2,7 +2,7 @@
 
 usage: copper_check.py <board> [fix]   fix: puts a small no-pour area on every sliver gap, exit code 1 when it changed the board
 """
-import re, sys, uuid
+import math, re, sys, uuid
 from collections import defaultdict
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
@@ -45,6 +45,7 @@ print('gold openings checked:', gold)
 if bad and sys.argv[2:] == ['fix']:
     z = ''
     for l, x, y in bad:
-        pts = ' '.join('(xy %.3f %.3f)' % (150 + x + i, 100 - y + j) for i, j in ((-.2, -.2), (.2, -.2), (.2, .2), (-.2, .2)))
+        g = .2 + .1 * sum(math.hypot(float(p) - 150 - x, 100 - float(q) - y) < .8 for p, q in re.findall(r'"SLIVER"\).*?\(xy ([-\d.]+) ([-\d.]+)\)', T, re.S))       # larger where an earlier one was not enough
+        pts = ' '.join('(xy %.3f %.3f)' % (150 + x + i, 100 - y + j) for i, j in ((-g, -g), (g, -g), (g, g), (-g, g)))
         z += '\n\t(zone (net "") (layer "%s") (uuid "%s") (name "SLIVER") (hatch edge 0.5) (connect_pads (clearance 0)) (min_thickness 0.2) (keepout (tracks allowed) (vias allowed) (pads allowed) (copperpour not_allowed) (footprints allowed)) (fill (thermal_gap 0.2) (thermal_bridge_width 0.3)) (polygon (pts %s))\n\t)' % (LAY[l], uuid.uuid4(), pts)
     i = T.rindex('\n)'); m = T.rfind('\n\t(embedded_fonts'); i = m if m > 0 else i; open(sys.argv[1], 'w').write(T[:i] + z + T[i:]); sys.exit(1)

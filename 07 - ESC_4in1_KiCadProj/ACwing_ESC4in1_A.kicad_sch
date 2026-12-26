@@ -1,5 +1,5 @@
 (kicad_sch
-	(version 20261025)
+	(version 20260306)
 	(generator "eeschema")
 	(generator_version "10.99")
 	(uuid "b8a00d65-2e91-59c4-83a4-96bc846c6e0a")
@@ -243,4 +243,5 @@
 			(page "1")
 		)
 	)
+	(embedded_fonts no)
 )

@@ -7027,7 +7027,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-PA2F1R00X"
+		(property "MPN" "ERJ-PA2J1R0X"
 			(at 289.56 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -7482,7 +7482,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-PA2F1R00X"
+		(property "MPN" "ERJ-PA2J1R0X"
 			(at 370.84 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -10091,7 +10091,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-PA2F1R00X"
+		(property "MPN" "ERJ-PA2J1R0X"
 			(at 330.2 106.68 0)
 			(hide yes)
 			(show_name no)
