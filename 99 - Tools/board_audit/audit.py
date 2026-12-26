@@ -71,7 +71,7 @@ def audit(folder):
     origin = ((x0 + x1) / 2, (y0 + y1) / 2)
     at = lambda p: (round(p[0] - origin[0], 2), round(p[1] - origin[1], 2))
     print('== %s  %.2f x %.2f mm' % (name, x1 - x0, y1 - y0))
-    copper = {l: gerber.read(one(folder, l)) for l in ('F_Cu', 'In1_Cu', 'In2_Cu', 'B_Cu') if one(folder, l)}
+    copper = {l: gerber.read(one(folder, l)) for l in ('F_Cu', 'In1_Cu', 'In2_Cu', 'In3_Cu', 'In4_Cu', 'B_Cu') if one(folder, l)}
     pth, npth = gerber.drills(one(folder, '-PTH')), gerber.drills(one(folder, '-NPTH'))
 
     def rule(text, worst, limit, items):
