@@ -137,7 +137,7 @@ class Sheet:
 
     def write(self, path, paper):
         doc = [S('kicad_sch'), [S('version'), 20230121], [S('generator'), S('eeschema')], [S('uuid'), uid('file', self.name)], [S('paper'), paper],
-               [S('title_block'), [S('title'), 'ACwing ESC 4-in-1 rev A - ' + self.name.replace('_', ' ')], [S('date'), '2026-12-25'], [S('rev'), 'A'], [S('company'), 'ACwing - Andrea Cirillo']],
+               [S('title_block'), [S('title'), 'ACwing ESC 4-in-1 rev A - ' + self.name.replace('_', ' ')], [S('date'), '2026-12-26'], [S('rev'), 'A'], [S('company'), 'ACwing - Andrea Cirillo']],
                [S('lib_symbols')] + [[S('symbol'), LIB + ':' + n] + libs[n][0][2:] for n in sorted(self.used)]] + self.items
         open(os.path.join(path, self.file), 'w').write(dump(doc) + '\n')
 
@@ -169,13 +169,13 @@ def layout(sheet, blocks, width, height):
 
 
 A3, A2, A1 = ('A3', 420, 297), ('A2', 594, 420), ('A1', 841, 594)
-PAPER = {name: A2 if name == "Power" else A1 for name, _ in d.SHEETS}
+PAPER = {name: A2 for name, _ in d.SHEETS}
 sheets = []
 for i, (name, blocks) in enumerate(d.SHEETS, 2):
     s = Sheet(name, i); paper, w, h = PAPER[name]; layout(s, blocks, w, h); s.write(OUT, paper); sheets.append(s)
 
 root = [S('kicad_sch'), [S('version'), 20230121], [S('generator'), S('eeschema')], [S('uuid'), ROOT], [S('paper'), 'A4'],
-        [S('title_block'), [S('title'), 'ACwing ESC 4-in-1 rev A - 4 x STM32G071 + STDRIVE101, 2S-6S'], [S('date'), '2026-12-25'], [S('rev'), 'A'], [S('company'), 'ACwing - Andrea Cirillo'],
+        [S('title_block'), [S('title'), 'ACwing ESC 4-in-1 rev A - 4 x STM32G071 + STDRIVE102H, 2S-6S'], [S('date'), '2026-12-26'], [S('rev'), 'A'], [S('company'), 'ACwing - Andrea Cirillo'],
          [S('comment'), 1, 'All active parts from STMicroelectronics (Zener D3 excepted)'], [S('comment'), 2, 'Generated from generator/design.py']], [S('lib_symbols')]]
 for i, s in enumerate(sheets):
     X, Y = 30 + (i % 3) * 80, 40 + (i // 3) * 50

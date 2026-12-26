@@ -1,8 +1,8 @@
 """DC check of the power path at full load: voltage drop, loss, current density, field at the magnetometer of the flight controller. usage: dc_check.py <board>
 
-Resistive grid over the six copper layers of the saved, filled board. Load: 25 A in every motor, in at phase A and out at phase B, 100 A from the battery.
+Resistive grid over the eight copper layers of the saved, filled board. Load: 25 A in every motor, in at phase A and out at phase B, 100 A from the battery.
 The peak at the edge of a pad is a grid value (feeding cell); wires and solder on the pads are not counted.
-Third argument 2oz: In2 and In3 with 70 um.
+Inner layers 70 um (2 oz), outer 35 um. Vias touch only the layers where they have copper.
 """
 import json, math, sys
 import numpy as np, pyamg, cv2
@@ -10,7 +10,7 @@ from scipy.sparse import coo_matrix, csr_matrix
 from scipy.sparse.csgraph import connected_components
 import design as d
 from boardfile import *
-THK = [.035, .035, .07, .07, .035, .035] if sys.argv[2:] == ['2oz'] else [.035] * 6; Z = [0, -.145, -.38, -.565, -.8, -.945]; RHO = 1.95e-5; SS = 4; I_M = 25.0      # copper at 50 C, ohm mm
+THK = [.035] + [.07] * 6 + [.035]; Z = [0, -.1725, -.3925, -.6425, -.8625, -1.1125, -1.3325, -1.505]; RHO = 1.95e-5; SS = 4; I_M = 25.0      # copper at 50 C, ohm mm
 MAG = json.load(open(HERE + '/../../05 - FC_B_KiCadProj/generator/placement.json'))['U8'][:2]; GAP_FC = 9.0                                        # sensor of the flight controller above, mm over this board
 src = lambda q, i: {(q, k): i / 3 for k in '123'}
 LOAD = {'VBAT_IN': {('J2', '1'): -4 * I_M, ('R1', '1'): 2 * I_M, ('R2', '1'): 2 * I_M}, 'VBAT': {('R1', '2'): -2 * I_M, ('R2', '2'): -2 * I_M, **{('Q%d1' % k, '5'): I_M for k in range(1, 5)}},
@@ -19,7 +19,7 @@ for k in range(1, 5): LOAD['M%dA' % k] = {**src('Q%d1' % k, -I_M), ('J%d1' % k, 
 
 
 def solve(net, h):
-    n = int(56 / h); s = SS / h; o = 122.0; ink = np.zeros((6, n * SS, n * SS), np.uint8)
+    n = int(56 / h); s = SS / h; o = 122.0; ink = np.zeros((8, n * SS, n * SS), np.uint8)
     px = lambda x, y: (int(round((x - o) * s * 16)), int(round((y - 72.0) * s * 16)))
     for nt, l, p in FILL:
         if nt == net: cv2.fillPoly(ink[l], [np.array([px(*q) for q in p], np.int32)], 1, shift=4)
@@ -29,20 +29,22 @@ def solve(net, h):
     for k, (u, v, w, hh, ls) in pads_:
         for l in ls: cv2.rectangle(ink[l], px(150 + u - w / 2, 100 - v - hh / 2), px(150 + u + w / 2, 100 - v + hh / 2), 1, -1, shift=4)
     for x, y in vias:
-        for l in range(6): cv2.circle(ink[l], px(x, y), int(.225 * s * 16), 1, -1, shift=4)
-    cov = ink.reshape(6, n, SS, n, SS).mean((2, 4)); on = cov > .1
+        for l in range(8):
+            i, j = px(x, y)
+            if l in (0, 7) or ink[l, max(j // 16 - 1, 0):j // 16 + 2, max(i // 16 - 1, 0):i // 16 + 2].any(): cv2.circle(ink[l], (i, j), int(.225 * s * 16), 1, -1, shift=4)
+    cov = ink.reshape(8, n, SS, n, SS).mean((2, 4)); on = cov > .1
     for k, (u, v, w, hh, ls) in pads_:                                          # terminals, tabs and solder carry the current across the pad
         if w * hh > 5: cov[list(ls)[0], int((28 - v - hh / 2) / h):int((28 - v + hh / 2) / h) + 1, int((28 + u - w / 2) / h):int((28 + u + w / 2) / h) + 1] *= 6
     idx = -np.ones(on.shape, int); idx[on] = np.arange(on.sum()); N = on.sum(); I, J, C, D = [], [], [], []
-    for l in range(6):
+    for l in range(8):
         g = THK[l] / RHO
         for ax in (0, 1):
             a = [slice(None)] * 2; c = [slice(None)] * 2; a[ax] = slice(0, -1); c[ax] = slice(1, None); a, c = tuple(a), tuple(c)
             ok = on[l][a] & on[l][c]; ca, cc = cov[l][a][ok], cov[l][c][ok]; I.append(idx[l][a][ok]); J.append(idx[l][c][ok]); C.append(g * 2 * ca * cc / (ca + cc)); D += [(l, ax)] * int(ok.sum())
     cell = lambda x, y: (min(n - 1, max(0, int((y - 72) / h))), min(n - 1, max(0, int((x - 122) / h)))); VE = []
-    holes = [(x, y) for x, y in vias] + [(150 + q[0], 100 - q[1]) for k, q in pads_ if len(list(q[4])) == 6]
+    holes = [(x, y) for x, y in vias] + [(150 + q[0], 100 - q[1]) for k, q in pads_ if len(list(q[4])) == 8]
     for x, y in holes:
-        i, j = cell(x, y); ls = [l for l in range(6) if on[l, i, j]]
+        i, j = cell(x, y); ls = [l for l in range(8) if on[l, i, j]]
         for a, c in zip(ls, ls[1:]): I.append([idx[a, i, j]]); J.append([idx[c, i, j]]); C.append([math.pi * .2 * .02 / (RHO * abs(Z[a] - Z[c]))]); D.append((a, 2)); VE.append((x, y, a, c))
     I, J, C = map(np.concatenate, (I, J, C)); I, J = I.astype(int), J.astype(int)
     rhs, where = np.zeros(N), {}
@@ -57,7 +59,7 @@ def solve(net, h):
     where_v = {k: V[ii].mean() for k, ii in where.items()}; src = min(LOAD[net], key=LOAD[net].get); drop = {k: round(1e3 * (where_v[src] - v), 1) for k, v in where_v.items()}
     # field at the magnetometer
     yy, xx = np.meshgrid(np.arange(n) * h + 72 + h / 2, np.arange(n) * h + 122 + h / 2, indexing='ij'); P = np.zeros((N, 3)); lz = np.zeros(N)
-    for l in range(6): P[idx[l][on[l]]] = np.c_[xx[on[l]], -yy[on[l]], np.full(on[l].sum(), Z[l])]
+    for l in range(8): P[idx[l][on[l]]] = np.c_[xx[on[l]], -yy[on[l]], np.full(on[l].sum(), Z[l])]
     mid = (P[I] + P[J]) / 2; dl = P[J] - P[I]; r = np.array([150 + MAG[0], -(100 - MAG[1]), GAP_FC]) - mid; B = 100 * (cur[:, None] * np.cross(dl, r) / (np.linalg.norm(r, axis=1) ** 3)[:, None]).sum(0)   # uT, mm, A
     nh = len(I) - len(VE); vi = np.abs(cur[nh:]); hot = np.argmax(vi) if len(vi) else None
     jd = np.abs(cur[:nh]) / h; lim = np.array([.5 * (THK[l] / .035) for l, _ in D[:nh]]) if nh else 0

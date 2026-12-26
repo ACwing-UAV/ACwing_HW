@@ -25,12 +25,8 @@ def C(ref, value, a, b=G, fp=C04, **kw): part(ref, 'C', value, fp, {1: a, 2: b},
 def ic(ref, value, fp, table, **kw): part(ref, 'IC', value, fp, {k: v[1] for k, v in table.items()}, names={str(k): v[0] for k, v in table.items()}, **kw)
 
 
-def fet(ref, gate, source, drain, value='STL160N6LF7', **kw):
+def fet(ref, gate, source, drain, value='STL270N6LF7', **kw):
     part(ref, 'FET', value, FET, {1: source, 2: source, 3: source, 4: gate, 5: drain}, mpn=value, names={'1': 'S', '2': 'S', '3': 'S', '4': 'G', '5': 'D'}, **kw)
-
-
-def npn(ref, base, collector, value='2STR1160', **kw):
-    part(ref, 'BJT', value, 'SOT-23', {1: base, 2: G, 3: collector}, mpn=value, names={'1': 'B', '2': 'E', '3': 'C'}, **kw)
 
 
 # ============================================================================ 1. POWER AND INTERFACE
@@ -50,13 +46,10 @@ block('3.3 V for the four MCUs: L7983, 1 MHz, low-noise mode')
 ic('U2', 'L7983PU33R', 'DFN-10-1EP_3x3mm_P0.5mm_EP1.65x2.38mm', {1: ('VOUT/FB', V3), 2: ('VBIAS', V3), 3: ('VCC', 'BUCK_VCC'), 4: ('FSW', G), 5: ('LNM/LCM', 'BUCK_VCC'), 6: ('RST', None), 7: ('EN', VB), 8: ('VIN', VB), 9: ('LX', 'BUCK_LX'), 10: ('GND', G), 11: ('EP', G)},
    mpn='L7983PU33R', note='60 V, 300 mA, synchronous')
 part('L1', 'L', '47uH', 'L_Coilcraft_LPS4018', {1: 'BUCK_LX', 2: V3}, mpn='LPS4018-473MRC')
-C('C3', '4.7uF 50V', VB, fp=C08); C('C4', '100nF 50V', VB); C('C5', '470nF', 'BUCK_VCC'); C('C6', '100nF', V3); C('C7', '10uF 10V', V3, fp=C06)
+C('C3', '4.7uF 50V', VB, fp=C08); C('C4', '100nF 50V', VB); C('C5', '470nF', 'BUCK_VCC'); C('C6', '100nF', V3); C('C7', '10uF 10V', V3, fp=C08)
 R('R6', '1k', V3, 'LED_A'); part('D2', 'LED', 'green', 'LED_0402_1005Metric', {1: G, 2: 'LED_A'}, mpn='LTST-C281KGKT', note='3.3 V present')
 block('Battery voltage 11:1 for the MCUs')
 R('R7', '100k', VB, 'VSNS'); R('R8', '10k', 'VSNS'); C('C8', '100nF', 'VSNS')
-block('2S by-pass: VLOW = battery below about 11 V, else off')
-R('R9', '100k', VB, 'BYP_B'); R('R91', '6.2k', 'BYP_B'); npn('Q1', 'BYP_B', 'BYP_ON', note='Conducts above about 11 V and holds Q2 off'); R('R92', '22k', V3, 'BYP_ON'); npn('Q2', 'BYP_ON', 'BYP_N', note='Pulls the base current of Q4')
-part('Q4', 'BJT', '2STR2160', 'SOT-23', {1: 'BYP_B2', 2: VB, 3: 'VLOW'}, mpn='2STR2160', names={'1': 'B', '2': 'E', '3': 'C'}, note='Battery to the gate supplies below about 11 V'); R('R94', '4.7k', 'BYP_B2', 'BYP_N'); R('R95', '100k', VB, 'BYP_B2')
 block('Link to the flight controller, reverse-polarity protection of its supply')
 part('J1', 'CONN', 'FC link', 'JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal', {1: 'VBAT_FC', 2: G, 3: 'CUR', 4: 'TLM', 5: 'M1', 6: 'M2', 7: 'M3', 8: 'M4', 'MP': G}, mpn='SM08B-SRSS-TB(LF)(SN)',
      names={'1': 'VBAT', '2': 'GND', '3': 'CUR', '4': 'TLM', '5': 'M1', '6': 'M2', '7': 'M3', '8': 'M4', 'MP': 'SHIELD'})
@@ -83,27 +76,26 @@ def channel(k):
     ic('U%d1' % k, 'STM32G071G8U6', 'ST_UFQFPN-28_4x4mm_P0.5mm', {
         1: ('PC14', None), 2: ('PC15', None), 3: ('VDD', V3), 4: ('VSS', G), 5: ('NRST', n('NRST')), 6: ('PA0', None), 7: ('PA1', None), 8: ('PA2', n('BC')), 9: ('PA3', n('BN')), 10: ('PA4', None),
         11: ('PA5', 'CUR'), 12: ('PA6', 'VSNS'), 13: ('PA7', n('LC')), 14: ('PB0', n('LB')), 15: ('PB1', n('LA')), 16: ('PA8', n('HC')), 17: ('PC6', None), 18: ('PA9', n('HB')), 19: ('PA10', n('HA')), 20: ('PA13', n('SWDIO')),
-        21: ('PA14', n('SWCLK')), 22: ('PA15', None), 23: ('PB3', n('BB')), 24: ('PB4', 'M%d' % k), 25: ('PB5', None), 26: ('PB6', 'TLM'), 27: ('PB7', n('BA')), 28: ('PB8', None)}, mpn='STM32G071G8U6')
-    C('C%d1' % k, '100nF', V3); C('C%d2' % k, '4.7uF 10V', V3); C('C%d3' % k, '100nF', n('NRST'))
-    block('Gate driver')
-    ic('U%d2' % k, 'STDRIVE101', 'ST_VFQFPN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm', {
-        1: ('CP', G), 2: ('DT/MODE', G), 3: ('SCREF', n('SCREF')), 4: ('VS', VB), 5: ('REG12', n('VG')), 6: ('nFAULT', None), 7: ('INH1', n('HA')), 8: ('INH2', n('HB')), 9: ('INH3', n('HC')), 10: ('INL1', n('LA')), 11: ('INL2', n('LB')),
-        12: ('INL3', n('LC')), 13: ('BOOT3', n('BOOTC')), 14: ('GHS3', n('GHC')), 15: ('OUT3', ph[2]), 16: ('GLS3', n('GLC')), 17: ('BOOT2', n('BOOTB')), 18: ('GHS2', n('GHB')), 19: ('OUT2', ph[1]), 20: ('GLS2', n('GLB')),
-        21: ('BOOT1', n('BOOTA')), 22: ('GHS1', n('GHA')), 23: ('OUT1', ph[0]), 24: ('GLS1', n('GLA')), 25: ('EP', G)}, mpn='STDRIVE101TR')
-    C('C%d4' % k, '100nF 50V', VB); C('C%d5' % k, '4.7uF 25V', n('VG'), fp=C06); C('C%d6' % k, '100nF', n('VG'))
-    for i, x in enumerate(HALF): C('C%d%d' % (k, 7 + i), '1uF 25V', n('BOOT' + x), ph[i], note='Bootstrap')
-    R('R%d1' % k, '18k', V3, n('SCREF')); R('R%d2' % k, '3.9k', n('SCREF'), note='Short-circuit trip at 0.6 V across a MOSFET')
-    block('2S by-pass of the 12 V regulator')
-    part('D%d1' % k, 'D', 'BAT30KFILM', 'D_SOD-523', {1: n('VG'), 2: 'VLOW'}, mpn='BAT30KFILM', note='Schottky, 30 V')
+        21: ('PA14', n('SWCLK')), 22: ('PA15', None), 23: ('PB3', n('BB')), 24: ('PB4', 'M%d' % k), 25: ('PB5', None), 26: ('PB6', 'TLM'), 27: ('PB7', n('BA')), 28: ('PB8', None)}, mpn='STM32G071G8U6', note='Up to 85 C round the part; STM32G071GBU3 (128 KB) for 125 C')
+    C('C%d1' % k, '100nF', V3); C('C%d2' % k, '1uF 10V', V3); C('C%d3' % k, '100nF', n('NRST'))
+    block('Gate driver, INH/INL mode, 0.5 A on and 1 A off')
+    ic('U%d2' % k, 'STDRIVE102H', 'ST_VFQFPN-40-1EP_5x5mm_P0.4mm_EP3.65x3.65mm', {
+        1: ('EN', n('EN')), 2: ('nFAULT', n('EN')), 3: ('TCC', G), 4: ('IGATE', n('IG')), 5: ('C_IN1', G), 6: ('C_IN2', G), 7: ('OA_O', n('OA')), 8: ('OA_INN', n('OA')), 9: ('OA_INP', G), 10: ('AGND', G),
+        11: ('CREF', V3), 12: ('VDD', V3), 13: ('REGIN_3V3', V3), 14: ('VM', VB), 15: ('VBOOT', n('BT')), 16: ('PCAP', n('CP')), 17: ('NCAP', n('CN')), 18: ('VS', VB), 19: ('VCC', n('VG')), 20: ('SLS3', G),
+        21: ('GLS3', n('GLA')), 22: ('SLS2', G), 23: ('GLS2', n('GLB')), 24: ('SLS1', G), 25: ('GLS1', n('GLC')), 26: ('OUT3', ph[0]), 27: ('GHS3', n('GHA')), 28: ('OUT2', ph[1]), 29: ('GHS2', n('GHB')), 30: ('OUT1', ph[2]),
+        31: ('GHS1', n('GHC')), 32: ('VDSTH', n('VDT')), 33: ('INH3', n('HA')), 34: ('INH2', n('HB')), 35: ('INH1', n('HC')), 36: ('INL3', n('LA')), 37: ('INL2', n('LB')), 38: ('INL1', n('LC')), 39: ('nSTBY', V3), 40: ('LGC_CAP', n('LGC')), 41: ('EP', G)},
+       mpn='STDRIVE102HTR', note='Phases A, B, C on the half-bridges 3, 2, 1. VDD forced by the 3.3 V of the board')
+    C('C%d4' % k, '1uF 50V', VB, fp=C06); C('C%d5' % k, '4.7uF 25V', n('VG'), fp=C08); C('C%d7' % k, '1uF 25V', n('BT'), VB, fp=C06, note='Charge pump output, to VM')
+    C('C%d8' % k, '220nF 50V', n('CP'), n('CN'), fp=C06, note='Charge pump, flying'); C('C%d9' % k, '4.7uF 10V', n('LGC'), fp=C06); C('C%d10' % k, '1uF 10V', V3)
+    R('R%d1' % k, '33k', V3, n('EN')); C('C%d24' % k, '47nF', n('EN'), note='New start about 1 ms after a fault'); R('R%d2' % k, '34k', V3, n('IG')); R('R%d3' % k, '18.2k', n('IG'), n('VDT'), note='IGATE level 7: 0.5 A on, 1 A off'); R('R%d4' % k, '11.8k', n('VDT'), note='Short-circuit trip at 0.6 V across a MOSFET')
     block('Back-EMF dividers and virtual neutral')
     for i, x in enumerate(HALF): R('R%d%d' % (k, 11 + i), '22k', ph[i], n('B' + x)); R('R%d%d' % (k, 14 + i), '2.2k', n('B' + x)); R('R%d%d' % (k, 17 + i), '10k', n('B' + x), n('BN'))
-    block('Power stage')
     for i, x in enumerate(HALF):
-        fet('Q%d%d' % (k, 1 + 2 * i), n('GH%sR' % x), ph[i], VB, note='60 V; same land for STL320N4LF8 (40 V)'); fet('Q%d%d' % (k, 2 + 2 * i), n('GL%sR' % x), G, ph[i], note='60 V; same land for STL320N4LF8 (40 V)')
-        R('R%d%d' % (k, 21 + 2 * i), '10R', n('GH' + x), n('GH%sR' % x)); R('R%d%d' % (k, 22 + 2 * i), '10R', n('GL' + x), n('GL%sR' % x))
-        part('J%d%d' % (k, 1 + i), 'PAD', 'M%d %s' % (k, x), 'WirePad_4.4x2.5mm', {1: ph[i]}, names={'1': x})
+        block('Half-bridge %s' % x)
+        fet('Q%d%d' % (k, 1 + 2 * i), n('GH' + x), ph[i], VB, note='60 V, 1.3 mOhm; same land for STL160N6LF7'); fet('Q%d%d' % (k, 2 + 2 * i), n('GL' + x), G, ph[i], note='60 V, 1.3 mOhm; same land for STL160N6LF7')
+        part('J%d%d' % (k, 1 + i), 'PAD', 'M%d %s' % (k, x), 'WirePad_4.4x2.1mm', {1: ph[i]}, names={'1': x})
     block('Snubbers against the switching spikes')
-    for i, x in enumerate(HALF): R('R%d%d' % (k, 31 + i), '2.2R', ph[i], n('SN' + x)); C('C%d%d' % (k, 31 + i), '1nF 50V', n('SN' + x), note='C0G')
+    for i, x in enumerate(HALF): R('R%d%d' % (k, 31 + i), '1R 0.2W', ph[i], n('SN' + x), mpn='ERJ-PA2F1R00X'); C('C%d%d' % (k, 31 + i), '2.2nF 50V', n('SN' + x))
     block('Ceramic capacitors at the half-bridges')
     for i in range(3):
         for j in range(3): C('C%d%d' % (k, 11 + 3 * i + j), '4.7uF 50V', VB, fp=C08)
@@ -113,8 +105,9 @@ def channel(k):
 for k in range(1, 5): channel(k)
 
 # ============================================================================ ORDER CODES OF THE PASSIVES (equivalents allowed)
-MPN = {('C', '1nF 50V', C04): 'GRM1555C1H102JA01D', ('C', '100nF 50V', C04): 'GRM155R71H104KE14D', ('C', '100nF', C04): 'GRM155R71C104KA88D', ('C', '10nF', C04): 'GRM155R71H103KA88D', ('C', '470nF', C04): 'GRM155R61A474KE15D', ('C', '4.7uF 10V', C04): 'CL05A475MP5NRNC',
-       ('C', '10uF 10V', C06): 'CL10A106KP8NNNC', ('C', '4.7uF 50V', C08): 'CL21A475KBQNNNE', ('C', '4.7uF 25V', C06): 'GRM188R61E475KE11D', ('C', '1uF 25V', C04): 'GRM155R61E105KA12D'}
+MPN = {('C', '2.2nF 50V', C04): 'GRM155R71H222KA01D', ('C', '100nF 50V', C04): 'GRM155R71H104KE14D', ('C', '100nF', C04): 'GRM155R71C104KA88D', ('C', '10nF', C04): 'GRM155R71H103KA88D', ('C', '47nF', C04): 'GRM155R71C473KA01D',
+       ('C', '470nF', C04): 'GRM155R71A474KE01D', ('C', '1uF 10V', C04): 'GRM155Z71A105KE01D', ('C', '4.7uF 10V', C06): 'GRM188Z71A475KE15D', ('C', '10uF 10V', C08): 'GRM21BR71A106KA73L', ('C', '4.7uF 50V', C08): 'GRM21BC71H475KE11K',
+       ('C', '4.7uF 25V', C08): 'GRM21BZ71E475KE15L', ('C', '1uF 25V', C06): 'GRM188R71E105KA12D', ('C', '1uF 50V', C06): 'CL10B105KB8NNNC', ('C', '220nF 50V', C06): 'GRM188R71H224KAC4D'}
 
 
 def resistor(value):

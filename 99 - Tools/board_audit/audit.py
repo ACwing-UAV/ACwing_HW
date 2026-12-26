@@ -18,6 +18,7 @@ from shapely.strtree import STRtree
 
 import gerber
 
+INNER_2OZ = {'gap': .2, 'track': .15}                                              # boards with 2 oz inside: ESC 4-in-1
 GAP, SAME, TRACK, DRILL, RING, EDGE, WALL, STROKE, WEB, EPS = .11, .106, .105, .2, .1, .25, .28, .15, .114, .0006
 
 
@@ -52,11 +53,11 @@ def layer(objects, origin):
     isl, gaps = pieces(objects), []
     tree = STRtree([a for a, _ in isl])
     for i, (a, n) in enumerate(isl):
-        for j in tree.query(a.buffer(.2)):
+        for j in tree.query(a.buffer(.25)):
             if j <= i:
                 continue
             d = a.distance(isl[j][0])
-            if d < .2:
+            if d < .25:
                 p = a.buffer(d + .001).intersection(isl[j][0].buffer(.001)).centroid
                 gaps.append((d, bool(n & isl[j][1]), sorted(n | isl[j][1])[:3], (round(p.x - origin[0], 2), round(p.y - origin[1], 2))))
     shorts = [n for _, n in isl if len(n - {'N/C'}) > 1]
@@ -71,7 +72,7 @@ def audit(folder):
     origin = ((x0 + x1) / 2, (y0 + y1) / 2)
     at = lambda p: (round(p[0] - origin[0], 2), round(p[1] - origin[1], 2))
     print('== %s  %.2f x %.2f mm' % (name, x1 - x0, y1 - y0))
-    copper = {l: gerber.read(one(folder, l)) for l in ('F_Cu', 'In1_Cu', 'In2_Cu', 'In3_Cu', 'In4_Cu', 'B_Cu') if one(folder, l)}
+    copper = {l: gerber.read(one(folder, l)) for l in ('F_Cu', *('In%d_Cu' % i for i in range(1, 9)), 'B_Cu') if one(folder, l)}
     pth, npth = gerber.drills(one(folder, '-PTH')), gerber.drills(one(folder, '-NPTH'))
 
     def rule(text, worst, limit, items):
@@ -80,14 +81,16 @@ def audit(folder):
         if not ok:
             bad.append(text)
     for l, objects in copper.items():
+        heavy = l.startswith('In') and 'ESC4in1' in name
+        gap, inside, track = (INNER_2OZ['gap'], INNER_2OZ['gap'], INNER_2OZ['track']) if heavy else (GAP, SAME, TRACK)
         gaps, shorts = layer(objects, origin)
         diff, same = [g for g in gaps if not g[1]], [g for g in gaps if g[1]]
-        rule(l + ' gap between nets', min((g[0] for g in diff), default=.2), GAP, [(round(g[0], 3), *g[2:]) for g in diff if g[0] < GAP - EPS])
-        rule(l + ' gap inside a net', min((g[0] for g in same), default=.2), SAME, [(round(g[0], 3), *g[2:]) for g in same if g[0] < SAME - EPS])
+        rule(l + ' gap between nets', min((g[0] for g in diff), default=.25), gap, [(round(g[0], 3), *g[2:]) for g in diff if g[0] < gap - EPS])
+        rule(l + ' gap inside a net', min((g[0] for g in same), default=.25), inside, [(round(g[0], 3), *g[2:]) for g in same if g[0] < inside - EPS])
         if shorts:
             rule(l + ' pieces with two nets', None, 0, shorts)
         w = [(a['width'], a['net'], at(a['points'][0])) for _, a in objects if a['kind'] == 'line' and a['func'].startswith('Conductor')]
-        rule(l + ' track width', min((x[0] for x in w), default=None), TRACK, [x for x in w if x[0] < TRACK - EPS])
+        rule(l + ' track width', min((x[0] for x in w), default=None), track, [x for x in w if x[0] < track - EPS])
         rule(l + ' copper to edge', min(g.distance(outline.exterior) for g, _ in objects), EDGE, [(a['net'], a['pad'], round(g.distance(outline.exterior), 2)) for g, a in objects if g.distance(outline.exterior) < EDGE - EPS])
     vias = {}
     for l, objects in copper.items():
