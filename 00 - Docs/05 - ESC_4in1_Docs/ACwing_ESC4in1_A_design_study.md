@@ -1,6 +1,6 @@
-# ACwing ESC 4-in-1 rev A – Design study (2026-12-25)
+# ACwing ESC 4-in-1 rev A – Design study (2026-12-26)
 
-First study before the schematic. All figures are calculated from data sheets, nothing is measured. Scripts: `99 - Tools/esc4in1/`.
+Reasons behind the schematic and the board. All figures are calculated from data sheets and from the routed copper, nothing is measured. Scripts: `99 - Tools/esc4in1/`.
 Requirements and decisions: [ACwing_ESC4in1_A_spec.md](ACwing_ESC4in1_A_spec.md).
 
 ## 1. One board, every frame
@@ -23,42 +23,57 @@ Share of the healthy thrust left when one whole ESC stops (`motor_layouts.py`, m
 
 ## 2. MOSFET: the choice that sets the current rating
 
-Whole board, 6S (25.2 V), 25 A per motor on all four channels, worst throttle, with shunt and copper:
+**Owner, 2026-12-25: 60 V.** Fitted: STL160N6LF7. The land also takes the STL320N4LF8 (40 V).
+
+Whole board, 6S (25.2 V), 25 A per motor on all four channels, worst throttle, with shunt and the real copper of the board (`loss_model.py`, `dc_check.py`), dead time 0.31 µs:
 
 | ST part (PowerFLAT 5 × 6) | VDS | RDS(on) max, 10 V | Qg | 2S gate drive | Loss at 24 / 48 kHz |
 |---|---|---|---|---|---|
-| STL220N6F7 | 60 V | 1.4 mΩ | 98 nC | no (threshold up to 4 V) | 19 / 26 W |
-| **STL160N6LF7** | 60 V | 2.5 mΩ | 63 nC | yes (4.2 mΩ max at 4.5 V) | 23 / 26 W |
-| STL140N6F7 | 60 V | 2.8 mΩ | 55 nC | no | 26 / 30 W |
-| **STL320N4LF8** | 40 V | 0.8 mΩ | about 95 nC | yes (1.15 mΩ max at 4.5 V) | 11 / 14 W |
+| STL220N6F7 | 60 V | 1.4 mΩ | 98 nC | no (threshold up to 4 V) | 33 / 41 W |
+| **STL160N6LF7** | 60 V | 2.5 mΩ | 63 nC | yes (4.2 mΩ max at 4.5 V) | 37 / 41 W |
+| STL140N6F7 | 60 V | 2.8 mΩ | 55 nC | no | 40 / 45 W |
+| STL320N4LF8 | 40 V | 0.8 mΩ | about 95 nC | yes (1.15 mΩ max at 4.5 V) | 25 / 29 W |
 
-- The lowest on-resistance is not the best 60 V part: at 48 kHz its switching loss cancels the gain. **The earlier figure of 15 W (1.4 mΩ) was too low**, it had almost no switching loss.
-- Continuous current per motor for a board 60 K above the air, all four channels at once:
+- **These figures replace the first ones (23 / 26 W), which were too low.** The copper was taken as 2 W; solved on the routed board it is 16 W at 100 A. The dead time was taken as 0.1 µs; AM32 gives 0.3 to 0.9 µs.
+- Continuous current per motor for a board 60 K above the air, all four channels at once, at 24 kHz / 48 kHz:
 
-| Cooling (assumed) | 60 V, STL160N6LF7 | 40 V, STL320N4LF8 |
+| Cooling (assumed) | 60 V, all layers 1 oz | 60 V, In2 and In3 2 oz | 40 V, 1 oz |
+|---|---|---|---|
+| propeller wash, 45 W/m²K | **16 / 14 A** | 17 / 15 A | 20 / 17 A |
+| weak air, 25 W/m²K | 11 / 10 A | 12 / 10 A | 14 / 11 A |
+
+- **25 A continuous on all four motors needs a heat sink**, with any of these parts. It is not printed on the board. The 2 kg motor example needs 16 A at 6S at full throttle: just reached in propeller wash. 45 A for a short time: 117 W on the whole board, a few seconds at most; the thermal limit of AM32 must be set.
+- A 26 V Transil limits at 42 V at its rated pulse current: it does not protect a 40 V part in the worst case.
+
+### Switching spikes
+
+`spike_model.c`: high side turns on at 25 A, 25.2 V, hard recovery of the diode, no avalanche. It is a pessimistic model, good for comparing, not for a guarantee.
+
+| Loop inductance | no snubber, 10 Ω gate | with 2.2 Ω + 1 nF |
 |---|---|---|
-| propeller wash, 45 W/m²K | 18 A (48 kHz), 20 A (24 kHz) | 26 A, 30 A |
-| weak air, 25 W/m²K | 12 A, 14 A | 17 A, 21 A |
+| 1.0 nH | 64 V | 48 V |
+| 1.5 nH | 71 V | 51 V |
+| 2.5 nH | 76 V | 53 V |
 
-- **The 25 A continuous of the requirement is reached only with 40 V parts, or with a heat sink.** The 2 kg motor example needs 16 A at 6S and 23 A at 4S, at full throttle.
-- 40 V on 6S leaves 14.8 V of margin over a full battery. A 26 V Transil limits at 42 V at its rated pulse current: it does not protect a 40 V part in the worst case.
-- **Proposal:** both parts are logic level and in the same package family. Lay out one footprint for both. First boards with 60 V; measure the spikes at 6S; change to 40 V if they stay below 32 V. Check both package drawings first.
+- So **every phase has a snubber** right below its low-side MOSFET (0.03 W each at 6S and 48 kHz), and the gate resistors are 10 Ω. Without the snubber even a 60 V part could reach its limit.
+- 40 V parts at 6S are not supported by this model. Measure first: they are an option only if the spikes stay below 32 V.
 
 ## 3. Controller and gate driver
 
 | | STM32G071 + STDRIVE101 | STSPIN32G4 (STM32G431 + driver) |
 |---|---|---|
-| Area per motor | about 41 mm² (5 × 5 + 4 × 4) | 81 mm² (9 × 9), plus an inductor if its buck is used |
+| Area per motor | 32 mm² (4 × 4 + 4 × 4) | 81 mm² (9 × 9), plus an inductor if its buck is used |
 | Gate current | 0.6 A typical, 0.3 A over temperature | 1 A typical, 0.5 A over temperature |
 | AM32 | 56 targets with STM32G071 | STM32G431 has 14 targets, none with this chip: bridge pins fixed on PE8–PE13 and an I²C set-up to write |
 | 2S | needs the by-pass of section 4 | same limit (gate supply lock-out 5.5 V) |
 
-**Proposal: STM32G071 + STDRIVE101.** Smaller, and the firmware exists. "4 chips instead of 8" does not save area. STSPIN32G0 is excluded: it starts at 6.7 V.
+**Chosen: STM32G071 + STDRIVE101.** Smaller, and the firmware exists. STSPIN32G0 is excluded: it starts at 6.7 V.
 
 ## 4. 2S operation
 
 - The gate supply of the STDRIVE101 starts at 5.5 V, with 0.1 V of hysteresis, and follows the battery below 15 V minus the drop of its regulator (not given by ST). A 2S battery at 3.0 V per cell is 6.0 V before the leads: **a sag can switch the motors off in flight.**
-- By-pass: a P-MOSFET ties REG12 to the battery below about 12 V and opens above it (ST describes the same method for the STSPIN32G4 in AN5953). It removes the regulator drop. It must never close above 15 V: verify by simulation with battery steps.
+- By-pass of the regulator, one for the board: a PNP (2STR2160) ties a common rail to the battery below about 11 V, one Schottky diode per driver (BAT30K) feeds REG12. The diodes keep the four regulators apart and let nothing flow back.
+- Simulated (ngspice): gate supply 12.2 V at 25.2 V and never more, 9.6 V at 10.2 V, 5.8 V at 6.1 V. The lock-out of 5.5 V is reached at **5.85 V** at the board. With the cut-off at 6.6 V there are 0.75 V left for the sag.
 - AM32 and the FC must stop pulling power at 3.3 V per cell on 2S. Bench test: 2S, full throttle step, at the lowest allowed voltage.
 - The regulator of the STDRIVE101 stops when all inputs stay low for 0.3–1.2 ms (standby). **The MCUs must not be supplied from REG12**; they keep their own 3.3 V converter.
 
@@ -70,24 +85,23 @@ Whole board, 6S (25.2 V), 25 A per motor on all four channels, worst throttle, w
 
 ## 6. PCB
 
-| | 4 layers, 2 oz | 6 layers, 1 oz |
-|---|---|---|
-| Copper loss at 100 A | about 1.1 W | about 2.2 W (two layers per supply net) |
-| PCBWay class | 2 oz class, ≥ 0.15 mm | **standard class, same rules as the other boards** |
-| Supply loop | one plane pair | VBAT and GND planes next to each other, lower inductance |
+- **6 layers, 1 oz, 1.0 mm**, standard PCBWay class like the other boards: F.Cu parts and power areas, In1 GND, In2 and In3 VBAT with the phases below the low-side MOSFETs, In4 GND with some signals in the centre band, B.Cu capacitors and signals. Stack-up to be confirmed by PCBWay.
+- Copper at full load (100 A from the battery, `dc_check.py`): 16 W, of which VBAT 7 W, GND 3 W, phases 5 W. Drop to the farthest motor 76 mV, hottest via 6 A in the first row after the shunt.
+- **Option: In2 and In3 with 2 oz.** 11 W instead of 16 W. The smallest gap on these layers is 0.13 mm: ask PCBWay if its 2 oz class accepts it; if not, the via rows need a small change.
+- The via rows of the ground leave a gap for the phase, those of the phase leave a gap for the return current of the ground: otherwise one cuts the other.
+- The currents of this board give about 20 µT at the magnetometer of the FC, 9 mm above, at 100 A (Earth field 25 to 65 µT), wires not counted. It grows with the current: **the compass needs a current compensation** (CUR is measured) or an external compass on the GPS board.
+- Motor pads on the front and rear edges, battery and capacitor on the right edge, link on the left edge clear of the FC antenna. With two boards stacked the pads are in the same places: solder the leads before stacking; 8 mm of air between the boards adds about 9 mm to the stack.
+- Motor numbers of the firmware: M1 rear right, M2 front right, M3 rear left, M4 front left (first block floor plan: `floorplan.py`).
 
-**Proposal: 6 layers, 1 oz.** 1 W more against 11–26 W, and no exception to the board rules. Ask PCBWay for both quotations.
+## 7. AM32 target
 
-Block floor plan (`floorplan.py`, checks overlaps, holes, antenna area): everything fits on the top side with 58 % used, passives below.
+- The pins are those of the stock target `TBS_4IN1_G071`, so a stock build runs on the first board.
+- Stock dead time: 60 counts at 64 MHz = 0.94 µs, about 6 W more on the whole board at 25 A and 48 kHz. An own target with about 20 counts (0.31 µs) is needed, checked with the oscilloscope for shoot-through with the 10 Ω gate resistors, and with the current scale of 15 mV/A.
+- AM32 is GPL-3.0: publish any change with the binaries.
 
-![Block floor plan](ACwing_ESC4in1_A_floorplan.png)
+## 8. To do before and after ordering
 
-- Motor pads on the front and rear edges, battery and capacitor on the right edge, link on the left edge clear of the FC antenna.
-- With two boards stacked the pads are in the same places: solder the leads before stacking; 8 mm of air between the boards adds about 9 mm to the stack.
-
-## 7. To do before the schematic
-
-1. Owner: 60 V first with one footprint for 40 V (section 2), or 40 V at once.
-2. Package drawings of the two MOSFETs, stock, price.
-3. Simulation: gate drive at 6 V and 25.2 V, by-pass P-MOSFET, switching spike with 1–2 nH of loop.
-4. AM32 target: pins of an existing STM32G071 target, so that a stock build runs on the first board. AM32 is GPL-3.0: publish any change with the binaries.
+1. Compare the land of the PowerFLAT 5 × 6 with the ST drawings of both MOSFETs.
+2. Stock and price of the MOSFETs, of the L7983PU33R and of the shunts.
+3. PCBWay: stack-up, 2 oz option, X-ray of the thermal pads.
+4. First power-up with a current-limited supply and no propeller; spikes at 6S on every phase; 2S full throttle step at the lowest voltage; temperature at 10, 15 and 20 A.

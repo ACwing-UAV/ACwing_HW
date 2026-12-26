@@ -73,7 +73,7 @@ if len(sys.argv) > 1:
     for name, kind, u, v, w, h in parts:
         ax.add_patch(Rectangle((u - w / 2, v - h / 2), w, h, fc=COL[kind], ec='white', lw=1))
         ax.text(u, v, name.replace(' ', '\n', 1) if kind in ('mcu', 'drv', 'con') else name, color='white', ha='center', va='center', fontsize=8 if name == 'SENSE' else 10, weight='bold')
-    for u, v, t in ((-9.1, 29.0, 'motor 1'), (9.1, 29.0, 'motor 2'), (-9.1, -30.2, 'motor 3'), (9.1, -30.2, 'motor 4')):
+    for u, v, t in ((-9.1, 29.0, 'motor 4'), (9.1, 29.0, 'motor 2'), (-9.1, -30.2, 'motor 3'), (9.1, -30.2, 'motor 1')):
         ax.text(u, v, t, ha='center', fontsize=11)
     ax.text(0, 32.2, 'FRONT', ha='center', fontsize=12, weight='bold')
     ax.text(-28.4, -4, 'FC antenna: keep empty', rotation=90, ha='right', va='center', fontsize=9, color='#c0392b')

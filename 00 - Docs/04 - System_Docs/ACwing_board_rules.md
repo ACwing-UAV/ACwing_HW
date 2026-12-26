@@ -19,7 +19,7 @@ Exception: the LDK130 of the flow board has pads 0.12 mm apart; its mask opens o
 
 **Open with PCBWay:** all vias are 0.45 / 0.2 mm, a ring of 0.125 mm. The standard table of PCBWay says 0.15 mm, the advanced table 3 mil (0.076 mm). Ask them to confirm it with the order.
 
-2 oz boards (ESC 4-in-1) have their own copper limits: 0.15 mm track and gap.
+The ESC 4-in-1 follows the same limits (6 layers, 1 oz). A version with 2 oz on In2 and In3 needs the limits of that class, about 0.15 mm, to be confirmed by PCBWay.
 
 ## 2. Artwork
 

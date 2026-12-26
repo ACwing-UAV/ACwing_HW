@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "ACwing_ESC4in1")(type "KiCad")(uri "${KIPRJMOD}/ACwing_ESC4in1.kicad_sym")(options "")(descr "ACwing project symbols"))
+)
