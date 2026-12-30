@@ -7439,7 +7439,7 @@
 				)
 			)
 		)
-		(property "Footprint" "ACwing_ESC_Mini:WirePad_3.4x6mm"
+		(property "Footprint" "ACwing_ESC_Mini:WirePad_3.3x6mm"
 			(at 144.78 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -7844,7 +7844,7 @@
 				)
 			)
 		)
-		(property "Footprint" "ACwing_ESC_Mini:WirePad_3.4x6mm"
+		(property "Footprint" "ACwing_ESC_Mini:WirePad_3.3x6mm"
 			(at 58.42 35.56 0)
 			(hide yes)
 			(show_name no)
