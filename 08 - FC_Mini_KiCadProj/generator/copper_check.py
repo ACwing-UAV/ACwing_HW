@@ -5,7 +5,7 @@ usage: copper_check.py <board> [fix]   fix: puts a small no-pour area on every s
 import re, sys, uuid
 from collections import defaultdict
 from shapely.geometry import LineString, Point, Polygon, box
-from shapely.ops import unary_union
+from shapely.ops import nearest_points, unary_union
 from shapely.strtree import STRtree
 import design as d
 from boardfile import *
@@ -25,7 +25,7 @@ for (l, n), g in sorted(S.items()):
     for i, a in enumerate(g):
         for j in t.query(a.buffer(.106)):
             if j > i and a.distance(g[j]) < .1055:
-                c = a.buffer(.106).intersection(g[j]).centroid; bad.append((l, c.x, c.y)); print('gap %.3f' % a.distance(g[j]), LAY[l], n, (round(c.x, 2), round(c.y, 2)))
+                x, y = nearest_points(a, g[j]); c = Point((x.x + y.x) / 2, (x.y + y.y) / 2); bad.append((l, c.x, c.y)); print('gap %.3f' % a.distance(g[j]), LAY[l], n, (round(c.x, 2), round(c.y, 2)))
 t = STRtree([x[2] for x in P]); vip = [(P[i][0], P[i][1]) for p, n in VI for i in t.query(Point(uv(p)).buffer(.225), 'intersects') if (P[i][0], P[i][1]) != ('U1', '17') and P[i][0] != 'U1']
 print('same-net gaps below 0.106 mm:', len(bad), '| vias touching SMD pads:', vip)
 if bad and sys.argv[2:] == ['fix']:
