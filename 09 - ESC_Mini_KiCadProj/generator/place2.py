@@ -4,12 +4,12 @@ import design as d, place as pl
 from geom import pads
 HERE = pl.HERE; f = HERE + '/strips.json'; G = pl.G
 L, RR = 'LB', 'RB'                                                                  # regions: left back, right back, left top
-SETS = {'LB': ['U2', 'L1', 'D2', 'C81', 'C82', 'C83', 'C84', 'R81', 'R82', 'R83', 'U3', 'L2', 'D3', 'C85', 'C86', 'C87', 'R85', 'R86', 'R87'], 'LT': ['C4', 'R91', 'R92', 'C91', 'D1', 'TP1', 'TP2', 'TP3']}
+SETS = {'LB': ['U2', 'L1', 'D2', 'C81', 'C82', 'C83', 'C84', 'R81', 'R82', 'U3', 'L2', 'D3', 'C85', 'C86', 'C87', 'R85', 'R86'], 'LT': ['C4', 'R91', 'R92', 'C91', 'D1', 'TP1', 'TP2', 'TP3']}
 SIDE = {'LB': 'B', 'RB': 'B', 'LT': 'F'}; WHERE = {r: s for s, q in SETS.items() for r in q}; ALL = list(WHERE)
 FIXED = {'R1': pl.FIX['R1'], 'R2': pl.FIX['R2'], 'J1': pl.FIX['J1'], 'U1': pl.FIX['U1'], **{r: pl.FIX[r] for r in ('R3', 'R4', 'R5', 'R6')}}
 PAIR = [('U2.5', 'C81.1', 5), ('U2.2', 'C81.2', 2), ('D2.2', 'C81.2', 4), ('U3.5', 'C85.1', 5), ('U3.2', 'C85.2', 2), ('D3.2', 'C85.2', 4), ('L1.2', 'C83.1', 2), ('L1.2', 'C84.1', 1.5), ('L2.2', 'C87.1', 2), ('D2.2', 'C83.2', .7), ('D3.2', 'C87.2', .7),
         ('U2.3', 'R81.2', 1.5), ('U3.3', 'R85.2', 1.5), ('U2.3', 'R82.1', 2), ('U3.3', 'R86.1', 2)]
-NET = {n: [] for n in ('SW_G', 'SW_3', 'CB_G', 'CB_3', 'EN_G', 'EN_3', 'SNS_P', 'SNS_N', 'CUR_AMP', 'VSNS')}
+NET = {n: [] for n in ('SW_G', 'SW_3', 'CB_G', 'CB_3', 'SNS_P', 'SNS_N', 'CUR_AMP', 'VSNS')}
 WN = {'SW_G': 2, 'SW_3': 2, 'CB_G': 1.5, 'CB_3': 1.5}
 for r in ALL:
     for k, n in d.PARTS[r]['pins'].items():
@@ -26,13 +26,20 @@ def keepout(a, s):
     b += max(0, abs(y0) - 14.9) * 4 + max(0, abs(y1) - 14.9) * 4
     if s == 'RB': b += max(0, y1 + 6.4) * 4
     return b
+def write(P):
+    out = {r: list(p) for r, p in pl.FIX.items()}; out.update({r: list(p) for r, p in P.items()})
+    small = json.load(open(HERE + '/small.json')); out.update({'C1': [21.7, 13.0, 90, 'F'], 'FID1': [-20.2, 15.9, 0, 'F'], 'FID2': [19.3, -17.0, 0, 'F'], 'FID3': [-20.2, -15.9, 0, 'B'], 'FID4': [19.3, 17.0, 0, 'B']})
+    for r, p in {**pl.PAT, **small}.items():
+        for k in (4, 3, 2, 1): out[r.replace('4', str(k), 1)] = pl.image(k, p)
+    assert set(out) == set(d.PARTS), (set(d.PARTS) ^ set(out)); json.dump(out, open(HERE + '/placement.json', 'w'), indent=0)
 if __name__ == '__main__':
+    if sys.argv[1:] == ['0']: write(json.load(open(f))); sys.exit()
     T = float(sys.argv[1]) if len(sys.argv) > 1 else 60; random.seed(int(sys.argv[2]) if len(sys.argv) > 2 else 1)
     P = {r: tuple(p) for r, p in json.load(open(f)).items()} if os.path.exists(f) else {}; RC, PIN = {}, {}
     for r in ALL:
         s = WHERE[r]; P.setdefault(r, (random.uniform(-21.5, -18) if s[0] == 'L' else random.uniform(18.5, 21.5), random.uniform(-8, 8), random.choice((0, 90, 180, 270)), SIDE[s]))
     def rect(r, p):
-        q = pl.rect(r, p)
+        q = pl.rect(r, p, .22)
         if r in ('U1', 'U2', 'U3', 'D1', 'D2', 'D3'):                                 # bodies wider than the pads
             w, h = {'U1': (4.4, 3.0), 'D1': (4.6, 3.8), 'D2': (2.8, 1.8), 'D3': (2.8, 1.8)}.get(r, (1.7, 3.0))
             if round(p[2]) % 180 == 90: w, h = h, w
@@ -67,8 +74,4 @@ if __name__ == '__main__':
             for q, p in old.items(): setp(q, p)
     print('moves', n, 'length %.1f overlap %.2f' % (cost(), sum(map(bad, ALL)) / 2), [r for r in ALL if bad(r) > .02])
     json.dump({r: [round(P[r][0], 3), round(P[r][1], 3), P[r][2], P[r][3]] for r in ALL}, open(f, 'w'), indent=0)
-    out = {r: list(p) for r, p in pl.FIX.items()}; out.update({r: list(p) for r, p in P.items()})
-    small = json.load(open(HERE + '/small.json')); out.update({'C1': [21.7, 13.0, 90, 'F'], 'FID1': [-20.2, 15.9, 0, 'F'], 'FID2': [20.0, -15.6, 0, 'F'], 'FID3': [-20.2, -15.9, 0, 'B'], 'FID4': [20.0, 15.6, 0, 'B']})
-    for r, p in {**pl.PAT, **small}.items():
-        for k in (4, 3, 2, 1): out[r.replace('4', str(k), 1)] = pl.image(k, p)
-    assert set(out) == set(d.PARTS), (set(d.PARTS) ^ set(out)); json.dump(out, open(HERE + '/placement.json', 'w'), indent=0)
+    write(P)

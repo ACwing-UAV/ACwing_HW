@@ -72,7 +72,7 @@ libs = {}
 
 
 def lib_name(p):
-    return p['kind'] if p['kind'] in KINDS else (p['value'] if p['kind'] in ('IC', 'PMOS', 'NMOS', 'DD', 'FET', 'BJT', 'PAD', 'CONN') else p['kind']).replace(' ', '_').replace('+', 'p')
+    return p['kind'] if p['kind'] in KINDS else (p['value'] if p['kind'] in ('IC', 'PMOS', 'NMOS', 'DD', 'FET', 'BJT', 'PAD', 'CONN', 'RA') else p['kind']).replace(' ', '_').replace('+', 'p')
 
 
 def make_symbol(p):

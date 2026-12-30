@@ -44,7 +44,7 @@ def fet():
     """KiCad TDSON-8-1 / Infineon footprint (SuperSO8), turned: leads at the bottom, tab at the top; toes 0.1 mm shorter: 6.45 mm overall. Leads end at 3.05 mm at most."""
     it = [pad(i + 1, -1.905 + 1.27 * i, 2.85, .6, .75, extra=' (zone_connect 2)' if i < 3 else '') for i in range(4)] + [pad(5, 0, -1.0, 4.41, 4.45, '"F.Cu" "F.Mask"', ' (zone_connect 2)', 'rect')]
     it += [pad('', sx * 1.05, y, 1.7, 1.1, '"F.Paste"') for sx in (-1, 1) for y in (-2.45, -1.0, .45)]
-    write('PG-TDSON-8', 'Infineon PG-TDSON-8 (FL): pins 1-3 source, 4 gate, tab 5 drain. BSC016N06NS, BSC010N04LS6. Compare with the drawing of Infineon before ordering', it, (2.62, 3.27), 'PG-TDSON-8')
+    write('PG-TDSON-8', 'Infineon PG-TDSON-8 (FL): pins 1-3 source, 4 gate, tab 5 drain. BSC016N06NS, BSC010N04LS6. Compare with the drawing of Infineon before ordering', it, (2.62, 3.22), 'PG-TDSON-8')
 def shunt():
     write('R_Shunt_2512_CSS2H', 'Bourns CSS2H-2512R, 0.3 mOhm, 6.35 x 3.05 mm, pads 1.8 x 3.4 mm', [pad(1, -2.6, 0, 1.8, 3.4, shape='rect', extra=' (zone_connect 2)'), pad(2, 2.6, 0, 1.8, 3.4, shape='rect', extra=' (zone_connect 2)')], (3.6, 1.8), 'R_Shunt_2512_CSS2H')
 def wire(w, h):

@@ -34,9 +34,9 @@ if STEP == 'plan':
 LN = ('F.Cu', 'B.Cu', 'In3.Cu', 'In4.Cu'); LI = {l: i for i, l in enumerate(LN)}; S = {0: 0, 5: 1}
 WIDTH = {'GND': .25, 'VBAT': .3, 'V10': .25, '3V3': .2, 'SNS_P': .15, 'SNS_N': .15}
 for n in {n for p in d.PARTS.values() for n in p['pins'].values() if n}:
-    if re.match(r'(G[HL]|D[HL]|BS)[ABC]\d|M\d[ABC]$', n): WIDTH[n] = .22
-    if n[:3] == 'SW_': WIDTH[n] = .4
-def clr(n): return .15 if re.match(r'(VBAT|SW_|CB_|M\d[ABC]$|G[HL][ABC]|D[HL][ABC]|BS)', n) else .13 if n in ('GND', '3V3', 'V10') else .12
+    if re.match(r'(G[HL]|D[HL]|BS)[ABC]\d|M\d[ABC]$', n): WIDTH[n] = .2
+    if n[:3] == 'SW_': WIDTH[n] = .3
+def clr(n): return .13 if re.match(r'(VBAT|SW_|CB_|M\d[ABC]$|G[HL][ABC]|D[HL][ABC]|BS)', n) else .13 if n in ('GND', '3V3', 'V10') else .12
 if STEP == 'apply':
     for n, rows in json.load(open(sys.argv[3])).items(): [via(q[1], q[2], n) if len(q) == 3 else seg(n, q[1:3], q[3:5], max(WIDTH.get(n, .13), .15 if q[0] >= 2 else 0), LN[q[0]]) for q in rows]
     save(); print('routed items', len(new)); sys.exit()

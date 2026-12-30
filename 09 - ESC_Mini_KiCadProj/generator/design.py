@@ -4,10 +4,13 @@ part(ref, kind, value, footprint, {pin: net}, mpn=..., note=...); a net of None 
 Channel k drives motor Mk: M1 rear right, M2 front right, M3 rear left, M4 front left (motor order of the flight controller).
 Part numbers of a channel start with its number: U11 = MCU of channel 1, U12 = its driver, Q21 = first MOSFET of channel 2.
 """
+import json, os
 G, V3, VG, VB, VI = 'GND', '3V3', 'V10', 'VBAT', 'VBAT_IN'
 C04, C06, C08, R04 = 'C_0402_1005Metric', 'C_0603_1608Metric', 'C_0805_2012Metric', 'R_0402_1005Metric'
 FET = 'PG-TDSON-8'
+RA4 = 'R_Array_Convex_4x0402'
 SHEETS, PARTS = [], {}
+_o = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'order.json'); ORDER = json.load(open(_o)) if os.path.exists(_o) else {'1': 'ABC-', '2': 'ABC-', '3': 'ABC-'}      # which element of the arrays 22k, 2.2k, 10k serves which phase (chosen by the layout)
 
 
 def sheet(name): SHEETS.append((name, []))
@@ -30,14 +33,22 @@ def fet(ref, gate, source, drain, **kw):
 
 
 def buck(u, k, c0, l, lval, lfp, lmpn, out, rt, note):
-    """LMR16006X, 700 kHz; k = net suffix, c0 = first capacitor, l = 1 or 3"""
+    """LMR16006X, 700 kHz; SHDN open = on (pull-up inside); k = net suffix, c0 = first capacitor, l = 1 or 3"""
     n = lambda s: s + k
-    ic(u, 'LMR16006XDDCR', 'SOT-23-6', {1: ('CB', n('CB_')), 2: ('GND', G), 3: ('FB', n('FB_')), 4: ('SHDN', n('EN_')), 5: ('VIN', VB), 6: ('SW', n('SW_'))}, mpn='LMR16006XDDCR', lcsc='C87080', note=note)
+    ic(u, 'LMR16006XDDCR', 'SOT-23-6', {1: ('CB', n('CB_')), 2: ('GND', G), 3: ('FB', n('FB_')), 4: ('SHDN', None), 5: ('VIN', VB), 6: ('SW', n('SW_'))}, mpn='LMR16006XDDCR', lcsc='C87080', note=note)
     part('L%s' % (1 if l == '1' else 2), 'L', lval, lfp, {1: n('SW_'), 2: out}, mpn=lmpn); part('D%d' % (2 if l == '1' else 3), 'D', '60V 1A', 'D_SOD-123F', {1: n('SW_'), 2: G}, mpn='PMEG6010CEH,115', note='Schottky; second sources: any 60 V 1 A type in SOD-123F')
     C('C%d' % c0, '4.7uF 50V', VB, fp=C08, note='Input capacitor, directly at VIN and at the anode of the diode'); C('C%d' % (c0 + 1), '100nF 25V', n('CB_'), n('SW_'))
     C('C%d' % (c0 + 2), '22uF 25V' if out == VG else '22uF 10V', out, fp=C08)
     if out == VG: C('C%d' % (c0 + 3), '22uF 25V', out, fp=C08)
-    i = c0; R('R%d' % i, rt, out, n('FB_')); R('R%d' % (i + 1), '10k', n('FB_')); R('R%d' % (i + 2), '100k', VB, n('EN_'))
+    i = c0; R('R%d' % i, rt, out, n('FB_')); R('R%d' % (i + 1), '10k', n('FB_'))
+
+
+def array(k, a, order):
+    """Pins of the arrays: element i = pins i and 9-i. 1: phase - divider, 2: divider - ground, 3: divider - neutral. Spare element: open, or shorted on the common net."""
+    p = {}
+    for i, x in enumerate(order, 1):
+        b = 'B%s%d' % (x, k); p[i], p[9 - i] = (None, None) if x == '-' and a == '1' else ((G, G) if a == '2' else ('BN%d' % k,) * 2) if x == '-' else (('M%d%s' % (k, x), b) if a == '1' else (b, G) if a == '2' else (b, 'BN%d' % k))
+    return p
 
 
 # ============================================================================ 1. POWER AND INTERFACE
@@ -80,10 +91,10 @@ def channel(k):
     sheet('Motor_%d' % k)
     block('Motor M%d (%s): controller, pins of the AM32 target AT32DEV_F421 (groups AT_B and AT_045)' % (k, WHERE[k]))
     ic('U%d1' % k, 'AT32F421G8U7', 'QFN-28-1EP_4x4mm_P0.4mm', {
-        1: ('BOOT0', G), 2: ('PF0', None), 3: ('PF1', None), 4: ('NRST', n('NRST')), 5: ('VDDA', V3), 6: ('PA0', n('BA')), 7: ('PA1', n('BN')), 8: ('PA2', None), 9: ('PA3', 'CUR'), 10: ('PA4', n('BB')),
+        1: ('BOOT0', G), 2: ('PF0', None), 3: ('PF1', None), 4: ('NRST', None), 5: ('VDDA', V3), 6: ('PA0', n('BA')), 7: ('PA1', n('BN')), 8: ('PA2', None), 9: ('PA3', 'CUR'), 10: ('PA4', n('BB')),
         11: ('PA5', n('BC')), 12: ('PA6', 'VSNS'), 13: ('PA7', n('LC')), 14: ('PB0', n('LB')), 15: ('PB1', n('LA')), 16: ('VSS', G), 17: ('VDD', V3), 18: ('PA8', n('HC')), 19: ('PA9', n('HB')), 20: ('PA10', n('HA')),
         21: ('PA13', n('SWDIO')), 22: ('PA14', n('SWCLK')), 23: ('PA15', None), 24: ('PB3', None), 25: ('PB4', 'M%d' % k), 26: ('PB5', None), 27: ('PB6', 'TLM'), 28: ('PB7', None), 29: ('EP', G)}, mpn='AT32F421G8U7', lcsc='C2765098')
-    C('C%d1' % k, '100nF 25V', V3, note='VDD, pin 17'); C('C%d2' % k, '1uF 10V', V3, note='VDDA, pin 5'); C('C%d3' % k, '100nF 25V', n('NRST'))
+    C('C%d1' % k, '100nF 25V', V3, note='VDD, pin 17'); C('C%d2' % k, '1uF 10V', V3, note='VDDA, pin 5; NRST stays open: pull-up inside, no copper on the pin')
     block('Gate driver: inputs pulled down inside (200 k), MODE low = not inverted, DT low = 215 ns dead time')
     ic('U%d2' % k, 'DRV8300DRGER', 'VQFN-24-1EP_4x4mm_P0.5mm', {
         1: ('INLA', n('LA')), 2: ('INLB', n('LB')), 3: ('INLC', n('LC')), 4: ('GVDD', VG), 5: ('MODE', G), 6: ('GND', G), 7: ('NC', G), 8: ('NC', G), 9: ('GLC', n('DLC')), 10: ('GLB', n('DLB')), 11: ('GLA', n('DLA')), 12: ('SHC', ph[2]),
@@ -93,7 +104,8 @@ def channel(k):
     for i, x in enumerate(HALF): C('C%d%d' % (k, 5 + i), '220nF 25V', n('BS' + x), ph[i], note='Bootstrap')
     for i, x in enumerate(HALF): R('R%d%d' % (k, 1 + i), '3.3R', n('DH' + x), n('GH' + x), note='Keeps the phase edge below 2 V/ns'); R('R%d%d' % (k, 4 + i), '3.3R', n('DL' + x), n('GL' + x))
     block('Back-EMF dividers 11:1, virtual neutral, filters at the controller')
-    for i, x in enumerate(HALF): R('R%d%d' % (k, 11 + i), '22k', ph[i], n('B' + x)); R('R%d%d' % (k, 14 + i), '2.2k', n('B' + x)); R('R%d%d' % (k, 17 + i), '10k', n('B' + x), n('BN')); C('C%d%d' % (k, 21 + i), '100pF 50V', n('B' + x))
+    for a, val in (('1', '22k'), ('2', '2.2k'), ('3', '10k')): part('RN%d%s' % (k, a), 'RA', '4x' + val, RA4, array(k, a, ORDER[a]), mpn={'22k': 'YC124-FR-0722KL', '2.2k': 'YC124-FR-072K2L', '10k': 'YC124-FR-0710KL'}[val], names={str(q): 'R%d.%d' % (min(q, 9 - q), 1 + (q > 4)) for q in range(1, 9)}, note='Array 4 x 0402, 1 %; one element spare')
+    for i, x in enumerate(HALF): C('C%d%d' % (k, 21 + i), '100pF 50V', n('B' + x))
     for i, x in enumerate(HALF):
         block('Half-bridge %s' % x)
         fet('Q%d%d' % (k, 1 + 2 * i), n('GH' + x), ph[i], VB, note='60 V, 1.6 mOhm; same land for BSC010N04LS6 (40 V)'); fet('Q%d%d' % (k, 2 + 2 * i), n('GL' + x), G, ph[i], note='60 V, 1.6 mOhm; same land for BSC010N04LS6 (40 V)')

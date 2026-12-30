@@ -1,0 +1,136 @@
+"""Router problem from placement and planned copper; whole board or the pattern half (channels 4 and 3, the others are its copy moved by 17.1 mm).
+
+solve(pos, half, start, it) -> dict(routes, score, fails, hot, log).  routes: {net: [[layer, u, v] = via | [layer, u0, v0, u1, v1]]}
+"""
+import json, math, os, re, subprocess
+from shapely.geometry import LineString, Polygon, box
+import design as d
+import plan as pl
+from geom import pads
+LN = ('F.Cu', 'B.Cu', 'In3.Cu', 'In4.Cu'); LI = {l: i for i, l in enumerate(LN)}; ALL = range(4); PLANE = ('GND', 'VBAT'); H = .05
+WIDTH = {'GND': .25, 'VBAT': .3, 'V10': .25, '3V3': .2, 'SNS_P': .15, 'SNS_N': .15}
+for _n in {n for p in d.PARTS.values() for n in p['pins'].values() if n}:
+    if re.match(r'(G[HL]|D[HL]|BS)[ABC]\d|M\d[ABC]$', _n): WIDTH[_n] = .2
+    if _n[:3] == 'SW_': WIDTH[_n] = .3
+def width(n, l): return max(WIDTH.get(n, .13), .15 if l >= 2 else 0)
+def clr(n): return .13 if re.match(r'(VBAT|SW_|CB_|M\d[ABC]$|G[HL][ABC]|D[HL][ABC]|BS|GND$|3V3$|V10$)', n) else .12
+PORT = {'3V3': 1.6, 'V10': -1.6, 'CUR': 2.4, 'VSNS': 2.8, 'TLM': -2.4, 'M4': 3.4, 'M3': -3.4, 'M2': 3.0, 'M1': -3.0}      # In3: where the common lines cross the borders of the halves
+XL, XR = -17.1, 0.0
+def slabs(poly, st=.1):
+    """Polygon as horizontal boxes (exact where the sides are upright)."""
+    P = poly if hasattr(poly, 'bounds') else Polygon(poly); ys = sorted({round(y, 4) for _, y in P.exterior.coords}); out = []
+    for a, b in zip(ys, ys[1:]):
+        mid = P.intersection(box(-99, a, 99, b)); up = mid.geom_type == 'Polygon' and abs(mid.area - mid.envelope.area) < 1e-6; m = 1 if up else max(1, math.ceil((b - a) / st))
+        for i in range(m):
+            c, e = a + (b - a) * i / m, a + (b - a) * (i + 1) / m; g = P.intersection(LineString([(-99, (c + e) / 2), (99, (c + e) / 2)]))
+            for q in getattr(g, 'geoms', [g]):
+                if q.length > 0: x0, _, x1, _ = q.bounds; out.append((x0, c, x1, e))
+    return out
+_AR = [(n, [LI[l] for l in layers if l in LI], prio, Polygon(poly), slabs(poly), [b for b in slabs(Polygon(poly).buffer(-.12, join_style=2), .3)] if prio >= 4 else []) for n, layers, prio, poly in pl.AREAS]
+
+
+def solve(pos, half=False, start=None, it=60, work='/tmp/escm_build/w', fixed=None, exe='/tmp/escm_build/router', env=None, dry=False):
+    os.makedirs(work, exist_ok=True); start, fixed = start or {}, fixed or {}
+    ox, oy, W, HH = (-17.55, -7.55, 361, 303) if half else (-23.05, -20.05, 923, 803); x1, y1 = ox + (W - 1) * H, oy + (HH - 1) * H
+    near = lambda a, b, c, e, m=.7: not half or (c > ox - m and a < x1 + m and e > oy - m and b < y1 + m)
+    PAD = {}
+    for r, p in pos.items():
+        for num, u, v, w, h, typ in pads(r, p):
+            if near(u - w / 2, v - h / 2, u + w / 2, v + h / 2, 4.0 if r[0] == 'H' else .7): PAD.setdefault((r, num), []).append((u, v, w, h, 1 if p[3] == 'B' else 0))
+    net_of = lambda k: d.PARTS[k[0]]['pins'].get(k[1]) or ''
+    mine = lambda n: n not in fixed and (not half or n in PLANE or n in PORT or re.search(r'[34]$', re.sub(r'(?<=^M[34])[ABC]$', '', n)))
+    nets = sorted({n for (r, k) in PAD for n in [net_of((r, k))] if n and n != 'VBAT_IN' and mine(n)} | ({'M1', 'M2'} if half else set()))
+    rank = lambda n: (0 if re.match(r'G[HL]|D[HL]|BS', n) else 1 if re.match(r'M\d[ABC]$', n) else 2 if re.match(r'SW_|CB_', n) else 3 if n in PLANE else 4 if n == 'V10' else 5 if re.match(r'B[ABCN]\d', n) else 6 if n != '3V3' else 7, n)
+    nets.sort(key=rank); ids = {n: i + 1 for i, n in enumerate(nets)}; extra = {}; nid = lambda n: ids.get(n) or extra.setdefault(n, len(ids) + 1 + len(extra)); combos, out, lines = [(.1, .2, 2)], [], []
+    def cls(*c):
+        if c not in combos: combos.append(c)
+        return combos.index(c)
+    P = lambda *a: out.append(' '.join(str(round(x, 4)) if isinstance(x, float) else str(x) for x in a))
+    for (r, k), qs in PAD.items():
+        n = net_of((r, k)) or '%s-%s' % (r, k)
+        for u, v, w, h, l in qs:
+            if r[0] == 'H': [P('K', i, 2, 0, u, v, u, v, 3.45 if i < 2 else 2.35) for i in ALL]; continue
+            if r[:3] == 'FID': P('K', l, 2, 0, u, v, u, v, 1.05); continue
+            b = (u - w / 2, v - h / 2, u + w / 2, v + h / 2); P('O', l, nid(n), 1, *b, 0.0, clr(n)); P('K', l, 1, 1, *b, .11)
+    for n, u, v, s, dr in pl.VIAS:
+        if near(u, v, u, v): [P('O', l, nid(n), 0, u, v, u, v, s / 2 if l < 2 or n == 'GND' or (n[0] == 'M' and l == 3) else dr / 2, .2 if l >= 2 else clr(n)) for l in ALL]
+    for n, l, w, a, b in pl.SEGS:
+        if near(min(a[0], b[0]), min(a[1], b[1]), max(a[0], b[0]), max(a[1], b[1])): P('O', LI[l], nid(n), 0, *map(float, a), *map(float, b), w / 2, .13)
+    if not half:
+        for l, p in pl.KEEP: [P('K', LI[x], 2, 1, *map(float, q), 0.0) for x in l for q in slabs(p)]
+    for n, rows in fixed.items():
+        for q in rows:
+            if len(q) == 3: [P('O', l, nid(n), 0, *map(float, (q[1], q[2], q[1], q[2])), .225, .2 if l >= 2 else clr(n)) for l in ALL]
+            else: P('O', q[0], nid(n), 0, *map(float, q[1:]), width(n, q[0]) / 2, .2 if q[0] >= 2 else clr(n))
+    zone = {}
+    for n, layers, prio, poly, sl, inner in _AR:                                       # power areas belong to their net
+        if prio < 4 or not near(*poly.bounds): continue
+        for l in layers: zone.setdefault(n, []).append((l, poly, inner)); [P('O', l, nid(n), 1, *map(float, q), 0.0, .2) for q in sl if near(*q)]
+    for s in (1, -1):
+        for b in ((-23., 6.2, 16.7, 20.), (-17.0, 6.2, 23., 20.), (17., -6.6, 23., 6.6)): y = sorted((s * b[1], s * b[3])); P('K', 2, 2, 1, float(b[0]), float(y[0]), float(b[2]), float(y[1]), 0.0)          # In3: VBAT outside the centre
+        P('K', 3, 2, 1, -17.0, float(min(s * 6.15, s * 20)), 17.0, float(max(s * 6.15, s * 20)), 0.0)
+        for l in (0, 1): P('K', l, 2, 1, -17.0, float(min(s * 11.9, s * 20)), 17.0, float(max(s * 11.9, s * 20)), 0.0)
+    for a, c in zip(pl.OUTL, pl.OUTL[1:] + pl.OUTL[:1]): [P('K', l, 2, 0, *map(float, a), *map(float, c), .32) for l in ALL if not half]
+    if half: [P('K', l, 2, 1, x0, -9.0, x2, 9.0, .065) for l in ALL for x0, x2 in ((-30., XL), (XR, 30.))]                      # borders of the pattern; the common lines end 0.2 mm before them
+    used = 0
+    for n in nets:
+        w = WIDTH.get(n, .13); items = []
+        for (r, k), qs in PAD.items():
+            if net_of((r, k)) != n or (r, k) in pl.READY or (r, k) in {('R3', '1'), ('R4', '1'), ('R5', '1'), ('R6', '1')} or half and not XL < qs[0][0] < XR: continue                # Kelvin taps are planned copper
+            for u, v, x, h, l in qs:
+                if r[:2] == 'TP': x = h = .72 * x
+                g = box(u - x / 2, v - h / 2, u + x / 2, v + h / 2)
+                if any(m == l and p.intersection(g).area > .5 * g.area for m, p, _ in zone.get(n, [])) or (r[0] == 'U' and k in ('29', '25')): continue
+                items.append((l, (u, v, x, h)))
+        vias = [(l, (u, v)) for m, u, v, *_ in pl.VIAS if m == n and near(u, v, u, v, -.2) for l in ((0, 1) if n in PLANE else ALL)]
+        have = [(l, b) for l, p, bs in zone.get(n, []) if l < 2 for b in bs if near(*b, -.2)] if n not in PLANE else []
+        groups = [[i] for i in items]
+        if half and n in PORT:
+            groups.append([(2, (XL + .2, PORT[n]))])
+            if n[0] != 'M' or n in ('M1', 'M2'): groups.append([(2, (XR - .2, PORT[{'M2': 'M4', 'M1': 'M3'}.get(n, n)]))])
+        if n in PLANE: groups.insert(0, vias)                                                   # copper that exists already
+        elif vias or have: groups.insert(0, vias + [('b', l, b) for l, b in have])
+        if len(groups) < 2: continue
+        lc = {'VBAT': (1, 1, 99, 99), 'GND': (1, 1, 99, 99), 'SW_G': (9, 1, 99, 99), 'SW_3': (9, 1, 99, 99), 'CB_G': (9, 1, 99, 99), 'CB_3': (9, 1, 99, 99)}.get(n, (1, 1, 1.0, 1.3) if not re.match(r'G[HL]|D[HL]|BS', n) else (1, 1.05, 1.1, 1.5)); used += 1
+        q = ['NET %d %s %d %d %g %g %g %g %g %g %g %d %d %d %d %d' % (ids[n], n, cls(w / 2, clr(n), 0), cls(.225, clr(n), 1), w, clr(n), *lc, .6 if n in PLANE else .8, 99, 0, 0, int(n in PLANE), len(groups))]
+        for g in groups:
+            q.append(str(len(g)))
+            for t in g:
+                if t[0] == 'b': q.append('%d 1 %.4f %.4f %.4f %.4f' % (t[1], *t[2]))
+                elif len(t[1]) == 2: q.append('%d 0 %.4f %.4f %.4f %.4f' % (t[0], *t[1], *t[1]))
+                else: l, (u, v, x, h) = t; a, b = max(x / 2 - w / 2, .03), max(h / 2 - w / 2, .03); q.append('%d 1 %.4f %.4f %.4f %.4f' % (l, u - a, v - b, u + a, v + b))
+        lines += q; g0 = start.get(n, [])
+        for q in g0:
+            a, b = (q[1], q[2]), (q[3], q[4]) if len(q) > 3 else (q[1], q[2]); m = max(abs(round((b[0] - a[0]) / H)), abs(round((b[1] - a[1]) / H)))
+            if m: lines += ['I %d %d %.4f %.4f' % (ids[n], q[0], a[0] + (b[0] - a[0]) * i / m, a[1] + (b[1] - a[1]) * i / m) for i in range(m + 1)]
+            else: ls = (q[0] // 10, q[0] % 10) if q[0] > 9 else (0, 1); lines += ['I %d %d %.4f %.4f' % (ids[n], l, *a) for l in ls]
+            lines.append('I %d -1 0 0' % ids[n])
+    open(work + '/router.in', 'w').write('\n'.join(['%d %d %g %g %g %d %d' % (W, HH, H, ox, oy, len(combos), len(nets))] + ['%g %g %d' % c for c in combos] + out + lines + ['END\n']))
+    if dry: return
+    r = subprocess.run([exe], stdin=open(work + '/router.in'), stdout=subprocess.PIPE, stderr=open(work + '/router.log', 'w'), text=True, env={**os.environ, 'ROUTER_IT': str(it), **(env or {})}); assert r.returncode == 0, r.returncode
+    log = open(work + '/router.log').read(); name = {i: n for n, i in ids.items()}; routes, cur, done = {}, [], set(); hot = []
+    def flush(k):
+        i = 0; n = name[k]
+        while i + 1 < len(cur):
+            a, b = cur[i], cur[i + 1]
+            if a[0] != b[0]:
+                if (n, *a[1:]) not in done: routes.setdefault(n, []).append([10 * min(a[0], b[0]) + max(a[0], b[0]), a[1], a[2]]); done.add((n, *a[1:]))
+                i += 1; continue
+            j = i + 1; dx, dy = b[1] - a[1], b[2] - a[2]
+            while j + 1 < len(cur) and cur[j + 1][0] == a[0] and abs(cur[j + 1][1] - cur[j][1] - dx) < 1e-6 and abs(cur[j + 1][2] - cur[j][2] - dy) < 1e-6: j += 1
+            routes.setdefault(n, []).append([a[0], *a[1:], *cur[j][1:]]); i = j
+    for ln in r.stdout.split('\n'):
+        if not ln: continue
+        k, l, x, y = ln.split()
+        if l == '-1': flush(int(k)); cur = []
+        else: cur.append((int(l), float(x), float(y)))
+    for ln in log.split('\n'):
+        if ln[:5] == 'HOT ': pass
+        if ln.startswith('HOT '): _, n, l, x, y = ln.split(); hot.append((n, int(l), float(x), float(y)))
+    m = re.search(r'FINAL cells (\d+) fail (\d+)', log); return dict(routes=routes, cells=int(m[1]), fails=int(m[2]), score=int(m[1]) + 60 * int(m[2]), hot=hot, log=log)
+if __name__ == '__main__':
+    import sys, time
+    pos = json.load(open(pl.HERE + '/placement.json')); half = sys.argv[1] == 'half'; t = time.time(); s = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else None
+    r = solve(pos, half, s, int(sys.argv[2])); print('score', r['score'], 'cells', r['cells'], 'fails', r['fails'], '%.0f s' % (time.time() - t), flush=True); json.dump(r['routes'], open('/tmp/escm_build/%s.routes' % sys.argv[1], 'w'))
+    if os.environ.get('SHORT'): sys.exit()
+    import collections; print(collections.Counter(h[0] for h in r['hot']).most_common(30)); print(collections.Counter((h[1], round(h[2]), round(h[3])) for h in r['hot']).most_common(16)); print(sorted({x[:60] for x in r['log'].split('\n') if x[:4] == 'FAIL'})[:12])

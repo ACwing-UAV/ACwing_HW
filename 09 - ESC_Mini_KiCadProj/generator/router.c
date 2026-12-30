@@ -18,6 +18,8 @@ typedef struct { int ngroup; int *cells[260]; int ncell[260]; int cls, via; doub
 static int W, H, N, NC, NN; static double h, ox, oy; static double chw[MAXC], cclr[MAXC]; static int cvia[MAXC];
 static int16_t *own[MAXC]; static uint8_t *occ[MAXC]; static float *hist, *mult; static uint8_t *quiet; static net_t net[MAXN];
 static float *dist; static int32_t *prev; static uint32_t *ep, *mark; static uint32_t epoch, mepoch; static int8_t *pdir; static uint8_t *tgt; static double pres; static float hstep = .25f;
+static int WX0, WX1, WY0, WY1;                                                  /* search window of the present connection */
+static int HC = -1;                                                           /* class of a bare hole on the inner layers */
 static double par(const char *n, double v) { const char *s = getenv(n); return s ? atof(s) : v; }
  static uint32_t *vban, vepoch;                                  /* cells too near to an own via for another one */
 static inline int id(int l, int x, int y) { return (l * H + y) * W + x; }
@@ -55,7 +57,7 @@ static int search(net_t *n, int nid, const vec_t *src, double tx0, double ty0, d
         if (tgt[i]) return i;
         int l = i / P, q = i % P, x = q % W, y = q / W;
         for (int d = 0; d < 8; d++) {
-            int nx = x + DX[d], ny = y + DY[d]; if (nx < 1 || ny < 1 || nx >= W - 1 || ny >= H - 1) continue;
+            int nx = x + DX[d], ny = y + DY[d]; if (nx < WX0 || ny < WY0 || nx > WX1 || ny > WY1) continue;
             double bend = 0; if (pdir[i] >= 0) { int dd = abs(d - pdir[i]); if (dd > 4) dd = 8 - dd; if (dd > 2) continue; bend = dd * .06; }
             int j = id(l, nx, ny); if (!allowed(n, nid, n->cls, j) || n->layercost[l] > 50) continue;
             double len = h * ((d & 1) ? 1.41421 : 1.0), m = mult[j]; if (!n->noisy && m > 1) m = 1 + (m - 1) * .3;
@@ -64,13 +66,13 @@ static int search(net_t *n, int nid, const vec_t *src, double tx0, double ty0, d
         }
         int ok = n->plane || n->maxvia, oc = 0; double hs = 0;                       /* a via goes through all layers */
         if (vban[q] == vepoch) ok = 0;
-        for (int k = 0; k < NL && ok; k++) { int j = id(k, x, y); ok = allowed(n, nid, n->via, j); oc += occ[n->via][j]; hs += hist[j]; }
+        for (int k = 0; k < NL && ok; k++) { int j = id(k, x, y), cv = HC >= 0 && k >= INNER && k != l && !n->plane ? HC : n->via; ok = allowed(n, nid, cv, j); oc += occ[cv][j]; hs += hist[j]; }
         float vc = (float)(n->viacost * (1 + .3 * hs) + pres * .5 * oc * (1 + hs));
         if (n->plane) {                                                             /* virtual target: the plane below a new via */
             if (ok) { float c = dist[i] + vc;
                 if (ep[N] != epoch || c < dist[N] - 1e-6) { ep[N] = epoch; dist[N] = c; prev[N] = i; hpush(c, N); } } }
         else if (ok) for (int k = 0; k < NL; k++) { int j = id(k, x, y);
-            if (k != l && n->layercost[k] <= 50 && allowed(n, nid, n->cls, j)) {
+            if (k != l && n->layercost[k] <= 50 && allowed(n, nid, n->cls, j) && (k < INNER || HC < 0 || allowed(n, nid, n->via, j))) {
                 float c = dist[i] + vc;
                 if (ep[j] != epoch || c < dist[j] - 1e-6) { ep[j] = epoch; dist[j] = c; prev[j] = i; pdir[j] = -1; hpush(c + HEUR(j), j); } } }
     }
@@ -81,12 +83,16 @@ static void restamp(net_t *n) {
     int P = W * H; for (int c = 0; c < NC; c++) { vec_t v = {0}; mepoch++; double cl = fmax(n->clr, cclr[c]);
         for (int k = 0; k + 1 < n->npath; k++) { int a = n->path[k], b = n->path[k + 1]; if (a < 0 || b < 0) continue; int la = a / P, lb = b / P; a %= P; b %= P;
             double ax = ox + a % W * h, ay = oy + a / W * h, bx = ox + b % W * h, by = oy + b / W * h;
-            if (la == lb) each(la, 0, ax, ay, bx, by, n->width / 2 + chw[c] + cl + (la >= INNER ? EXTRA(cl) : 0.), stamp, c, &v); else for (int l = 0; l < NL; l++) { double g = cvia[c] ? fmax(cl, .13) : cl; each(l, 0, ax, ay, ax, ay, .225 + chw[c] + g + (l >= INNER ? EXTRA(g) : 0.), stamp, c, &v); } }
+            if (la == lb) each(la, 0, ax, ay, bx, by, n->width / 2 + chw[c] + cl + (la >= INNER ? EXTRA(cl) : 0.), stamp, c, &v); else for (int l = 0; l < NL; l++) { double g = cvia[c] ? fmax(cl, .13) : cl; int bare = HC >= 0 && l >= INNER && l != la && l != lb && !n->plane; if (c == HC && l < INNER) continue; each(l, 0, ax, ay, ax, ay, (bare ? .1 : .225) + chw[c] + g + (l >= INNER ? EXTRA(g) : 0.), stamp, c, &v); } }
         for (int k = 0; k < v.n; k++) occ[c][v.a[k]]++; n->occ_idx[c] = v.a; n->occ_n[c] = v.n; } }
 static void route_plane(net_t *n, int nid);
-static int viabad(net_t *n, int q);
+static int viabad(net_t *n, int q); static int viabad2(net_t *n, int q, int la, int lb);
+static void window(net_t *n, int g0, int g1, double mm) {
+    int P = W * H, m = (int)(mm / h); WX0 = W; WX1 = 0; WY0 = H; WY1 = 0; for (int g = g0; g < g1; g++) { int a = W, b = 0, c = H, d = 0; for (int k = 0; k < n->ncell[g]; k++) { int q = n->cells[g][k] % P, x = q % W, y = q / W; if (x < a) a = x; if (x > b) b = x; if (y < c) c = y; if (y > d) d = y; }
+        if (b - a > 90 && n->ngroup > 2 && g == 0) continue; if (a < WX0) WX0 = a; if (b > WX1) WX1 = b; if (c < WY0) WY0 = c; if (d > WY1) WY1 = d; }          /* a large area does not widen the window */
+    WX0 = WX0 - m < 1 ? 1 : WX0 - m; WY0 = WY0 - m < 1 ? 1 : WY0 - m; WX1 = WX1 + m > W - 2 ? W - 2 : WX1 + m; WY1 = WY1 + m > H - 2 ? H - 2 : WY1 + m; }
 static void route_net(net_t *n, int nid) {
-    if (n->plane) { route_plane(n, nid); return; }
+    if (n->plane) { route_plane(n, nid); return; } window(n, 0, n->ngroup, 2.5);
     unstamp(n); free(n->path); vepoch++; vec_t path = {0}, src = {0}; int done[260] = {1}; n->fail = 0; int P = W * H;
     for (int k = 0; k < n->ncell[0]; k++) push(&src, n->cells[0][k]);
     for (int left = n->ngroup - 1; left > 0; left--) {
@@ -117,7 +123,7 @@ static void route_plane(net_t *n, int nid) {                                    
         if (has) { free(src.a); continue; }
         for (int k = 0; k < path.n; k++) if (path.a[k] >= 0) tgt[path.a[k]] = 1;
         for (int k = 0; k < n->ncell[0]; k++) tgt[n->cells[0][k]] = 1;
-        int was = path.n;
+        int was = path.n; window(n, g, g + 1, 2.0);
         int e = search(n, nid, &src, 0, 0, 0, 0), dup = 0;
         for (int k = 0; k < path.n; k++) if (path.a[k] >= 0) tgt[path.a[k]] = 0;
         for (int k = 0; k < n->ncell[0]; k++) tgt[n->cells[0][k]] = 0;
@@ -126,11 +132,12 @@ static void route_plane(net_t *n, int nid) {                                    
         free(src.a); }
     for (int k = 0; k < kept; k++) if (path.a[k] >= 0) lab[path.a[k]] = 0;
     n->path = path.a; n->npath = path.n; restamp(n); }
-static int viabad(net_t *n, int q) { for (int l = 0; l < NL; l++) if (occ[n->via][l * W * H + q] > 1) return 1; return 0; }
+static int viabad2(net_t *n, int q, int la, int lb) { for (int l = 0; l < NL; l++) { int cv = HC >= 0 && l >= INNER && l != la && l != lb && !n->plane ? HC : n->via; if (occ[cv][l * W * H + q] > 1) return 1; } return 0; }
+static int viabad(net_t *n, int q) { return viabad2(n, q, -1, -1); }
 static int conflict(net_t *n, int learn) {                                       /* cells of the path inside another net's clearance */
     int P = W * H, bad = 0;
     for (int k = 0; k < n->npath; k++) { int i = n->path[k]; if (i < 0) continue; int o = occ[n->cls][i] - 1 > 0;   /* own stamp counts once */
-        if (k + 1 < n->npath && n->path[k + 1] >= 0 && n->path[k + 1] / P != i / P && viabad(n, i % P)) o = 1;
+        if (k + 1 < n->npath && n->path[k + 1] >= 0 && n->path[k + 1] / P != i / P && viabad2(n, i % P, i / P, n->path[k + 1] / P)) o = 1;
         if (o) { bad++; if (learn) hist[i] += hstep; } } return bad; }
 static int total(void) { int s = 0; for (int k = 1; k <= NN; k++) if (net[k].ngroup > 1 || net[k].plane) s += conflict(&net[k], 0); return s; }
 /* a stuck corner: forget the history around the conflicts and take out every net that passes there */
@@ -147,7 +154,7 @@ static void keep_best(int bad) { if (bad >= bcells) return; bcells = bad; for (i
 static void load_best(void) { for (int k = 1; k <= NN; k++) if (net[k].ngroup > 1 || net[k].plane) { net_t *n = &net[k]; unstamp(n); n->path = realloc(n->path, (bnp[k] + 1) * sizeof(int)); if (bnp[k]) memcpy(n->path, bpath[k], bnp[k] * sizeof(int)); n->npath = bnp[k]; n->fail = 0; restamp(n); } }
 int main(void) {
     char t[32]; if (scanf("%d %d %lf %lf %lf %d %d", &W, &H, &h, &ox, &oy, &NC, &NN) != 7) return 1; N = NL * W * H;
-    for (int c = 0; c < NC; c++) { if (scanf("%lf %lf %d", &chw[c], &cclr[c], &cvia[c]) != 3) return 1; own[c] = calloc(N, 2); occ[c] = calloc(N, 1); }
+    for (int c = 0; c < NC; c++) { if (scanf("%lf %lf %d", &chw[c], &cclr[c], &cvia[c]) != 3) return 1; if (cvia[c] == 2) { HC = c; cvia[c] = 1; } own[c] = calloc(N, 2); occ[c] = calloc(N, 1); }
     hist = calloc(N, 4); mult = malloc(N * 4); quiet = calloc(N, 1); dist = malloc((N + 1) * 4); prev = malloc((N + 1) * 4); ep = calloc(N + 1, 4); mark = calloc(N, 4); vban = calloc(W * H, 4); lab = calloc(N, 4); pdir = malloc(N); tgt = calloc(N, 1); for (int i = 0; i < N; i++) mult[i] = 1;
     while (scanf("%31s", t) == 1 && strcmp(t, "END")) {
         int l, n, k, box; double x0, y0, x1, y1, r, cl; float m;
@@ -171,12 +178,16 @@ int main(void) {
         for (int k = 1; k <= NN; k++) if (net[k].ngroup > 1 || net[k].plane) { int c = conflict(&net[k], 1); bad += c; badnets += c > 0; fail += net[k].fail; }
         fprintf(stderr, "iteration %d rerouted %d conflict nets %d cells %d unreachable %d\n", it, nr, badnets, bad, fail);
         if (getenv("ROUTER_MAP") && (it == itmax - 1 || it % 20 == 19)) for (int k = 1; k <= NN; k++) if (net[k].ngroup > 1 || net[k].plane) for (int a = 0; a < net[k].npath; a++) { int i = net[k].path[a]; if (i >= 0) fprintf(stderr, "MAP %s %d %.2f %.2f %d\n", net[k].name, i / (W * H), ox + i % (W * H) % W * h, oy + i % (W * H) / W * h, occ[net[k].cls][i] > 1 || (a + 1 < net[k].npath && net[k].path[a + 1] >= 0 && net[k].path[a + 1] / (W * H) != i / (W * H) && viabad(&net[k], i % (W * H)))); }
-        if (!fail) keep_best(bad); if (!bad) break; if (bad < best) { best = bad; stall = 0; } else stall++; pres = fmin(pres * par("ROUTER_GROW", 1.35), 60); if (stall > 24 && shakes < (int)par("ROUTER_SHAKE", 0)) { shakes++; fprintf(stderr, "shake %d\n", shakes); shake(1.0 + .4 * (shakes % 5)); pres = par("ROUTER_PRES", 6.0); stall = 0; best = 1 << 30; } else if (stall > 70) break; }
+        if (!fail) keep_best(bad); if (!bad) break; if (bad < best) { best = bad; stall = 0; } else stall++; pres = fmin(pres * par("ROUTER_GROW", 1.35), par("ROUTER_PMAX", 60)); if (stall > 24 && shakes < (int)par("ROUTER_SHAKE", 0)) { shakes++; fprintf(stderr, "shake %d\n", shakes); shake(1.0 + .4 * (shakes % 5)); pres = par("ROUTER_PRES", 6.0); stall = 0; best = 1 << 30; } else if (stall > 70) break; }
     if (bcells < total()) load_best();
     pres = 1e4; memset(hist, 0, N * 4);                                         /* tidy up: every net once more, others fixed */
-    for (int r = 0; r < 2; r++) for (int k = 1; k <= NN; k++) if ((net[k].ngroup > 1 || net[k].plane) && !net[k].fail) {
+    for (int r = 0; r < (int)par("ROUTER_TIDY", 2); r++) for (int k = 1; k <= NN; k++) if ((net[k].ngroup > 1 || net[k].plane) && !net[k].fail) {
         net_t *n = &net[k]; int *old = malloc((n->npath + 1) * sizeof(int)), no = n->npath, was = total(); memcpy(old, n->path, no * sizeof(int)); route_net(n, k);
         if (n->fail || total() > was) { unstamp(n); free(n->path); n->path = old; n->npath = no; n->fail = 0; restamp(n); } else free(old); }
+    { int cells = 0, fails = 0; for (int k = 1; k <= NN; k++) if (net[k].ngroup > 1 || net[k].plane) { net_t *n = &net[k]; cells += conflict(n, 0); fails += n->fail; int P = W * H;
+        for (int a = 0; a < n->npath; a++) { int i = n->path[a]; if (i < 0) continue; int v = a + 1 < n->npath && n->path[a + 1] >= 0 && n->path[a + 1] / P != i / P && viabad2(n, i % P, i / P, n->path[a + 1] / P);
+            if (occ[n->cls][i] > 1 || v) fprintf(stderr, "HOT %s %d %.2f %.2f\n", n->name, i / P, ox + i % P % W * h, oy + i % P / W * h); } }
+      fprintf(stderr, "FINAL cells %d fail %d\n", cells, fails); }
     for (int k = 1; k <= NN; k++) if (net[k].ngroup > 1 || net[k].plane) { net_t *n = &net[k]; int c = conflict(n, 0); if (c || n->fail) { fprintf(stderr, "UNRESOLVED %s conflict %d unreachable %d:", n->name, c, n->fail); for (int a = 0; a < n->npath && c; a++) if (n->path[a] >= 0 && occ[n->cls][n->path[a]] > 1) { int q = n->path[a] % (W * H); fprintf(stderr, " (%.2f %.2f)", ox + q % W * h, oy + q / W * h); break; } fprintf(stderr, "\n"); }
         for (int a = 0; a < n->npath; a++) { int i = n->path[a]; if (i < 0) printf("%d -1 0 0\n", k); else { int q = i % (W * H); printf("%d %d %.4f %.4f\n", k, i / (W * H), ox + q % W * h, oy + q / W * h); } } }
     return 0; }
