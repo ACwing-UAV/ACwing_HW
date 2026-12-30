@@ -140,6 +140,9 @@ class Board:
             if k in ('circle', 'oval'):
                 e = min(w, h) / 2
                 g = LineString([(-(w / 2 - e), -(h / 2 - e)), (w / 2 - e, h / 2 - e)]).buffer(e) if w != h else Point(0, 0).buffer(e)
+            elif k == 'roundrect':
+                e = min(w, h) * (num(q, 'roundrect_rratio') or [0])[0]
+                g = box(-w / 2 + e, -h / 2 + e, w / 2 - e, h / 2 - e).buffer(e, quad_segs=8) if e else box(-w / 2, -h / 2, w / 2, h / 2)
             else:
                 g = box(-w / 2, -h / 2, w / 2, h / 2)
             if k == 'custom':
