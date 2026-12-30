@@ -42,7 +42,7 @@ for x0, y0, x1, y1 in ns['CARD_KO']: obs.append(box(x0, y0, x1, y1).buffer(R))
 for m in ns['MOAT']: obs.append(Polygon(m).buffer(R + .1))
 obs.append(box(-E, -1.8, -20.1 - X, 8.6))                                  # antenna area of the radio module
 for n, l, _, poly in ns['ZONES']:
-    if l == 'In2.Cu': obs.append(Polygon(poly).buffer(.1))              # leaves the supply areas whole
+    if l == 'In2.Cu' and n != 'GND': obs.append(Polygon(poly).buffer(.1))              # leaves the supply areas whole
 tree = STRtree(obs); gnd = {l: [Polygon([uv(q) for q in p]) for n, k, p in FILL if n == 'GND' and k == l] for l in (0, 3)}
 for l in gnd: [prepare(p) for p in gnd[l]]
 have = [uv(p) for p, n in VI if n == 'GND']; new = []

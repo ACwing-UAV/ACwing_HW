@@ -48,7 +48,7 @@ for r in P:
     o = OLD[r]; s = SEED.get(r, (o[0] * E / 28, o[1] * E / 28)); side = 'B' if r in BOT else 'T' if r in TOPS else o[3]
     UN.append(dict(parts=[(r, 0, 0, 0, side)], at=list(s), side=side, k=0, free='B' if r in BOT else 'T' if r in TOPS else 'both', name=r, anchor=r))
 # ---- keep-outs (weight as an immovable part): side, box
-cross = lambda u, v: [(u - a, v - b, u + a, v + b) for a, b in ((3.75, 1.7), (1.7, 3.75), (2.85, 2.85))]
+cross = lambda u, v: [(u - a, v - b, u + a, v + b) for a, b in ((3.8, 1.75), (1.75, 3.8), (2.9, 2.9), (3.45, 2.2), (2.2, 3.45))]
 KO = [(s, b) for i in (-1, 1) for j in (-1, 1) for b in cross(i * HOLE, j * HOLE) for s in 'TB']
 KO += [('T', (-E, MOD - 6.3, -19.6 - X, MOD + 6.3)), ('B', (-E, MOD - 6.3, -19.0 - X, MOD + 6.3))]                                                  # antenna
 KO += [('B', (-E, -E, -16.2 - X, -17.6 - X)), ('B', (JU - 5.05, -21.9 - X, JU + 5.05, -15.3 - X))]                                                                    # below the compass; USB shell legs
@@ -106,10 +106,15 @@ for u in UN: state(u)
 EXEMPT = {'J1': 1, 'J2': 1, 'J3': 1, 'J4': 1, 'J5': 1, 'J6': 1, 'U13': 1, 'H1': 1, 'H2': 1, 'H3': 1, 'H4': 1, 'J7': 1, 'U8': 1, 'U7': 1, **{'TP%d' % i: 1 for i in range(1, 15)}}
 def ov(lo, hi, a, b): return np.maximum(0, np.minimum(AX + hi + G, b + G) - np.maximum(AX + lo - G, a - G))
 BK = int(os.environ.get('BK', 0))                                          # turn of the 5 V converter block (0: free)
+EXEMPT_CORNER = ('U8', 'C48')
 COMPASS = {'3V3_S', 'SENS_SDA', 'SENS_SCL'}
-def extra(u, side, x, y, heat):
+def extra(u, side, x, y, heat, R):
     """Costs of a place itself: x and y are the axes of the grid or one point."""
     J = 0; n = u['name']
+    for s, c, r in R:                                                       # round corners of the board
+        if s != 'V' and r not in EXEMPT_CORNER:
+            for a in (c[0], c[2]):
+                for b in (c[1], c[3]): J = J + 200 * np.maximum(0, np.hypot(np.maximum(np.abs(x + a) - E + 3.5, 0), np.maximum(np.abs(y + b) - E + 3.5, 0)) - 3.2)
     if n == 'J8': J = J + 1e4 * np.abs(x - 14.25 - X) * (np.abs(x - 14.35 - X) > .02)
     elif u['free'] in ('near', 'turn'): h = u.get('home') or u.setdefault('home', tuple(u['at'])); J = J + 6 * np.hypot(x - h[0], y - h[1])
     J = J + .05 * MU * u.setdefault('size', sum((c[2] - c[0]) * (c[3] - c[1]) for z, c, _ in u['R'] if z != 'V') ** .5) * heat
@@ -131,7 +136,7 @@ def energy(lam):
         for r, m, t, a, b in u['Q']:
             pt.setdefault((r, m), (a, b))
             if t not in SUP: q = nets.get(t); nets[t] = (min(q[0], a), max(q[1], a), min(q[2], b), max(q[3], b), q[4] + 1) if q else (a, a, b, b, 1)
-        if u['free']: x, y = u['at']; e += float(extra(u, u['side'], x, y, HEAT[u['side']][min(max(int(round((x + E) / STEP)), 0), len(AX) - 1), min(max(int(round((y + E) / STEP)), 0), len(AX) - 1)]))
+        if u['free']: x, y = u['at']; e += float(extra(u, u['side'], x, y, HEAT[u['side']][min(max(int(round((x + E) / STEP)), 0), len(AX) - 1), min(max(int(round((y + E) / STEP)), 0), len(AX) - 1)], [(s, (c[0] - x, c[1] - y, c[2] - x, c[3] - y), r) for s, c, r in u['R']]))
     e += sum(NW.get(t, 1) * (1 if q[4] < 7 else .5) * (q[1] - q[0] + q[3] - q[2]) for t, q in nets.items())
     e += sum(1.5 * w * math.dist(pt[r, o], pt[tr, tk]) for r, o, tr, tk, w in LINKS if (r, o) in pt and (tr, tk) in pt)
     for s in 'TBV':
@@ -192,7 +197,7 @@ def best(u, lam):
                     if (tr, tk) in pt and (r, o) in loc: x, y = pt[tr, tk]; a, b = loc[r, o]; J += 1.5 * w * np.hypot(AX[:, None] + a - x, AX[None, :] + b - y)
             for o, r, tr, tk, w in inv:
                 if (r, o) in pt and (tr, tk) in loc: x, y = pt[r, o]; a, b = loc[tr, tk]; J += 1.5 * w * np.hypot(AX[:, None] + a - x, AX[None, :] + b - y)
-            J += extra(u, side, AX[:, None], AX[None, :], HEAT[side])
+            J += extra(u, side, AX[:, None], AX[None, :], HEAT[side], R)
             i = np.unravel_index(np.argmin(J + (T * np.random.rand(*J.shape) if T else 0)), J.shape)
             if top is None or J[i] < top[0]: top = (J[i], 14.35 + X if u['name'] == 'J8' else float(AX[i[0]]), float(AX[i[1]]), k, side)
     u['parts'] = [(r, *q) for r, q in rebase(u, top[3], top[4])]; u['at'] = [top[1], top[2]]; u['k'], u['side'] = top[3], top[4]; state(u); return top[0]

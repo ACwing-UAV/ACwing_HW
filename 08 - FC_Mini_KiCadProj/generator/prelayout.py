@@ -64,7 +64,11 @@ def seg_ok(a, b, w, net, ly):
 
 
 def via(u, v, net): VIAS.append((u, v, net))
-def seg(a, b, w, net, ly='F.Cu'): SEGS.append((a, b, w, net, ly))
+def seg(a, b, w, net, ly='F.Cu'):
+    """Straight, or with one bend: tracks run at 0, 45 or 90 degrees."""
+    dx, dy = b[0] - a[0], b[1] - a[1]; m = min(abs(dx), abs(dy))
+    if m < 1e-3 or abs(abs(dx) - abs(dy)) < 1e-3: SEGS.append((a, b, w, net, ly)); return
+    c = (b[0] - math.copysign(m, dx), b[1] - math.copysign(m, dy)); SEGS.append((a, c, w, net, ly)); SEGS.append((c, b, w, net, ly))
 def path(pts, w, net, ly='F.Cu'):
     for a, b in zip(pts, pts[1:]): seg(a, b, w, net, ly)
 
@@ -148,7 +152,9 @@ def spines():
     path([p('C2', '1')] + m((-9.1, 10.67)) + [p('C1', '1')] + m((-13.0, 10.67)), .8, 'VBAT', B); path([p('R2', '1')] + m((-11.36, 10.9)), .3, 'VBAT', B); path(m((-13.0, 10.7), (-14.12, 10.7)), .6, 'VBAT', B); path([p('C3', '1')] + m((-12.9, 9.3), (-12.9, 10.67)), .4, 'VBAT', B)
     path(m((-19.88, 11.35), (-21.95, 11.35)), .6, 'BUCK_LX', B); path(m((-21.95, 11.4)) + [p('C7', '2')], .4, 'BUCK_LX', B); path(m((-21.15, 11.3), (-21.15, 7.7), (-20.4, 7.0)), .5, 'BUCK_LX', B)
     path([p('L1', '2'), p('C8', '1'), p('C9', '1')], 1.0, '5V_BUCK', B)
-    path([p('U2', '6'), p('L2', '1')], .5, 'B33_SW', B); path([p('C16', '2')] + moved('U2', [(10.95, 14.5)]), .4, 'B33_SW', B); path([p('L2', '2'), p('C17', '1'), p('C18', '1')], .8, '3V3_D', B)
+    path([p('U2', '6'), p('L2', '1')], .5, 'B33_SW', B); path([p('C16', '2')] + moved('U2', [(10.95, 14.5)]), .4, 'B33_SW', B); 
+    for c in ('C17', 'C18'):
+        if pos[c][3] == 'B' and math.dist(p('L2', '2'), p(c, '1')) < 5: path([p('L2', '2'), p(c, '1')], .8, '3V3_D', B)
 
 
 def keepout(name, layers, poly, pour):
