@@ -613,7 +613,7 @@ class Art:
         stop = []
         for s in SIDES:
             stop += [self.open[s].buffer(TO_PAD), self.drill.buffer(.099), unary_union([g for g in self.ink[s] + self.gold[s]] or [Point(99, 99)]).buffer(.25)]
-            stop += [p.body.buffer(.3, join_style='mitre') for p in b.parts.values() if p.side == s and p.ref[0] != 'H' and p.ref[:3] != 'FID' and p.ref[:2] != 'TP']
+            stop += [p.body.buffer(.25, join_style='mitre') for p in b.parts.values() if p.side == s and p.ref[0] != 'H' and p.ref[:3] != 'FID' and p.ref[:2] != 'TP']
             if gold:
                 stop.append(o.buffer(3).difference(b.ground[s].buffer(-.005)))
         stop = unary_union(stop + [box(-gap, 0, gap, 99)])
