@@ -24,5 +24,10 @@ def brand(a):
     a.name('OPTICAL FLOW', 'TOF / I2C / REV A', 'B', [(0, -2.4)], 7)
 
 
+def decorate(a):
+    a.rotors(r=2.75, slack=.4, t=.4, arm=False, inside=(14, 110))
+    a.edge()
+
+
 if __name__ == '__main__':
-    sys.exit(run(lambda a: (content(a), brand(a), a.rotors()), sys.argv[1] if len(sys.argv) > 1 else HERE + '/../ACwing_Flow_A.kicad_pcb', **SETUP))
+    sys.exit(run(lambda a: (content(a), brand(a), decorate(a)), sys.argv[1] if len(sys.argv) > 1 else HERE + '/../ACwing_Flow_A.kicad_pcb', **SETUP))

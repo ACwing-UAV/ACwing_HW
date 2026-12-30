@@ -16,7 +16,7 @@ from shapely.ops import unary_union
 
 from board import SIDES, Board
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+_HERE = os.path.dirname(os.path.abspath(__file__))
 SPACE = uuid.UUID('5b0e1f0c-7c55-4a63-9f43-51a4f1f0a0aa')
 
 # the family: one set of sizes for all boards, mm
@@ -97,7 +97,7 @@ _logo = {}
 def logo(h, wordmark=True):
     """Company logo from logo_9mm.kicad_mod, scaled only. wordmark=False: the drone alone, for places too small for the letters."""
     if not _logo:
-        t = open(os.path.join(HERE, 'logo_9mm.kicad_mod')).read()
+        t = open(os.path.join(_HERE, 'logo_9mm.kicad_mod')).read()
         _logo[0] = [Polygon([(float(x), -float(y)) for x, y in re.findall(r'\(xy ([-\d.]+) ([-\d.]+)\)', m[1])]) for m in re.finditer(r'\(fp_poly\s+\(pts(.*?)\)\s+\(stroke', t, re.S)]
     g = _logo[0]
     if not wordmark:
@@ -129,7 +129,7 @@ class Art:
         hidden = list(hidden) + [(s, Point(h).buffer(head)) for h in self.holes for s in SIDES if head]
         self.ink = {s: [] for s in SIDES}
         self.gold = {s: [] for s in SIDES}
-        self.dropped, self.log, self.named = [], [], set()
+        self.dropped, self.log, self.named, self.wide = [], [], set(), {}
         drills = [(u, v, d) for u, v, _, d, _ in b.vias] + [(*q.at, q.drill) for p in b.parts.values() for q in p.pads if q.drill]
         self.drill = unary_union([Point(u, v).buffer(d / 2) for u, v, d in drills])
         self.points = np.array([(u, v) for u, v, d in drills if d <= .4]).reshape(-1, 2)
@@ -145,6 +145,8 @@ class Art:
             ground = b.ground[s].buffer(-GOLD_IN)
             foreign = unary_union([g for n, g in b.tracks[s] if n.lstrip('/') != 'GND'])
             self.stay[s] = ground.difference(unary_union([rings.buffer(GOLD_VIA), foreign.buffer(GOLD_IN), self.block[s]]))
+        for s in SIDES:
+            shapely.prepare(self.solid[s])
         self._taken()
 
     def _taken(self):
@@ -182,8 +184,14 @@ class Art:
                 ok[ok] = shapely.distance(self.used[side], q[ok]) >= space
             found += [(i, rot) for i in idx[ok]]
         far = self.reach + max(abs(x0), abs(x1)) + max(abs(y0), abs(y1))
-        body = (g if vias else box(x0, y0, x1, y1)).buffer(self.reach, quad_segs=6)
-        shapely.prepare(body)
+        if not found:
+            return None
+        body = self.wide.get((id(g), vias))
+        if body is None:
+            body = (g, (g if vias else box(x0, y0, x1, y1)).buffer(self.reach, quad_segs=6))     # g is kept so that its id stays unique
+            shapely.prepare(body[1])
+            self.wide[id(g), vias] = body
+        body = body[1]
         for i, rot in sorted(found):
             d = self.points - places[i, :2]
             d = d[(abs(d[:, 0]) < far) & (abs(d[:, 1]) < far)] * (f, 1)
@@ -249,25 +257,27 @@ class Art:
             self.dropped.append((side, 'pin list of ' + name))
             self.seek('plate ' + name, plates, at, side, far, step)
 
-    def pad_name(self, ref, *names, far=.8, side=None, prefer='SNEW'):
+    def pad_name(self, ref, *names, far=.8, side=None, prefer='SNEW', wides=(1, .85, .72), space=TO_INK):
         """Name at a test or solder pad: below, above, beside; shorter variants last."""
         p = self.b.parts[ref]
         side = side or p.side
         x0, y0, x1, y1 = p.pads[0].area.bounds
         u, v = p.at
         for n in names:
-            for wide in (1, .85, .72):
+            for wide in wides:
                 g = lines([word(x, PIN, PIN_PEN, .2, wide) for x in n.split('|')], .25)
                 l, h = (g.bounds[2] - g.bounds[0]) / 2 + TO_PAD + .12, (g.bounds[3] - g.bounds[1]) / 2 + TO_PAD + .12
                 at = {'S': (u, y0 - h), 'N': (u, y1 + h), 'E': (x1 + l, v), 'W': (x0 - l, v)}
-                if self.seek('name ' + ref, [g], [at[k] for k in prefer], side, 0, quiet=True) or self.seek('name ' + ref, [g], [at[k] for k in prefer], side, far, quiet=True):
+                if self.seek('name ' + ref, [g], [at[k] for k in prefer], side, 0, space=space, quiet=True) or self.seek('name ' + ref, [g], [at[k] for k in prefer], side, far, space=space, quiet=True):
                     return n
         self.dropped.append((side, 'name %s (%s)' % (ref, names[0])))
         return None
 
-    def pad_row(self, names, side, prefer='SN', far=1.2):
+    def pad_row(self, names, side, prefer='SN', far=1.2, apart=.36):
         """Names of a straight row of pads, all on one line."""
         pads = [(unary_union([q.area for q in self.b.parts[r].pads]).bounds, n) for r, n in names]
+        mid = sum(q[0] + q[2] for q, _ in pads) / len(pads)
+        pads.sort(key=lambda x: abs(x[0][0] + x[0][2] - mid))      # from the middle outwards, so that the outer names can give way
         for wide in (1, .9, .8, .7, .62):
             g = [word(n, PIN, PIN_PEN, .2, wide) for _, n in pads]
             for i in range(int(far / .05) + 1):
@@ -278,7 +288,7 @@ class Art:
                         v = (q[3] if n > 0 else q[1]) + n * (PIN / 2 + TO_PAD + .12 + i * .05)
                         for m in [k * .05 * f for k in range(9) for f in (1, -1)]:
                             z = self.put(box(*w.bounds), (q[0] + q[2]) / 2 + m, v, 0, side)
-                            if self.clear(w, side, (q[0] + q[2]) / 2 + m, v, 0, .1, True) and all(z.distance(x[1]) >= .36 for x in spot):
+                            if self.clear(w, side, (q[0] + q[2]) / 2 + m, v, 0, .1, True) and all(z.distance(x[1]) >= apart for x in spot):
                                 spot.append((self.put(w, (q[0] + q[2]) / 2 + m, v, 0, side), z))
                                 break
                         else:
@@ -340,15 +350,51 @@ class Art:
             self.dropped.append((side, 'flight direction'))
         return g
 
-    def twins(self, name, choices, at, side='F', far=2, step=.1, quiet=False):
-        """The same shape left and right of the axis, only when both have room."""
+    def pair(self, name, g, at, name2, choices, at2, side='F', far=1.5, step=.05, space=.3):
+        """Two pieces that only make sense together: every free place of the first is tried until the second fits too."""
+        n = int(far / step + .5)
+        moves = sorted(((i * step, j * step) for i in range(-n, n + 1) for j in range(-n, n + 1)), key=lambda m: (round(math.hypot(*m), 3), m))
+        left = moves
+        while left:
+            i = self.spots(g, side, [(at[0] + x, at[1] + y, 0) for x, y in left])
+            if i is None:
+                return None
+            u, v = at[0] + left[i][0], at[1] + left[i][1]
+            near = self.put(box(*g.bounds), u, v, 0, side)
+            for h in choices:
+                p = [(at2[0] + x, at2[1] + y, 0) for x, y in moves]
+                p = [q for q in p if self.put(box(*h.bounds), *q, side).distance(near) >= space]
+                k = self.spots(h, side, p) if p else None
+                if k is not None:
+                    self.log += [(name, side, u, v, math.hypot(u - at[0], v - at[1])), (name2, side, *p[k][:2], math.hypot(p[k][0] - at2[0], p[k][1] - at2[1]))]
+                    return [self.add(self.put(g, u, v, 0, side), side), self.add(self.put(h, *p[k], side), side)]
+            left = [m for m in left[i + 1:] if math.hypot(m[0] + at[0] - u, m[1] + at[1] - v) > .12]
+        return None
+
+    def twins(self, name, choices, at, side='F', far=2, step=.1, quiet=False, loose=False):
+        """The same shape, or a pair (left, right), at equal places left and right of the axis, only when both have room. loose: each takes the free place that is nearest to the wanted one."""
         n = int(far / step + .5)
         u, v = at
+        moves = sorted(((i * step, j * step) for i in range(-n, n + 1) for j in range(-n, n + 1)), key=lambda m: (round(math.hypot(*m), 3), m))
         for g in choices:
-            for i, j in sorted(((i, j) for i in range(-n, n + 1) for j in range(-n, n + 1)), key=lambda m: math.hypot(*m)):
-                p = [(s * (u + i * step), v + j * step) for s in (-1, 1)]
-                if all(self.clear(g, side, x, y, 0, TO_INK, True) for x, y in p):
-                    return [self.add(self.put(g, x, y, 0, side), side) for x, y in p]
+            g = g if isinstance(g, tuple) else (g, g)
+            hit = None
+            if loose:
+                k = [self.spots(q, side, [(s * (u + d), v + y, 0) for d, y in moves]) for q, s in zip(g, (-1, 1))]
+                if None not in k:
+                    hit = [(q, s * (u + moves[i][0]), v + moves[i][1]) for q, s, i in zip(g, (-1, 1), k)]
+            else:
+                left = moves
+                while left and hit is None:
+                    i = self.spots(g[0], side, [(-(u + d), v + y, 0) for d, y in left])
+                    if i is None:
+                        break
+                    if self.spots(g[1], side, [(u + left[i][0], v + left[i][1], 0)]) is not None:
+                        hit = [(q, s * (u + left[i][0]), v + left[i][1]) for q, s in zip(g, (-1, 1))]
+                    left = left[i + 1:]
+            if hit:
+                self.log += [(name, side, x, y, math.hypot(abs(x) - u, y - v)) for _, x, y in hit]
+                return [self.add(self.put(q, x, y, 0, side), side) for q, x, y in hit]
         if not quiet:
             self.dropped.append((side, name))
         return None
@@ -386,7 +432,7 @@ class Art:
         g = unary_union([self.block[side], self.used[side].buffer(.3, quad_segs=2)])
         if gold:
             g = unary_union([g, self.b.outline.buffer(5).difference(self.stay[side])])
-        g = g.simplify(.01)
+        g = g.buffer(.012, quad_segs=2).simplify(.008)
         return unary_union([g, affinity.scale(g, -1, 1, origin=(0, 0))])
 
     def rotors(self, r=4.9, slack=.6, t=.5, sides=SIDES, arm=True, outside=60, inside=(12, 82)):
@@ -420,6 +466,9 @@ class Art:
             radii = sorted((r + i * .1 for i in range(-int(slack * 10 + .5), int(slack * 10 + .5) + 1)), key=lambda x: abs(x - r))
             plans = [(rad, plan(rad)) for rad in radii]
             rad, best = max(plans, key=lambda x: round(sum(a[1] - a[0] for _, a, _ in x[1]) / 12))
+            if len(best) < 1.5 * len(right):              # a few lonely arcs look like a mistake
+                self.dropped.append((s, 'rotors'))
+                continue
             for h, (a0, a1), gold in best:
                 g = affinity.translate(swoosh(rad, t, a0, a1), *h)
                 for m in (g, affinity.scale(g, -1, 1, origin=(0, 0))):
@@ -436,7 +485,7 @@ class Art:
                         for m in (g, affinity.scale(g, -1, 1, origin=(0, 0))):
                             self.add(m, s)
 
-    def edge(self, sides=SIDES, inset=.3, width=.22, least=2.5, gap=2.6):
+    def edge(self, sides=SIDES, inset=.3, width=.22, least=4.5, gap=2.6):
         """Fine line along the board edge, open at the front where the chevrons stand and at connectors; pieces shorter than least are left out."""
         b, o = self.b, self.b.outline
         ring = o.buffer(-inset, quad_segs=24).difference(o.buffer(-inset - width, quad_segs=24)).difference(box(-gap, 0, gap, 99)).intersection(box(0, -99, 99, 99))
@@ -567,6 +616,35 @@ def lockup(title, data, h=7.0, width=None):
     w = width or max(g.bounds[2] - g.bounds[0], d.bounds[2] - d.bounds[0])
     text = lines([fit(title, TITLE, TITLE_PEN, w), fit(data, DATA, DATA_PEN, w)], .55)
     return lines([logo(h), text], .95) if h else text
+
+
+def end(text, i):
+    """Index after the bracket that closes the one at i."""
+    depth = 0
+    while True:
+        c = text[i]
+        if c == '"':
+            i += 1
+            while text[i] != '"':
+                i += 2 if text[i] == '\\' else 1
+        depth += (c == '(') - (c == ')')
+        i += 1
+        if depth == 0:
+            return i
+
+
+def strip(text):
+    """Board or footprint without legend: board graphics on the legend and mask layers, and the outlines that footprints bring along (the marks are drawn new, all alike)."""
+    out, last = [], 0
+    for m in re.finditer(r'\n\t+(?=\((gr|fp)_(?:line|arc|circle|rect|poly|text|curve)\b)', text):
+        if m.start() < last:
+            continue
+        b = end(text, m.end())
+        layer = re.search(r'\(layers? "([^"]*)"', text[m.end():b])
+        if layer and (layer[1][1:] == '.SilkS' or (m[1] == 'gr' and layer[1][1:] == '.Mask')):
+            out.append(text[last:m.start()])
+            last = b
+    return ''.join(out) + text[last:]
 
 
 def run(draw, board, **kw):

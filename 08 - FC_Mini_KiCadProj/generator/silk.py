@@ -15,19 +15,30 @@ SETUP = {'head': 3.4}
 def content(a):
     a.sign('F', [(-14.8, -3.8)], 5.4, 2)                # the only places that are free for the logo
     a.sign('B', [(-11.9, -8.7)], 5.4, 2)
+    a.seek('board name', [lockup('FC MINI', '2S-6S / REV A', 0, w) for w in (7.4, 7.2, 7)] + [lockup('FC MINI', 'REV A', 0, w) for w in (6.6, 6.2, 5.8)], [(-18.6, -5.2)], 'B', far=4, space=.3)
     # 1. pin names
-    a.pad_name('TP11', 'BUZZ+', prefer='N')
-    a.pad_name('TP12', 'BUZZ-', prefer='NW')
+    a.pad_name('TP11', 'BUZ+', prefer='N', wides=(.85,))
+    a.pad_name('TP12', 'BUZ-', prefer='N', wides=(.85,))
     for r, *n in (('TP1', 'DIO'), ('TP2', 'CLK'), ('TP3', 'RST'), ('TP4', '3V3'), ('TP5', 'GND'), ('TP9', '5V'), ('TP10', 'GND'), ('TP13', 'TX'), ('TP14', 'RX'),
                   ('TP6', 'BLE DIO', 'BLE|DIO'), ('TP7', 'BLE CLK', 'BLE|CLK'), ('TP8', 'BLE RST', 'BLE|RST')):
-        a.pad_name(r, *n)
-    a.pad_row((('LED7', 'ERR'), ('LED6', 'STAT'), ('LED5', 'PWR')), 'F', 'N')
+        a.pad_name(r, *n, space=.4 if r == 'TP6' else .25)
+    a.pad_row((('LED7', 'ERR'), ('LED6', 'STAT'), ('LED5', 'PWR')), 'F', 'N', apart=.3)
     # 2. connector cards: the parts stand too close to the pins for names at the pins
     small = lambda n: [tag_small(n), tag_small(n, .85), tag_small(n, .72)]
-    a.card('ESC A', ESC[0], [4, 3], [(-15.4, 20.8)], far=2, step=.05, plates=small('ESC A'))
-    a.card('ESC B', ESC[1], [4, 3], [(15.4, 20.8)], far=2, step=.05, plates=small('ESC B'))
-    a.card('QWIIC A', list(QWIIC.values()), [2], [(18, 2.6)], far=1.5, step=.05, plates=small('QWIIC A') + [tag_small('QWIIC A', .66)])
-    a.card('QWIIC B', list(QWIIC.values()), [2], [(19.9, -5.6)], far=1.5, step=.05, plates=small('QWIIC B') + [tag_small('QWIIC B', .66)])
+    lists = [tuple(table(n, 4, w, k) for n in ESC) for w in (.9, .82, .75) for k in (.5, .4, .45, .6)]
+    if a.twins('pin lists ESC', lists, (17, 20.7), far=1.2, step=.05, loose=True):
+        a.twins('plates ESC', list(zip(small('ESC A'), small('ESC B'))), (19.6, 18.9), far=1.2, step=.05)
+    else:
+        a.twins('plates ESC', list(zip(small('ESC A'), small('ESC B'))), (15.4, 20.8), far=1.5, step=.05)
+    # one pin list between the two Qwiic connectors, a plate with the letter at each of them
+    word_ = [word('QWIIC', PIN, PIN_PEN, .2, k) for k in (1, .9, .8, .72, .65)]
+    for w, k in ((.9, .4), (.82, .4), (.75, .4), (.72, .35)):
+        if a.pair('pin list QWIIC', table(list(QWIIC.values()), 2, w, k), (15.2, 2.6), 'QWIIC', word_, (19.3, 2.6), far=1.4, space=.35):
+            break
+    else:
+        a.dropped.append(('F', 'QWIIC with pin list'))
+    for n, v in (('A', 11), ('B', -5.6)):
+        a.seek('plate QWIIC ' + n, [tag_small(n)], [(19.9, v), (17.5, v)], far=1.5, step=.05)
     a.card('ELRS', list(UART.values()), [2, 4], [(-13.5, -20.8)], far=3, step=.05, plates=small('ELRS'))
     a.card('AUX', list(UART.values()), [2, 4], [(-13.5, -20.8)], 'B', far=3, step=.05)
     a.seek('BOOT', [word('BOOT', PIN, PIN_PEN, .22)], [(18.9, -6.6), (18.9, -12.2), (21.5, -9.3)], far=1, rots=(0, 90))
@@ -35,10 +46,14 @@ def content(a):
 
 
 def brand(a):
-    a.seek('board name', [lockup('FC MINI', '2S-6S / REV A', 0, w) for w in (7.6, 7.8, 7.4, 8, 7.2, 7)] + [lockup('FC MINI', 'REV A', 0, w) for w in (6.6, 6.2, 5.8, 5.4)], [(-18.8, -8.7)], 'B', far=5)
     a.front([13.5], 'F', small=[20.5])
     a.front([21], 'B', small=[21, -21], corners=(18, 20.5))
 
 
+def decorate(a):
+    a.rotors()
+    a.edge()
+
+
 if __name__ == '__main__':
-    sys.exit(run(lambda a: (content(a), brand(a), a.rotors()), sys.argv[1] if len(sys.argv) > 1 else HERE + '/../ACwing_FC_Mini_A.kicad_pcb', **SETUP))
+    sys.exit(run(lambda a: (content(a), brand(a), decorate(a)), sys.argv[1] if len(sys.argv) > 1 else HERE + '/../ACwing_FC_Mini_A.kicad_pcb', **SETUP))

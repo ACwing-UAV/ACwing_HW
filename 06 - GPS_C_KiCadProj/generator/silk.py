@@ -31,5 +31,10 @@ def brand(a):
     a.seek('logo', [logo(h) for h in (6, 5.8, 5.6, 5.4)], [(0, -13)], 'B', 4, .1, axis='v')
 
 
+def decorate(a):
+    a.rotors()
+    a.edge()
+
+
 if __name__ == '__main__':
-    sys.exit(run(lambda a: (content(a), brand(a), a.rotors()), sys.argv[1] if len(sys.argv) > 1 else HERE + '/../ACwing_GPS_C.kicad_pcb', **SETUP))
+    sys.exit(run(lambda a: (content(a), brand(a), decorate(a)), sys.argv[1] if len(sys.argv) > 1 else HERE + '/../ACwing_GPS_C.kicad_pcb', **SETUP))

@@ -64,18 +64,6 @@
 	
 	
 	
-	(fp_poly
-		(pts
-			(xy -3.76 -2.1) (xy -4.09 -1.86) (xy -4.09 -2.34) (xy -3.76 -2.1)
-		)
-		(stroke
-			(width 0.15)
-			(type solid)
-		)
-		(fill yes)
-		(layer "F.SilkS")
-		(uuid "6c05b857-656c-4282-8122-5b45a0a49d2b")
-	)
 	(fp_line
 		(start -3.9 -5.75)
 		(end 3.9 -5.75)

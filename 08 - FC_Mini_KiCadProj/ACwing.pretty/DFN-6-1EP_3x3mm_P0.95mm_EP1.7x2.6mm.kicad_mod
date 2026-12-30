@@ -57,38 +57,6 @@
 	(solder_mask_margin 0.017)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
-		(start -1.5 -1.61)
-		(end 1.5 -1.61)
-		(stroke
-			(width 0.15)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "c49151ec-6af2-4b81-85b7-d625ac6a5450")
-	)
-	(fp_line
-		(start -1.5 1.61)
-		(end 1.5 1.61)
-		(stroke
-			(width 0.15)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "883caf22-05f4-45ff-a47d-6cb747896ac3")
-	)
-	(fp_poly
-		(pts
-			(xy -1.84 -1.36) (xy -2.32 -1.36) (xy -1.84 -1.84) (xy -1.84 -1.36)
-		)
-		(stroke
-			(width 0.15)
-			(type solid)
-		)
-		(fill yes)
-		(layer "F.SilkS")
-		(uuid "32fdef88-c837-4623-9712-046779ed34ad")
-	)
-	(fp_line
 		(start -1.9 -1.85)
 		(end -1.9 1.85)
 		(stroke
