@@ -29,7 +29,8 @@ def slabs(poly, st=.1):
 _AR = [(n, [LI[l] for l in layers if l in LI], prio, Polygon(poly), slabs(poly), [b for b in slabs(Polygon(poly).buffer(-.12, join_style=2), .3)] if prio >= 4 else []) for n, layers, prio, poly in pl.AREAS]
 
 
-def solve(pos, half=False, start=None, it=60, work='/tmp/escm_build/w', fixed=None, exe='/tmp/escm_build/router', env=None, dry=False):
+def solve(pos, half=False, start=None, it=60, work='/tmp/escm_build/w', fixed=None, exe='/tmp/escm_build/router', env=None, dry=False, extra_vias=()):
+    PV = list(pl.VIAS) + [(n, u, v, .45, .2) for n, u, v in extra_vias]
     os.makedirs(work, exist_ok=True); start, fixed = start or {}, fixed or {}
     ox, oy, W, HH = (-17.55, -7.55, 361, 303) if half else (-23.05, -20.05, 923, 803); x1, y1 = ox + (W - 1) * H, oy + (HH - 1) * H
     near = lambda a, b, c, e, m=.7: not half or (c > ox - m and a < x1 + m and e > oy - m and b < y1 + m)
@@ -52,8 +53,8 @@ def solve(pos, half=False, start=None, it=60, work='/tmp/escm_build/w', fixed=No
             if r[0] == 'H': [P('K', i, 2, 0, u, v, u, v, 3.45 if i < 2 else 2.35) for i in ALL]; continue
             if r[:3] == 'FID': P('K', l, 2, 0, u, v, u, v, 1.05); continue
             b = (u - w / 2, v - h / 2, u + w / 2, v + h / 2); P('O', l, nid(n), 1, *b, 0.0, clr(n)); P('K', l, 1, 1, *b, .11)
-    for n, u, v, s, dr in pl.VIAS:
-        if near(u, v, u, v): [P('O', l, nid(n), 0, u, v, u, v, s / 2 if l < 2 or n == 'GND' or (n[0] == 'M' and l == 3) else dr / 2, .2 if l >= 2 else clr(n)) for l in ALL]
+    for n, u, v, s, dr in PV:
+        if near(u, v, u, v): [P('O', l, nid(n), 0, float(u), float(v), float(u), float(v), s / 2 if l < 2 or n in ('GND', '3V3', 'V10') or s < .5 and n not in ('VBAT',) or (n[0] == 'M' and l == 3) else dr / 2, .2 if l >= 2 else clr(n)) for l in ALL]
     for n, l, w, a, b in pl.SEGS:
         if near(min(a[0], b[0]), min(a[1], b[1]), max(a[0], b[0]), max(a[1], b[1])): P('O', LI[l], nid(n), 0, *map(float, a), *map(float, b), w / 2, .13)
     if not half:
@@ -85,6 +86,9 @@ def solve(pos, half=False, start=None, it=60, work='/tmp/escm_build/w', fixed=No
         vias = [(l, (u, v)) for m, u, v, *_ in pl.VIAS if m == n and near(u, v, u, v, -.2) for l in ((0, 1) if n in PLANE else ALL)]
         have = [(l, b) for l, p, bs in zone.get(n, []) if l < 2 for b in bs if near(*b, -.2)] if n not in PLANE else []
         groups = [[i] for i in items]
+        ev = [[(l, (float(u), float(v))) for l in ALL] for m, u, v in extra_vias if m == n]
+        if n in PLANE: vias += [t for g in ev for t in g if t[0] < 2]
+        else: groups += ev
         if half and n in PORT:
             groups.append([(2, (XL + .2, PORT[n]))])
             if n[0] != 'M' or n in ('M1', 'M2'): groups.append([(2, (XR - .2, PORT[{'M2': 'M4', 'M1': 'M3'}.get(n, n)]))])

@@ -3,7 +3,7 @@ import json, sys, collections, matplotlib; matplotlib.use('Agg'); import matplot
 from matplotlib.patches import Rectangle, Circle
 import design as d, plan as pl, rt
 from geom import pads
-pos = json.load(open('placement.json')); s = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else None; r = rt.solve(pos, True, s, int(sys.argv[1])); print(r['score'], r['cells'], r['fails']); print(collections.Counter(h[0] for h in r['hot']).most_common(24))
+pos = json.load(open('placement.json')); s = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else None; import place3, os; V = place3.spread(json.load(open('vias.json'))) if os.environ.get('V') else (); r = rt.solve(pos, True, s, int(sys.argv[1]), extra_vias=V); print(r['score'], r['cells'], r['fails']); print(collections.Counter(h[0] for h in r['hot']).most_common(24))
 fig, ax = plt.subplots(2, 2, figsize=(26, 17)); C = plt.cm.tab20.colors; ids = {n: i for i, n in enumerate(sorted(r['routes']))}
 for l, a in enumerate(ax.flat):
     if l < 2:
@@ -13,6 +13,7 @@ for l, a in enumerate(ax.flat):
                 a.text(p[0], p[1], q, fontsize=7, color='b', ha='center')
     for n, u, v, z, dr in pl.VIAS:
         if -18 < u < 1 and abs(v) < 7.5: a.add_patch(Circle((u, v), z / 2 if l < 2 or n == 'GND' else dr / 2, fc='#7a7' if n == 'GND' else '#c96'))
+    for n, u, v in V: a.add_patch(Circle((u, v), .225, fc='#fd5' if n not in ('GND',) else '#7a7', ec='k')); a.text(u, v, n, fontsize=5, ha='center', va='center')
     for n, rows in r['routes'].items():
         c = C[ids[n] % 20]
         for q in rows:

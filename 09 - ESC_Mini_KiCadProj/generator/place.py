@@ -24,7 +24,7 @@ for k, s, cols in ((4, 1, (-9.75, -5.85, -1.95)), (3, -1, (-1.95, -5.85, -9.75))
         for j in (0, 1): FIX['C%d%d' % (k, 11 + 2 * i + j)] = (round(u + (j - .5) * 1.75, 3), s * 13.6, 90 if s > 0 else 270, 'F')       # pad 1 = VBAT towards the MOSFETs
 SMALL = ['C4%d' % i for i in (1, 2, 4, 5, 6, 7, 21, 22, 23)] + ['R4%d' % i for i in range(1, 7)] + ['RN41', 'RN42', 'RN43'] + ['TP41', 'TP42']
 TOP = {'C44', 'C45', 'C46', 'C47', 'R41', 'R42', 'R43'}; BOT = {'C41', 'C42', 'C421', 'C422', 'C423'}
-G = .2                                                                          # half of the gap wanted between pads
+G = .15                                                                         # half of the gap wanted between pads
 def rect(ref, p, g=G):
     q = pads(ref, p); return (min(a[1] - a[3] / 2 for a in q) - g, min(a[2] - a[4] / 2 for a in q) - g, max(a[1] + a[3] / 2 for a in q) + g, max(a[2] + a[4] / 2 for a in q) + g)
 GHOST = .5                                                                      # room for the via of a supply or ground pad, outside the pad
