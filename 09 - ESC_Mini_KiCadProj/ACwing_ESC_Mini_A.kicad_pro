@@ -429,7 +429,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.15,
+        "clearance": 0.125,
         "diff_pair_gap": 0.15,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.15,
@@ -448,7 +448,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.15,
+        "clearance": 0.125,
         "diff_pair_gap": 0.15,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.15,
@@ -467,7 +467,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.15,
+        "clearance": 0.125,
         "diff_pair_gap": 0.15,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.15,
@@ -493,10 +493,6 @@
     "net_colors": {},
     "netclass_assignments": {},
     "netclass_patterns": [
-      {
-        "netclass": "Power",
-        "pattern": "GND"
-      },
       {
         "netclass": "Power",
         "pattern": "VBAT"
@@ -540,10 +536,6 @@
       {
         "netclass": "Gate",
         "pattern": "BS*"
-      },
-      {
-        "netclass": "Gate",
-        "pattern": "V10"
       },
       {
         "netclass": "Gate",

@@ -31,7 +31,7 @@ for (l, n), g in sorted(S.items()):
         for j in t.query(a.buffer(m)):
             if j > i and a.distance(g[j]) < m:
                 c = a.buffer(m + .001).intersection(g[j]).centroid; bad.append((l, c.x, c.y)); print('gap %.3f' % a.distance(g[j]), LAY[l], n, (round(c.x, 2), round(c.y, 2)))
-t = STRtree([x[2] for x in P]); vip = [(P[i][0], P[i][1]) for p, n, vs, vd in VS for i in t.query(Point(uv(p)).buffer(vs / 2), 'intersects') if P[i][1] not in ('25', '29')]
+t = STRtree([x[2] for x in P]); vip = [(P[i][0], P[i][1]) for p, n, vs, vd in VS for i in t.query(Point(uv(p)).buffer(vs / 2), 'intersects') if not (P[i][0][0] == 'U' and (P[i][0][-1], P[i][1]) in (('1', '29'), ('2', '25')))]
 print('same-net gaps too small:', len(bad), '| vias touching SMD pads:', vip)
 # gold artwork: every mask opening drawn on the board must lie on the ground pour, clear of other nets and of vias
 gold = 0

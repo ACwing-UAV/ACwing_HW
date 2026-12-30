@@ -37,7 +37,7 @@ def quad(name, descr, n, pitch, c, l, w, ep, model):
         it.append(pad(n + 1, 0, 0, ep, ep, '"F.Cu" "F.Mask"', ' (zone_connect 2)', 'rect')); k = ep / 2
         it += [pad('', sx * k / 2, sy * k / 2, k - .35, k - .35, '"F.Paste"') for sx in (-1, 1) for sy in (-1, 1)]
     e = c + l / 2 + .2
-    write(name, descr, it + [tri(-e - .02, -a)], (e, e), model, .03)
+    write(name, descr, it + [tri(-e - .02, -a)], (e - .08, e - .08), model, .03)
 
 
 def fet():
@@ -83,4 +83,10 @@ for fp in sorted({p['fp'] for p in d.PARTS.values()} - GEN):
         for m in re.findall(r'\$\{KIPRJMOD\}/3d/([^"]+)', t): shutil.copy(os.path.join(FC, '3d', m), os.path.join(OUT, '3d', m))
     if fp == 'C_0805_2012Metric': t = re.sub(r'\(fp_(line|rect|poly).*?\n\t\)', lambda m: '' if 'CrtYd' in m[0] else m[0], t, flags=re.S); t = t[:t.rindex(')')] + '\t(fp_rect (start -1.65 -0.86) (end 1.65 0.86) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))\n)\n'   # rows of capacitors 1.75 mm apart
     if fp == 'C_0402_1005Metric': t = re.sub(r'\(at (-?)0\.48 0\)(\s*)\(size 0\.56 0\.62\)', r'(at \g<1>0.51 0)\2(size 0.54 0.62)', t)      # C 0402 land: gap 0.48 mm like the resistors, one gate or phase track fits between the pads
+    if fp == 'R_Array_Convex_4x0402':                                                  # narrower pads: 0.15 mm mask between them
+        t = re.sub(r'\(at (-?)0\.5 (-?)0\.75\) \(size 0\.5 0\.4\)', r'(at \g<1>0.5 \g<2>0.765) (size 0.5 0.35)', t); t = re.sub(r'\(at (-?)0\.5 (-?)0\.25\) \(size 0\.5 0\.3\)', r'(at \g<1>0.5 \g<2>0.25) (size 0.5 0.28)', t); t = t.replace('(attr smd)', '(solder_mask_margin 0.03) (attr smd)', 1)
+    if fp[:2] in ('C_', 'R_', 'L_', 'D_', 'SO'):                                        # dense board: courtyard = land or body + 0.12 mm (parts 0.24 mm apart)
+        n = [[float(x) for x in re.search(r'\(at ([-\d. ]+)\)', q)[1].split()[:2] + re.search(r'\(size ([-\d. ]+)\)', q)[1].split()] for q in t.replace('\n', ' ').split('(pad ')[1:] if 'Cu' in q]; body = {'SOT-23-6': (.8, 1.45), 'D_SOD-123F': (1.4, .9), 'D_SMB': (2.3, 1.97), 'L_Bourns-SRN4018': (2, 2)}.get(fp, (0, 0))
+        w, h = max([abs(a) + c / 2 for a, _, c, _ in n] + [body[0]]) + .12, max([abs(b) + e / 2 for _, b, _, e in n] + [body[1]]) + .12
+        t = strip(t, ('fp_line', 'fp_rect', 'fp_poly', 'fp_circle'), ('CrtYd',)); t = t[:t.rindex(')')] + '(fp_rect (start %.3f %.3f) (end %.3f %.3f) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))\n)\n' % (-w, -h, w, h)
     open(dst, 'w').write(t); print(fp, src.split('/')[-2])

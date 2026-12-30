@@ -15,6 +15,7 @@ for _n in {n for p in d.PARTS.values() for n in p['pins'].values() if n}:
     if _n[:3] == 'SW_': WIDTH[_n] = .3
 def width(n, l): return max(WIDTH.get(n, .13), .15 if l >= 2 else 0)
 def clr(n): return .13 if re.match(r'(VBAT|SW_|CB_|M\d[ABC]$|G[HL][ABC]|D[HL][ABC]|BS)', n) else .12
+EPAD = {('U%d1' % k, '29') for k in range(1, 5)} | {('U%d2' % k, '25') for k in range(1, 5)}
 PORT = {'3V3': 1.6, 'V10': -1.6, 'CUR': 2.4, 'VSNS': 2.8, 'TLM': -2.4, 'M4': 3.4, 'M3': -3.4, 'M2': 3.0, 'M1': -3.0}      # In3: where the common lines cross the borders of the halves
 XL, XR = -17.1, 0.0
 BUS = {'3V3': .4, 'V10': 1.1, 'CUR': 1.7, 'VSNS': 2.2, 'TLM': 2.7, 'MX4': 3.3, 'M4': 3.9}                              # the same for the one-channel pattern; the image runs at -v. MX = line that only passes (M1, M2)
@@ -60,7 +61,11 @@ def solve(pos, half=False, sym=False, start=None, it=60, work='/tmp/escm_build/w
             if r[:3] == 'FID': P('K', l, 2, 0, u, v, u, v, 1.05); continue
             b = (u - w / 2, v - h / 2, u + w / 2, v + h / 2); P('O', l, nid(n), 1, *b, 0.0, clr(n)); P('K', l, 1, 1, *b, .11)
     for n, u, v, s, dr in PV:
-        if near(u, v, u, v): [P('O', l, nid(n), 0, float(u), float(v), float(u), float(v), s / 2 if l < 2 or n in ('GND', '3V3', 'V10') or s < .5 and n not in ('VBAT',) or (n[0] == 'M' and l >= 3) else dr / 2, .2 if l >= 2 else clr(n)) for l in ALL]
+        if near(u, v, u, v): [P('O', l, nid(n), 0, float(u), float(v), float(u), float(v), s / 2 + (.01 if l >= 2 and n == 'GND' else 0) if l < 2 or n in ('GND', '3V3', 'V10') or s < .5 and n not in ('VBAT',) or (n[0] == 'M' and l >= 3) else dr / 2, .2 if l >= 2 else clr(n)) for l in ALL]
+    if sym:
+        for n, u, v, s, dr in PV:
+            for o in (17.1, -17.1):
+                if (u + o < XL or u + o > XR) and near(u + o, v, u + o, v): m = n if n in PLANE else n + '*'; [P('O', l, nid(m), 0, float(u + o), float(v), float(u + o), float(v), s / 2 if l < 2 or n == 'GND' or (n[0] == 'M' and l >= 3) else dr / 2, .2 if l >= 2 else clr(n)) for l in ALL]
     for n, l, w, a, b in pl.SEGS:
         if near(min(a[0], b[0]), min(a[1], b[1]), max(a[0], b[0]), max(a[1], b[1])): P('O', LI[l], nid(n), 0, *map(float, a), *map(float, b), w / 2, .13)
     if not half:
@@ -91,7 +96,7 @@ def solve(pos, half=False, sym=False, start=None, it=60, work='/tmp/escm_build/w
             for u, v, x, h, l in qs:
                 if r[:2] == 'TP': x = h = .72 * x
                 g = box(u - x / 2, v - h / 2, u + x / 2, v + h / 2)
-                if any(m == l and p.intersection(g).area > .5 * g.area for m, p, _ in zone.get(n, [])) or (r[0] == 'U' and k in ('29', '25')): continue
+                if any(m == l and p.intersection(g).area > .5 * g.area for m, p, _ in zone.get(n, [])) or (r, k) in EPAD: continue
                 items.append((l, (u, v, x, h)))
         vias = [(l, (u, v)) for m, u, v, *_ in pl.VIAS if m == n and near(u, v, u, v, -.2) for l in ((0, 1) if n in PLANE else ALL)]
         have = [(l, b) for l, p, bs in zone.get(n, []) if l < 2 for b in bs if near(*b, -.2)] if n not in PLANE else []

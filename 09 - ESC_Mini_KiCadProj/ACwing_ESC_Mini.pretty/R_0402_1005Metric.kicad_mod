@@ -54,46 +54,10 @@
 	(duplicate_pad_numbers_are_jumpers no)
 	
 	
-	(fp_line
-		(start -0.93 -0.47)
-		(end 0.93 -0.47)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-		(uuid "45392226-7635-4550-8063-c0a25cb8735c")
-	)
-	(fp_line
-		(start -0.93 0.47)
-		(end -0.93 -0.47)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-		(uuid "ef8dd63f-cb31-4995-b51e-5b458f5aef0c")
-	)
-	(fp_line
-		(start 0.93 -0.47)
-		(end 0.93 0.47)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-		(uuid "7e8f126a-c4fc-4118-9c6a-fb9c9b5d263e")
-	)
-	(fp_line
-		(start 0.93 0.47)
-		(end -0.93 0.47)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-		(uuid "e09f277a-681e-45a5-9740-11caa29748b0")
-	)
+	
+	
+	
+	
 	(fp_line
 		(start -0.525 -0.27)
 		(end 0.525 -0.27)
@@ -171,4 +135,5 @@
 			(xyz 0 0 0)
 		)
 	)
+(fp_rect (start -0.900 -0.440) (end 0.900 0.440) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
 )
