@@ -10,5 +10,6 @@
 - `split.py -m`: the 3.3 V / 5 V areas of In2 keep away from the short bottom pieces of the motor lines (hard) and from SD, SPI and SENS tracks on the bottom (cost SPLIT_P 12, width SPLIT_D 1.2 mm, tuned).
 - U13 pad 86 is VSS in the ST pin table: its ground stub stays. ST's layout figure itself could not be opened here.
 - STEP and DXF: `00 - Docs/07 - FC_Mini_Docs`. Gerber audit on trial files: no findings.
+- Buzzer pads on one line: TP11 (21.15, -15.2), TP12 (21.15, -19.0). Only BUZZ_N and two ground vias were changed in the saved board. `full.sh` gives the same routes, but a few ground stitching vias can come out 0.2-0.4 mm away from run to run: do not rebuild once artwork lies on the board.
 - Artwork: `silk.py` (module in `99 - Tools/artwork`); run it after every change of the layout, it replaces the legend and reports what found no room.
 - Open: final production files, spec document, review by a person.

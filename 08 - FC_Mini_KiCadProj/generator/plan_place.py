@@ -15,7 +15,7 @@ MOD = 3.4                                                                # Bluet
 JU, JS = (-4.75, 5.5) if os.environ.get('USB') == 'left' else (4.75, -5.35)      # USB-C and serial connectors on the rear edge
 FIX = {'J1': (-5.9, 19.9 + X, 180, 'T'), 'J2': (5.9, 19.9 + X, 180, 'T'), 'J5': (JS, -19.95 - X, 0, 'T'), 'J6': (JS, -19.95 - X, 180, 'B'), 'J7': (JU, -19.7 - X, 0, 'T'),
        'J3': (19.9 + X, 6.6, 90, 'T'), 'J4': (19.9 + X, -1.4, 90, 'T'), 'U13': (-17.45 - X, MOD, 90, 'T'),
-       'SW1': (18.9 + X, -9.3, 90, 'T'), 'TP11': (21.15 + X, -15.2, 0, 'T'), 'TP12': (20.65 + X, -20.65 - X, 0, 'T'),
+       'SW1': (18.9 + X, -9.3, 90, 'T'), 'TP11': (21.15 + X, -15.2, 0, 'T'), 'TP12': (21.15 + X, -19.0 - X, 0, 'T'),
        }
 for i, (a, b) in enumerate(((1, 1), (-1, 1), (-1, -1), (1, -1))): FIX['H%d' % (i + 1)] = (a * HOLE, b * HOLE, 0, 'T')
 def block(refs, at, anchor, side='T', k=0, free=False):
