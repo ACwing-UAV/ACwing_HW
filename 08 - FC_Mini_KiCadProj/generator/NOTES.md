@@ -1,7 +1,7 @@
 # FC Mini rev A - state of the layout work
 
-- Router treats every supply/ground pad as an own object that looks for the place of its via (this removed about 2/3 of the conflicts), slow nets may use In2 where it is ground.
-- `local.py` moves one part near a conflict, re-routes only what changed, keeps improvements; `placement.json`, `islands.json`, `routes.txt` are its result (routes.txt = warm start of negotiate.py).
-- 46 x 46 mm, 4 layers: 0 conflicts reached; open point: branches of VBAT_F.
-- Tried: USB-C left (no gain in conflicts), converter with input at the back (long battery path), smaller grid 0.1 (useless as estimate).
-- Next: close VBAT_F, pours (`widen.py`), stitching, DRC, checks (`post.sh`).
+- 46 x 46 mm, 4 layers: fully routed. `full.sh`: 0 open connections, 0 clearance errors; DRC keeps 2 courtyard notes (J1/J2 against the 4.0 mm grommet circle of H2/H1; the 3.4 mm keep-out is met).
+- What made it possible: every supply/ground pad is a router object that finds its own via place; slow nets in short pieces of In2; local placement moves with warm-started routing (`local.py`).
+- Tried and dropped: USB-C on the left (no gain), converter with its input towards the centre (long battery path), 0.1 mm grid as a quick estimate (no correlation).
+- Continue: copy placement.json/islands.json/routes.txt to <dir>/best.json, best.isl, best.routes and run `local.py <dir> resume <seconds> <seed>`; copy the result back, then `full.sh`.
+- Open: silkscreen and artwork, `fab.py`, `mech_dxf.py`, spec document, review by a person.

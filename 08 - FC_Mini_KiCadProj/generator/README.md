@@ -1,22 +1,23 @@
-# FC board generator
+# FC Mini board generator
 
-The KiCad project in the parent folder is built from these files.
+The KiCad project in the parent folder is built from these files. Board size: `size.py` (46 mm; `FCM_SIZE=48` for a 48 x 48 mm variant, which needs its own placement and routes).
 
 | File | Role |
 |---|---|
 | `design.py` | circuit: parts, pins, nets, order codes |
-| `placement.json` | position of every part, board frame in mm (u right, v to the front) |
-| `place_opt.py` | finds places for the small parts, both sides (rewrites `placement.json`) |
-| `prelayout.py` | hand-planned copper: pours, power islands, slot round the magnetometer, USB pair, supply vias |
-| `route_plan.py` | nets to route, with priority, width and layer cost |
-| `router.c`, `negotiate.py` | two-layer router with rip-up and re-route; keeps vias off the pads and signals away from the sensors |
-| `finish.py` | removes dangling copper, adds ground stitching |
-| `silk.py` | silkscreen |
-| `fab.py` | production files for PCBWay: Gerber zip, BoM, centroid, assembly drawing |
-| `mech_dxf.py` | mechanical outline (DXF) for the frame design |
-| `copper_check.py` | PCBWay rules the DRC does not cover (same-net gaps, vias in pads) |
-| `dc_check.py` | voltage drop, current density, field at the magnetometer |
-| `emi_check.py` | copper under the sensors, fast nets nearby |
+| `size.py` | board size, the one parameter of the outline |
+| `plan_place.py` | placement: tested blocks, coordinate descent, ejection moves; `place.py` holds the electrical neighbours |
+| `placement.json`, `islands.json`, `routes.txt` | finished placement, first In2 areas and routes (result of `local.py`) |
+| `prelayout.py` | hand-planned copper: converters, battery path, USB pair, slot, keep-outs, vias of the current-carrying pads |
+| `islands.py`, `split.py` | 3.3 V and 5 V areas of In2: before routing (from pads), after routing (from the real vias) |
+| `route_plan.py`, `negotiate.py`, `router.c` | nets, widths, layers; grid router with negotiated congestion |
+| `local.py` | moves one part, re-routes what it touches, keeps improvements; `judge.sh`: quick routing probe of a placement |
+| `widen.py`, `finish.py`, `spokes.py` | power pours, ground stitching, thermal spokes |
+| `fixzones.py` | puts the no-copper areas of footprints to their place |
+| `copper_check.py`, `angle_check.py`, `verify.py`, `dc_check.py`, `emi_check.py`, `drc_list.py` | checks |
+| `view_copper.py`, `view_place.py` | pictures |
+| `silk.py` | old silkscreen, not used (artwork comes later) |
+| `fab.py`, `mech_dxf.py` | production files and outline (not yet run for this board) |
 
-`bash full.sh` builds and checks everything (about 6 minutes); `bash post.sh` repeats only the finishing pass.
+`bash full.sh` builds and checks everything (about 3 minutes).
 Needs `cad` (text-to-cad), gcc, numpy, scipy, shapely, opencv and pyamg.
