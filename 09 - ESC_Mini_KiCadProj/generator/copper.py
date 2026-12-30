@@ -41,7 +41,7 @@ def free_for(net, r=.225, gap=.21):
     for k, qs in PAD.items():
         for u, v, w, h, ls in qs: o.append(box(u - w / 2, v - h / 2, u + w / 2, v + h / 2).buffer(r + (1.45 if k[0][0] == 'H' else .6 if k[0][:3] == 'FID' else .115 if net_of(k) == net else gap)))
     o += [LineString([uv(a), uv(e)]).buffer(r + w / 2 + (.11 if n == net else gap)) for a, e, w, l, n in TR] + [Point(uv(p)).buffer(r + s / 2 + (.11 if n == net else gap)) for p, n, s, dr in VS]
-    o += [Polygon(poly).buffer(r + gap) for n, layers, prio, poly in pl.AREAS if n != net and prio >= 4] + [Polygon(b).buffer(r + gap) for n, b, _ in pl.BAREA.values() if n != net]
+    o += [Polygon(poly).buffer(r + gap) for n, layers, prio, poly in pl.AREAS if n != net and prio >= 4] + [Polygon(b).buffer(r + gap) for n, b, _ in pl.BAREA.values() if n != net and n != 'GND']
     return unary_union(o).union(Polygon(pl.OUTL).buffer(5).difference(Polygon(pl.OUTL).buffer(-.78, join_style=2)))
 if STEP == 'boost':
     side = {(r, k): 'B.Cu' if pos[r][3] == 'B' else 'F.Cu' for r, k in pl.BAREA}; obs = {n: free_for(n) for n in ('GND', 'VBAT')}; tot = {}
