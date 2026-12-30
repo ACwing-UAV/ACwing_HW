@@ -25,14 +25,14 @@ import geom
 HERE = os.path.dirname(os.path.abspath(__file__))
 BOARD = os.path.join(HERE, '..', 'ACwing_ESC_Mini_A.kicad_pcb')
 NAME = 'ACwing_ESC_Mini_A'
-LAYERS = 'F.Cu,In1.Cu,In2.Cu,In3.Cu,In4.Cu,In5.Cu,In6.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts'
-HALF = 27.5                                   # board half size: the centroid origin is the lower left corner
-MAKERS = [('GRM|BLM', 'Murata'), ('ERJ', 'Panasonic'), ('CL[0-9]', 'Samsung Electro-Mechanics'), ('RC0', 'Yageo'), ('LPS', 'Coilcraft'), ('CSS2H', 'Bourns'), ('SM0', 'JST'), ('LTST', 'Lite-On'), ('BZT', 'Diodes Inc.')]
-KINDS = {'C': 'Capacitor MLCC', 'R': 'Resistor 1 %', 'L': 'Power inductor', 'D': 'Diode', 'TVS': 'TVS diode', 'FET': 'Power MOSFET', 'BJT': 'Bipolar transistor', 'LED': 'LED', 'IC': 'Integrated circuit',
+LAYERS = 'F.Cu,In1.Cu,In2.Cu,In3.Cu,In4.Cu,In5.Cu,In6.Cu,B.Cu,F.Paste,B.Paste,F.Mask,B.Mask,Edge.Cuts'          # no silkscreen on this revision
+HX, HY = 23, 20                                   # board half size: the centroid origin is the lower left corner
+MAKERS = [('GRM', 'Murata'), ('RC0|YC1', 'Yageo'), ('SRN|CSS2H', 'Bourns'), ('SM0', 'JST'), ('PMEG', 'Nexperia'), ('SMBJ', 'Littelfuse'), ('BSC', 'Infineon'), ('AT32', 'Artery'), ('DRV|LMR|INA', 'Texas Instruments')]
+KINDS = {'RA': 'Resistor array 4 x 0402, 1 %', 'C': 'Capacitor MLCC', 'R': 'Resistor 1 %', 'L': 'Power inductor', 'D': 'Diode', 'TVS': 'TVS diode', 'FET': 'Power MOSFET', 'BJT': 'Bipolar transistor', 'LED': 'LED', 'IC': 'Integrated circuit',
          'CONN': 'Connector'}
 POLAR = ('IC', 'D', 'TVS', 'FET', 'BJT', 'LED', 'CONN')      # pin 1 is marked on the drawing
-NOTES = {'R1': 'Current shunts, 6 W: no replacement', 'U2': 'Exact version: L7983PU33R (3.3 V output, R = 1 MHz)', 'Q11': 'Thermal pad below the package: check the solder voids by X-ray (< 25 %)',
-         'L1': 'No replacement without approval', 'R131': 'Snubber: 5 %, 0.2 W part, no replacement with a standard 0402', 'C131': 'Snubber'}
+NOTES = {'R1': 'Current shunts, 6 W: no replacement', 'Q11': 'Thermal pad below the package: check the solder joints by X-ray', 'D2': 'Second sources: any 60 V 1 A Schottky in SOD-123F', 'L1': 'No replacement without approval',
+         'U11': 'Exposed pad with open thermal vias between the paste areas: do not fill, do not cover', 'U12': 'Exposed pad with open thermal vias between the paste areas: do not fill, do not cover', 'RN11': '1 %'}
 
 
 def natural(ref):
@@ -40,7 +40,7 @@ def natural(ref):
 
 
 def maker(mpn):
-    return next((m for p, m in MAKERS if re.match(p, mpn)), 'STMicroelectronics')
+    return next((m for p, m in MAKERS if re.match(p, mpn)), '?')
 
 
 def fitted():
@@ -74,35 +74,35 @@ def bom(out, parts, place):
     for i, (mpn, refs) in enumerate(groups.items(), 1):
         p = parts[refs[0]]
         sides = {place[r][3] for r in refs}
-        note = NOTES.get(refs[0], 'Equivalent allowed: same value, size, voltage and dielectric' if p['kind'] in 'CR' else '')
-        rows.append([i, len(refs), ', '.join(refs), mpn if p['kind'] == 'IC' else p['value'], mpn, maker(mpn), p['fp'], KINDS[p['kind']], 'SMD', '+'.join({'T': 'Top', 'B': 'Bottom'}[s] for s in sorted(sides, reverse=True)), note])
+        note = NOTES.get(refs[0], 'Equivalent allowed: same value, size, voltage and dielectric' if p['kind'] in ('C', 'R', 'RA') else '')
+        rows.append([i, len(refs), ', '.join(refs), mpn if p['kind'] == 'IC' else p['value'], mpn, maker(mpn), p['fp'], KINDS[p['kind']], 'SMD', '+'.join({'F': 'Top', 'B': 'Bottom'}[s] for s in sorted(sides, reverse=True)), note])
     sheet(os.path.join(out, NAME + '_BoM.xlsx'), 'BoM', ['Item', 'Qty', 'Designator', 'Value', 'Manufacturer part number', 'Manufacturer', 'Package', 'Description', 'Type', 'Side', 'Notes'],
           rows, [6, 6, 36, 20, 30, 24, 34, 24, 8, 12, 46])
     return len(rows)
 
 
 def centroid(out, parts, place):
-    for side, name in (('T', 'Top'), ('B', 'Bottom')):
-        rows = [[r, round(place[r][0] + HALF, 3), round(place[r][1] + HALF, 3), name, place[r][2] % 360, parts[r]['mpn']] for r in sorted(parts, key=natural) if place[r][3] == side]
+    for side, name in (('F', 'Top'), ('B', 'Bottom')):
+        rows = [[r, round(place[r][0] + HX, 3), round(place[r][1] + HY, 3), name, place[r][2] % 360, parts[r]['mpn']] for r in sorted(parts, key=natural) if place[r][3] == side]
         sheet(os.path.join(out, '%s_CPL_%s.xlsx' % (NAME, name.lower())), name, ['Designator', 'Mid X (mm)', 'Mid Y (mm)', 'Layer', 'Rotation', 'Part number'], rows, [12, 12, 12, 10, 10, 32])
 
 
 def drawing(out, parts, place):
     """One page per side, seen from that side: names, pads, filled pad = pin 1 (cathode of diodes and LEDs)."""
     page = canvas.Canvas(os.path.join(out, NAME + '_assembly.pdf'), pagesize=A4)
-    k = 3.4 * mm
-    for side, name in (('T', 'TOP'), ('B', 'BOTTOM (seen from below)')):
-        sign = 1 if side == 'T' else -1
+    k = 4.0 * mm
+    for side, name in (('F', 'TOP'), ('B', 'BOTTOM (seen from below)')):
+        sign = 1 if side == 'F' else -1
         X, Y = (lambda u: A4[0] / 2 + sign * u * k), (lambda v: A4[1] / 2 + v * k)
         page.setFont('Helvetica-Bold', 13)
         page.drawString(12 * mm, A4[1] - 14 * mm, '%s - assembly drawing - %s' % (NAME, name))
         page.setFont('Helvetica', 8)
-        page.drawString(12 * mm, A4[1] - 19 * mm, 'Filled pad = pin 1 (cathode of diodes and LED). Front edge (motors M4, M2) up. Scale 3.4 : 1. The board has no reference designators on purpose.')
+        page.drawString(12 * mm, A4[1] - 19 * mm, 'Filled pad = pin 1 (cathode of diodes and LED). Front edge (motors M4, M2) up. Scale 4 : 1. The board has no reference designators on purpose.')
         page.setLineWidth(1)
-        page.roundRect(X(-HALF) if sign > 0 else X(HALF), Y(-HALF), 2 * HALF * k, 2 * HALF * k, 3.5 * k)
+        path = page.beginPath(); O = [(-18, -20), (18, -20), (23, -15), (23, 15), (18, 20), (-18, 20), (-23, 15), (-23, -15)]; path.moveTo(X(O[0][0]), Y(O[0][1])); [path.lineTo(X(a), Y(b)) for a, b in O[1:]]; path.close(); page.drawPath(path)
         page.setLineWidth(.4)
-        for u in (-22.5, 22.5):
-            for v in (-22.5, 22.5):
+        for u in (-15.25, 15.25):
+            for v in (-15.25, 15.25):
                 page.circle(X(u), Y(v), 2 * k)
         for ref in sorted(parts, key=natural):
             if place[ref][3] != side:

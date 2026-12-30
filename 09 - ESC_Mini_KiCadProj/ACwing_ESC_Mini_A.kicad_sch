@@ -5,11 +5,11 @@
 	(uuid "9997a504-7c5d-5e49-a7ad-328de1b6c26e")
 	(paper "A4")
 	(title_block
-		(title "ACwing ESC Mini rev A - 4 x AT32F421 + DRV8300D, 3S-6S")
+		(title "ACwing ESC rev A - 4 x AT32F421 + DRV8300D, 3S-6S")
 		(date "2026-12-30")
 		(rev "A")
 		(company "ACwing - Andrea Cirillo")
-		(comment 1 "Mech B1, 46 x 40 mm")
+		(comment 1 "46 x 40 mm, 8 layers, for Mech B1. FC link: J1 of the board FC")
 		(comment 2 "Generated from generator/design.py")
 	)
 	(lib_symbols)

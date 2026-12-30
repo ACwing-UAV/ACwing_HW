@@ -137,7 +137,7 @@ class Sheet:
 
     def write(self, path, paper):
         doc = [S('kicad_sch'), [S('version'), 20230121], [S('generator'), S('eeschema')], [S('uuid'), uid('file', self.name)], [S('paper'), paper],
-               [S('title_block'), [S('title'), 'ACwing ESC Mini rev A - ' + self.name.replace('_', ' ')], [S('date'), '2026-12-30'], [S('rev'), 'A'], [S('company'), 'ACwing - Andrea Cirillo']],
+               [S('title_block'), [S('title'), 'ACwing ESC rev A - ' + self.name.replace('_', ' ')], [S('date'), '2026-12-30'], [S('rev'), 'A'], [S('company'), 'ACwing - Andrea Cirillo']],
                [S('lib_symbols')] + [[S('symbol'), LIB + ':' + n] + libs[n][0][2:] for n in sorted(self.used)]] + self.items
         open(os.path.join(path, self.file), 'w').write(dump(doc) + '\n')
 
@@ -175,8 +175,8 @@ for i, (name, blocks) in enumerate(d.SHEETS, 2):
     s = Sheet(name, i); paper, w, h = PAPER[name]; layout(s, blocks, w, h); s.write(OUT, paper); sheets.append(s)
 
 root = [S('kicad_sch'), [S('version'), 20230121], [S('generator'), S('eeschema')], [S('uuid'), ROOT], [S('paper'), 'A4'],
-        [S('title_block'), [S('title'), 'ACwing ESC Mini rev A - 4 x AT32F421 + DRV8300D, 3S-6S'], [S('date'), '2026-12-30'], [S('rev'), 'A'], [S('company'), 'ACwing - Andrea Cirillo'],
-         [S('comment'), 1, 'Mech B1, 46 x 40 mm'], [S('comment'), 2, 'Generated from generator/design.py']], [S('lib_symbols')]]
+        [S('title_block'), [S('title'), 'ACwing ESC rev A - 4 x AT32F421 + DRV8300D, 3S-6S'], [S('date'), '2026-12-30'], [S('rev'), 'A'], [S('company'), 'ACwing - Andrea Cirillo'],
+         [S('comment'), 1, '46 x 40 mm, 8 layers, for Mech B1. FC link: J1 of the board FC'], [S('comment'), 2, 'Generated from generator/design.py']], [S('lib_symbols')]]
 for i, s in enumerate(sheets):
     X, Y = 30 + (i % 3) * 80, 40 + (i // 3) * 50
     root.append([S('sheet'), [S('at'), X, Y], [S('size'), 60, 25], stroke(0.15, 'solid'), [S('fill'), [S('color'), 0, 0, 0, 0]], [S('uuid'), s.uuid],

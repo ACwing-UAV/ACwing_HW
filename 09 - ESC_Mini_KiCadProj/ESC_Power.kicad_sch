@@ -5,7 +5,7 @@
 	(uuid "f35c8ccf-17b2-5dce-99b6-b00c0a1bf5b7")
 	(paper "A2")
 	(title_block
-		(title "ACwing ESC Mini rev A - Power")
+		(title "ACwing ESC rev A - Power")
 		(date "2026-12-30")
 		(rev "A")
 		(company "ACwing - Andrea Cirillo")
@@ -1824,7 +1824,7 @@
 	)
 	(rectangle
 		(start 195.58 66.04)
-		(end 292.1 99.06)
+		(end 302.26 99.06)
 		(stroke
 			(width 0.15)
 			(type dash)
@@ -1882,7 +1882,7 @@
 		)
 		(uuid "1e3e51b8-f867-54de-a057-657332588681")
 	)
-	(text "Link to the flight controller"
+	(text "Link to the board FC, connector J1: 1 VBAT, 2 GND, 3 CUR, 4 TLM, 5-8 M1-M4"
 		(exclude_from_sim no)
 		(at 196.78 69.24 0)
 		(effects
@@ -1892,7 +1892,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "5209087f-c09a-5fb1-8a62-7d1bb8853476")
+		(uuid "410777e8-5c69-5e22-bf8a-d1137c2757fd")
 	)
 	(text "Current sense, 15 mV/A: 0.15 mOhm x 100"
 		(exclude_from_sim no)

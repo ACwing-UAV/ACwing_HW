@@ -1,4 +1,4 @@
-"""ACwing ESC Mini rev A - circuit description (single source for schematic, BoM and checks).
+"""ACwing ESC rev A (46 x 40 mm) - circuit description (single source for schematic, BoM and checks).
 
 part(ref, kind, value, footprint, {pin: net}, mpn=..., note=...); a net of None is a no-connect pin.
 Channel k drives motor Mk: M1 rear right, M2 front right, M3 rear left, M4 front left (motor order of the flight controller).
@@ -71,7 +71,7 @@ block('3.3 V for controllers and current amplifier')
 buck('U3', '3', 85, '3', '33uH', 'L_Bourns-SRN4018', 'SRN4018-330M', V3, '33.2k', '0.765 V x (1 + 33.2/10) = 3.30 V')
 block('Battery voltage 11:1 for the controllers')
 R('R91', '100k', VB, 'VSNS'); R('R92', '10k', 'VSNS'); C('C91', '100nF 25V', 'VSNS')
-block('Link to the flight controller')
+block('Link to the board FC, connector J1: 1 VBAT, 2 GND, 3 CUR, 4 TLM, 5-8 M1-M4')
 part('J1', 'CONN', 'FC link', 'JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal', {1: VB, 2: G, 3: 'CUR', 4: 'TLM', 5: 'M1', 6: 'M2', 7: 'M3', 8: 'M4', 'MP': G}, mpn='SM08B-SRSS-TB(LF)(SN)', lcsc='C160407',
      names={'1': 'VBAT', '2': 'GND', '3': 'CUR', '4': 'TLM', '5': 'M1', '6': 'M2', '7': 'M3', '8': 'M4', 'MP': 'SHIELD'})
 block('Programming pads')
