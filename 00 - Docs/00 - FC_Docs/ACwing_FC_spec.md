@@ -125,7 +125,7 @@ The pads are **not on a common grid**: a programming fixture needs its own drill
 | ELRS, AUX 5 V | STMPS2151 | 0.15 / 0.10 A |
 | VBUS | USB-C through D3; Q1 then disconnects the battery converter | bench only |
 
-- **No reverse-polarity protection on the FC.** The ESC must provide it.
+- **No reverse-polarity protection, neither on the FC nor on the ACwing ESC.** A battery connected the wrong way round can destroy both boards. Open decision of the owner; until then use a keyed battery connector and check the polarity at the ESC pads before the first battery.
 - Q3 ramps the input voltage at about 0.04 V/µs at 6S [C]; ST allows 0.5 V/µs at the L7987.
 - One JST-SH contact is rated 1 A: at 2S measure the current; the firmware should switch off unused Qwiic ports at low battery.
 - CUR inputs: at most 3.3 V. ESC motor inputs must have no 5 V pull-ups: PA7 (M2) and PB1 (M4) are not 5 V tolerant.

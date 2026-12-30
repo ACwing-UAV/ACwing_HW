@@ -19,7 +19,7 @@
 | Stack | **8 layers**, 1.6 mm, 1 oz outside, 2 oz inside |
 | Mass | 15.0 g without leads and capacitor (calculated) |
 | Heights | top 2.95 mm (J1), 2.44 mm (TVS), MOSFETs 1.2 mm; bottom 1.8 mm (inductors at the left edge), shunts 1.3 mm, MOSFETs 1.2 mm |
-| Legend | none on this revision; pin 1 on the assembly drawing |
+| Legend | battery polarity, motors M1–M4, FC link with pin 1, programming pads, board name, flight direction |
 
 ## 2. Components
 
@@ -99,5 +99,6 @@ Current per motor, all four together, 6S, 40 °C air (`thermal.py`, BSC016N06NS)
 5. Compact assembly: 0.20 mm between small parts at the drivers.
 6. Mechanics, unchanged: adapter 45 × 45 to 30.5 × 30.5 mm; ELRS receiver at least 2.5 mm forward; the bottom parts at the left edge are 1.8 mm high.
 7. Artwork, done on 2026-12-30: no room for logo and rotors; nine ground vias moved by up to 0.25 mm, no track and no part changed. Ground runs from 0.30 mm at the corners and free edges. Vias stand in the 0.30–0.55 mm strip only at the battery pads and at two places on the left edge. Largest area without vias and pads: 4.5 × 3 mm; the wanted 7.5 × 3 mm is not possible.
+8. **Reverse polarity:** neither this board nor the FC is protected; a reversed battery can destroy both. Owner to decide: keyed connector and printed polarity only, or a protection for the branch that feeds the FC and the supplies.
 
 Rebuild: `generator/NOTES.md`. **`ACwing_ESC_production` is older than the artwork: do not order from it.** New files follow after the owner has approved the artwork.
