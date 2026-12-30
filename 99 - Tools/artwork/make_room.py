@@ -3,7 +3,7 @@
 A via may move (0.5 mm at most) only when it is a mere stitching via: net GND, no track on it, not at a pad, at least 1 mm from every signal via, not in a protected zone (ZONES in silk.py:
 part -> margin in mm). The new place keeps clear of all other copper on all layers, of holes, edge and artwork, and no signal via gets a longer way to its nearest ground via.
 Without such a place it is removed when another ground via stands within 2.6 mm; otherwise the artwork gives way.
-ROOM in silk.py: boxes u0, v0, u1, v1 outside of which no via moves.
+In silk.py: ROOM boxes u0, v0, u1, v1 outside of which no via moves; REACH other limit than 0.5 mm; VIA largest via diameter that may move; KEEP no via is removed; GOLD distance of a via centre to exposed gold.
 usage: make_room.py <silk.py> <board.kicad_pcb> [strip along the edge in mm: only vias in it may move]
 """
 import importlib.util
@@ -35,11 +35,13 @@ def movable(b, zones, strip):
 
 
 def main(silk, path, strip=None, fixed=frozenset()):
+    global REACH
     spec = importlib.util.spec_from_file_location('silk_board', silk)
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
+    REACH = getattr(m, 'REACH', REACH)
     b = Board(path)
-    soft = [v[:2] for v in movable(b, getattr(m, 'ZONES', {}), strip) if v[:2] not in fixed and any(x0 <= v[0] <= x1 and y0 <= v[1] <= y1 for x0, y0, x1, y1 in getattr(m, 'ROOM', [(-999, -999, 999, 999)]))]
+    soft = [v[:2] for v in movable(b, getattr(m, 'ZONES', {}), strip) if v[:2] not in fixed and v[2] <= getattr(m, 'VIA', 9) and any(x0 <= v[0] <= x1 and y0 <= v[1] <= y1 for x0, y0, x1, y1 in getattr(m, 'ROOM', [(-999, -999, 999, 999)]))]
     a = Art(path, soft=soft, **m.SETUP)
     m.content(a), m.brand(a), m.decorate(a)
     print('dropped with free vias:', a.dropped or 'none')
@@ -58,7 +60,7 @@ def main(silk, path, strip=None, fixed=frozenset()):
     moves, stuck, gone, text = [], [], [], b.text
     for v in a.soft:
         p = Point(v[:2])
-        if ink.distance(p) >= DRILL + .1 and gold.distance(p) >= DRILL + .099:
+        if ink.distance(p) >= DRILL + .1 and gold.distance(p) >= getattr(m, 'GOLD', DRILL + .099):
             continue
         i = [k for k, g in enumerate(ground) if math.dist(g, v[:2]) < .002][0]
         layers = [l for l, g in home.items() if g.distance(p) < .5]
@@ -82,7 +84,7 @@ def main(silk, path, strip=None, fixed=frozenset()):
             break
         else:                                           # no other place: remove it when others stand near and no signal via loses
             rest = [g for k, g in enumerate(ground) if k != i]
-            if min(math.dist(v[:2], g) for g in rest) <= 2.6 and not (np.array([min(math.dist(s, g) for g in rest) for s in sig]) > before + 1e-6).any():
+            if not getattr(m, 'KEEP', False) and min(math.dist(v[:2], g) for g in rest) <= 2.6 and not (np.array([min(math.dist(s, g) for g in rest) for s in sig]) > before + 1e-6).any():
                 f = (b.cx + v[0], b.cy - v[1])
                 for w in re.finditer(r'\n\t(?=\(via\s+\(at ([-\d.]+) ([-\d.]+)\))', text):
                     if math.dist(f, (float(w[1]), float(w[2]))) < .002:

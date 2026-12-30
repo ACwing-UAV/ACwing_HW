@@ -6,4 +6,4 @@
 
 **No room because of ground stitching vias:** `make_room.py <silk.py> <board>` moves them aside (0.5 mm at most) and lists each one. Then refill the zones, run `silk.py`, DRC and the copper check. Only by hand and only once per layout: a new stitching run undoes it.
 
-**ESC:** copy `silk_esc_mini.py` to its generator folder as `silk.py`. It follows the cut corners by itself (tried on the unfinished layout of 2026-12-30). To do there: names of the battery, motor and test pads with `pad_name` / `pad_row`, and room for the name - the back now has no free place for logo and board name: about 9 x 10 mm without vias, or 7.5 x 3 mm for the name alone.
+**A new board:** copy the `silk.py` of the most similar one: FC (dense), ESC (power board with cut corners, wire pads), GPS (much room), Flow (small).
