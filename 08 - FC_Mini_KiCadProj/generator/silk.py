@@ -20,9 +20,9 @@ def content(a):
     a.pad_name('TP11', 'BUZ+', prefer='N', wides=(.85,))
     a.pad_name('TP12', 'BUZ-', prefer='N', wides=(.85,))
     for r, *n in (('TP1', 'DIO'), ('TP2', 'CLK'), ('TP3', 'RST'), ('TP4', '3V3'), ('TP5', 'GND'), ('TP9', '5V'), ('TP10', 'GND'), ('TP13', 'TX'), ('TP14', 'RX'),
-                  ('TP6', 'BLE DIO', 'BLE|DIO'), ('TP7', 'BLE CLK', 'BLE|CLK'), ('TP8', 'BLE RST', 'BLE|RST')):
+                  ('TP6', 'BLE|DIO', 'BLE DIO'), ('TP7', 'BLE CLK', 'BLE|CLK'), ('TP8', 'BLE RST', 'BLE|RST')):
         a.pad_name(r, *n, space=.4 if r == 'TP6' else .25)
-    a.pad_row((('LED7', 'ERR'), ('LED6', 'STAT'), ('LED5', 'PWR')), 'F', 'N', apart=.3)
+    a.pad_row((('LED7', 'ERR'), ('LED6', 'STAT'), ('LED5', 'PWR')), 'F', 'N', apart=.42)
     # 2. connector cards: the parts stand too close to the pins for names at the pins
     small = lambda n: [tag_small(n), tag_small(n, .85), tag_small(n, .72)]
     lists = [tuple(table(n, 4, w, k) for n in ESC) for w in (.9, .82, .75) for k in (.5, .4, .45, .6)]
@@ -40,9 +40,9 @@ def content(a):
     for n, v in (('A', 11), ('B', -5.6)):
         a.seek('plate QWIIC ' + n, [tag_small(n)], [(19.9, v), (17.5, v)], far=1.5, step=.05)
     a.card('ELRS', list(UART.values()), [2, 4], [(-13.5, -20.8)], far=3, step=.05, plates=small('ELRS'))
-    a.card('AUX', list(UART.values()), [2, 4], [(-13.5, -20.8)], 'B', far=3, step=.05)
+    a.card('AUX', list(UART.values()), [2, 4], [(-13.5, -20.8)], 'B', far=3, step=.05, plates=small('AUX'))
     a.seek('BOOT', [word('BOOT', PIN, PIN_PEN, .22)], [(18.9, -6.6), (18.9, -12.2), (21.5, -9.3)], far=1, rots=(0, 90))
-    a.marks(skip=('J7', 'J8'))
+    a.marks(skip=('J7', 'J8', 'LED5', 'LED6', 'LED7'))   # USB and card cannot be turned; two of the three LEDs have no room for the bar, so none has one
 
 
 def brand(a):

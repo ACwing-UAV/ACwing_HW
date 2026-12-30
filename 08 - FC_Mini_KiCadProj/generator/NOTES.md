@@ -10,4 +10,5 @@
 - `split.py -m`: the 3.3 V / 5 V areas of In2 keep away from the short bottom pieces of the motor lines (hard) and from SD, SPI and SENS tracks on the bottom (cost SPLIT_P 12, width SPLIT_D 1.2 mm, tuned).
 - U13 pad 86 is VSS in the ST pin table: its ground stub stays. ST's layout figure itself could not be opened here.
 - STEP and DXF: `00 - Docs/07 - FC_Mini_Docs`. Gerber audit on trial files: no findings.
-- Open: silkscreen and artwork, final production files, spec document, review by a person.
+- Artwork: `silk.py` (module in `99 - Tools/artwork`); run it after every change of the layout, it replaces the legend and reports what found no room.
+- Open: final production files, spec document, review by a person.

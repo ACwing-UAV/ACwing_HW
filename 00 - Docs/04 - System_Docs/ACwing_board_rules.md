@@ -23,17 +23,19 @@ The ESC 4-in-1 has 8 layers with 2 oz inside. On its inner layers the limits are
 
 ## 2. Artwork
 
-- **Strokes ≥ 0.15 mm, letters ≥ 0.8 mm high.** Negative text: strokes 0.25 mm, letters 1.25 mm. Nothing printed on open copper.
-- **Front of the drone** = two chevrons on the axis u = 0 at the front edge. On the back the rear one is gold.
-- **Frame** white, open at the chevrons, with four gold corners. Rotor arcs at every mounting hole.
-- **Connector block on the opposite side:** white plate with open letters, bracket, pin names. **On the connector side:** white letters between two plate ends, pin names at the pins.
-- Vertical names read upward. Pin names are centred on their pins.
-- **Logo, title and data line share one axis.** Title 1.15 mm (1.35 mm on the ESC 4-in-1), data line 0.85 mm, both lines equally wide; data fields separated by slashes.
-- Test pad names 0.85 mm high, 1.4 mm from the pad centre.
-- **No via drill below logo, text, tags, frame or gold.** On the two-layer boards also no track below logo and title of the same side.
-- No reference designators, no outline on chip parts. Blue mask, white legend, ENIG.
+**Common system since 2026-12-30**, for FC Mini, GPS C 50 x 50, Flow A, ESC Mini and all later boards. Drawn by `99 - Tools/artwork/` and the `silk.py` of each board; the sizes stand in `art.py`.
 
-The flow board differs in two points for lack of room: its frame is 0.3 mm from the edge instead of 0.65 mm, and on the sensor side the chevrons stand at the rear edge (they still point to the front).
+- **Order of priority:** pin names, connector plates, flight direction and brand, decoration. What has no room is left out and reported, never squeezed in.
+- **Limits:** strokes >= 0.15 mm, letters >= 0.8 mm, open letters 1.25 mm with 0.25 mm strokes; ink >= 0.15 mm from mask openings and >= 0.25 mm from the edge; no drill below ink or gold.
+- **One typeface:** pin names 0.8 mm, board name 1.25 mm, data line 0.85 mm (key figures / REV), both lines equally wide.
+- **Pin names** at the pins. Where parts stand too close: a list in pin order beside the connector. **The triangle is pin 1**, at the connector and in the list.
+- **Connector plate:** white letters between two cut plate ends. The solid plate with open letters is in the module for boards with room on all sides.
+- **Front of the drone:** two white chevrons on the axis; small ones where the axis is narrow, else one pair in both front corners.
+- **Rotors:** arcs round the mounting holes, gold on the outside, white on the inside, in equal pairs. Gold only on ground copper. Fewer than half of the arcs free: none on that side. Fine white line along the edge, open at chevrons and connectors.
+- **Logo** from `logo_9mm.kicad_mod`, scaled only, >= 5.4 mm high (below that its strokes fall under 0.15 mm).
+- No reference designators, no part outlines. Bar = cathode. Blue mask, white legend, ENIG.
+
+**Before 2026-12-30** (FC B, ESC 4-in-1; unchanged): white frame 0.65 mm from the edge with gold corners, reversed plates and pin blocks on the side opposite the connector, title 1.15 mm (1.35 mm on the ESC), test pad names 0.85 mm.
 
 ## 3. How to check
 
