@@ -59,7 +59,7 @@ KO += [('B', (.97, 8.3, 3.3, 9.1)), ('T', (-1.45, 8.6, 3.3, 9.9))]
 KO += [('T', b) for b in ((-1.45, 9.9, -.35, 13.6), (-9.1, 13.42, -.4, 14.5), (-3.2, 9.2, -1.8, 10.35), (-9.4, 5.4, -8.6, 7.3), (-8.7, 6.7, -6.3, 7.3))]                       # motor lines to J1, vias of the converter
 G = .13; STEP = .25; n = int(E / STEP); AX = np.arange(-n, n + 1) * STEP
 SUP = {'GND', '3V3_D', '+5V', None}
-NW = {'BUCK_LX': 3, 'HSE_IN': 3, 'HSE_OUT': 3, 'VBUS': 1.6, 'VBAT': 7, 'VBAT_IN': 14, 'VBAT_F': 9, 'VBAT_SW': 14, '5V_BUCK': 5, 'HS_GATE': 2, 'VCAP': .5, 'B33_SW': 3, '3V3_S': .4, 'QWA_3V3': .8, 'QWB_3V3': .8, 'SD_CK': 2.5, 'SD_CK_MCU': 2, 'IMU1_SCK_S': 3, 'IMU2_SCK_S': 3, 'IMU1_SCK': 3, 'IMU2_SCK': 3, **{'IMU%d_%s' % (i, k): 1.8 for i in (1, 2) for k in ('MISO', 'MOSI', 'CS')}, 'USB_DP': 2, 'USB_DM': 2, 'USB_C_DP': 3, 'USB_C_DM': 3, 'VCAP': 1}
+NW = {'BUCK_LX': 3, 'HSE_IN': 3, 'HSE_OUT': 3, 'VBUS': 1.6, 'VBAT': 7, 'VBAT_IN': 14, 'VBAT_F': 9, 'VBAT_SW': 14, '5V_BUCK': 5, 'HS_GATE': 2, 'VCAP': .5, 'B33_SW': 3, '3V3_S': .4, 'QWA_3V3': .8, 'QWB_3V3': .8, 'SD_CK': 2.5, 'SD_CK_MCU': 2, 'IMU1_SCK_S': 3, 'IMU2_SCK_S': 3, 'IMU1_SCK': 3, 'IMU2_SCK': 3, **{'IMU%d_%s' % (i, k): 1.8 for i in (1, 2) for k in ('MISO', 'MOSI', 'CS')}, 'USB_DP': 2, 'USB_DM': 2, 'USB_C_DP': 3, 'USB_C_DM': 3, 'VCAP': 1, 'TLM_A': 1.5, 'CUR_A': 1.5, 'VBAT_SNS': 2}
 NOISY = {'U1': (30, 16), 'U2': (30, 16), 'Q1': (24, 14), 'FB1': (20, 10), 'D6': (16, 8), 'C70': (16, 8), 'C71': (16, 8), 'R61': (16, 8), 'Q3': (26, 17), 'U3': (24, 14), 'D1': (24, 14), 'F1': (24, 14), 'U15': (14, 10), 'U16': (14, 10), 'Q2': (20, 12), 'SW1': (20, 12)}   # least distance in mm
 ANCH = {}                                                                # own pin, target pin, weight: from the 55 mm design
 for it in S:
