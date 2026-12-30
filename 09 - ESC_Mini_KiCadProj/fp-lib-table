@@ -1,4 +1,0 @@
-(fp_lib_table
-  (version 7)
-  (lib (name "ACwing_ESC_Mini")(type "KiCad")(uri "${KIPRJMOD}/ACwing_ESC_Mini.pretty")(options "")(descr "ACwing project footprints"))
-)

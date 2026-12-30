@@ -1,7 +1,7 @@
 (footprint "LGA-12_2x2mm_P0.5mm"
 	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "10.0")
+	(generator_version "10.99")
 	(layer "F.Cu")
 	(descr "LGA12")
 	(tags "lga land grid array")
@@ -50,140 +50,9 @@
 			)
 		)
 	)
+	(solder_mask_margin 0.03)
 	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
-	(fp_line
-		(start -1.1 -1.1)
-		(end -1.1 -1.1)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "bc540a37-528d-459e-8f73-5363be3b5e8c")
-	)
-	(fp_line
-		(start -1.1 -0.6)
-		(end -1.1 -0.9)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "08535a0a-4b18-4f27-ae46-b0feb83dc550")
-	)
-	(fp_line
-		(start -1.1 0.6)
-		(end -1.1 0.6)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "585e6845-6e0d-4a06-8ee8-5aac7eef2be5")
-	)
-	(fp_line
-		(start -1.1 1.1)
-		(end -1.1 0.6)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "65e21850-f969-4322-8a3a-c893f97c87f7")
-	)
-	(fp_line
-		(start -0.6 -1.1)
-		(end -0.9 -1.1)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "93a67805-dcdb-40c0-a0d4-0177d42475ee")
-	)
-	(fp_line
-		(start -0.6 1.1)
-		(end -1.1 1.1)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "0241f854-e2d4-4b6f-b8db-86c2db5256fd")
-	)
-	(fp_line
-		(start 0.6 -1.1)
-		(end 1.1 -1.1)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "f9de46f3-ed1c-4c4a-9a43-0daa42e57a5c")
-	)
-	(fp_line
-		(start 0.6 1.1)
-		(end 0.6 1.1)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "234c5820-7cda-4993-ab99-4eb962efd8df")
-	)
-	(fp_line
-		(start 1.1 -1.1)
-		(end 1.1 -0.6)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "a8fd8499-bc9f-4f23-b372-c7305025ad8c")
-	)
-	(fp_line
-		(start 1.1 -0.6)
-		(end 1.1 -0.6)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "9e417e67-3418-4ece-a23d-ed8a0d830e4e")
-	)
-	(fp_line
-		(start 1.1 0.6)
-		(end 1.1 1.1)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "3e298b1d-528c-4d5a-9646-8beec8055898")
-	)
-	(fp_line
-		(start 1.1 1.1)
-		(end 0.6 1.1)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "011ef4b8-c26b-44cb-9a38-41153495af6f")
-	)
-	(fp_poly
-		(pts
-			(xy -1.1 -1.1) (xy -1.46 -1.1) (xy -1.1 -1.46) (xy -1.1 -1.1)
-		)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(fill yes)
-		(layer "F.SilkS")
-		(uuid "94b322d3-f25a-42cf-9d15-e973f25bb5f0")
-	)
 	(fp_line
 		(start -1.25 -1.25)
 		(end 1.25 -1.25)

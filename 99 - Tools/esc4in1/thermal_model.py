@@ -9,7 +9,7 @@ from scipy.sparse import lil_matrix
 from scipy.sparse.linalg import factorized
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLACE = json.load(open(HERE + '/../../07 - ESC_4in1_KiCadProj/generator/placement.json'))
+PLACE = json.load(open(HERE + '/../../90 - Archive/ESC_4in1_KiCadProj/generator/placement.json'))
 SIDE, K_CU, K_FR4, FILL = 55, 390.0, 0.8, 0.75          # mm, W/mK, W/mK in plane, share of each layer covered with copper
 
 

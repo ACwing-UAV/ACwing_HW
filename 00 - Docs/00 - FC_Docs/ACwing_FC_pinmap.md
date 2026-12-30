@@ -1,6 +1,6 @@
 # ACwing FC rev A – pin map
 
-Generated from `08 - FC_KiCadProj/generator/design.py` by `pinmap.py`; do not edit by hand. The peripheral of every pin is checked against the ST pin data by `check_pins.py`. History: identical to the former FC rev B, pin by pin.
+Generated from `01 - FC_KiCadProj/generator/design.py` by `pinmap.py`; do not edit by hand. The peripheral of every pin is checked against the ST pin data by `check_pins.py`. History: identical to the former FC rev B, pin by pin.
 
 ## STM32H743VIT6 (U4, LQFP-100)
 

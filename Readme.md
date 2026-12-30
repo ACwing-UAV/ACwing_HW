@@ -29,9 +29,9 @@ sensor for position hold. FC, ESC and GPS share the same 30.5 × 30.5 mm mountin
 
 | Board | Rev | Size | Layers | What it does | State | Docs | KiCad |
 |---|---|---|---|---|---|---|---|
-| **ACwing FC** | A | 46 × 46 mm, holes 30.5 × 30.5 | 4, 1.0 mm | flight controller, 2S–6S, up to 8 motors, Bluetooth, microSD | layout finished, artwork in work | [specification](00%20-%20Docs/00%20-%20FC_Docs/ACwing_FC_spec.md), [pin map](00%20-%20Docs/00%20-%20FC_Docs/ACwing_FC_pinmap.md) | [project](08%20-%20FC_KiCadProj/) |
-| **ACwing ESC** | A | 46 × 40 mm, holes 30.5 × 30.5 | 6 planned | 4-in-1 brushless ESC, 3S–6S, AM32 | **in design**: components and floor plan only | [specification](00%20-%20Docs/06%20-%20ESC_Mini_Docs/ACwing_ESC_Mini_A_spec.md) | – |
-| **ACwing GPS** | A | 50 × 50 mm, holes 30.5 × 30.5 | 2, 1.0 mm | GNSS (L1 + L5) and compass | layout finished, artwork in work | [specification](00%20-%20Docs/02%20-%20GPS_Docs/ACwing_GPS_C_spec.md) | [project](06%20-%20GPS_C_KiCadProj/) |
+| **ACwing FC** | A | 46 × 46 mm, holes 30.5 × 30.5 | 4, 1.0 mm | flight controller, 2S–6S, up to 8 motors, Bluetooth, microSD | layout finished, artwork in work | [specification](00%20-%20Docs/00%20-%20FC_Docs/ACwing_FC_spec.md), [pin map](00%20-%20Docs/00%20-%20FC_Docs/ACwing_FC_pinmap.md) | [project](01%20-%20FC_KiCadProj/) |
+| **ACwing ESC** | A | 46 × 40 mm, holes 30.5 × 30.5 | 8, 1.6 mm | 4-in-1 brushless ESC, 3S–6S, AM32 | layout finished, artwork missing | [specification](00%20-%20Docs/01%20-%20ESC_Docs/ACwing_ESC_spec.md) | [project](02%20-%20ESC_KiCadProj/) |
+| **ACwing GPS** | A | 50 × 50 mm, holes 30.5 × 30.5 | 2, 1.0 mm | GNSS (L1 + L5) and compass | layout finished, artwork in work | [specification](00%20-%20Docs/02%20-%20GPS_Docs/ACwing_GPS_spec.md) | [project](03%20-%20GPS_KiCadProj/) |
 | **ACwing Flow** | A | 21 × 25 mm, 2 × M2 | 2, 1.0 mm | optical flow and height, under the frame | layout finished | [Flow docs](00%20-%20Docs/03%20-%20FLOW_Docs/) | [project](04%20-%20FLOW_KiCadProj/) |
 
 **No board has been built yet**; all figures in the documents are calculated or taken from data sheets. The revision
@@ -52,7 +52,7 @@ letter moves on with the first change after a board has been built and tested.
           battery, 1–4  ▼             ▼  motors 5–8
           ┌────────────────┐       ┌──────────────────────┐
           │   ACwing ESC   │       │ second, identical ESC│
-          │  (in design)   │       │ for hexa and octo    │
+          │   4 motors     │       │ for hexa and octo    │
           └────────────────┘       └──────────────────────┘
 ```
 
@@ -69,7 +69,7 @@ letter moves on with the first change after a board has been built and tested.
 - 8 DShot outputs, current and telemetry input from each of the two ESCs.
 - Two switched Qwiic ports, two protected 5 V serial ports (ELRS, AUX), USB-C, buzzer, three status LEDs.
 
-**ACwing ESC** (in design) – 4 × AT32F421 with AM32, 60 V MOSFETs, current sensor, same link order as the FC.
+**ACwing ESC** – 4 × AT32F421 with AM32, 60 V MOSFETs, current sensor, same link order as the FC.
 
 **ACwing GPS** – ST **Teseo-LIV4F** with a passive L1 + L5 patch antenna on the board, **IIS2MDC** compass, two Qwiic
 connectors (in and through).
@@ -81,14 +81,16 @@ connectors.
 
 ```
 00 - Docs/
-├── 00 - FC_Docs/         ACwing FC: specification, pin map, handovers, STEP, outline (and the archived FC A, FC B)
-├── 02 - GPS_Docs/        ACwing GPS: specification, schematic, STEP, outline (and the archived GPS A, B)
-├── 03 - FLOW_Docs/       ACwing Flow: README, schematic, BoM, Gerber, STEP
-├── 04 - System_Docs/     board rules, frame handover, plans
-└── 06 - ESC_Mini_Docs/   ACwing ESC: specification, floor plan
+├── 00 - FC_Docs/         specification, pin map, handovers, STEP, outline
+├── 01 - ESC_Docs/        specification, schematic, production files
+├── 02 - GPS_Docs/        specification, schematic, STEP, outline
+├── 03 - FLOW_Docs/       README, schematic, BoM, Gerber, STEP
+└── 04 - System_Docs/     board rules, frame handover, plans
+01 - FC_KiCadProj/        ACwing FC
+02 - ESC_KiCadProj/       ACwing ESC
+03 - GPS_KiCadProj/       ACwing GPS
 04 - FLOW_KiCadProj/      ACwing Flow
-06 - GPS_C_KiCadProj/     ACwing GPS
-08 - FC_KiCadProj/        ACwing FC
+90 - Archive/             earlier boards and their documents, not developed any more
 99 - Tools/               production files, audit, artwork, pictures
 ```
 
@@ -97,10 +99,10 @@ are in [`brand/`](https://github.com/ACwing-UAV/ACwing/tree/main/brand) of the A
 
 ## Ordering (PCBWay)
 
-- FR-4 **1.0 mm**, **blue** mask, white legend, ENIG; FC 4 layers, GPS and Flow 2 layers. Vias 0.45 / 0.20 mm: ask
+- FR-4 **1.0 mm**, **blue** mask, white legend, ENIG; FC 4 layers, GPS and Flow 2 layers; ESC 8 layers, 1.6 mm, 2 oz inside. Vias 0.45 / 0.20 mm: ask
   PCBWay to confirm the 0.125 mm ring.
 - Order only from production files that belong to the current board, with an `*_audit.txt` without findings beside them.
-  **FC: not published yet. GPS: the published ones still show the former 55 mm board, do not use them.**
+  **None is published yet for FC and GPS; those of ESC and Flow still lack the present artwork.**
 - Common rules and limits: [ACwing_board_rules.md](00%20-%20Docs/04%20-%20System_Docs/ACwing_board_rules.md). Parts to
   confirm for the FC: section 9 of its [specification](00%20-%20Docs/00%20-%20FC_Docs/ACwing_FC_spec.md).
 
@@ -110,11 +112,11 @@ Earlier designs, never built, kept for reference only.
 
 | Board | Size | Replaced by | Docs | KiCad |
 |---|---|---|---|---|
-| FC A (STM32WB55) | 40 × 40 mm | ACwing FC | [docs](00%20-%20Docs/00%20-%20FC_Docs/README.md) | [project](01%20-%20FC_KiCadProj/) |
-| FC B (STM32H743) | 55 × 55 mm | ACwing FC | [specification](00%20-%20Docs/00%20-%20FC_Docs/ACwing_FC_B_spec.md) | [project](05%20-%20FC_B_KiCadProj/) |
-| ESC 1S (brushed) | 40 × 40 mm | – (brushed motors dropped) | [docs](00%20-%20Docs/01%20-%20ESC_1S_Docs/) | [project](02%20-%20ESC_1S_KiCadProj/) |
-| ESC 4-in-1 | 55 × 55 mm | ACwing ESC | [specification](00%20-%20Docs/05%20-%20ESC_4in1_Docs/ACwing_ESC4in1_A_spec.md) | [project](07%20-%20ESC_4in1_KiCadProj/) |
-| GPS A (u-blox), GPS B (Teseo, active antenna) | 30 × 30, 40 × 40 mm | ACwing GPS | [docs](00%20-%20Docs/02%20-%20GPS_Docs/README.md) | [project](03%20-%20GPS_KiCadProj/) |
+| FC A (STM32WB55) | 40 × 40 mm | ACwing FC | [docs](00%20-%20Docs/00%20-%20FC_Docs/README.md) | [project](90%20-%20Archive/FC_A_KiCadProj/) |
+| FC B (STM32H743) | 55 × 55 mm | ACwing FC | [specification](90%20-%20Archive/00%20-%20Docs/FC_B/ACwing_FC_B_spec.md) | [project](90%20-%20Archive/FC_B_KiCadProj/) |
+| ESC 1S (brushed) | 40 × 40 mm | – (brushed motors dropped) | [docs](90%20-%20Archive/00%20-%20Docs/ESC_1S/) | [project](90%20-%20Archive/ESC_1S_KiCadProj/) |
+| ESC 4-in-1 | 55 × 55 mm | ACwing ESC | [specification](90%20-%20Archive/00%20-%20Docs/ESC_4in1/ACwing_ESC4in1_A_spec.md) | [project](90%20-%20Archive/ESC_4in1_KiCadProj/) |
+| GPS A (u-blox), GPS B (Teseo, active antenna) | 30 × 30, 40 × 40 mm | ACwing GPS | [docs](00%20-%20Docs/02%20-%20GPS_Docs/README.md) | [project](90%20-%20Archive/GPS_A_B_KiCadProj/) |
 
 ## License
 

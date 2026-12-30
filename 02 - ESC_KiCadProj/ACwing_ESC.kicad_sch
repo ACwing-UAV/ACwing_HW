@@ -1,0 +1,247 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.99")
+	(uuid "9997a504-7c5d-5e49-a7ad-328de1b6c26e")
+	(paper "A4")
+	(title_block
+		(title "ACwing ESC rev A - 4 x AT32F421 + DRV8300D, 3S-6S")
+		(date "2026-12-30")
+		(rev "A")
+		(company "ACwing - Andrea Cirillo")
+		(comment 1 "46 x 40 mm, 8 layers, for Mech B1. FC link: J1 of the board FC")
+		(comment 2 "Generated from generator/design.py")
+	)
+	(lib_symbols)
+	(sheet
+		(at 110 40)
+		(size 60 25)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "68f932f2-fba2-568c-8cb4-7dd3fd0ad702")
+		(property "Sheetname" "Motor_1"
+			(at 110 39 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "ESC_Motor_1.kicad_sch"
+			(at 110 66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ACwing_ESC"
+				(path "/9997a504-7c5d-5e49-a7ad-328de1b6c26e"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30 40)
+		(size 60 25)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "a3691dc8-478a-511b-931c-263a5f471197")
+		(property "Sheetname" "Power"
+			(at 30 39 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "ESC_Power.kicad_sch"
+			(at 30 66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ACwing_ESC"
+				(path "/9997a504-7c5d-5e49-a7ad-328de1b6c26e"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30 90)
+		(size 60 25)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "c0eec994-1c91-5aca-b4f9-72995d3a4d09")
+		(property "Sheetname" "Motor_3"
+			(at 30 89 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "ESC_Motor_3.kicad_sch"
+			(at 30 116 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ACwing_ESC"
+				(path "/9997a504-7c5d-5e49-a7ad-328de1b6c26e"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 110 90)
+		(size 60 25)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "c13d33f7-3512-51e6-84cf-302fb4be57c2")
+		(property "Sheetname" "Motor_4"
+			(at 110 89 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "ESC_Motor_4.kicad_sch"
+			(at 110 116 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ACwing_ESC"
+				(path "/9997a504-7c5d-5e49-a7ad-328de1b6c26e"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 190 40)
+		(size 60 25)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "dea299ac-e441-5510-9672-0ea023612d94")
+		(property "Sheetname" "Motor_2"
+			(at 190 39 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "ESC_Motor_2.kicad_sch"
+			(at 190 66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ACwing_ESC"
+				(path "/9997a504-7c5d-5e49-a7ad-328de1b6c26e"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

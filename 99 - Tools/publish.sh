@@ -1,5 +1,5 @@
 # Checked board to KiCad 10 files, production package, audit, STEP and pictures.
-# usage: publish.sh <project folder> <board name> <docs folder> <picture size>      e.g. publish.sh "06 - GPS_C_KiCadProj" ACwing_GPS_C "00 - Docs/02 - GPS_Docs" 1300
+# usage: publish.sh <project folder> <board name> <docs folder> <picture size>      e.g. publish.sh "03 - GPS_KiCadProj" ACwing_GPS "00 - Docs/02 - GPS_Docs" 1300
 # 3D models of the KiCad library: set KICAD10_3DMODEL_DIR when KiCad is not installed.
 set -e; T="$(cd "$(dirname "$0")" && pwd)"; R="$T/.."; P="$R/$1"; N="$2"; O="$R/$3"; W=/tmp/publish_$N; K="cad run kicad-cli"; M="${KICAD10_3DMODEL_DIR:-/usr/share/kicad/3dmodels}"
 rm -rf "$W"; mkdir -p "$W/k10" "$W/$N"

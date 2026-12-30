@@ -1,6 +1,6 @@
 # ACwing FC rev A – Specification
 
-**Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-30 · **State:** schematic and layout finished, never built, nothing measured · **Project:** `08 - FC_KiCadProj`
+**Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-30 · **State:** schematic and layout finished, never built, nothing measured · **Project:** `01 - FC_KiCadProj`
 
 History: circuit of the former FC B (55 × 55 mm, archived) on a smaller board, with single-colour LEDs instead of the RGB ones.
 

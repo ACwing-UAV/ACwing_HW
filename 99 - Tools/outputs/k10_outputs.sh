@@ -1,7 +1,7 @@
 set -e
 cd /work/acwing_hw
 D=("00 - FC_Docs" "01 - ESC_1S_Docs" "02 - GPS_Docs" "03 - FLOW_Docs")
-P=("01 - FC_KiCadProj/ACwing_FC_A" "02 - ESC_1S_KiCadProj/ACwing_ESC1S_A" "03 - GPS_KiCadProj/ACwing_GPS_A" "04 - FLOW_KiCadProj/ACwing_Flow_A")
+P=("90 - Archive/FC_A_KiCadProj/ACwing_FC_A" "90 - Archive/ESC_1S_KiCadProj/ACwing_ESC1S_A" "90 - Archive/GPS_A_B_KiCadProj/ACwing_GPS_A" "04 - FLOW_KiCadProj/ACwing_Flow")
 for i in ${IDX:-0 1 2 3}; do
   p="${P[$i]}"; d="00 - Docs/${D[$i]}"; n=$(basename "$p"); dir=$(dirname "$p")
   echo "== $n"

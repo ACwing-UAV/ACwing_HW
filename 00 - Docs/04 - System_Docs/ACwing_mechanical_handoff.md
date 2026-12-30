@@ -453,10 +453,10 @@ cable bend (`QWIIC_PLUG_ZONE` in the DXF, updated 2026-11-02).
    than 2.3 mm from the PCB) protects them on hard landings without entering the cones.
 
 ### 2.5 Files
-- `ACwing_Flow_A_mech_outline.dxf` – sensor-side view, layers: `OUTLINE`, `HOLES_M2`, `HOLE_KEEPOUT_R2.4`,
+- `ACwing_Flow_mech_outline.dxf` – sensor-side view, layers: `OUTLINE`, `HOLES_M2`, `HOLE_KEEPOUT_R2.4`,
   `PMW3901_LENS_6x6`, `PMW3901_OPTICAL_AXIS`, `VL53L1X_PACKAGE`, `VL53L1X_AXIS`, `QWIIC_PLUG_ZONE`,
   `SENSOR_SIDE_PARTS_MAX_3.0MM`, `NOTES`.
-- `ACwing_Flow_A.step` – full STEP of the assembled flow board, in the flow-board release package (same outline,
+- `ACwing_Flow.step` – full STEP of the assembled flow board, in the flow-board release package (same outline,
   holes and sensor positions as the DXF).
 
 ## 3. Expansion bus and cables (Qwiic)

@@ -34,4 +34,4 @@ def decorate(a):
 
 
 if __name__ == '__main__':
-    sys.exit(run(lambda a: (content(a), brand(a), decorate(a)), sys.argv[1] if len(sys.argv) > 1 else HERE + '/../ACwing_Flow_A.kicad_pcb', **SETUP))
+    sys.exit(run(lambda a: (content(a), brand(a), decorate(a)), sys.argv[1] if len(sys.argv) > 1 else HERE + '/../ACwing_Flow.kicad_pcb', **SETUP))
