@@ -67,6 +67,7 @@ def via(u, v, net): VIAS.append((u, v, net))
 def seg(a, b, w, net, ly='F.Cu'):
     """Straight, or with one bend: tracks run at 0, 45 or 90 degrees."""
     dx, dy = b[0] - a[0], b[1] - a[1]; m = min(abs(dx), abs(dy))
+    if max(abs(dx), abs(dy)) < 1e-3: return
     if m < 1e-3 or abs(abs(dx) - abs(dy)) < 1e-3: SEGS.append((a, b, w, net, ly)); return
     c = (b[0] - math.copysign(m, dx), b[1] - math.copysign(m, dy)); SEGS.append((a, c, w, net, ly)); SEGS.append((c, b, w, net, ly))
 def path(pts, w, net, ly='F.Cu'):
@@ -160,7 +161,7 @@ def spines():
     """Wide tracks inside the converter pours, so that no later signal can cut them."""
     p = lambda r, k: PAD[r, k][0][2:4]; B = 'B.Cu'; m = lambda *q: moved('U1', q)
     path([p('C2', '1')] + m((-9.1, 10.67)) + [p('C1', '1')] + m((-13.0, 10.67)), .8, 'VBAT', B); path([p('R2', '1')] + m((-11.36, 10.9)), .3, 'VBAT', B); path(m((-13.0, 10.7), (-14.12, 10.7)), .6, 'VBAT', B); path([p('C3', '1')] + m((-12.9, 9.3), (-12.9, 10.67)), .4, 'VBAT', B)
-    path(m((-19.88, 11.35), (-21.95, 11.35)), .6, 'BUCK_LX', B); path(m((-21.95, 11.4)) + [p('C7', '2')], .4, 'BUCK_LX', B); path(m((-21.15, 11.3), (-21.15, 7.7), (-20.4, 7.0)), .5, 'BUCK_LX', B)
+    path(m((-19.88, 11.35), (-21.95, 11.35)), .6, 'BUCK_LX', B); path(m((-21.95, 11.4)) + [p('C7', '2')], .4, 'BUCK_LX', B); path([(p('L1', '1')[0] - 2, 6.2), (p('C7', '2')[0] + .1, 6.2), (p('C7', '2')[0] + .1, 7.35), p('D2', '1')], .5, 'BUCK_LX', B)
     path([p('L1', '2'), p('C8', '1'), p('C9', '1')], 1.0, '5V_BUCK', B)
     a, b = p('C9', '1'), p('Q1', '3'); path([a, (a[0] - .35, a[1] + .25), (a[0] - 1.42, a[1] + 1.32), (b[0] + 1.03, a[1] + 1.32), b], .5, '5V_BUCK', B)            # to the source switch
     path([(PAD['Q3', '2'][1][2] - 1.5, p('FB1', '1')[1]), p('FB1', '1')], .8, 'VBAT_SW', B)
@@ -181,11 +182,30 @@ def main():
     u, v = PAD['U1', '17'][0][2:4]
     for i, j in ((0, 0), (0.55, 0), (-0.55, 0), (0, 0.55), (0, -0.55), (1.15, 0), (-1.15, 0), (0, 1.15), (0, -1.15)): VIAS.append((u + i, v + j, 'GND'))   # between the paste openings
     big = {('D1', '2'): 3, ('D2', '2'): 3, ('C1', '2'): 2, ('C2', '2'): 2, ('C8', '2'): 2, ('C9', '2'): 2, ('C17', '2'): 2, ('C18', '2'): 2, ('C15', '2'): 2, ('C15', '1'): 2, ('Q1', '2'): 3, ('D3', '1'): 2,
-           ('C17', '1'): 2, ('C18', '1'): 2, ('J1', '2'): 3, ('J2', '2'): 1, ('C3', '2'): 1}
+           ('L2', '2'): 3, ('C17', '1'): 1, ('C18', '1'): 2, ('J1', '2'): 3, ('J2', '2'): 1, ('C3', '2'): 1}
     for r, k in (('J1', '1'), ('F1', '1'), ('F1', '2'), ('D1', '1'), ('Q3', '3'), ('Q3', '2'), ('FB1', '1'), ('FB1', '2'), ('J7', 'A9'), ('D3', '2')):      # battery and USB current changes layer through three vias
         q = PAD[r, k][0]
         if q[7] == 'F' and any(x[6] == q[6] and x[7] == 'B' and x[0][0] not in 'CR' for x in PADS): big[r, k] = 3
     seg(PAD['U13', '84'][0][2:4], PAD['U13', '75'][0][2:4], 0.25, 'GND')
+    # ---- converter: short links drawn by hand
+    p = lambda r, k: PAD[r, k][0][2:4]; T_, B = 'F.Cu', 'B.Cu'; V = lambda q, n_: (via(*q, n_), q)[1]
+    a, b = p('U1', '15'), p('C7', '1'); v1, v2 = V((-6.7, 7.07), 'BUCK_BOOT'), V((-9.1, 5.65), 'BUCK_BOOT')
+    path([a, (a[0], v1[1] + .32), v1], .2, 'BUCK_BOOT', B); path([v1, (-8.0, v1[1]), (v2[0], v1[1] - 1.1), v2], .2, 'BUCK_BOOT', T_); path([v2, (v2[0], b[1])], .2, 'BUCK_BOOT', B)
+    a = p('U1', '9'); path([a, p('R6', '1')], .15, 'BUCK_FB', B); u0 = p('R6', '1')[0]                                                       # feedback star at pin 9
+    path([p('C13', '2'), (u0, p('C13', '2')[1]), (u0, 7.4 + p('R5', '2')[0] - u0), p('R5', '2')], .15, 'BUCK_FB', B)
+    c, e = p('C11', '2'), p('C12', '2'); path([(u0, p('C13', '2')[1]), (u0, c[1] - .2), c], .15, 'BUCK_FB', B); path([c, (-1.76, c[1] + .51 - .0), (-1.76, e[1] - .51), e], .12, 'BUCK_FB', B)
+    a = p('U1', '11'); w = V((-2.75, 10.12), 'BUCK_ILIM'); path([a, (a[0], 9.557 - .15), (a[0] + .15, 9.557), (w[0] - .15, 9.557), (w[0], 9.707), w], .12, 'BUCK_ILIM', B); path([w, p('R4', '1')], .15, 'BUCK_ILIM', T_)
+    a = p('U1', '10'); w = V((-2.1, 9.45), 'BUCK_FSW'); path([a, (a[0], 9.326 - .15), (a[0] + .15, 9.326), (w[0] - .124, 9.326), w], .12, 'BUCK_FSW', B); path([w, (w[0], p('R3', '1')[1] - .35), p('R3', '1')], .15, 'BUCK_FSW', T_)
+    a = p('U1', '6'); w = V((-2.9, 12.95), 'BUCK_SS'); path([a, (a[0], w[1] + .15), (a[0] + .15, w[1]), w], .12, 'BUCK_SS', B); path([w, p('C6', '1')], .15, 'BUCK_SS', T_)
+    # ---- motor lines 1-4 from the MCU side to the ESC connector, top layer over solid ground
+    for i in range(4):
+        n_ = 'M%d' % (i + 1); r = p('R%d' % (62 + i), '1'); u_, v_, f_ = -.53 - .24 * i, 14.3 - .24 * i, r[0] + .5
+        g = p('R%d' % (62 + i), '2')
+        o = p('R%d' % (26 + i), '2'); w = V((1.2 + .6 * (3 - i), 8.85), n_); k_ = min(o[0] - w[0], w[1] - o[1]); path([o, (o[0], w[1] - k_), (o[0] - k_, w[1]), w], .12, n_, B)     # series resistor, via, lanes one above the other
+        y_ = (9.73, 9.49, 9.25, 8.85)[i]; path([w, (w[0] - y_ + w[1], y_), (u_ + .2, y_), (u_, y_ + .2), (u_, v_ - .3), (u_ - .3, v_), (f_ + .3, v_), (f_, v_ + .3), (f_, 16.5), (r[0], 17.0), (r[0], p('J1', str(5 + i))[1])], .12, n_, T_); path([(f_, r[1]), r], .12, n_, T_)
+        h = next(((x, y) for y in [18.95 + .05 * j for j in range(40)] for x in (r[0] - .5,) if via_ok(x, y, 'GND')), None)                      # its ground: between the connector pins to the pour behind them
+        path([g, (g[0], 16.42), (g[0] - .5, 16.92), (g[0] - .5, h[1] if h else 19.2)], .12, 'GND', T_); print('pull-down', i + 1, h)
+        if h: via(*h, 'GND')
     a, b, m, q = PAD['U14', '4'][0], PAD['U14', '6'][0], PAD['U4', '71'][0], PAD['U4', '70'][0]            # USB pair round the MCU corner, top only: D+ inside
     path([a[2:4], (a[2], -10.25), (a[2] - .35, -9.9), (-9.5, -9.9), (-9.9, -9.5), (-9.9, m[3] - .4), (-9.5, m[3]), m[2:4]], .2, 'USB_DP')
     path([b[2:4], (b[2], -10.65), (b[2] - .4, -10.25), (-9.65, -10.25), (-10.25, -9.65), (-10.25, q[3] - .4), (-9.85, q[3]), q[2:4]], .2, 'USB_DM')

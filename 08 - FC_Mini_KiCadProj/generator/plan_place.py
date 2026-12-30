@@ -40,7 +40,7 @@ for u in UN:
     if u['name'] == 'U8': u['parts'] = [(r, .4, -1.9, rot, s) if r == 'C48' else (r, x, y, rot, s) for r, x, y, rot, s in u['parts']]      # clear of the round corner
 UN.append(dict(parts=[('LED%d' % (6 + i), 2.0 * i, 0, 90, 'T') for i in (0, -1, 1)], at=[13.4, 20.9 + X], side='T', k=0, free='T', name='LED6', anchor='LED6'))      # green, yellow, red in one row
 used = {q[0] for u in UN for q in u['parts']}
-BOT = {'Q3', 'Q1', 'FB1', 'C14', 'FID4', 'FID5', 'FID6', *('TP%d' % i for i in (*range(1, 11), 13, 14)), 'C10', 'R6', 'R5', 'C12', 'C11', 'R7', 'C13', 'R8', 'R3', 'R4', 'C6'}; TOPS = {'D1', 'F1', 'FID1', 'FID2', 'FID3', 'D5', 'Q2', 'U10', 'U12'}
+BOT = {'Q3', 'Q1', 'FB1', 'C14', 'FID4', 'FID5', 'FID6', *('TP%d' % i for i in (*range(1, 11), 13, 14)), 'C10', 'R6', 'R5', 'C12', 'C11', 'R7', 'C13', 'R8'}; TOPS = {'R3', 'R4', 'C6', 'R30', 'R31', 'R62', 'R63', 'R64', 'R65', 'D1', 'F1', 'FID1', 'FID2', 'FID3', 'D5', 'Q2', 'U10', 'U12'}
 SKIP = {'C76', 'C77', 'C78'}                                            # bridges of the plane slot, placed with the slot
 SEED = {'FID1': (20.9, 16.4), 'FID2': (-20.9, 16.4), 'FID3': (-19, -12), 'FID4': (20.8, 13), 'FID5': (-20.8, 12), 'FID6': (-20.8, -11)}
 for r in P:
@@ -55,6 +55,8 @@ KO += [('B', (-E, -E, -16.2 - X, -17.6 - X)), ('B', (JU - 5.05, -21.9 - X, JU + 
 KO += [(s, (-17.0 - X, -E, -15.2 - X, -17.0)) for s in 'TB']                                                                                      # slot in the planes beside the compass, with its bridges
 KO += [('T', (-10.5, -10.5, 4.4, -9.7)), ('T', (-10.5, -10.5, -9.7, -3.4))]                                                               # USB pair
 KO += [('B', (-5.4, 19.5, -3.6, 20.35))]                                                                                                      # ground vias of the battery pin
+KO += [('B', (.97, 8.3, 3.3, 9.1)), ('T', (-1.45, 8.6, 3.3, 9.9))]
+KO += [('T', b) for b in ((-1.45, 9.9, -.35, 13.6), (-9.1, 13.42, -.4, 14.5), (-3.2, 9.2, -1.8, 10.35), (-9.4, 5.4, -8.6, 7.3), (-8.7, 6.7, -6.3, 7.3))]                       # motor lines to J1, vias of the converter
 G = .13; STEP = .25; n = int(E / STEP); AX = np.arange(-n, n + 1) * STEP
 SUP = {'GND', '3V3_D', '+5V', None}
 NW = {'BUCK_LX': 3, 'HSE_IN': 3, 'HSE_OUT': 3, 'VBUS': 1.6, 'VBAT': 7, 'VBAT_IN': 14, 'VBAT_F': 9, 'VBAT_SW': 14, '5V_BUCK': 5, 'HS_GATE': 2, 'VCAP': .5, 'B33_SW': 3, '3V3_S': .4, 'QWA_3V3': .8, 'QWB_3V3': .8, 'SD_CK': 2.5, 'SD_CK_MCU': 2, 'IMU1_SCK_S': 3, 'IMU2_SCK_S': 3, 'IMU1_SCK': 3, 'IMU2_SCK': 3, **{'IMU%d_%s' % (i, k): 1.8 for i in (1, 2) for k in ('MISO', 'MOSI', 'CS')}, 'USB_DP': 2, 'USB_DM': 2, 'USB_C_DP': 3, 'USB_C_DM': 3, 'VCAP': 1}
