@@ -9,7 +9,7 @@
 		(date "2026-12-23")
 		(rev "B")
 		(company "ACwing - Andrea Cirillo")
-		(comment 1 "All active parts from STMicroelectronics (addressable LEDs excepted: ST has none)")
+		(comment 1 "All active parts from STMicroelectronics")
 		(comment 2 "Generated from generator/design.py")
 	)
 	(lib_symbols)

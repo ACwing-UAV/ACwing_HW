@@ -15,6 +15,7 @@ for r, p in pos.items():
     if r[0] == 'H': hole |= np.hypot(X - p[0], Y - p[1]) < 3.6
 hole |= (X < -15.4 - SX) & (Y < -11)                                                                                                             # quiet corner of the compass
 hole |= (X < -18.8 - SX) & (Y > -3.2) & (Y < 10)                                                                                                 # antenna
+SRC = {'3V3_D': ('C17', 'L2'), '+5V': ('Q1', 'C15')}                       # room for several vias at the sources
 def tree(net, block):
     """Prim-like tree on the grid; cost rises near foreign vias and vanishes on the tree itself."""
     T = [(a, b) for a, b, m in V if m == net]; cost = np.ones(X.shape); w = W[net]
@@ -42,7 +43,7 @@ def tree(net, block):
         while P[-1] in prev: P.append(prev[P[-1]])
         on |= set(P); left -= set(P)
         if len(P) > 1: lines.append(LineString([(A[i], A[j]) for i, j in P]).simplify(.05))
-    g = unary_union([l.buffer(w) for l in lines if l.length > 0] + [l.buffer(.45) for l in lines if l.length == 0]); return g, lost
+    g = unary_union([l.buffer(w) for l in lines if l.length > 0] + [l.buffer(.45) for l in lines if l.length == 0] + [Point(a, b).buffer(1.7) for r in SRC[net] for k, a, b, *_ in pads(r, pos[r]) if d.PARTS[r]['pins'].get(k) == net]); return g, lost
 def rings(g, ban):
     g = g.difference(ban).buffer(-.15).buffer(.15) if ban else g; g = g.intersection(box(.5 - E, .5 - E, E - .5, E - .5)); return [Polygon(p.exterior).simplify(.03) for p in getattr(g, 'geoms', [g]) if p.area > .5]
 order = sys.argv[1:] or ['+5V', '3V3_D']; out, ban, block = [], None, np.zeros(X.shape, bool)

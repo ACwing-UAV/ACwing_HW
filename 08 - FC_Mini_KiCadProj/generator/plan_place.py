@@ -90,6 +90,10 @@ def shape(u, k, side):
         p = (x, y, rot % 360, s); c = court(r, p)
         R.append((s, c, r))
         if r[:2] == 'TP' and r not in ('TP11', 'TP12'): c = (x - 1.15, y - 1.15, x + 1.15, y + 1.15); R[-1] = (s, c, r)      # 2.3 mm pitch
+        if r == 'U1' and s == 'B':                                                                                                       # battery copper of the converter: no small part in this pocket
+            q = [(-6.7, -2.1), (-8.3, 4.6)]
+            for _ in range(round(rot / 90) % 4): q = [(-b, a) for a, b in q]
+            R.append(('B', (x + min(q[0][0], q[1][0]), y + min(q[0][1], q[1][1]), x + max(q[0][0], q[1][0]), y + max(q[0][1], q[1][1])), r))
         if r == 'U1': R.append(('V', (x - 1.42, y - 1.42, x + 1.42, y + 1.42), r))                                          # its ground vias reach the other side
         elif r == 'U4': R += [('V', b, r) for b in ((-8.6, -8.6, 8.6, -6.75), (-8.6, 6.75, 8.6, 8.6), (-8.6, -6.7, -6.75, 6.7), (6.75, -6.7, 8.6, 6.7))]
         elif s == 'T' and r[0] != 'H': R.append(('V', (c[0] + .2, c[1] + .2, c[2] - .2, c[3] - .2), r))
@@ -214,7 +218,10 @@ def clash():
 if __name__ == '__main__':
     A0 = 0
     if len(sys.argv) > 5: load(sys.argv[4], sys.argv[5]); A0 = 44
-    np.random.seed(int(sys.argv[2]) if len(sys.argv) > 2 else 1); mov = [u for u in UN if u['free']]
+    np.random.seed(int(sys.argv[2]) if len(sys.argv) > 2 else 1); 
+    for u in UN:
+        if u['name'] in os.environ.get('FREEZE', '').split(): u['free'] = False
+    mov = [u for u in UN if u['free']]
     for it in range(PASSES):
         lam = .4 * 1.13 ** min(it + A0, 58); T = max(0, (3 if not A0 else 1.5) * (1 - it / (PASSES * .6)))
         order = sorted(mov, key=lambda u: -len(u['parts']) - random.random() * (3 if it else 0)); tot = sum(best(u, lam) for u in order)
