@@ -172,4 +172,6 @@ class Board:
         p.yard = MultiPoint(yard).envelope if yard else None
         metal = [q.area for q in p.pads if q.copper]
         p.body = MultiPoint(body).envelope if body else (p.yard or (unary_union(metal).envelope if metal else Point(p.at).buffer(.1)))
+        if body and metal and p.body.area < .5 * unary_union(metal).envelope.area:          # the Fab layer shows only a pin mark: take pads and courtyard
+            p.body = unary_union(metal).envelope if not p.yard else unary_union(metal).envelope.intersection(p.yard)
         self.parts[p.ref if p.ref not in self.parts else p.ref + '_%d' % len(self.parts)] = p

@@ -26,9 +26,9 @@ def content(a):
     # top: logo and board name on one axis; bottom: the logo in the free field between the test pads and the edge
     text = [lines([word('FC', TITLE * k, TITLE_PEN * k, .3), word('REV A', DATA * d, DATA_PEN, .3)], .6) for k, d in ((1.5, 1.15), (1.4, 1.1), (1.2, 1))]
     a.name('FC', 'REV A', 'F', [(-15 + i * .05 * s, -3.75) for i in range(6) for s in (1, -1)], 5.9, .6, step=.05, text=text)
-    a.seek('logo', [logo(h) for h in (5.6, 5.5, 5.4)], [(-19.3, -4.25)], 'B', .4, .05)       # middle of the field; lower down the vias of SENS_SDA and 3V3_S stand in it
     for r, *n in PADS:
         a.pad_name(r, *n, space=.2)
+    a.seek('logo', [logo(h) for h in (5.8, 5.7, 5.6)], [(-17, -5.96)], 'B', .1, .02)       # middle of the field; needs shift_vias.py
     a.pad_name('TP11', 'BUZ+', prefer='N', wides=(.85,))
     a.pad_name('TP12', 'BUZ-', prefer='N', wides=(.85,))
 
