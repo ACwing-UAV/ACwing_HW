@@ -1,18 +1,20 @@
 """Splits the In2 plane: a 3.3 V tree and a 5 V tree that join their supply vias, ground elsewhere. The nets are taken in turn; a via that a tree cannot
-reach stays for the router. usage: islands.py <board after prelayout.py>   output: islands.json"""
+reach stays for the router. usage: islands.py [net order]   output: islands.json"""
 import heapq, json, math, os, sys
 import numpy as np
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
-from boardfile import VI, pos
+from geom import pads
 import design as d
-H = .25; n = int(22.5 / H); A = np.arange(-n, n + 1) * H; X, Y = np.meshgrid(A, A, indexing='ij'); uv = lambda p: (p[0] - 150, 100 - p[1])
-V = [(*uv(p), m) for p, m in VI]; CLR = .225 + .2; W = {'3V3_D': .75, '+5V': .8}                                                              # half width of a tree
+from size import E, X as SX
+pos = json.load(open('placement.json'))
+H = .25; n = int((E - .5) / H); A = np.arange(-n, n + 1) * H; X, Y = np.meshgrid(A, A, indexing='ij')
+V = [(a, b, m) for r, p in pos.items() for k, a, b, w, h, t in pads(r, p) for m in [d.PARTS[r]['pins'].get(k)] if m in ('3V3_D', '+5V') and r != 'U4']; CLR = .225 + .2; W = {'3V3_D': .9, '+5V': .9}; CORE = box(-6.4, -6.4, 6.4, 6.4)                                                              # half width of a tree
 hole = np.zeros(X.shape, bool)
 for r, p in pos.items():
     if r[0] == 'H': hole |= np.hypot(X - p[0], Y - p[1]) < 3.6
-hole |= (X < -15.4) & (Y < -11)                                                                                                             # quiet corner of the compass
-hole |= (X < -18.8) & (Y > -3.2) & (Y < 10)                                                                                                 # antenna
+hole |= (X < -15.4 - SX) & (Y < -11)                                                                                                             # quiet corner of the compass
+hole |= (X < -18.8 - SX) & (Y > -3.2) & (Y < 10)                                                                                                 # antenna
 def tree(net, block):
     """Prim-like tree on the grid; cost rises near foreign vias and vanishes on the tree itself."""
     T = [(a, b) for a, b, m in V if m == net]; cost = np.ones(X.shape); w = W[net]
@@ -42,11 +44,14 @@ def tree(net, block):
         if len(P) > 1: lines.append(LineString([(A[i], A[j]) for i, j in P]).simplify(.05))
     g = unary_union([l.buffer(w) for l in lines if l.length > 0] + [l.buffer(.45) for l in lines if l.length == 0]); return g, lost
 def rings(g, ban):
-    g = g.difference(ban).buffer(-.15).buffer(.15) if ban else g; g = g.intersection(box(-22.5, -22.5, 22.5, 22.5)); return [Polygon(p.exterior).simplify(.03) for p in getattr(g, 'geoms', [g]) if p.area > .5]
-order = sys.argv[2:] or ['3V3_D', '+5V']; out, ban, block = [], None, np.zeros(X.shape, bool)
+    g = g.difference(ban).buffer(-.15).buffer(.15) if ban else g; g = g.intersection(box(.5 - E, .5 - E, E - .5, E - .5)); return [Polygon(p.exterior).simplify(.03) for p in getattr(g, 'geoms', [g]) if p.area > .5]
+order = sys.argv[1:] or ['+5V', '3V3_D']; out, ban, block = [], None, np.zeros(X.shape, bool)
 from shapely import contains_xy
 for i, net in enumerate(order):
-    g, lost = tree(net, block); R = rings(g, ban); out += [(net, 4 - i, [(round(a, 3), round(b, 3)) for a, b in list(p.exterior.coords)[:-1]]) for p in R]
+    if net == '3V3_D': V += [(float(a), float(b), net) for a in (-6, -2, 2, 6) for b in (-6, 0, 6)]
+    g, lost = tree(net, block)
+    if net == '3V3_D': g = g.union(CORE)
+    R = rings(g, ban); out += [(net, 4 - i, [(round(a, 3), round(b, 3)) for a, b in list(p.exterior.coords)[:-1]]) for p in R]
     ban = unary_union([p.buffer(.25) for p in R] + ([ban] if ban else [])); block |= contains_xy(ban.buffer(.3), X, Y)
     print(net, 'pieces', len(R), [round(p.area) for p in R], 'vias outside', [(round(float(a), 1), round(float(b), 1)) for a, b in lost])
 json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'islands.json'), 'w'))

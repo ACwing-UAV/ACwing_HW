@@ -3,14 +3,16 @@
 usage: cad run build_board.py <project dir> <rev A project dir> <netlist>
 """
 import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from size import E
 from copy import deepcopy
 OUT, REVA, NET = sys.argv[1:4]
 B = os.path.join(OUT, 'ACwing_FC_Mini_A.kicad_pcb')
 t = open(os.path.join(REVA, 'ACwing_FC_A.kicad_pcb')).read()
 head = t[:t.index('\n\t(footprint ')]
-head = re.sub(r'aux_axis_origin [^)]*', 'aux_axis_origin 127 123', head); head = re.sub(r'grid_origin [^)]*', 'grid_origin 127 123', head)
+head = re.sub(r'aux_axis_origin [^)]*', 'aux_axis_origin %g %g' % (150 - E, 100 + E) + '', head); head = re.sub(r'grid_origin [^)]*', 'grid_origin %g %g' % (150 - E, 100 + E) + '', head)
 head = head.replace('../00 - Docs/00 - FC_Docs/', '')
-H, r, X0, Y0 = 23.0, 3.5, 150, 100
+H, r, X0, Y0 = E, 3.5, 150, 100
 k = r * (1 - 2 ** -.5)
 line = lambda a, b: '\n\t(gr_line (start %g %g) (end %g %g) (stroke (width 0.1) (type solid)) (layer "Edge.Cuts"))' % (*a, *b)
 arc = lambda a, m, b: '\n\t(gr_arc (start %.4f %.4f) (mid %.4f %.4f) (end %.4f %.4f) (stroke (width 0.1) (type solid)) (layer "Edge.Cuts"))' % (*a, *m, *b)
@@ -24,9 +26,9 @@ pro['meta']['filename'] = 'ACwing_FC_Mini_A.kicad_pro'
 base = {c['name']: c for c in pro['net_settings']['classes']}
 def cls(name, prio, **kw):
     c = dict(base['Default'], name=name, priority=prio); c.update(kw); return c
-pro['net_settings']['classes'] = [dict(base['Default'], track_width=0.13), cls('HV', 0, clearance=0.2, track_width=0.4), cls('Power', 1, track_width=0.3),
-                                  cls('USB', 2, clearance=0.15, track_width=0.2, diff_pair_width=0.2, diff_pair_gap=0.15), cls('Sensor', 3, clearance=0.13, track_width=0.13)]
-P = [('HV', n) for n in ('VBAT', 'VBAT_IN', 'VBAT_F', 'VBAT_SW', 'VBAT_DMP', 'BUCK_LX', 'BUCK_BOOT', 'BUCK_VCC')] + [('Power', n) for n in ('GND', '+5V', '5V_BUCK', '3V3_D', 'VBUS', 'B33_SW', 'VLED', 'QW?_3V3', 'RC_5V', 'AUX_5V')]
+pro['net_settings']['classes'] = [dict(base['Default'], track_width=0.12), cls('HV', 0, clearance=0.2, track_width=0.4), cls('Power', 1, track_width=0.3),
+                                  cls('USB', 2, clearance=0.15, track_width=0.2, diff_pair_width=0.2, diff_pair_gap=0.15), cls('Sensor', 3, clearance=0.11, track_width=0.12)]
+P = [('HV', n) for n in ('VBAT', 'VBAT_IN', 'VBAT_F', 'VBAT_SW', 'VBAT_DMP', 'BUCK_LX', 'BUCK_BOOT', 'BUCK_VCC')] + [('Power', n) for n in ('GND', '+5V', '5V_BUCK', '3V3_D', 'VBUS', 'B33_SW', 'QW?_3V3', 'RC_5V', 'AUX_5V')]
 P += [('USB', n) for n in ('USB_DP', 'USB_DM', 'USB_C_DP', 'USB_C_DM')] + [('Sensor', n) for n in ('IMU1_*', 'IMU2_*', 'SENS_*', 'MAG_C1')]
 pro['net_settings']['netclass_patterns'] = [{'netclass': c, 'pattern': n} for c, n in P]
 pro['net_settings']['netclass_assignments'] = {}

@@ -1,4 +1,4 @@
-"""ACwing FC rev B - circuit description (single source for schematic, BoM and checks).
+"""ACwing FC Mini rev A - circuit description (single source for schematic, BoM and checks).
 
 part(ref, kind, value, footprint, {pin: net}, mpn=..., lcsc=..., note=...)
 A net of None is a no-connect pin.
@@ -308,14 +308,6 @@ for i, n in enumerate(('CMD', 'D0', 'D1', 'D2', 'D3')):
     R('R%d' % (51 + i), '47k', V3, 'SD_' + n)
 C('C63', '10uF 10V', V3, fp=C06)
 C('C64', '100nF', V3)
-block('Orientation LEDs: 2 front, 2 rear')
-part('FB4', 'FB', '220R@100MHz 2A', 'L_0805_2012Metric', {1: V5, 2: 'VLED'}, mpn='BLM21PG221SN1D', note='LED supply 5 V: data threshold of this LED is 0.5 VDD, so 3.3 V is a valid high level')
-C('C65', '10uF 16V', 'VLED', fp=C08)
-R('R56', '330R', 'LED_DIN', 'LED1_DIN')
-for i in range(4):
-    ic('LED%d' % (i + 1), 'XL-2020RGBC-WS2812B', 'LED_WS2812B-2020_PLCC4_2.0x2.0mm', {
-        1: ('DO', 'LED%d_DIN' % (i + 2) if i < 3 else None), 2: ('GND', G), 3: ('DI', 'LED%d_DIN' % (i + 1)), 4: ('VDD', 'VLED')}, mpn='XL-2020RGBC-WS2812B')
-    C('C%d' % (66 + i), '100nF', 'VLED', note='At LED%d' % (i + 1))
 block('Spare serial port USART6 on pads (GND: TP10)')
 part('TP13', 'TP', 'UART6 TX', 'TestPoint_Pad_D1.5mm', {1: 'UART6_TX'})
 part('TP14', 'TP', 'UART6 RX', 'TestPoint_Pad_D1.5mm', {1: 'UART6_RX'})
@@ -324,6 +316,8 @@ R('R57', '2.2k', V3, 'LED_PWR_A')
 part('LED5', 'LED', 'green', 'LED_0402_1005Metric', {1: G, 2: 'LED_PWR_A'}, mpn='LTST-C281KGKT', note='Power')
 R('R58', '1k', 'LED_STAT', 'LED_STAT_A')
 part('LED6', 'LED', 'yellow', 'LED_0402_1005Metric', {1: G, 2: 'LED_STAT_A'}, mpn='LTST-C281KSKT', note='Status')
+R('R56', '1k', 'LED_DIN', 'LED_FAULT_A')
+part('LED7', 'LED', 'red', 'LED_0402_1005Metric', {1: G, 2: 'LED_FAULT_A'}, mpn='LTST-C281KRKT', note='Fault / low battery')
 part('Q2', 'NMOS', 'STR2N2VH5', SOT3, {1: 'BUZZ_G', 2: G, 3: 'BUZZ_N'}, mpn='STR2N2VH5')
 R('R59', '100R', 'BUZZER', 'BUZZ_G')
 R('R60', '100k', 'BUZZ_G', G)

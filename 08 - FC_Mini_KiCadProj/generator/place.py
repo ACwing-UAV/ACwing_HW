@@ -1,37 +1,5 @@
-"""Placement: fixed parts by coordinate, small parts by a deterministic greedy search.
-
-Every small part has targets (own pad -> pin it serves); the search minimises the weighted distance
-under courtyard, hole, edge, antenna and routing keep-out constraints. Output: placement.json
-"""
-import json, math, os, sys
-import design as d
-from geom import pads, court
-
-F = {  # ref: (u, v, rotation, side)
-    'U4': (0, 0, 180, 'T'),
-    # front: ESC links, orientation LEDs
-    'J1': (-7, 24.4, 180, 'T'), 'J2': (7, 24.4, 180, 'T'), 'LED1': (-16.4, 25.2, 0, 'T'), 'LED2': (16.4, 25.2, 0, 'T'),
-    # right: expansion chains
-    'J3': (24.4, 10, 90, 'T'), 'J4': (24.4, 1, 90, 'T'),
-    # rear: receiver, AUX, USB, card (bottom)
-    'J5': (-9.3, -24.4, 0, 'T'), 'J6': (-0.9, -24.4, 0, 'T'), 'J7': (9.4, -24.2, 0, 'T'), 'J8': (-4, -18.85, 180, 'B'),
-    'LED3': (-16.2, -25.2, 0, 'T'), 'LED4': (16.6, -25.2, 0, 'T'),
-    # left: BLE module, antenna edge on the board edge
-    'U13': (-21.95, -3, 90, 'T'),
-    # quiet rear-left corner
-    'U8': (-22.6, -13.6, 0, 'T'), 'U7': (-15.8, -13.8, 0, 'T'),
-    # power, front-left
-    'U1': (-17, 12, 180, 'T'), 'L1': (-23.8, 12, 180, 'T'), 'D2': (-17.8, 7.0, 0, 'T'), 'C7': (-21.95, 8.35, 90, 'T'), 'C8': (-25.3, 6.6, 270, 'T'), 'C9': (-22.6, 4.8, 270, 'T'), 'Q1': (-19.1, 3.05, 90, 'T'),
-    # 3.3 V buck, front-right
-    'U2': (13.3, 13.4, 90, 'T'), 'L2': (8.0, 14.6, 180, 'T'), 'C16': (10.95, 13.4, 90, 'T'), 'C15': (14.2, 16.3, 0, 'T'), 'C17': (4.2, 15.6, 270, 'T'), 'C18': (2.1, 15.6, 270, 'T'),
-    # sensors beside the MCU
-    'U5': (12.8, -10.2, 0, 'T'), 'U6': (12.8, -5.0, 0, 'T'),
-    'TP9': (13.9, 19.5, 0, 'T'), 'TP10': (17.0, 19.5, 0, 'T'), 'SW1': (18.6, -15.6, 0, 'T'),
-    'H1': (22.5, 22.5, 0, 'T'), 'H2': (-22.5, 22.5, 0, 'T'), 'H3': (-22.5, -22.5, 0, 'T'), 'H4': (22.5, -22.5, 0, 'T'),
-}
-for i in range(8):
-    F['TP%d' % (i + 1)] = (round(-15.95 + 2.03 * (i % 4), 2), 4.0 - 2.05 * (i // 4), 0, 'T')
-
+"""Electrical neighbours of the small parts (used by plan_place.py) and the antenna strip."""
+from size import E, X
 # (ref, [(own pad, 'REF.pad' or (u, v), weight)], options) in priority order
 S = [
     ('C3', [('1', 'U1.2', 3), ('2', 'D2.2', 1)]), ('C1', [('1', 'U1.3', 2), ('2', 'D2.2', 2)]),
@@ -84,77 +52,11 @@ S = [
     ('C64', [('1', 'J8.4', 2), ('2', 'J8.6', 1)]), ('C63', [('1', 'J8.4', 1)]),
     *[('R%d' % (51 + i), [('2', t, 1)]) for i, t in enumerate(('J8.3', 'J8.7', 'J8.8', 'J8.1', 'J8.2'))],
     # LEDs
-    *[('C%d' % (66 + i), [('1', 'LED%d.4' % (i + 1), 2)]) for i in range(4)], ('R56', [('2', 'LED1.3', 1)]), ('D4', [('2', (-14, 19.5), 1)]), ('C65', [('1', 'D4.2', 1)]),
+    ('R56', [('2', 'LED7.2', 1)]),
     ('Q2', [('3', 'TP10.1', 1)]), ('D5', [('2', 'TP10.1', 1), ('1', 'TP9.1', 1)]), ('R59', [('2', 'Q2.1', 1)]), ('R60', [('1', 'Q2.1', 1)]),
 ]
-GAP, EDGE = 0.10, 27.0
-RING = 10.4                           # fan-out ring round the MCU: decoupling only
-ZONES = [(-23, -1.8, -20.4, 8.6, 'antenna')]
+GAP = 0.10
+ZONES = [(-E, -1.8, -20.4 - X, 8.6, 'antenna')]
 
 
 def overlap(a, b, g=GAP): return a[0] < b[2] + g and b[0] < a[2] + g and a[1] < b[3] + g and b[1] < a[3] + g
-
-
-def main():
-    pos = dict(F); boxes = {'T': {}, 'B': {}}
-    def add(r):
-        side = pos[r][3]; boxes[side][r] = court(r, pos[r])
-        if r[0] == 'H': boxes['B'][r] = boxes['T'][r]
-        if r == 'J7': boxes['B'][r] = (4.6, -26.3, 14.3, -20.0)      # shell legs
-    for r in F: add(r)
-    bad = [(a, b) for s in 'TB' for a in boxes[s] for b in boxes[s] if a < b and overlap(boxes[s][a], boxes[s][b], 0)]
-    if bad: print('FIXED OVERLAP', bad)
-    for item in S:
-        ref, targets = item[0], item[1]; opt = item[2] if len(item) > 2 else ''
-        T = []
-        for own, t, w in targets:
-            if isinstance(t, str):
-                r, k = t.split('.'); c = [(p[1], p[2]) for p in pads(r, pos[r]) if p[0] == k]
-            else: c = [t]
-            T.append((own, c, w))
-        cu = sum(c[0][0] * w for _, c, w in T) / sum(w for *_, w in T); cv = sum(c[0][1] * w for _, c, w in T) / sum(w for *_, w in T)
-        best = None
-        for rad in (4, 8, 14):
-            n = int(rad / 0.2)
-            for rot in (0, 90, 180, 270):
-                off = [(own, [(p[1], p[2]) for p in pads(ref, (0, 0, rot, 'T')) if p[0] == own][0], c, w) for own, c, w in T]; b0 = court(ref, (0, 0, rot, 'T'))
-                for i in range(-n, n + 1):
-                    for j in range(-n, n + 1):
-                        u, v = round((cu + i * 0.2) * 20) / 20, round((cv + j * 0.2) * 20) / 20
-                        cost = sum(w * min(math.hypot(u + o[0] - x, v + o[1] - y) for x, y in c) for _, o, c, w in off)
-                        if best and cost >= best[0]: continue
-                        b = (b0[0] + u, b0[1] + v, b0[2] + u, b0[3] + v)
-                        if min(b[0], b[1]) < -EDGE or max(b[2], b[3]) > EDGE: continue
-                        if opt != 'pin' and overlap(b, (-RING, -RING, RING, RING), 0): continue
-                        if any(overlap(b, z[:4], 0) for z in ZONES if z[4] != opt and not (z[4] == 'imu' and ref in ('C41', 'C42', 'C43', 'C44'))): continue
-                        if any(overlap(b, q) for q in boxes['T'].values()): continue
-                        best = (cost, u, v, rot)
-            if best: break
-        if not best: print('NO ROOM', ref); continue
-        pos[ref] = (*best[1:], 'T'); add(ref)
-    miss = set(d.PARTS) - set(pos)
-    if miss: print('NOT PLACED', sorted(miss))
-    json.dump(pos, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'placement.json'), 'w'), indent=0)
-    return pos, boxes
-
-
-if __name__ == '__main__':
-    pos, boxes = main()
-    dist = lambda a, b: math.hypot(pos[a][0] - pos[b][0], pos[a][1] - pos[b][1])
-    for a in ('U8', 'U7', 'U5', 'U6'): print(a, {b: round(dist(a, b), 1) for b in ('L1', 'L2', 'J1', 'U4', 'U13', 'J7', 'J8', 'LED3', 'LED4', 'J5')})
-    for item in S:
-        if len(item) > 2 or item[0] in ('C1', 'C3', 'Y1', 'C41', 'C42', 'C43', 'C44', 'C46', 'C48', 'C49', 'R20', 'R22', 'R50', 'R26', 'R32', 'U14'):
-            r, (own, t, w) = item[0], item[1][0]; tr, tk = t.split('.')
-            print(r, own, t, round(min(math.dist(p[1:3], q[1:3]) for p in pads(r, pos[r]) if p[0] == own for q in pads(tr, pos[tr]) if q[0] == tk), 2), end='; ')
-    if len(sys.argv) > 1:
-        import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-        from matplotlib.patches import Rectangle, Circle
-        fig, ax = plt.subplots(1, 2, figsize=(24, 13))
-        for k, s in enumerate('TB'):
-            A = ax[k]; A.add_patch(Rectangle((-27.5, -27.5), 55, 55, fill=False, lw=2)); A.set_xlim(-29, 29) if s == 'T' else A.set_xlim(29, -29); A.set_ylim(-29, 29); A.set_aspect('equal')
-            for z in ZONES: A.add_patch(Rectangle(z[:2], z[2] - z[0], z[3] - z[1], fc='#ffe9b0', ec='none', alpha=.6))
-            for r, b in boxes[s].items():
-                A.add_patch(Rectangle(b[:2], b[2] - b[0], b[3] - b[1], fc='#cfe0f5', ec='k', lw=.5, alpha=.7)); A.text((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, r, ha='center', va='center', fontsize=7)
-                if pos[r][3] == s:
-                    for p in pads(r, pos[r]): A.add_patch(Rectangle((p[1] - p[3] / 2, p[2] - p[4] / 2), p[3], p[4], fc='#c33', alpha=.5))
-        plt.tight_layout(); plt.savefig(sys.argv[1], dpi=75)

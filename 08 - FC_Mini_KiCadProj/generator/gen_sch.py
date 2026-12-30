@@ -176,7 +176,7 @@ for i, (name, blocks) in enumerate(d.SHEETS, 2):
 
 root = [S('kicad_sch'), [S('version'), 20230121], [S('generator'), S('eeschema')], [S('uuid'), ROOT], [S('paper'), 'A4'],
         [S('title_block'), [S('title'), 'ACwing FC rev B - flight controller, STM32H743 + STM32WB5MMG, 2S-6S'], [S('date'), '2026-12-23'], [S('rev'), 'B'], [S('company'), 'ACwing - Andrea Cirillo'],
-         [S('comment'), 1, 'All active parts from STMicroelectronics (addressable LEDs excepted: ST has none)'], [S('comment'), 2, 'Generated from generator/design.py']], [S('lib_symbols')]]
+         [S('comment'), 1, 'All active parts from STMicroelectronics'], [S('comment'), 2, 'Generated from generator/design.py']], [S('lib_symbols')]]
 for i, s in enumerate(sheets):
     X, Y = 30 + (i % 3) * 80, 40 + (i // 3) * 50
     root.append([S('sheet'), [S('at'), X, Y], [S('size'), 60, 25], stroke(0.15, 'solid'), [S('fill'), [S('color'), 0, 0, 0, 0]], [S('uuid'), s.uuid],

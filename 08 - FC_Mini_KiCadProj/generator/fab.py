@@ -33,7 +33,7 @@ KINDS = {'C': 'Capacitor MLCC', 'R': 'Resistor 1 %', 'FB': 'Ferrite bead', 'L': 
          'NMOS': 'N-channel MOSFET', 'XTAL': 'Crystal', 'SW': 'Tact switch', 'LED': 'LED', 'IC': 'Integrated circuit / connector'}
 POLAR = ('IC', 'D', 'DD', 'TVS', 'PMOS', 'NMOS', 'LED')      # pin 1 is marked on the drawing
 NOTES = {'U13': 'Antenna end must sit at the board edge. MSL 3: bake if the bag was open', 'U7': 'Pressure port: no board wash, no coating, keep the hole clean', 'U8': 'Magnetometer: no magnetic tools',
-         'C1': 'Soft termination required, do not replace with a standard part', 'LED1': 'Pin 1 = DO; check the polarity mark on the drawing', 'L1': 'No replacement without approval',
+         'C1': 'Soft termination required, do not replace with a standard part', 'L1': 'No replacement without approval',
          'Y1': '8 pF, ESR 200 ohm max', 'U2': 'Exact version: DCP3601NMR (not CMR, CDMR, NDMR)'}
 
 
@@ -99,7 +99,7 @@ def drawing(out, parts, place):
         page.setFont('Helvetica-Bold', 13)
         page.drawString(12 * mm, A4[1] - 14 * mm, '%s - assembly drawing - %s' % (NAME, name))
         page.setFont('Helvetica', 8)
-        page.drawString(12 * mm, A4[1] - 19 * mm, 'Filled pad = pin 1 (cathode of diodes and LED5, LED6). Front edge (ESC connectors) up. Scale 3.4 : 1. The board has no reference designators on purpose.')
+        page.drawString(12 * mm, A4[1] - 19 * mm, 'Filled pad = pin 1 (cathode of diodes and LED5-LED7). Front edge (ESC connectors) up. Scale 3.4 : 1. The board has no reference designators on purpose.')
         page.setLineWidth(1)
         page.roundRect(X(-HALF) if sign > 0 else X(HALF), Y(-HALF), 2 * HALF * k, 2 * HALF * k, 3.5 * k)
         page.setLineWidth(.4)

@@ -4,8 +4,10 @@ Works on the saved file as text, coordinates in the board frame (u, v). usage: p
 """
 import json, math, os, re, sys, uuid
 import design as d
+from size import E, X
 from geom import pads
 from shapely.geometry import Point, Polygon
+from shapely.ops import unary_union
 HERE = os.path.dirname(os.path.abspath(__file__)); BOARD = sys.argv[1]
 pos = {k: tuple(v) for k, v in json.load(open(HERE + '/placement.json')).items()}
 NS = uuid.UUID('5b0e1f0c-7c55-4a63-9f43-51a4f1f0a001'); out = []; n = [0]
@@ -19,11 +21,8 @@ for r, p in pos.items():
 PAD = {}
 for q in PADS: PAD.setdefault((q[0], q[1]), []).append(q)
 SENS = [('U5', 1.75, 1.5), ('U6', 1.75, 1.5), ('U7', 1.2, 1.2), ('U8', 1.2, 1.2)]   # no via under a MEMS package
-CARD_KO = [(11.525, 6.475, 15.125, 7.225), (7.075, 6.475, 10.325, 7.225), (12.925, 5.425, 20.525, 6.125), (21.325, -5.475, 22.675, -2.925), (11.625, -3.275, 13.225, 5.425)]   # contact areas of the card socket
-# logo and name tags on the silkscreen: no stitching via through them (routed vias: negotiate.py keeps the ink of the top logo free)
-ARTWORK = []
-LOGO_BACK = []
-INK = [(g.bounds, g) for q in (json.load(open(HERE + '/ink.json')) if os.path.exists(HERE + '/ink.json') else {}).values() for p in q if len(p) > 3 for g in [Polygon(p).buffer(0).buffer(.12)]]     # outlines saved by silk.py
+CARD_KO = [(a + pos['J8'][0], b + pos['J8'][1], c + pos['J8'][0], e + pos['J8'][1]) for a, b, c, e in ((-2.825, 6.475, .775, 7.225), (-7.275, 6.475, -4.025, 7.225), (-1.425, 5.425, 6.175, 6.125), (6.975, -5.475, 8.325, -2.925), (-2.725, -3.275, -1.125, 5.425))]   # contact areas of the card socket
+ISL = json.load(open(HERE + '/islands.json')) if os.path.exists(HERE + '/islands.json') else []
 VIAS, SEGS = [], []  # (u, v, net), (a, b, w, net, layer)
 
 
@@ -36,14 +35,15 @@ def seg_seg(a, b, c, e):
 def clr(n1, n2): return 0.16 if 'USB_D' in str(n1) + str(n2) or 'USB_C_' in str(n1) + str(n2) else 0.21 if (n1 in HVN) != (n2 in HVN) or (n1 in HVN and n1 != n2) else 0.135
 
 
+AREA = {n_: unary_union([Polygon(q).buffer(-.28) for m_, _, q in ISL if m_ == n_]) for n_ in ('3V3_D', '+5V')}
 def via_ok(u, v, net, r=0.225):
-    if any(x0 < u < x1 and y0 < v < y1 and g.contains(Point(u, v)) for (x0, y0, x1, y1), g in INK): return False      # drill 0.03 mm clear of the artwork
+    if net in AREA and not AREA[net].contains(Point(u, v)): return False
     if any(x[0][0] - r < u < x[1][0] + r and x[0][1] - r < v < x[2][1] + r for x in MOAT): return False
-    if max(abs(u), abs(v)) > 23 - 0.35 - r: return False
+    if max(abs(u), abs(v)) > E - 0.35 - r: return False
     if any(x0 - r < u < x1 + r and y0 - r < v < y1 + r for x0, y0, x1, y1 in CARD_KO): return False
     for s, hu, hv in SENS:
         if abs(u - pos[s][0]) < hu + 0.1 and abs(v - pos[s][1]) < hv + 0.1: return False
-    if u < -20.35 and -1.8 < v < 8.6: return False
+    if u < -20.35 - X and -1.8 < v < 8.6: return False
     for q in PADS:
         if q[0][0] == 'H' and math.dist((u, v), (q[2], q[3])) < 3.4: return False
         if abs(u - q[2]) < 4 and abs(v - q[3]) < 4 and rect_dist(u, v, q) < r + (0.7 if q[0][:3] == 'FID' else 0.125 if q[6] == net else clr(net, q[6])): return False
@@ -124,16 +124,15 @@ def moved(anchor, pts):
 
 # ---------------------------------------------------------------- pours: (net, layer, priority, polygon)
 box = lambda x0, y0, x1, y1: [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
-ALL = box(-22.7, -22.7, 22.7, 22.7)
-ISL = json.load(open(HERE + '/islands.json')) if os.path.exists(HERE + '/islands.json') else []
+ALL = box(.3 - E, .3 - E, E - .3, E - .3)
 ZONES = [('GND', l, 0, ALL) for l in ('F.Cu', 'In1.Cu', 'In2.Cu', 'B.Cu')] + [
     ('BUCK_LX', 'B.Cu', 6, moved('U1', [(-23.2, 10.6), (-22.5, 10.6), (-22.5, 8.1), (-21.3, 8.1), (-21.3, 5.9), (-18.6, 5.9), (-18.6, 8.0), (-20.8, 8.6), (-20.8, 10.8), (-19.2, 10.8), (-19.2, 11.95), (-20.8, 12.0), (-20.8, 13.4), (-23.2, 13.4)])),
     ('5V_BUCK', 'B.Cu', 5, moved('U1', [(-26.9, 14.2), (-24.4, 14.2), (-24.4, 9.6), (-23.6, 7.2), (-21.6, 7.2), (-21.6, 5.3), (-23.4, 5.3), (-23.4, 7.0), (-26.9, 7.0)])),
-    ('VBAT', 'B.Cu', 5, moved('U1', [(-8.9, 15.9), (-8.9, 9.9), (-10.5, 9.9), (-12.7, 9.7), (-12.9, 8.1), (-14.2, 8.1), (-14.2, 9.0), (-13.2, 9.9), (-15.0, 10.0), (-15.0, 11.4), (-10.4, 11.5), (-10.4, 15.9)])),
+    ('VBAT', 'B.Cu', 5, moved('U1', [(-8.9, 16.5), (-8.9, 9.9), (-10.5, 9.9), (-12.7, 9.7), (-12.9, 8.1), (-14.2, 8.1), (-14.2, 9.0), (-13.2, 9.9), (-15.0, 10.0), (-15.0, 11.4), (-10.4, 11.5), (-10.4, 16.5)])),
     ('B33_SW', 'B.Cu', 6, moved('U2', [(9.2, 13.0), (10.3, 13.0), (10.3, 13.6), (11.6, 13.6), (11.6, 14.9), (12.7, 14.9), (12.7, 15.6), (10.3, 15.6), (10.3, 16.3), (9.2, 16.3)])),
 ] + [(n_, 'In2.Cu', p_, [tuple(q) for q in poly_]) for n_, p_, poly_ in ISL]
 # Slot in every plane beside the magnetometer; the mounting hole closes the next side: supply return current does not flow under U8
-MOAT = [box(-16.3, -23.0, -15.9, -18.9)]
+MOAT = [box(-16.3 - X, -E, -15.9 - X, -18.9)]
 SOLID = {'BUCK_LX', '5V_BUCK', 'VBAT', 'B33_SW'}
 
 
@@ -146,7 +145,7 @@ def zone(net, layer, prio, poly):
 def spines():
     """Wide tracks inside the converter pours, so that no later signal can cut them."""
     p = lambda r, k: PAD[r, k][0][2:4]; B = 'B.Cu'; m = lambda *q: moved('U1', q)
-    path([p('C2', '1')] + m((-9.1, 10.67)) + [p('C1', '1')] + m((-13.0, 10.67)), .8, 'VBAT', B); path(m((-13.0, 10.7), (-14.12, 10.7)), .6, 'VBAT', B); path([p('C3', '1')] + m((-12.9, 9.3), (-12.9, 10.67)), .4, 'VBAT', B)
+    path([p('C2', '1')] + m((-9.1, 10.67)) + [p('C1', '1')] + m((-13.0, 10.67)), .8, 'VBAT', B); path([p('R2', '1')] + m((-11.36, 10.9)), .3, 'VBAT', B); path(m((-13.0, 10.7), (-14.12, 10.7)), .6, 'VBAT', B); path([p('C3', '1')] + m((-12.9, 9.3), (-12.9, 10.67)), .4, 'VBAT', B)
     path(m((-19.88, 11.35), (-21.95, 11.35)), .6, 'BUCK_LX', B); path(m((-21.95, 11.4)) + [p('C7', '2')], .4, 'BUCK_LX', B); path(m((-21.15, 11.3), (-21.15, 7.7), (-20.4, 7.0)), .5, 'BUCK_LX', B)
     path([p('L1', '2'), p('C8', '1'), p('C9', '1')], 1.0, '5V_BUCK', B)
     path([p('U2', '6'), p('L2', '1')], .5, 'B33_SW', B); path([p('C16', '2')] + moved('U2', [(10.95, 14.5)]), .4, 'B33_SW', B); path([p('L2', '2'), p('C17', '1'), p('C18', '1')], .8, '3V3_D', B)
@@ -165,10 +164,14 @@ def main():
     for i, j in ((0, 0), (0.55, 0), (-0.55, 0), (0, 0.55), (0, -0.55), (1.15, 0), (-1.15, 0), (0, 1.15), (0, -1.15)): VIAS.append((u + i, v + j, 'GND'))   # between the paste openings
     big = {('D1', '2'): 3, ('D2', '2'): 3, ('C1', '2'): 2, ('C2', '2'): 2, ('C8', '2'): 2, ('C9', '2'): 2, ('C17', '2'): 2, ('C18', '2'): 2, ('C15', '2'): 2, ('C15', '1'): 2, ('Q1', '2'): 3, ('D3', '1'): 2,
            ('C17', '1'): 2, ('C18', '1'): 2, ('J1', '2'): 2, ('J2', '2'): 1, ('C3', '2'): 1}
+    for r, k in (('J1', '1'), ('F1', '1'), ('F1', '2'), ('D1', '1'), ('Q3', '3'), ('Q3', '2'), ('FB1', '1'), ('FB1', '2'), ('J7', 'A9'), ('D3', '2')):      # battery and USB current changes layer through three vias
+        q = PAD[r, k][0]
+        if q[7] == 'F' and any(x[6] == q[6] and x[7] == 'B' and x[0][0] not in 'CR' for x in PADS): big[r, k] = 3
     seg(PAD['U13', '84'][0][2:4], PAD['U13', '75'][0][2:4], 0.25, 'GND')
+    a = PAD['U13', '86'][0][2:4]; b = (-22.35 - X, 8.95); seg(a, (b[0], a[1] + b[0] - a[0]), .2, 'GND'); seg((b[0], a[1] + b[0] - a[0]), b, .2, 'GND'); via(*b, 'GND')      # corner pad of the module at the antenna strip
     skip = {('U13', '84'), ('U1', '17'), ('J7', 'S1'), ('C19', '9')}
     for c, k in (('C29', '48'), ('C30', '73'), ('C22', '11'), ('C23', '27'), ('C24', '50'), ('C25', '75'), ('C26', '100'), ('C27', '6')): link(c, k)
-    order = sorted(big, key=lambda k: -big[k]) + [(q[0], q[1]) for q in PADS if q[6] in ('GND', '3V3_D', '+5V')]
+    order = sorted(big, key=lambda k: -big[k])      # all other supply and ground pads: negotiate.py finds the places of their vias
     seen = set()
     for k in order:
         if k in seen or k in skip or PAD[k][0][7] == 'FB': continue

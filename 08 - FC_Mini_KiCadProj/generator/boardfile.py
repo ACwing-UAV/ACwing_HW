@@ -8,8 +8,8 @@ for r, p in pos.items():
 
 
 def blocks(tag):
-    for m in re.finditer(r'\n\t\(%s\n' % tag, T):
-        e = T.index('\n\t)', m.start() + 1); yield T[m.start():e]
+    for m in re.finditer(r'\n\t\(%s[\n ]' % tag, T):
+        e = T.index('\n\t)', m.start() + 1) if T[m.end() - 1] == '\n' else T.find('\n', m.end()); yield T[m.start():e if e > 0 else None]
 num = lambda s: [float(x) for x in s.split()]
 TR = [(num(re.search(r'\(start ([^)]*)', b)[1]), num(re.search(r'\(end ([^)]*)', b)[1]), float(re.search(r'\(width ([^)]*)', b)[1]), LAY.index(re.search(r'\(layer "([^"]*)', b)[1]), re.search(r'\(net "([^"]*)', b)[1].lstrip('/')) for b in blocks('segment')]
 VI = [(num(re.search(r'\(at ([^)]*)', b)[1]), re.search(r'\(net "([^"]*)', b)[1].lstrip('/')) for b in blocks('via')]

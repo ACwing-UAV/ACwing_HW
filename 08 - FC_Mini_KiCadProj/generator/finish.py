@@ -4,20 +4,16 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.strtree import STRtree
 from shapely import prepare
 import design as d
+from size import E, X
 from boardfile import *
 BOARD = sys.argv[1]; R = .225; NS = uuid.UUID('5b0e1f0c-7c55-4a63-9f43-51a4f1f0a002')
 src = open(HERE + '/prelayout.py').read()
-ns = {'box': lambda x0, y0, x1, y1: [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 'ALL': []}
-for name in ('SENS', 'CARD_KO', 'MOAT', 'ARTWORK', 'LOGO_BACK'): exec(re.search(r'^%s = .*' % name, src, re.M)[0], ns)
+ns = {'box': lambda x0, y0, x1, y1: [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 'ALL': [], 'pos': pos, 'E': E, 'X': X}
+for name in ('SENS', 'CARD_KO', 'MOAT'): exec(re.search(r'^%s = .*' % name, src, re.M)[0], ns)
 ns['ZONES'] = [(a, b, c, [tuple(q) for q in p]) for a, b, c, p in json.load(open(HERE + '/zones.json'))]
 
-# ---- dangling vias reported by the DRC, and free ground vias below the artwork
+# ---- dangling vias reported by the DRC
 bad = []
-if os.path.exists(HERE + '/ink.json') and sys.argv[3:] == ['clean']:
-    INK = [Polygon(p).buffer(0).buffer(.12) for q in json.load(open(HERE + '/ink.json')).values() for p in q if len(p) > 3]; ends = {(round(x, 3), round(y, 3)) for a, c, w, l, n in TR for x, y in (a, c)}
-    for m in re.finditer(r'\n\t\(via\n.*?\n\t\)', T, re.S):
-        x, y = map(float, re.search(r'\(at ([-\d.]+) ([-\d.]+)', m[0]).groups())
-        if '(net "GND")' in m[0] and (round(x, 3), round(y, 3)) not in ends and any(g.contains(Point(x - 150, 100 - y)) for g in INK): bad.append(re.search(r'\(uuid "([^"]*)', m[0])[1])
 def walk(o):
     if isinstance(o, dict):
         if o.get('type') in ('via_dangling', 'track_dangling'): bad.extend(i['uuid'] for i in o['items'])
@@ -44,22 +40,19 @@ for p, n in VI: obs.append(Point(uv(p)).buffer(R * 2 + (.25 if n == 'GND' else .
 for r, hu, hv in ns['SENS']: u, v = pos[r][:2]; obs.append(box(u - hu, v - hv, u + hu, v + hv).buffer(R))
 for x0, y0, x1, y1 in ns['CARD_KO']: obs.append(box(x0, y0, x1, y1).buffer(R))
 for m in ns['MOAT']: obs.append(Polygon(m).buffer(R + .1))
-for x0, y0, x1, y1 in ns['ARTWORK'] + ns['LOGO_BACK']: obs.append(box(x0, y0, x1, y1).buffer(R))   # logo and name tags
-if os.path.exists(HERE + '/ink.json'): obs += [Polygon(p).buffer(0).buffer(R - .06) for q in json.load(open(HERE + '/ink.json')).values() for p in q if len(p) > 3]   # rest of the artwork, saved by silk.py
-obs.append(box(-1.9, 23.2, 1.9, 25.4))                                    # gold arrow on the bottom
-obs.append(box(-30, -8.2, -24.6, -.1))                                   # antenna area of the radio module
+obs.append(box(-E, -1.8, -20.1 - X, 8.6))                                  # antenna area of the radio module
 for n, l, _, poly in ns['ZONES']:
-    if l == 'In2.Cu' and n == '+5V': obs.append(Polygon(poly).buffer(R + .1))   # do not perforate the narrow 5 V ring
+    if l == 'In2.Cu': obs.append(Polygon(poly).buffer(.1))              # leaves the supply areas whole
 tree = STRtree(obs); gnd = {l: [Polygon([uv(q) for q in p]) for n, k, p in FILL if n == 'GND' and k == l] for l in (0, 3)}
 for l in gnd: [prepare(p) for p in gnd[l]]
 have = [uv(p) for p, n in VI if n == 'GND']; new = []
-free = lambda u, v: max(abs(u), abs(v)) < 26.8 and math.hypot(max(abs(u) - 24, 0), max(abs(v) - 24, 0)) < 2.8 and len(tree.query(Point(u, v), 'within')) == 0
+free = lambda u, v: max(abs(u), abs(v)) < E - .6 and math.hypot(max(abs(u) - E + 3.5, 0), max(abs(v) - E + 3.5, 0)) < 2.9 and len(tree.query(Point(u, v), 'within')) == 0
 on = lambda u, v, l: any(p.contains(Point(u, v)) for p in gnd[l])
-GRID = [(i * .2, j * .2) for i in range(-134, 135) for j in range(-134, 135)]
+GN = int(E / .2); GRID = [(i * .2, j * .2) for i in range(-GN, GN + 1) for j in range(-GN, GN + 1)]
 C = [(u, v, on(u, v, 0) + on(u, v, 3)) for u, v in GRID if free(u, v)]
 near = lambda u, v: min(math.dist((u, v), x) for x in have + new)
 def add(u, v): new.append((round(u, 3), round(v, 3)))
-FAST = ('SD_', 'IMU', 'USB', 'BLE', 'M', 'LED', 'QW', 'RC', 'AUX', 'B33', 'SENS', 'TLM', 'BUZZ')
+FAST = ('SD_', 'IMU', 'USB', 'BLE', 'M', 'QW', 'RC', 'AUX', 'B33', 'SENS', 'TLM', 'BUZZ')
 miss = 0
 for p, n in VI:                                                           # return path beside every signal via
     if not n.startswith(FAST) or near(*uv(p)) < 1.2: continue

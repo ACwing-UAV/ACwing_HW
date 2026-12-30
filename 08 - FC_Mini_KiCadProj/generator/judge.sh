@@ -1,4 +1,5 @@
-# usage: judge.sh <seed> <passes> [start.json hot.txt]   placement + 14 router iterations in a private copy; prints one line
-S=$1; D=/tmp/fcm_j$S; SRC="$(cd "$(dirname "$0")/.." && pwd)"; rm -rf $D; mkdir -p "$D/08 - FC_Mini_KiCadProj" $D/w; cp -r "$SRC/generator" "$SRC/ACwing.pretty" "$D/08 - FC_Mini_KiCadProj/"; for x in "01 - FC_KiCadProj" "05 - FC_B_KiCadProj" "99 - Tools" "00 - Docs"; do ln -s "$SRC/../$x" "$D/$x"; done
-cd "$D/08 - FC_Mini_KiCadProj/generator"; sed -i "s#/tmp/fcm_build#$D/w#g" *.sh *.py; sed "s#/tmp/fcm_build#$D/w#g" router.c > r.c; gcc -O3 -march=native -DITER=14 -o $D/w/router r.c -lm; sed -i 's#^P="$(cd .*#&#; s#T=${TMPDIR:-/tmp}/fcm_build#T='$D'/w#; s#T=${TMPDIR:-/tmp}/fcb_build#T='$D'/w#' make.sh
-python3 plan_place.py $2 $S placement.json $3 $4 > $D/w/pl.log 2>&1; tail -2 $D/w/pl.log | cut -c1-220; bash build1.sh > $D/w/b.log 2>&1; PROBE=1 python3 negotiate.py ../ACwing_FC_Mini_A.kicad_pcb > $D/w/n.log 2>&1; echo "seed $S $(tail -1 $D/w/router.log) $(grep FAIL $D/w/hot.txt | tr '\n' ' ')"
+# usage: judge.sh <work dir> <placement.json> <iterations>   routing probe of a placement in a private copy, without KiCad; leaves router.log and hot.txt in the work dir
+S="$(cd "$(dirname "$0")/.." && pwd)"; D=$1; mkdir -p $D/g; cp "$S"/generator/*.py "$S"/generator/router.c $D/g/; ln -sfn "$S/ACwing.pretty" $D/ACwing.pretty; cp $2 $D/g/placement.json
+cd $D/g; export FCW=$D HOT=$D/hot.txt; B=$D/p.kicad_pcb; python3 islands.py $ISL > $D/isl.log; printf '(kicad_pcb\n)\n' > $B; python3 prelayout.py $B > $D/pre.log
+gcc -Ofast -march=native -DITER=$3 -o $D/router router.c -lm 2> /dev/null; python3 negotiate.py $B > $D/neg.log 2>&1
+echo "$D $(tail -1 $D/router.log) $(grep FAIL $D/hot.txt | sort -u | cut -d' ' -f2 | tr '\n' ' ')"

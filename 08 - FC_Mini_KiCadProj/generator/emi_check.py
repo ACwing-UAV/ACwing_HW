@@ -7,7 +7,7 @@ import math, sys
 from collections import defaultdict
 from cad import kicad_pcb
 b = kicad_pcb.read(sys.argv[1])
-I = {'VBAT_IN': .9, 'VBAT': .9, 'BUCK_LX': 1.2, '5V_BUCK': 1.0, '+5V': 1.0, 'B33_SW': .8, '3V3_D': .6, 'VBUS': .5, 'VLED': .14, 'QWA_3V3': .15, 'QWB_3V3': .15, '3V3_S': .01, '5V_S': .01, 'BUZZ_N': .1}
+I = {'VBAT_IN': .9, 'VBAT': .9, 'BUCK_LX': 1.2, '5V_BUCK': 1.0, '+5V': 1.0, 'B33_SW': .8, '3V3_D': .6, 'VBUS': .5, 'QWA_3V3': .15, 'QWB_3V3': .15, '3V3_S': .01, '5V_S': .01, 'BUZZ_N': .1}
 Z = {'F.Cu': 0.0, 'In1.Cu': -.23, 'In2.Cu': -.71, 'B.Cu': -.94}
 def field(p, h, a, c, z, i):
     """uT of a straight segment a-c at height z, seen from p at height h (mm)."""
@@ -30,7 +30,7 @@ print('Magnetometer, tracks: net: (no return, with plane return, nearest) uT:', 
 for l, i in (('L1', .8), ('L2', .5)):
     r = math.dist(m, b.part(l).at); mom = 12 * math.pi * 1.5e-3 ** 2 * i * .05
     print('  %s at %.1f mm: shielded inductor dipole about %.3f uT' % (l, r, 2e-7 * mom / (r * 1e-3) ** 3 * 1e6))
-fast = ('M', 'SD_', 'USB', 'LED', 'B33', 'BUCK', 'QW', 'RC_', 'AUX', 'BLE', 'IMU', 'VLED', '+5V', '3V3_D')
+fast = ('M', 'SD_', 'USB', 'B33', 'BUCK', 'QW', 'RC_', 'AUX', 'BLE', 'IMU', '+5V', '3V3_D')
 for s, half in (('U5', (1.5, 1.25)), ('U6', (1.5, 1.25)), ('U7', (1.0, 1.0)), ('U8', (1.0, 1.0))):
     c = b.part(s).at; own = {(p.net or '').lstrip('/') for p in b.part(s).pads}; inside, close = defaultdict(set), defaultdict(float)
     for t in b.tracks:
