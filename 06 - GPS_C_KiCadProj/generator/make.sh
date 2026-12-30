@@ -9,4 +9,4 @@ cad run build_board.py "$P" "$R/03 - GPS_KiCadProj" $W/b.net 2>&1 | grep -v "sav
 gcc -O3 -march=native -o $W/router router.c -lm
 python3 route.py "$B" plan; fill; python3 route.py "$B" route; fill; python3 route.py "$B" stitch; fill; cp "$B" $W/no_silk.kicad_pcb
 [ -f silk.py ] && python3 silk.py "$B"; cad kicad_pcb drc "$B" --json > $W/drc.json 2>/dev/null || true
-python3 copper_check.py "$B" || true
+python3 copper_check.py "$B" || true; python3 emi_check.py "$B"

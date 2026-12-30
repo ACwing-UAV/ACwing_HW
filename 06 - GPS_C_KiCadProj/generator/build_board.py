@@ -25,7 +25,7 @@ pro['meta']['filename'] = 'ACwing_GPS_C.kicad_pro'
 base = {c['name']: c for c in pro['net_settings']['classes']}
 def cls(name, prio, **kw):
     c = dict(base['Default'], name=name, priority=prio); c.update(kw); return c
-pro['net_settings']['classes'] = [dict(base['Default'], clearance=0.13, track_width=0.15, via_diameter=0.45, via_drill=0.2), cls('Power', 0, clearance=0.13, track_width=0.3, via_diameter=0.45, via_drill=0.2), cls('RF', 1, clearance=0.13, track_width=1.0, via_diameter=0.45, via_drill=0.2)]
+pro['net_settings']['classes'] = [dict(base['Default'], clearance=0.15, track_width=0.15, via_diameter=0.45, via_drill=0.2), cls('Power', 0, clearance=0.15, track_width=0.3, via_diameter=0.45, via_drill=0.2), cls('RF', 1, clearance=0.15, track_width=1.0, via_diameter=0.45, via_drill=0.2)]
 P = [('Power', n) for n in ('GND', '3V3')] + [('RF', n) for n in ('RF_*', 'LNA_*')]
 pro['net_settings']['netclass_patterns'] = [{'netclass': c, 'pattern': n} for c, n in P]
 pro['board']['design_settings']['rules'].update(min_clearance=0.11, min_track_width=0.13, min_via_diameter=0.45, min_via_annular_width=0.1, min_through_hole_diameter=0.2, min_hole_clearance=0.2, min_copper_edge_clearance=0.3, min_resolved_spokes=1, solder_mask_to_copper_clearance=0.0)
