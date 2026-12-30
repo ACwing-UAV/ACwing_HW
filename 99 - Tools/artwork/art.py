@@ -12,7 +12,7 @@ import numpy as np
 import shapely
 from shapely import affinity, prepared
 from shapely.geometry import LineString, Point, Polygon, box
-from shapely.ops import unary_union
+from shapely.ops import substring, unary_union
 
 from board import SIDES, Board
 
@@ -27,6 +27,8 @@ TITLE, TITLE_PEN = 1.25, .2     # board name
 TAG, NEG, NEG_PEN = 1.75, 1.25, .25     # name plate: height, open letters
 TO_PAD, TO_EDGE, TO_PART, TO_DRILL, TO_INK = .15, .25, .1, .1, .15       # clearances of the ink
 GOLD_IN, GOLD_VIA = .1, .1      # ground copper beyond a gold opening, opening to via ring
+BAR = 1.0
+WING = 1.0                      # winglet at the ends of the rim
 CHEVRON = (1.5, .95, .42)       # half width, rise, thickness
 
 # net that a name may stand for (names of the motor lines are the nets themselves)
@@ -417,11 +419,22 @@ class Art:
                     self.dropped.append((s, 'pin 1 mark ' + ref))
 
     # -------------------------------------------------------------- brand
-    def front(self, at, side='F', small=(), corners=None):
+    def front(self, at, side='F', small=(), corners=None, same=False):
         """Flight direction: two chevrons on the axis, pointing to the front. Without room for them a strip of small ones on the axis (small: places), or one in each front corner (corners: u, v)."""
         def strip(n, k, d):
             return unary_union([affinity.translate(chevron(k), 0, (i - (n - 1) / 2) * d) for i in range(n)])
-        g = self.seek('flight direction', [strip(2, 1, 1)], [(0, v) for v in at], side, 1.5, .05, axis='v', quiet=True) if at else None
+        if same:                                        # a pair in the front corners, equal on both sides of the board
+            moves = sorted(((i * .1, j * .1) for i in range(-25, 26) for j in range(-25, 26)), key=lambda m: math.hypot(*m))
+            for k in (1, .9, .8):
+                p = strip(2, k, k)
+                for du, dv in moves:
+                    q = [(s, m * (corners[0] + du), corners[1] + dv) for s in SIDES for m in (-1, 1)]
+                    if all(self.clear(p, s, u, v, 0, TO_INK, True) for s, u, v in q):
+                        self.log.append(('flight direction', 'F+B', abs(q[0][1]), q[0][2], math.hypot(du, dv)))
+                        return [self.add(self.put(p, u, v, 0, s), s) for s, u, v in q]
+            self.dropped.append(('F+B', 'flight direction'))
+            return None
+        g = self.seek('flight direction', [strip(2, 1, 1), strip(2, .85, .85)], [(0, v) for v in at], side, 1.5, .05, axis='v', quiet=True) if at else None
         if g is None and small:
             g = self.seek('flight direction', [strip(3, .42, .62), strip(2, .42, .62), strip(3, .36, .55), strip(2, .36, .55)], [(0, v) for v in small], side, 1.5, .05, axis='v', quiet=True)
         if g is None and corners:
@@ -479,11 +492,11 @@ class Art:
             self.dropped.append((side, name))
         return None
 
-    def name(self, title, data, side, at, h=7.0, far=4, least=5.4, step=.1):
+    def name(self, title, data, side, at, h=7.0, far=4, least=5.4, step=.1, text=None):
         """Logo with board name and data line, all on one axis. The gap below the logo and the width of the lines may give way to vias; without room for that, both look for their own places."""
         n = int(far / step + .5)
         w = [max(x.bounds[2] - x.bounds[0] for x in (word(title, TITLE, TITLE_PEN, .24), word(data, DATA, DATA_PEN, .22))) * k for k in (1, 1.04, 1.08, .96, 1.12, 1.16, 1.2)]
-        text = [lockup(title, data, 0, x) for x in w]
+        text = text or [lockup(title, data, 0, x) for x in w]
         for i in range(int((h - least) / .2 + 1.5)):
             g = logo(h - i * .2)
             for u, v0 in at:
@@ -502,11 +515,19 @@ class Art:
         if self.seek('board name', text, at, side, far * 3, .1, axis='v'):
             self.seek('logo', [logo(h - i * .2) for i in range(int((h - least) / .2 + 1.5))], at, side, far * 3, .1, axis='v')
 
-    def sign(self, side, at, h=6.0, far=6, least=5.4):
-        """Logo alone."""
-        return self.seek('logo', [logo(h - i * .2) for i in range(int((h - least) / .2 + 1.5))], at, side, far, .1)
+    def sign(self, side, at, h=6.0, far=6, least=5.4, step=.1):
+        """Logo alone, the largest that finds room."""
+        return self.seek('logo', [logo(h - i * .1) for i in range(int((h - least) / .1 + 1.5))], at, side, far, step)
 
     # -------------------------------------------------------------- decoration: in equal pairs or not at all
+    def keep_edge(self, width=.8):
+        """Keeps names and logo off the strip along the board edge that belongs to the rim. Call it first."""
+        ring = self.b.outline.buffer(60).difference(self.b.outline.buffer(-width))
+        for s in SIDES:
+            self.solid[s] = unary_union([self.solid[s], ring])
+            shapely.prepare(self.solid[s])
+            self.near[s] = prepared.prep(self.solid[s])
+
     def closed(self, side, gold=False):
         """What decoration must keep off, made symmetric to the axis."""
         g = unary_union([self.block[side], self.used[side].buffer(.3, quad_segs=2)])
@@ -565,23 +586,118 @@ class Art:
                         for m in (g, affinity.scale(g, -1, 1, origin=(0, 0))):
                             self.add(m, s)
 
-    def edge(self, sides=SIDES, inset=.3, width=.22, least=4.5, gap=2.6):
-        """Fine line along the board edge, open at the front where the chevrons stand and at connectors; pieces shorter than least are left out."""
+    # -------------------------------------------------------------- edge
+    @staticmethod
+    def bend(half, corner):
+        """Half the length of the rounded corner on the path, with 0.3 mm of straight line; 0 for cut corners."""
+        def way(x):
+            p, q = half.interpolate(x - .02), half.interpolate(x + .02)
+            return math.atan2(q.y - p.y, q.x - p.x)
+        c = corner[0]
+        for i in range(1, 400):
+            if abs(abs(math.remainder(way(c + i * .05) - way(c), math.tau)) - math.pi / 4) < .01:
+                return i * .05 + .3 if i > 6 else 0
+        return 0
+
+    def rim(self, gold=True, width=.2, inset=.31, end='cut', gap=2.9, least=8, arm=None, echo=False, sides=SIDES):
+        """Line that follows the board edge. Worked out once for the whole board - what blocks it on one side, left or right, blocks it everywhere - so that both sides carry the same,
+        symmetric figure. It opens at the front for the flight direction and at connectors; what would be shorter than least (mm) is left out.
+        end: 'cut' 45 degrees, 'wing' a winglet that turns 45 degrees inwards, 'point' a long taper. Returns the runs as (start, end) points of the right half."""
         b, o = self.b, self.b.outline
-        ring = o.buffer(-inset, quad_segs=24).difference(o.buffer(-inset - width, quad_segs=24)).difference(box(-gap, 0, gap, 99)).intersection(box(0, -99, 99, 99))
-        x, y = b.w / 2, b.h / 2
+        mid = o.buffer(-inset - width / 2, quad_segs=32)
+        ring = np.array(mid.exterior.coords)
+        ring = ring[::-1] if mid.exterior.is_ccw else ring
+        loop = LineString(np.vstack([ring, ring[1:]]))
+        start = LineString(ring).project(Point(0, mid.bounds[3]))
+        half = substring(loop, start, start + LineString(ring).length / 2)
+        stop = []
+        for s in SIDES:
+            stop += [self.open[s].buffer(TO_PAD), self.drill.buffer(.099), unary_union([g for g in self.ink[s] + self.gold[s]] or [Point(99, 99)]).buffer(.25)]
+            stop += [p.body.buffer(.3, join_style='mitre') for p in b.parts.values() if p.side == s and p.ref[0] != 'H' and p.ref[:3] != 'FID' and p.ref[:2] != 'TP']
+            if gold:
+                stop.append(o.buffer(3).difference(b.ground[s].buffer(-.005)))
+        stop = unary_union(stop + [box(-gap, 0, gap, 99)])
+        stop = unary_union([stop, affinity.scale(stop, -1, 1, origin=(0, 0))])
+        shapely.prepare(stop)
+        step = .05
+        at = np.arange(0, half.length, step)
+        hit = shapely.intersects(stop, shapely.buffer(shapely.line_interpolate_point(half, at), width / 2 - .004))
+        runs, k = [], None
+        for i, h in enumerate(list(hit) + [True]):
+            if not h and k is None:
+                k = i
+            elif h and k is not None:
+                runs.append([k * step, (i - 1) * step])
+                k = None
+
+        corner = [half.project(Point(b.w / 2, y * b.h / 2)) for y in (1, -1)]
+        if arm:                                                                        # corners only, both arms equally long
+            runs = [[max(x0, c - arm), min(x1, c + arm)] for x0, x1 in runs for c in corner if x0 < c < x1]
+            runs = [[c - min(c - x0, x1 - c), c + min(c - x0, x1 - c)] for x0, x1 in runs for c in corner if x0 < c < x1]
+        self.half = half
+        bend = [(c - arc_, c + arc_) for c in corner] if (arc_ := self.bend(half, corner)) else []
+        for r in runs:                                                                 # an end inside a rounded corner goes back to the straight part
+            for c0, c1 in bend:
+                r[0] = c1 if c0 < r[0] < c1 else r[0]
+                r[1] = c0 if c0 < r[1] < c1 else r[1]
+        self.free_runs = [tuple(tuple(round(c, 1) for c in half.interpolate(x).coords[0]) for x in r) for r in runs]
+
+        def line(x0, x1):
+            return substring(half, x0, x1).buffer(width / 2, cap_style='flat', join_style='mitre', quad_segs=16)
+
+        def finish(x, way, size):
+            """Shape of one end at x; way +1: the run lies at larger x."""
+            x = min(max(x, .02), half.length - .02)
+            p, q = (np.array(half.interpolate(z).coords[0]) for z in (x - .01, x + .01))
+            t = (q - p) / math.dist(p, q)
+            n = np.array([t[1], -t[0]])                                                # inwards, the path runs clockwise
+            p, t, w = (p + q) / 2, -t * way, width / 2                                 # t: out of the run
+            if end == 'wing':
+                d, m = (t + n) * .7071, (t - n) * .7071
+                return Polygon([p - n * w - t * .1, p - n * w + t * w * .4142, p + d * WING * size + m * w, p + d * WING * size - m * w, p + n * w - t * w * .4142, p + n * w - t * .1])
+            if end == 'bar':                                                           # short bar inwards, as on the name plates
+                return Polygon([p - n * w - t * .1, p - n * w, p + n * (BAR * size - w), p + n * (BAR * size - w - .3) - t * .3, p + n * w - t * .3, p + n * w - t * .32])
+            return Polygon([p - n * w - t * .02, p - n * w + t * 2 * w, p + n * w, p + n * w - t * .02])
+        def fits(x, way):
+            """End at x moved back along the run until its shape is free; smaller shapes when the full one finds no place within 2 mm."""
+            for size in ((1, .8, .6, .45) if end in ('wing', 'bar') else (1,)):
+                for i in range(41):
+                    e = finish(x + way * i * step, way, size)
+                    if not stop.intersects(e.buffer(-.004)):
+                        return x + way * i * step, e
+            return None
+        out, made = [], []
+        for x0, x1 in runs:
+            a = (0, None) if x0 < .02 else fits(x0, 1)
+            z = (half.length, None) if x1 > half.length - .15 else fits(x1, -1)
+            if not a or not z or z[0] - a[0] < least:
+                continue
+            made.append(unary_union([line(a[0], z[0])] + [e for e in (a[1], z[1]) if e is not None]))
+            out.append(tuple(tuple(round(c, 1) for c in half.interpolate(x).coords[0]) for x in (a[0], z[0])))
+        both = unary_union([m for g in made for m in (g, affinity.scale(g, -1, 1, origin=(0, 0)))]).buffer(.004).buffer(-.004)
         for s in sides:
-            stop = [self.closed(s)]
-            for p in b.parts.values():
-                x0, y0, x1, y1 = p.body.bounds
-                if p.side != s or p.ref[0] not in 'JU' or min(x - max(abs(x0), abs(x1)), y - max(abs(y0), abs(y1))) > 1.2:
-                    continue
-                g = [box(x0, y0 if y1 < 0 else y1, x1, -99 if y1 < 0 else 99)] if y - max(abs(y0), abs(y1)) < 1.2 else [box(x1 if x0 > 0 else x0, y0, 99 if x0 > 0 else -99, y1)]
-                stop += [z for q in g for z in (q.buffer(.5, join_style='mitre'), affinity.scale(q, -1, 1, origin=(0, 0)).buffer(.5, join_style='mitre'))]
-            half = [max(parts_of(p.buffer(-PEN / 2 + .005).buffer(PEN / 2 - .005)), key=lambda g: g.area, default=None) for p in parts_of(ring.difference(unary_union(stop)))]
-            both = unary_union([m for q in half if q and q.area >= least * width for m in (q, affinity.scale(q, -1, 1, origin=(0, 0)))])
-            for q in parts_of(both.buffer(.004)):
-                self.add(q, s)
+            for g in parts_of(both):
+                self.add(g, s, gold)
+        self.log.append(('rim %s' % out, 'F+B', 0, 0, 0))
+        if not made:
+            self.dropped.append(('F+B', 'rim'))
+        if echo:                                                                       # second, white line inside, only round the corners, with pointed ends
+            hard = unary_union([z for s in SIDES for z in (self.block[s], self.used[s].buffer(.15))])
+            hard = unary_union([hard, affinity.scale(hard, -1, 1, origin=(0, 0))])
+            for y in (1, -1):
+                for d in (.85, .9, .95, 1, 1.05, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6):
+                    q = LineString(o.buffer(-d, quad_segs=32).exterior.coords)
+                    zone = Point(b.w / 2, y * b.h / 2).buffer(echo)
+                    g = [z for z in parts_of(q.buffer(.09, cap_style='flat').intersection(zone))]
+                    if g and all(not hard.intersects(z) for z in g):
+                        for z in g:
+                            for m in (z, affinity.scale(z, -1, 1, origin=(0, 0))):
+                                for s in sides:
+                                    self.add(m, s)
+                        break
+                else:
+                    self.dropped.append(('F+B', 'echo'))
+        return out
 
     def shape(self, name, g, side='F', gold=False, space=TO_INK, quiet=False):
         """Piece in board coordinates, whole or not at all."""
@@ -714,12 +830,12 @@ def mark1():
     return Polygon([(-.3, -.35), (.25, 0), (-.3, .35)])
 
 
-def lockup(title, data, h=7.0, width=None):
+def lockup(title, data, h=7.0, width=None, k=1.0):
     """Logo, board name and data line on one axis, both lines equally wide."""
     g = word(title, TITLE, TITLE_PEN, .3)
     d = word(data, DATA, DATA_PEN, .24)
     w = width or max(g.bounds[2] - g.bounds[0], d.bounds[2] - d.bounds[0])
-    text = lines([fit(title, TITLE, TITLE_PEN, w), fit(data, DATA, DATA_PEN, w)], .55)
+    text = lines([fit(title, TITLE * k, TITLE_PEN * k, w), fit(data, DATA * k, DATA_PEN, w)], .55)
     return lines([logo(h), text], .95) if h else text
 
 

@@ -11,6 +11,7 @@ SETUP = {'head': 3.2}
 
 
 def content(a):
+    a.keep_edge()
     a.pad_row((('TP1', 'PRG'), ('TP2', 'RST'), ('TP3', 'GND'), ('TP4', 'TX'), ('TP5', 'RX'), ('TP6', '3V3')), 'B', 'N')
     # vias between the pads and the parts: the pin names stand in a list beside the connector. The two connectors are turned by 180 degrees, so their lists run opposite ways.
     def pair(w, plate_=None):
@@ -31,7 +32,7 @@ def brand(a):
 
 def decorate(a):
     a.rotors()
-    a.edge()
+    a.rim()
 
 
 if __name__ == '__main__':

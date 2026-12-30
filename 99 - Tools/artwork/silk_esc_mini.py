@@ -29,7 +29,7 @@ def brand(a):
 
 def decorate(a):
     a.rotors()
-    a.edge()
+    a.rim()
 
 
 if __name__ == '__main__':

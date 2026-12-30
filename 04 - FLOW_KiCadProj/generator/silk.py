@@ -19,6 +19,7 @@ def content(a):
 
 
 def brand(a):
+    a.keep_edge()
     a.front([-10.6], 'F')
     a.front([10.8], 'B')
     a.name('OPTICAL FLOW', 'TOF / I2C / REV A', 'B', [(0, -2.4)], 7)
@@ -26,7 +27,7 @@ def brand(a):
 
 def decorate(a):
     a.rotors(r=2.75, slack=.4, t=.4, arm=False, inside=(14, 110))
-    a.edge()
+    a.rim()
 
 
 if __name__ == '__main__':
