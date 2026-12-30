@@ -1,12 +1,20 @@
-# ESC Mini rev A - state of the layout work
+# ESC rev A (46 x 40 mm) - generator
 
-**State (2026-12-30, evening):** **correction:** the 0 conflicts of the evening were wrong: the router did not count tracks under the pads of parts moved later. True value 126 cells (`router.c`, conflict() repaired). 8 layers chosen: the closed common lines need In5. Next is the whole board (`assemble.py`).
+**State (2026-12-30): board complete, all checks clean, production files written.**
 
-- Pattern: channel 4 (front left) is drawn once; 3 = turned 180 degrees round (-8.55, 0), 2 and 1 = moved by 17.1 mm. `rt.py sym` routes only channel 4 with its images as neighbours, so all channels get the same copper; common lines end in a via.
-- `place.py` table and geometry, `place2.py` edge strips, `place3.py` + `anneal.c` small parts and vias (length, crossings, room on BOTH sides for every via), `local.py` placement <-> routing (stop: `touch <work>/stop`; never kill by name, other agents run a `local.py` too), `hand.py` moves by hand.
+| Step | Command |
+|---|---|
+| library, schematic, netlist, placement | `bash make.sh` |
+| copper from the saved routes, pours, DRC, ERC | `bash full.sh` (finish.sh inside) |
+| production files, Gerber audit, pictures | `bash publish.sh` |
+| calculations | `dc_check.py <board> 12`, then `thermal.py <board>`; `post_checks.py`, `check_pins.py`, `calc.py` |
 
-**Layer decision, conflict cells of the same pattern:** signals on F, B, In4: 68; In3 open as well: 55, then two hand moves (gate resistor of phases B and C over the source-sense track): 0. All conflicts were on the outer layers, none inside: room for vias and pads is the limit, so 8 layers were not needed and would not have helped.
+- `design.py` circuit, `plan.py` power copper, `routes.json` signal copper of the whole board, `state/` channel pattern (placement, order of the array elements, routes).
+- Pattern: channel 4 is drawn once; 3 = turned 180 degrees round (-8.55, 0), 2 and 1 = moved by 17.1 mm. `place3.py` + `anneal.c` place the small parts, `local.py` moves and routes together, `seeds.py` and `nudge.py` close the last gaps, `assemble.py` lays the common lines and the edge strips. Router: `router.c`, built with -DNL=4 or 6 as /tmp/escm_build/router4, router6.
+- Work files are in /tmp/escm_build. Stop `local.py` with `touch <work>/stop`, never by process name: other agents run a `local.py` too.
 
-**Tried:** discrete divider resistors: 591 cells and stuck; arrays YC124 instead; router price settings: no effect; annealer without crossings: useless; ground pins straight into the exposed pads: helps; pin exits and two-sided vias in the annealer: decisive.
-
-**Next:** common lines and edge strips, pours, stitching, DRC, checks, documents.
+**Tried and learned**
+- 6 layers: the channel closes, the common lines do not (172 conflict cells). 8 layers: closed.
+- Room for vias on the outer layers is the limit, not the number of inner layers. Decisive: vias as movable two-sided parts, pin exits, and the high-side gate resistor as a bridge over the source-sense track.
+- The router must count fixed copper as conflict (a "0" of the evening was false because of this) and pin 25 of the controller is not an exposed pad.
+- KiCad loses ground pours when small ground areas of another priority lie on them: only vias are added there.
