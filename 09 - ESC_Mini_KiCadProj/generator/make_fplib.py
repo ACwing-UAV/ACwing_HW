@@ -82,4 +82,5 @@ for fp in sorted({p['fp'] for p in d.PARTS.values()} - GEN):
         t = strip(t, ('fp_line', 'fp_arc', 'fp_poly', 'fp_circle', 'fp_rect', 'fp_text user')); t = re.sub(r'"?F\.SilkS"?', '"F.Fab"', t)
         for m in re.findall(r'\$\{KIPRJMOD\}/3d/([^"]+)', t): shutil.copy(os.path.join(FC, '3d', m), os.path.join(OUT, '3d', m))
     if fp == 'C_0805_2012Metric': t = re.sub(r'\(fp_(line|rect|poly).*?\n\t\)', lambda m: '' if 'CrtYd' in m[0] else m[0], t, flags=re.S); t = t[:t.rindex(')')] + '\t(fp_rect (start -1.65 -0.86) (end 1.65 0.86) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))\n)\n'   # rows of capacitors 1.75 mm apart
+    if fp == 'C_0402_1005Metric': t = re.sub(r'\(at (-?)0\.48 0\)(\s*)\(size 0\.56 0\.62\)', r'(at \g<1>0.51 0)\2(size 0.54 0.62)', t)      # C 0402 land: gap 0.48 mm like the resistors, one gate or phase track fits between the pads
     open(dst, 'w').write(t); print(fp, src.split('/')[-2])

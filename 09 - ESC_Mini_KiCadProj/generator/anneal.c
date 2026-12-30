@@ -10,7 +10,7 @@
 #define MT 14
 #define ME 30                                                                    /* tree edges and pin stubs of a net */
 static int NP, NN, NF, NS, NCH; static double X0, DX, LAMX, LAMP;
-typedef struct { char name[12]; int sides, npin, nperm; double px[2][4][8], py[2][4][8], tx[2][4][8], ty[2][4][8], r[2][4][4]; int net[24][8]; } part_t; static part_t P[MP];                /* sides 4 = via: on both sides, only there while its net uses both */
+typedef struct { char name[12]; int sides, npin, nperm; double px[2][4][8], py[2][4][8], tx[2][4][8], ty[2][4][8], r[2][4][4], h[2][4][2][4]; int net[24][8]; } part_t; static part_t P[MP];                /* sides 4 = via: on both sides, only there while its net uses both */
 static int act[MP], vnet[MP]; static double TBP = 5;
 typedef struct { double x, y; int r, s, q; } pos_t; static pos_t S[MP];
 typedef struct { int n; double x[4], y[4], cx[4], cy[4]; int s[4]; double w; } net_t; static net_t F[MN];                        /* fixed terminals */
@@ -50,8 +50,10 @@ static double bad(int p) { double a[4], b = 0; int via = P[p].sides == 4; if (vi
 /* track over a part or a via on its side (Liang-Barsky); body = how much smaller the part is taken */
 static int hit(const edge_t *e, const double *r, double body) { double t0 = 0, t1 = 1, d[2] = {e->c - e->a, e->d - e->b}, o[2] = {e->a, e->b}; for (int i = 0; i < 2; i++) { double lo = r[i] + body, hi = r[i + 2] - body; if (lo > hi) lo = hi = (r[i] + r[i + 2]) / 2; if ((o[i] < lo && o[i] + d[i] < lo) || (o[i] > hi && o[i] + d[i] > hi)) return 0; if (fabs(d[i]) < 1e-9) continue; double a = (lo - o[i]) / d[i], b = (hi - o[i]) / d[i]; if (a > b) { double t = a; a = b; b = t; } if (a > t0) t0 = a; if (b < t1) t1 = b; if (t0 > t1) return 0; } return 1; }
 static int owns(int n, int p) { for (int k = 0; k < P[p].npin; k++) if (P[p].net[S[p].q][k] == n) return 1; return 0; }
-static double pairs(int m, int p) { double c = 0, R[4]; int via = P[p].sides == 4; if (via && !act[p]) return 0; int own = owns(m, p); for (int k = 0; k < 6; k++) { if (own && k == 0) continue; rect(p, R); imr(R, k); if (R[0] > BB[m][2] || R[2] < BB[m][0] || R[1] > BB[m][3] || R[3] < BB[m][1]) continue;
-        for (int j = 0; j < NE[m]; j++) { const edge_t *e = &E[m][j]; double w = e->s0 > 1 ? 0 : e->s0 != e->s1 ? .4 : via ? 1 : e->s0 == S[p].s; if (w > 0) c += w * hit(e, R, via ? .06 : .14); } } return c; }
+static double pairs(int m, int p) { double c = 0, R[4]; int via = P[p].sides == 4; if (via && !act[p]) return 0; int own = owns(m, p); for (int k = 0; k < 6; k++) { if (own && k == 0 && P[p].npin != 2) continue; rect(p, R); imr(R, k); if (R[0] > BB[m][2] || R[2] < BB[m][0] || R[1] > BB[m][3] || R[3] < BB[m][1]) continue;
+        for (int z = 0; z < (via || P[p].npin == 1 ? 1 : 2); z++) {                       /* pads of a chip part, pin rows of an array: a track may pass between them */
+            if (!via && P[p].npin > 1) { if (own && k == 0 && P[p].net[S[p].q][z] == m) continue; const double *q = P[p].h[S[p].s][S[p].r][z]; R[0] = S[p].x + q[0]; R[1] = S[p].y + q[1]; R[2] = S[p].x + q[2]; R[3] = S[p].y + q[3]; imr(R, k); }
+            for (int j = 0; j < NE[m]; j++) { const edge_t *e = &E[m][j]; double w = e->s0 > 1 ? 0 : e->s0 != e->s1 ? .4 : via ? 1 : e->s0 == S[p].s; if (w > 0) c += w * hit(e, R, via ? .06 : -.05); } } } return c; }
 static double chips(int m) { double c = 0; for (int j = 0; j < NE[m]; j++) { const edge_t *e = &E[m][j]; if (e->s0 > 1) continue; for (int i = 0; i < NC[e->s0]; i++) c += 1.5 * hit(e, CH[e->s0][i], .95); } return c; }
 static double over(const char *cn, const char *cp) { double c = 0; for (int m = 0; m < NN; m++) if (!cn || cn[m]) bbox(m); for (int m = 0; m < NN; m++) { if (!cn || cn[m]) c += chips(m); for (int p = 0; p < NP; p++) if (!cn || cn[m] || cp[p]) c += pairs(m, p); } return c; }
 static double spring(int p) { double e = 0; for (int i = 0; i < NS; i++) if (SP[i].part == p) e += SP[i].w * dst(S[p].x + P[p].px[S[p].s][S[p].r][SP[i].pin] - SP[i].x, S[p].y + P[p].py[S[p].s][S[p].r][SP[i].pin] - SP[i].y, S[p].s, SP[i].s); return e; }
@@ -62,7 +64,7 @@ int main(int c, char **v) {
     double T = atof(v[1]); srand(atoi(v[2])); if (scanf("%lf %lf %lf %lf %d %d %d", &X0, &DX, &LAMX, &LAMP, &NP, &NN, &NS) != 7) return 1;
     for (int s = 0; s < 2; s++) { scanf("%d", &NC[s]); for (int i = 0; i < NC[s]; i++) for (int k = 0; k < 4; k++) scanf("%lf", &CH[s][i][k]); }
     for (int n = 0; n < NN; n++) { scanf("%lf %d", &F[n].w, &F[n].n); for (int i = 0; i < F[n].n; i++) scanf("%lf %lf %d %lf %lf", &F[n].x[i], &F[n].y[i], &F[n].s[i], &F[n].cx[i], &F[n].cy[i]); }
-    for (int p = 0; p < NP; p++) { part_t *q = &P[p]; scanf("%11s %d %d %d", q->name, &q->sides, &q->npin, &q->nperm); for (int s = 0; s < 2; s++) for (int r = 0; r < 4; r++) { for (int k = 0; k < q->npin; k++) scanf("%lf %lf %lf %lf", &q->px[s][r][k], &q->py[s][r][k], &q->tx[s][r][k], &q->ty[s][r][k]); for (int k = 0; k < 4; k++) scanf("%lf", &q->r[s][r][k]); }
+    for (int p = 0; p < NP; p++) { part_t *q = &P[p]; scanf("%11s %d %d %d", q->name, &q->sides, &q->npin, &q->nperm); for (int s = 0; s < 2; s++) for (int r = 0; r < 4; r++) { for (int k = 0; k < q->npin; k++) scanf("%lf %lf %lf %lf", &q->px[s][r][k], &q->py[s][r][k], &q->tx[s][r][k], &q->ty[s][r][k]); for (int k = 0; k < 4; k++) scanf("%lf", &q->r[s][r][k]); for (int k = 0; k < 8; k++) scanf("%lf", &q->h[s][r][k / 4][k % 4]); }
         for (int m = 0; m < q->nperm; m++) for (int k = 0; k < q->npin; k++) scanf("%d", &q->net[m][k]); scanf("%lf %lf %d %d %d", &S[p].x, &S[p].y, &S[p].r, &S[p].s, &S[p].q);
         for (int k = 0; k < q->npin; k++) for (int n = 0; n < NN; n++) { int u = 0; for (int m = 0; m < q->nperm; m++) u |= q->net[m][k] == n; if (u) usr[n][nusr[n]][0] = p, usr[n][nusr[n]++][1] = k; } }
     for (int i = 0; i < NS; i++) scanf("%d %d %lf %lf %d %lf", &SP[i].part, &SP[i].pin, &SP[i].x, &SP[i].y, &SP[i].s, &SP[i].w);

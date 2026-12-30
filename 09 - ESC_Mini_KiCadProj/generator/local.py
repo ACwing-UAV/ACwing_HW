@@ -34,7 +34,7 @@ def order(o):
 if os.path.exists(W + '/order.json'): order(json.load(open(W + '/order.json')))
 def run(sm, start, it, **e): return rt.solve(full(sm), False, True, start, it, work=W, env={'ROUTER_TIDY': '0', **e})
 t0 = time.time()
-if os.path.exists(W + '/best.routes'): best = run(small, json.load(open(W + '/best.routes')), 12, ROUTER_PRES0='2')
+if os.path.exists(W + '/best.routes'): best = min((run(small, json.load(open(W + '/best.routes')), 14, ROUTER_PRES0=p) for p in ('.6', '1.5', '4')), key=lambda r: r['score'])
 else: best = run(small, None, 60)
 L = wire(small); say('start', best['score'], 'cells', best['cells'], 'fails', best['fails'], 'wire %.0f' % L); tries = 0; cur = best; keep = (dict(small), dict(d.ORDER), L)
 while time.time() - t0 < SECS and best['score'] > 0 and not os.path.exists(W + '/stop'):                 # touch <work>/stop ends the run
@@ -78,7 +78,7 @@ while time.time() - t0 < SECS and best['score'] > 0 and not os.path.exists(W + '
             q = run(sm, new['routes'], 14, ROUTER_PRES0='.8', ROUTER_SEED=str(tries + 1)); new = q if q['score'] < new['score'] else new
     except AssertionError: order(oldo); continue
     if tries % 200 == 0: say('   %d tries, %.0f s, best %d, now %d, last %d' % (tries, time.time() - t0, best['score'], cur['score'], new['score']))
-    T = float(os.environ.get('TEMP', 7)) * (1.2 - fr); gain = cur['score'] - new['score'] - .5 * (w1 - L)
+    T = float(os.environ.get('LTEMP', 7)) * (1.2 - fr); gain = cur['score'] - new['score'] - .5 * (w1 - L)
     if gain > T * math.log(random.random() + 1e-9):
         small, cur, L = sm, new, w1
         if new['score'] < best['score']:
