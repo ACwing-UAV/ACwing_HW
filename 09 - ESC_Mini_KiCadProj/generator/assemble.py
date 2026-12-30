@@ -9,9 +9,13 @@ for n, rows in pat.items():
         for q in rows: a = [pl.image(k, (q[i], q[i + 1], 0, 'F'))[:2] for i in range(1, len(q), 2)]; (pre if n in G else fixed).setdefault(m, []).append([q[0]] + [round(z, 4) for z in sum(a, [])])
 ready = {(r, k) for r in d.PARTS if r[0] in 'URCT' and len(r) > 2 and any(r == q.replace('4', c, 1) for q in ['U41', 'U42'] + pl.SMALL for c in '4321') for k in d.PARTS[r]['pins']}
 t = time.time(); r, st = None, json.load(open(sys.argv[3])) if len(sys.argv) > 3 else None
-for sd in range(1, 13):                                                           # new order of the nets in every try; conflict nets start again
-    q = rt.solve(pos, start=st, it=IT, env={'ROUTER_GROW': '1.2', 'ROUTER_SEED': str(sd), 'ROUTER_PRES0': ('.6', '1', '3')[sd % 3]}, fixed=fixed, pre=pre, ready=ready, work='/tmp/escm_build/full'); print(sd, q['cells'], q['fails'], flush=True)
-    r = q if r is None or q['score'] <= r['score'] else r; near = {h[0] for h in r['hot']}; st = {n: z for n, z in r['routes'].items() if n not in near} if sd % 2 else None
+import random
+random.seed(5); T0 = time.time()
+for sd in range(1, 99):                                                           # first from nothing, then the best state without the nets in conflict and a few others
+    if time.time() - T0 > 520: break
+    q = rt.solve(pos, start=st, it=IT, env={'ROUTER_GROW': ('1.05', '1.1', '1.2')[sd % 3], 'ROUTER_PMAX': ('12', '30')[sd % 2], 'ROUTER_TIDY': '0', 'ROUTER_SEED': str(sd), 'ROUTER_PRES0': ('.3', '.6', '1.5')[sd % 3], 'ROUTER_HIST': ('.4', '.8', '1.5', '.2')[sd % 4]}, fixed=fixed, pre=pre, ready=ready, work='/tmp/escm_build/full')
+    if r is None or q['score'] <= r['score']: r = q; print(sd, q['cells'], q['fails'], sorted({h[0] for h in q['hot']}), flush=True); json.dump(r['routes'], open('/tmp/escm_build/full.routes', 'w'))
+    near = {h[0] for h in r['hot']}; oth = [n for n in r['routes'] if n not in near and n not in ('GND', 'VBAT')]; near |= set(random.sample(oth, min(len(oth), sd % 4))); st = {n: z for n, z in r['routes'].items() if n not in near} if sd % 3 else {n: z for n, z in r['routes'].items() if n not in rt.PORT}
     if r['score'] == 0: break
 print('score', r['score'], 'cells', r['cells'], 'fails', r['fails'], '%.0f s' % (time.time() - t)); print(collections.Counter(h[0] for h in r['hot']).most_common(20)); print(collections.Counter((h[1], round(h[2]), round(h[3])) for h in r['hot']).most_common(16)); print(sorted({x[:60] for x in r['log'].split('\n') if x[:4] == 'FAIL'})[:20])
 json.dump(r['routes'], open('/tmp/escm_build/full.routes', 'w')); out = {n: list(q) for n, q in fixed.items()}
