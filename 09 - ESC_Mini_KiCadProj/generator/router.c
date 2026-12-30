@@ -179,6 +179,7 @@ int main(void) {
     hstep = (float)par("ROUTER_HIST", .25); pres = par("ROUTER_PRES0", .6); int best = 1 << 30, stall = 0, shakes = 0;
     static int ord[MAXN]; for (int k = 1; k <= NN; k++) ord[k] = k; int seed = (int)par("ROUTER_SEED", 0); srand((unsigned)seed);     /* with a seed the order of the nets changes in every pass */
     int itmax = getenv("ROUTER_IT") ? atoi(getenv("ROUTER_IT")) : 200;
+    { int un = 0; for (int k = 1; k <= NN; k++) if (net[k].ngroup > 1 || net[k].plane) un += net[k].npath == 0; if (!un) keep_best(total()); }                    /* the state we start from counts too */
     for (int it = 0; it < itmax; it++) {
         int nr = 0, bad = 0, badnets = 0, fail = 0;
         if (seed) for (int k = NN; k > 1; k--) { int j = 1 + rand() % k, x = ord[k]; ord[k] = ord[j]; ord[j] = x; }

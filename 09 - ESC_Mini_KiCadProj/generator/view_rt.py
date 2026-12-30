@@ -3,7 +3,7 @@ import json, sys, collections, matplotlib; matplotlib.use('Agg'); import matplot
 from matplotlib.patches import Rectangle, Circle
 import design as d, plan as pl, rt
 from geom import pads
-pos = json.load(open('placement.json')); s = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else None; import place3, os; V = place3.spread(json.load(open('vias.json'))) if os.environ.get('V') else (); SY = bool(os.environ.get('SYM')); r = rt.solve(pos, not SY, SY, s, int(sys.argv[1]), extra_vias=V); print(r['score'], r['cells'], r['fails']); print(collections.Counter(h[0] for h in r['hot']).most_common(24))
+pos = json.load(open('placement.json')); s = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else None; import place3, os; V = place3.spread(json.load(open('vias.json'))) if os.environ.get('V') else (); SY = bool(os.environ.get('SYM')); r = rt.solve(pos, not SY, SY, s, int(sys.argv[1]), extra_vias=V, work='/tmp/escm_build/v'); print(r['score'], r['cells'], r['fails']); print(collections.Counter(h[0] for h in r['hot']).most_common(24))
 
 if SY:
     import place as P0

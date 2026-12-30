@@ -14,7 +14,7 @@ for _n in {n for p in d.PARTS.values() for n in p['pins'].values() if n}:
     if re.match(r'(G[HL]|D[HL]|BS)[ABC]\d|M\d[ABC]$', _n): WIDTH[_n] = .2
     if _n[:3] == 'SW_': WIDTH[_n] = .3
 def width(n, l): return max(WIDTH.get(n, .13), .15 if l >= 2 else 0)
-def clr(n): return .13 if re.match(r'(VBAT|SW_|CB_|M\d[ABC]$|G[HL][ABC]|D[HL][ABC]|BS|GND$|3V3$|V10$)', n) else .12
+def clr(n): return .13 if re.match(r'(VBAT|SW_|CB_|M\d[ABC]$|G[HL][ABC]|D[HL][ABC]|BS)', n) else .12
 PORT = {'3V3': 1.6, 'V10': -1.6, 'CUR': 2.4, 'VSNS': 2.8, 'TLM': -2.4, 'M4': 3.4, 'M3': -3.4, 'M2': 3.0, 'M1': -3.0}      # In3: where the common lines cross the borders of the halves
 XL, XR = -17.1, 0.0
 def slabs(poly, st=.1):
@@ -102,7 +102,7 @@ def solve(pos, half=False, sym=False, start=None, it=60, work='/tmp/escm_build/w
         if n in PLANEQ: groups.insert(0, vias)                                                   # copper that exists already
         elif vias or have: groups.insert(0, vias + [('b', l, b) for l, b in have])
         if len(groups) < 2: continue
-        if sym: lc4 = (1, 1, 99, 99) if n in PLANEQ else (1, 1, 99, 1.15) if not re.match(r'G[HL]|D[HL]|BS', n) else (1, 1.05, 99, 1.3)
+        if sym: I3 = float(os.environ.get('IN3', 1.3)); lc4 = (1, 1, 99, 99) if n in PLANEQ else (1, 1, I3, 1.15) if not re.match(r'G[HL]|D[HL]|BS', n) else (1, 1.05, I3, 1.3)
         lc = {'VBAT': (1, 1, 99, 99), 'GND': (1, 1, 99, 99), 'SW_G': (9, 1, 99, 99), 'SW_3': (9, 1, 99, 99), 'CB_G': (9, 1, 99, 99), 'CB_3': (9, 1, 99, 99)}.get(n, (1, 1, 1.0, 1.3) if not re.match(r'G[HL]|D[HL]|BS', n) else (1, 1.05, 1.1, 1.5)); used += 1
         q = ['NET %d %s %d %d %g %g %g %g %g %g %g %d %d %d %d %d' % (ids[n], n, cls(w / 2, clr(n), 0), cls(.225, clr(n), 1), w, clr(n), *(lc4 if sym else lc), .6 if n in PLANEQ else .8, 99, 0, 0, int(n in PLANEQ), len(groups))]
         for g in groups:

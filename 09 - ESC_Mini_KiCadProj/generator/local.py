@@ -34,7 +34,8 @@ def order(o):
 if os.path.exists(W + '/order.json'): order(json.load(open(W + '/order.json')))
 def run(sm, start, it, **e): return rt.solve(full(sm), False, True, start, it, work=W, env={'ROUTER_TIDY': '0', **e})
 t0 = time.time()
-if os.path.exists(W + '/best.routes'): best = min((run(small, json.load(open(W + '/best.routes')), 14, ROUTER_PRES0=p) for p in ('.6', '1.5', '4')), key=lambda r: r['score'])
+if SECS == 0: best = dict(score=0, cells=0, fails=0, hot=[], routes={})                       # imported by hand.py
+elif os.path.exists(W + '/best.routes'): best = min((run(small, json.load(open(W + '/best.routes')), 14 if p != '4' else 1, ROUTER_PRES0=p) for p in ('.6', '1.5', '4')), key=lambda r: r['score'])
 else: best = run(small, None, 60)
 L = wire(small); say('start', best['score'], 'cells', best['cells'], 'fails', best['fails'], 'wire %.0f' % L); tries = 0; cur = best; keep = (dict(small), dict(d.ORDER), L)
 while time.time() - t0 < SECS and best['score'] > 0 and not os.path.exists(W + '/stop'):                 # touch <work>/stop ends the run
