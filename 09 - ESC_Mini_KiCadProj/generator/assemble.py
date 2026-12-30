@@ -8,7 +8,11 @@ for n, rows in pat.items():
         m = n if n in G and n != 'M4' else 'M%d' % k if n == 'M4' else n[:-1] + str(k) if n[-1] == '4' else 'M%d%s' % (k, n[2])
         for q in rows: a = [pl.image(k, (q[i], q[i + 1], 0, 'F'))[:2] for i in range(1, len(q), 2)]; (pre if n in G else fixed).setdefault(m, []).append([q[0]] + [round(z, 4) for z in sum(a, [])])
 ready = {(r, k) for r in d.PARTS if r[0] in 'URCT' and len(r) > 2 and any(r == q.replace('4', c, 1) for q in ['U41', 'U42'] + pl.SMALL for c in '4321') for k in d.PARTS[r]['pins']}
-t = time.time(); r = rt.solve(pos, start=json.load(open(sys.argv[3])) if len(sys.argv) > 3 else None, it=IT, env={'ROUTER_GROW': '1.2'}, fixed=fixed, pre=pre, ready=ready, work='/tmp/escm_build/full')
+t = time.time(); r, st = None, json.load(open(sys.argv[3])) if len(sys.argv) > 3 else None
+for sd in range(1, 13):                                                           # new order of the nets in every try; conflict nets start again
+    q = rt.solve(pos, start=st, it=IT, env={'ROUTER_GROW': '1.2', 'ROUTER_SEED': str(sd), 'ROUTER_PRES0': ('.6', '1', '3')[sd % 3]}, fixed=fixed, pre=pre, ready=ready, work='/tmp/escm_build/full'); print(sd, q['cells'], q['fails'], flush=True)
+    r = q if r is None or q['score'] <= r['score'] else r; near = {h[0] for h in r['hot']}; st = {n: z for n, z in r['routes'].items() if n not in near} if sd % 2 else None
+    if r['score'] == 0: break
 print('score', r['score'], 'cells', r['cells'], 'fails', r['fails'], '%.0f s' % (time.time() - t)); print(collections.Counter(h[0] for h in r['hot']).most_common(20)); print(collections.Counter((h[1], round(h[2]), round(h[3])) for h in r['hot']).most_common(16)); print(sorted({x[:60] for x in r['log'].split('\n') if x[:4] == 'FAIL'})[:20])
 json.dump(r['routes'], open('/tmp/escm_build/full.routes', 'w')); out = {n: list(q) for n, q in fixed.items()}
 for s in (pre, r['routes']):
