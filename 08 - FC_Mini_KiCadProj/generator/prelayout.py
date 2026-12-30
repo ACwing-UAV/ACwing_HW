@@ -206,6 +206,18 @@ def main():
         h = next(((x, y) for y in [18.95 + .05 * j for j in range(40)] for x in (r[0] - .5,) if via_ok(x, y, 'GND')), None)                      # its ground: between the connector pins to the pour behind them
         path([g, (g[0], 16.42), (g[0] - .5, 16.92), (g[0] - .5, h[1] if h else 19.2)], .12, 'GND', T_); print('pull-down', i + 1, h)
         if h: via(*h, 'GND')
+    # ---- motor lines 5-8: series resistors below the MCU corner, one via each, then top layer beside D1 and below the pins of J2
+    MV = []
+    for i, (vx, vy) in enumerate(((8.6, 7.8), (7.96, 7.75), (7.25, 7.75), (6.65, 8.3))):
+        n_ = 'M%d' % (5 + i); o = p('R%d' % (32 + i), '2'); w = V((vx, vy), n_); g = p('J2', str(5 + i)); u_, y_ = 8.035 - .235 * i, 16.94 - .235 * i; k_ = abs(vx - o[0]); MV.append(w)
+        path([o, (o[0], vy - k_), w], .12, n_, B); path([w, (u_, vy + abs(u_ - vx)), (u_, y_ - .3), (u_ - .3, y_), (g[0] + .2, y_), (g[0], y_ + .2), g], .12, n_, T_)
+    path([MV[0], (p('R66', '1')[0], 8.0), p('R66', '1')], .12, 'M5', T_); a = p('R67', '1'); path([MV[1], (8.45, 8.24), (a[0] - .31, 8.24), (a[0], 7.93)], .12, 'M6', B)
+    a = p('R68', '1'); path([MV[2], (7.25, a[1] - .21 - (a[0] - 7.25)), (a[0], a[1] - .21), a], .12, 'M7', B); a = p('R69', '1'); path([MV[3], (a[0], 8.3 + a[0] - 6.65), a], .12, 'M8', B)
+    for x_, y_ in MV + [(1.2 + .6 * j, 8.85) for j in range(4)]:                                                              # ground via beside each layer change of a motor line
+        c = sorted((math.hypot(i, j) * .05, x_ + i * .05, y_ + j * .05) for i in range(-24, 25) for j in range(-24, 25) if .5 < math.hypot(i, j) * .05 <= 1.2)
+        if any(x[2] == 'GND' and math.dist(x[:2], (x_, y_)) < 1.0 for x in VIAS): continue
+        q = next(((x, y) for _, x, y in c if via_ok(x, y, 'GND')), None); print('ground via at', (round(x_, 2), round(y_, 2)), q and tuple(round(z, 2) for z in q))
+        if q: via(*q, 'GND')
     a, b, m, q = PAD['U14', '4'][0], PAD['U14', '6'][0], PAD['U4', '71'][0], PAD['U4', '70'][0]            # USB pair round the MCU corner, top only: D+ inside
     path([a[2:4], (a[2], -10.25), (a[2] - .35, -9.9), (-9.5, -9.9), (-9.9, -9.5), (-9.9, m[3] - .4), (-9.5, m[3]), m[2:4]], .2, 'USB_DP')
     path([b[2:4], (b[2], -10.65), (b[2] - .4, -10.25), (-9.65, -10.25), (-10.25, -9.65), (-10.25, q[3] - .4), (-9.85, q[3]), q[2:4]], .2, 'USB_DM')
