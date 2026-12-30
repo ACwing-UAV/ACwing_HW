@@ -25,8 +25,8 @@ pro['meta']['filename'] = 'ACwing_ESC_Mini_A.kicad_pro'
 base = {c['name']: c for c in pro['net_settings']['classes']}
 def cls(name, prio, **kw):
     c = dict(base['Default'], name=name, priority=prio); c.update(kw); return c
-pro['net_settings']['classes'] = [dict(base['Default'], track_width=0.13), cls('Power', 0, clearance=0.15, track_width=0.4), cls('Phase', 1, clearance=0.15, track_width=0.25), cls('Gate', 2, clearance=0.15, track_width=0.25)]
-P = [('Power', n) for n in ('GND', 'VBAT', 'VBAT_*', 'SW_*')] + [('Phase', 'M?%s' % x) for x in 'ABC'] + [('Gate', n) for n in ('GH*', 'GL*', 'DH*', 'DL*', 'BS*', 'V10', 'CB_*')]
+pro['net_settings']['classes'] = [dict(base['Default'], track_width=0.13), cls('Power', 0, clearance=0.125, track_width=0.4), cls('Phase', 1, clearance=0.125, track_width=0.25), cls('Gate', 2, clearance=0.125, track_width=0.25)]
+P = [('Power', n) for n in ('VBAT', 'VBAT_*', 'SW_*')] + [('Phase', 'M?%s' % x) for x in 'ABC'] + [('Gate', n) for n in ('GH*', 'GL*', 'DH*', 'DL*', 'BS*', 'CB_*')]
 pro['net_settings']['netclass_patterns'] = [{'netclass': c, 'pattern': n} for c, n in P]
 pro['net_settings']['netclass_assignments'] = {}
 pro['board']['design_settings']['rules']['min_resolved_spokes'] = 1                       # every small ground pad has its own track and via as well
