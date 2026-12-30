@@ -1,13 +1,14 @@
 """Planned copper of the ESC Mini: power areas and vias, shared by copper.py and the checks. Board frame, mm (u right, v front).
 
-Stack, 1.6 mm: F.Cu parts, VBAT below the high-side drains | In1 GND | In2 VBAT | In3 VBAT below the MOSFETs, signals in the centre | In4 phases below the MOSFETs, GND and signals in the centre | B.Cu phases, parts.
-Outer layers 1 oz, inner 2 oz: 0.20 mm gap, 0.15 mm track (PCBWay capabilities: 2 oz inner 6/8 mil normal process; hole to copper 8 mil on 6 layers).
+Stack, 8 layers, 1.6 mm: F.Cu parts, VBAT below the high-side drains | In1 GND | In2 VBAT | In3 VBAT below the MOSFETs, signals in the centre | In4, In5 phases below the MOSFETs, signals and GND in the centre | In6 phases below the MOSFETs, GND | B.Cu phases, parts.
+Outer layers 1 oz, inner 2 oz: 0.20 mm gap, 0.15 mm track (PCBWay capabilities: 2 oz inner 6/8 mil normal process; hole to copper 9 mil on 8 layers).
 Half-bridge: both MOSFETs have the source towards the centre. The 1.25 mm between source pads and tab holds the phase vias (high-side source above, low-side drain below).
 Loop: ceramics outside -> drain -> high side -> phase vias -> low side -> ground vias at the source -> In1 -> back to the ceramics.
 """
 import json, math, os
 HERE = os.path.dirname(os.path.abspath(__file__))
-F, I1, I2, I3, I4, B = 'F.Cu', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'B.Cu'
+N_LAYERS = int(os.environ.get('N_LAYERS', 8))
+F, I1, I2, I3, I4, I5, I6, B = 'F.Cu', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'B.Cu'; MORE = (I5, I6) if N_LAYERS == 8 else (); INNER = (I1, I2, I3, I4) + MORE
 PH = {(1, -14.0): 'M4A', (1, -8.55): 'M4B', (1, -3.1): 'M4C', (1, 3.1): 'M2A', (1, 8.55): 'M2B', (1, 14.0): 'M2C', (-1, -14.0): 'M3C', (-1, -8.55): 'M3B', (-1, -3.1): 'M3A', (-1, 3.1): 'M1C', (-1, 8.55): 'M1B', (-1, 14.0): 'M1A'}
 box = lambda x0, y0, x1, y1: [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
 AREAS, VIAS, SEGS = [], [], []                                                  # (net, layers, priority, polygon), (net, u, v, size, drill), (net, layer, width, a, b)
@@ -21,7 +22,7 @@ PADU = {3.1: 1.95, 8.55: 5.85, 14.0: 9.75}
 for (s, c), n in PH.items():
     m = 1 if c > 0 else -1; q = lambda x, y: (m * x, s * y); a = abs(c); p = PADU[a]                     # mirrored outside
     t = lambda x, y: (c + s * x, s * y)                                                                  # turned round the column
-    area(n, (I4, B), 4, [q(*z) for z in SHAPE[a]]); area(n, (F, I1, I2, I3), 5, [q(*z) for z in box(p - 1.65, 15.25, p + 1.65, 19.7)])
+    area(n, (I4, *MORE, B), 4, [q(*z) for z in SHAPE[a]]); area(n, (F, I1, I2, I3), 5, [q(*z) for z in box(p - 1.65, 15.25, p + 1.65, 19.7)])
     area(n, (F,), 5, [t(*z) for z in ((-2.2, 5.4), (1.42, 5.4), (1.42, 6.26), (2.2, 6.26), (2.2, 7.2), (-2.2, 7.2))])
     area('GND', (B,), 5, [t(*z) for z in ((-1.42, 4.62), (2.2, 4.62), (2.2, 6.15), (-1.42, 6.15))])
     for x in (-1.8, -.9, 0, .9, 1.8): via(n, *t(x, 6.775), .6, .3)
@@ -40,13 +41,13 @@ for s in (1, -1):
 # planes
 area('VBAT', (I2,), 1, [(-22.6, -14.4), (-18.9, -14.4), (-18.9, -11.8), (-13.85, -11.8), (-11.7, -15.05), (11.7, -15.05), (13.85, -11.8), (17.1, -11.8), (17.1, -6.45), (22.65, -6.45), (22.65, 14.6), (18.8, 14.6), (18.8, 11.8), (13.85, 11.8), (11.7, 15.05), (-11.7, 15.05), (-13.85, 11.8), (-18.9, 11.8), (-18.9, 14.4), (-22.6, 14.4)])
 area('VBAT', (I3,), 1, [(-22.6, 6.3), (16.6, 6.3), (16.6, -6.3), (-17.1, -6.3), (-17.1, -11.8), (-13.85, -11.8), (-11.7, -15.05), (11.7, -15.05), (13.85, -11.8), (17.1, -11.8), (17.1, -6.45), (22.65, -6.45), (22.65, 14.6), (18.8, 14.6), (18.8, 11.8), (13.85, 11.8), (11.7, 15.05), (-11.7, 15.05), (-13.85, 11.8), (-22.6, 11.8)])
-for l in (F, I1, I2, I3, I4, B): area('GND', (l,), 0, [(x * (1 - .3 / 20), y * (1 - .3 / 20)) for x, y in OUTL])
+for l in (F, *INNER, B): area('GND', (l,), 0, [(x * (1 - .3 / 20), y * (1 - .3 / 20)) for x, y in OUTL])
 # right strip: battery pads above, shunts below
 area('VBAT_IN', (F,), 5, [(17.25, 1.35), (22.65, 1.35), (22.65, 9.05), (18.55, 9.05), (18.55, 6.3), (17.25, 6.3)]); area('VBAT_IN', (B,), 5, box(17.25, -.5, 22.65, 5.75)); area('VBAT', (B,), 5, [(17.25, 9.15), (22.65, 9.15), (22.65, 12.8), (20.7, 12.8), (20.7, 14.3), (18.8, 14.3), (18.8, 11.75), (17.25, 11.75)])
 NOTCH = [(17.25, -6.45), (19.7, -6.45), (19.7, -5.8), (21.5, -5.8), (21.5, -6.45), (22.65, -6.45), (22.65, -4.0), (17.25, -4.0)]          # room for the sense pair of the amplifier
 area('VBAT', (B, F), 5, NOTCH); area('GND', (F,), 4, box(17.25, -14.2, 22.65, -6.65)) if False else None
 for i in range(8): [via('VBAT_IN', u, 1.65 + .61 * i, .6, .3) for u in (17.55, 18.2) if i or u]
-for i in range(6): via('VBAT_IN', 18.9 + .7 * i, 1.68, .6, .3); via('VBAT_IN', 18.9 + .7 * i, 2.27, .6, .3) if False else None
+for i in range(6): (via('VBAT_IN', 18.9 + .7 * i, 1.68, .6, .3) if i != 3 else None); via('VBAT_IN', 18.9 + .7 * i, 2.27, .6, .3) if False else None
 for i in range(4): [via('VBAT', u, 9.5 + .62 * i, .6, .3) for u in (17.55, 18.2)]; [via('VBAT', u, -4.3 - .6 * i, .6, .3) for u in (17.55, 18.2)]
 for i in range(6): via('VBAT', 18.9 + .7 * i, 11.4, .6, .3); (via('VBAT', 18.9 + .7 * i, -6.12, .6, .3) if i in (0, 4, 5) else None)
 for v in (-4.35, -4.95, -5.5): via('VBAT', 22.42, v, .5, .25)
@@ -57,6 +58,7 @@ CHIPS = (-12.825, -4.275, 4.275, 12.825)
 for u in CHIPS:
     via('GND', u, 0)
     for e in (.48, .96): [via('GND', u + e * x, e * y) for x, y in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+SEGS += [('GND', B, .25, a, b) for a, b in (((21.575, -7.5), (21.575, -11.6)), ((21.575, -11.6), (20.925, -12.25)), ((20.925, -12.25), (20.925, -13.2)))]          # ground pin of the current amplifier, below its body
 # Kelvin taps from the middle of the inner edge of each shunt pad
 KEEP = [((B,), box(18.75, 5.85, 21.95, 9.05)), ((B,), box(18.75, -3.85, 21.95, -.65))]
 SEGS += [('VBAT_IN', B, .2, a, b) for a, b in (((20.35, 5.6), (20.35, 6.09)), ((20.35, 6.09), (20.2, 6.24)), ((20.2, 6.24), (18.0, 6.24)))] + [('VBAT', B, .2, a, b) for a, b in (((20.35, 9.3), (20.35, 9.0)), ((20.35, 9.0), (20.19, 8.84)), ((20.19, 8.84), (18.32, 8.84)), ((18.32, 8.84), (18.0, 9.16)))]
@@ -64,7 +66,7 @@ SEGS += [('VBAT_IN', B, .2, a, b) for a, b in (((20.35, -.4), (20.35, -.79)), ((
 # ground pins of driver and controller straight into the exposed pad
 import geom, design as _d
 STUBS = {'U42': ('5', '6', '7', '8', '21'), 'U41': ('1', '16')}
-READY = set()
+READY = {('U1', '4')}
 for _i, _u in enumerate(CHIPS):
     _rot = 180 * (_i % 2)
     for _r, _pins in STUBS.items():

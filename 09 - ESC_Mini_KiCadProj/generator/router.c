@@ -9,7 +9,10 @@
 #include <stdint.h>
 #define MAXC 16
 #define MAXN 400
-#define NL 4                                                                    /* routing layers: F.Cu, B.Cu, In3.Cu, In4.Cu (the inner ones 2 oz: 0.20 mm gap, 0.15 mm track) */
+#ifndef NL
+#define NL 4                                                                    /* -DNL=5: 8-layer board, In5.Cu as well */
+#endif
+//                                                                    /* routing layers: F.Cu, B.Cu, In3.Cu, In4.Cu (the inner ones 2 oz: 0.20 mm gap, 0.15 mm track) */
 #define INNER 2
 #define EXTRA(cl) (fmax(.2 - (cl), 0.) + .02)                                  /* wider gap and tracks on the inner layer */
 typedef struct { int layer; double x0, y0, x1, y1; } prim_t;                    /* terminal copper: segment or shrunk pad box */
@@ -49,7 +52,7 @@ static void ban(const vec_t *p, int from) {                                     
 /* one connection: from the marked sources to the nearest target cell; returns the end cell or -1 */
 static int search(net_t *n, int nid, const vec_t *src, double tx0, double ty0, double tx1, double ty1) {
     if (n->plane) tx0 = ty0 = -1e6, tx1 = ty1 = 1e6;
-    epoch++; hn = 0; int P = W * H; double mlc = fmin(n->layercost[0], fmin(n->layercost[1], fmin(n->layercost[2], n->layercost[3])));
+    epoch++; hn = 0; int P = W * H; double mlc = 99; for (int k = 0; k < NL; k++) mlc = fmin(mlc, n->layercost[k]);
 #define HEUR(i) (float)(mlc * ({ int q_ = (i) % P; double dx_ = fmax(fmax(tx0 - q_ % W, q_ % W - tx1), 0), dy_ = fmax(fmax(ty0 - q_ / W, q_ / W - ty1), 0); h * (fmax(dx_, dy_) + .414 * fmin(dx_, dy_)); }))
     for (int k = 0; k < src->n; k++) { int i = src->a[k]; ep[i] = epoch; dist[i] = 0; prev[i] = -1; pdir[i] = -1; hpush(HEUR(i), i); }
     while (hn) {
@@ -172,7 +175,7 @@ int main(void) {
         else if (!strcmp(t, "M")) { if (scanf("%d %lf %lf %lf %lf %lf %f", &l, &x0, &y0, &x1, &y1, &r, &m) != 7) return 2; each(l, 0, x0, y0, x1, y1, r, set_mult, 0, &m); }
         else if (!strcmp(t, "Q")) { if (scanf("%lf %lf %lf %lf", &x0, &y0, &x1, &y1) != 4) return 2; for (l = 0; l < NL; l++) each(l, 1, x0, y0, x1, y1, 1e-3, set_quiet, 0, NULL); }
         else if (!strcmp(t, "I")) { if (scanf("%d %d %lf %lf", &k, &l, &x0, &y0) != 4) return 2; net_t *q = &net[k]; q->path = realloc(q->path, (q->npath + 1) * sizeof(int)); q->path[q->npath++] = l < 0 ? -1 : id(l, (int)lround((x0 - ox) / h), (int)lround((y0 - oy) / h)); }   /* earlier route */
-        else if (!strcmp(t, "NET")) { if (scanf("%d", &k) != 1) return 2; net_t *q = &net[k]; if (scanf("%31s %d %d %lf %lf %lf %lf %lf %lf %lf %d %d %d %d %d", q->name, &q->cls, &q->via, &q->width, &q->clr, &q->layercost[0], &q->layercost[1], &q->layercost[2], &q->layercost[3], &q->viacost, &q->maxvia, &q->quiet_ok, &q->noisy, &q->plane, &q->ngroup) != 15) return 2;
+        else if (!strcmp(t, "NET")) { if (scanf("%d", &k) != 1) return 2; net_t *q = &net[k]; if (scanf("%31s %d %d %lf %lf", q->name, &q->cls, &q->via, &q->width, &q->clr) != 5) return 2; for (int b = 0; b < NL; b++) if (scanf("%lf", &q->layercost[b]) != 1) return 2; if (scanf("%lf %d %d %d %d %d", &q->viacost, &q->maxvia, &q->quiet_ok, &q->noisy, &q->plane, &q->ngroup) != 6) return 2;
             for (int g = 0; g < q->ngroup; g++) { int np; vec_t v = {0}; if (scanf("%d", &np) != 1) return 2; while (np--) { if (scanf("%d %d %lf %lf %lf %lf", &l, &box, &x0, &y0, &x1, &y1) != 6) return 2; mepoch++;
                     if (box) each(l, 1, x0, y0, x1, y1, 1e-3, stamp, 0, &v); else each(l, 0, x0, y0, x1, y1, h * .75, stamp, 0, &v); } q->cells[g] = v.a; q->ncell[g] = v.n; if (!v.n) if (g) fprintf(stderr, "no cells: %s group %d\n", q->name, g); } } }
     for (int k = 1; k <= NN; k++) if (net[k].npath) restamp(&net[k]); else net[k].fail = 1;

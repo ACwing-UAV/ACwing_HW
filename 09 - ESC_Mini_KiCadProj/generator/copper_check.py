@@ -14,8 +14,8 @@ for n, l, p in FILL: S[l, n].append(Polygon([uv(q) for q in p]).buffer(0))
 for a, c, w, l, n in TR: S[l, n].append(LineString([uv(a), uv(c)]).buffer(w / 2, 16))
 for p, n, vs, vd in VS:
     q = Point(uv(p))
-    for l in range(6):
-        if l in (0, 5) or any(x.distance(q) < .1 for x in S[l, n]): V.append((l, n, q.buffer(vs / 2, 16)))               # unused rings are removed on the inner layers
+    for l in range(len(LAY)):
+        if l in (0, LAST) or any(x.distance(q) < .1 for x in S[l, n]): V.append((l, n, q.buffer(vs / 2, 16)))               # unused rings are removed on the inner layers
 for l, n, q in V: S[l, n].append(q)
 P = []
 for (r, k), qs in PAD.items():
@@ -27,7 +27,7 @@ bad = []
 for (l, n), g in sorted(S.items()):
     u = unary_union([x.buffer(1e-4) for x in g]); g = list(getattr(u, 'geoms', [u])); t = STRtree(g)
     for i, a in enumerate(g):
-        m = .1995 if 0 < l < 5 else .1055
+        m = .1995 if 0 < l < LAST else .1055
         for j in t.query(a.buffer(m)):
             if j > i and a.distance(g[j]) < m:
                 c = a.buffer(m + .001).intersection(g[j]).centroid; bad.append((l, c.x, c.y)); print('gap %.3f' % a.distance(g[j]), LAY[l], n, (round(c.x, 2), round(c.y, 2)))
@@ -38,7 +38,7 @@ gold = 0
 for t in T.split('(gr_poly')[1:]:
     t = t[:t.index('(uuid')]; m = re.search(r'\(layer "([FB])\.Mask"', t)
     if not m: continue
-    g = Polygon([uv(tuple(map(float, q))) for q in re.findall(r'\(xy ([-\d.]+) ([-\d.]+)\)', t)]); l = 0 if m[1] == 'F' else 5; gold += 1
+    g = Polygon([uv(tuple(map(float, q))) for q in re.findall(r'\(xy ([-\d.]+) ([-\d.]+)\)', t)]); l = 0 if m[1] == 'F' else LAST; gold += 1
     other = [x for (k, n), q in S.items() if k == l and n != 'GND' for x in q if x.distance(g) < .3]; hole = [p for p, n in VI if Point(uv(p)).distance(g) < .225 + .1]
     if other or hole or not unary_union(S[l, 'GND']).buffer(.01).contains(g): print('GOLD PROBLEM', m[1], tuple(round(z, 1) for z in g.centroid.coords[0]), 'other nets', len(other), 'vias', hole)
 print('gold openings checked:', gold)
