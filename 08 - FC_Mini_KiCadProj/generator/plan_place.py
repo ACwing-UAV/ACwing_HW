@@ -55,6 +55,7 @@ KO += [('B', (-E, -E, -16.2 - X, -17.6 - X)), ('B', (JU - 5.05, -21.9 - X, JU + 
 KO += [(s, (-17.0 - X, -E, -15.2 - X, -17.0)) for s in 'TB']                                                                                      # slot in the planes beside the compass, with its bridges
 KO += [('T', (-10.5, -10.5, 4.4, -9.7)), ('T', (-10.5, -10.5, -9.7, -3.4))]                                                               # USB pair
 KO += [('B', (-5.4, 19.5, -3.6, 20.35))]                                                                                                      # ground vias of the battery pin
+KO += [('T', b) for b in ((7.15, 8.6, 8.25, 16.5), (2.1, 16.1, 8.3, 17.1), (6.35, 7.2, 8.9, 9.0))] + [('B', (6.3, 7.25, 8.9, 8.6))]                               # motor lines to J2
 KO += [('B', (.97, 8.3, 3.3, 9.1)), ('T', (-1.45, 8.6, 3.3, 9.9))]
 KO += [('T', b) for b in ((-1.45, 9.9, -.35, 13.6), (-9.1, 13.42, -.4, 14.5), (-3.2, 9.2, -1.8, 10.35), (-9.4, 5.4, -8.6, 7.3), (-8.7, 6.7, -6.3, 7.3))]                       # motor lines to J1, vias of the converter
 G = .13; STEP = .25; n = int(E / STEP); AX = np.arange(-n, n + 1) * STEP
