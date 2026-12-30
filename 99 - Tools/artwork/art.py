@@ -29,6 +29,11 @@ TO_PAD, TO_EDGE, TO_PART, TO_DRILL, TO_INK = .15, .25, .1, .1, .15       # clear
 GOLD_IN, GOLD_VIA = .1, .1      # ground copper beyond a gold opening, opening to via ring
 CHEVRON = (1.5, .95, .42)       # half width, rise, thickness
 
+# net that a name may stand for (names of the motor lines are the nets themselves)
+NETS = {'GND': r'^/?GND$', '3V3': r'3V3', '5V': r'5V|VBUS', 'BAT': r'VBAT|BAT', 'NC': r'^unconnected', 'CUR': r'^CUR', 'TLM': r'^TLM', 'SDA': r'SDA', 'SCL': r'SCL', 'RX': r'RX', 'TX': r'TX',
+        'DIO': r'^SWDIO$', 'CLK': r'^SWCLK$', 'RST': r'^(NRST|RESET_N)$', 'BLE DIO': r'^WB_SWDIO$', 'BLE CLK': r'^WB_SWCLK$', 'BLE RST': r'^WB_NRST$', 'PRG': r'^PRG$',
+        'BUZ+': r'^\+5V$', 'BUZ-': r'^BUZZ_N$', 'ERR': r'FAULT', 'STAT': r'STAT', 'PWR': r'PWR', 'FIX': r'^LED_A$'}
+
 GLYPH = {' ': '', '+': '03 43/25 21', '-': '03 33', '/': '00 36', '.': '00 00', '0': '10 01 05 16 36 45 41 30 10', '1': '15 26 20', '2': '05 16 36 45 44 00 40', '3': '05 16 36 45 44 33 42 41 30 10 01/13 33',
          '4': '16 02 42/30 34', '5': '46 06 04 34 43 41 30 10 01', '6': '45 36 16 05 01 10 30 41 42 33 03', '7': '06 46 10', '8': '10 01 02 13 04 05 16 36 45 44 33 42 41 30 10/13 33',
          '9': '01 10 30 41 45 36 16 05 04 13 43', 'A': '00 05 16 36 45 40/02 42', 'B': '00 06 36 45 44 33 42 41 30 00/03 33', 'C': '45 36 16 05 01 10 30 41', 'D': '00 06 36 45 41 30 00',
@@ -130,6 +135,7 @@ class Art:
         self.ink = {s: [] for s in SIDES}
         self.gold = {s: [] for s in SIDES}
         self.dropped, self.log, self.named, self.wide = [], [], set(), {}
+        self.meta, self.names, self.arrows = {}, [], []      # what the printed names stand for, see check_names
         drills = [(u, v, d) for u, v, _, d, _ in b.vias] + [(*q.at, q.drill) for p in b.parts.values() for q in p.pads if q.drill]
         self.drill = unary_union([Point(u, v).buffer(d / 2) for u, v, d in drills])
         self.points = np.array([(u, v) for u, v, d in drills if d <= .4]).reshape(-1, 2)
@@ -139,7 +145,7 @@ class Art:
         for s in SIDES:
             self.open[s] = unary_union([q.open[s] for p in b.parts.values() for q in p.pads if s in q.open])
             bodies = [p.body for p in b.parts.values() if p.side == s and p.ref[0] != 'H' and p.ref[:3] != 'FID' and p.ref[:2] != 'TP'] + [g for t, g in hidden if t == s]
-            hard = [self.open[s].buffer(TO_PAD, quad_segs=8), unary_union([Point(u, v).buffer(d / 2 + TO_PAD) for u, v, d in drills if d > .4]), b.outline.buffer(5).difference(b.outline.buffer(-TO_EDGE))]
+            hard = [self.open[s].buffer(TO_PAD, quad_segs=8), unary_union([Point(u, v).buffer(d / 2 + TO_PAD) for u, v, d in drills if d > .4]), b.outline.buffer(60).difference(b.outline.buffer(-TO_EDGE))]
             self.solid[s] = unary_union(hard + [g.buffer(TO_PART, join_style='mitre') for g in bodies])
             self.block[s] = unary_union([self.solid[s], self.drill.buffer(TO_DRILL, quad_segs=6)])
             ground = b.ground[s].buffer(-GOLD_IN)
@@ -168,8 +174,65 @@ class Art:
         self.used[side] = unary_union([self.used[side], g])
         return g
 
-    def spots(self, g, side, places, space=TO_INK, vias=True):
-        """The first of the places (u, v, rot) where shape g is free. Its box stays off pads, parts and other ink; drills are avoided by the strokes (vias=True) or by the box."""
+    def place(self, g, u, v, rot, side):
+        """Prints shape g and notes the names in it for check_names."""
+        if id(g) in self.meta:
+            _, kind, refs, items, arrow = self.meta[id(g)]
+            at = [self.put(Point(q), u, v, rot, side) for *_, q in items]
+            tip = self.put(Point(arrow), u, v, rot, side) if arrow else None
+            self.names.append((kind, side, refs, [(num, n, (q.x, q.y)) for (num, n, _), q in zip(items, at)], (tip.x, tip.y) if tip else None))
+        return self.add(self.put(g, u, v, rot, side), side)
+
+    def attempt(self, tries):
+        """Runs functions until one returns something; what a failed one has printed is taken back."""
+        for f in tries:
+            old = ({s: list(g) for s, g in self.ink.items()}, dict(self.used), list(self.names), list(self.log), list(self.dropped))
+            if f():
+                return True
+            self.ink, self.used, self.names, self.log, self.dropped = old
+        return False
+
+    def seen(self, q, side):
+        """Board point as the reader of that side sees it."""
+        return (-q[0] if side == 'B' else q[0], q[1])
+
+    def pin_order(self, ref, names, side):
+        """Pin numbers as they stand on the board for the reader: left to right, or top to bottom. Second value: True when the row is horizontal."""
+        q = {p.num: self.seen(p.at, side) for p in self.b.parts[ref].pads if p.num in names and p.copper}
+        flat = max(x for x, _ in q.values()) - min(x for x, _ in q.values()) > max(y for _, y in q.values()) - min(y for _, y in q.values())
+        return sorted(q, key=lambda k: q[k][0] if flat else -q[k][1]), flat
+
+    def pin_list(self, refs, names, side, count=4, wide=.9, gap=.4, plate_=None):
+        """Pin list in the order of the pads on the board as seen from the printed side: a horizontal connector in lines of count names from left to right,
+        a vertical one always in one column from top to bottom. The triangle stands outside, next to pin 1. plate_: name plate above the list."""
+        order, flat = self.pin_order(refs[0], names, side)
+        count = min(count, len(order)) if flat else 1
+        g = {k: word(names[k], PIN, PIN_PEN, .2, wide) for k in order}
+        x, out, at = 0, [], {}
+        for c in range(count):
+            col = order[c::count]
+            w = max(g[k].bounds[2] - g[k].bounds[0] for k in col)
+            for i, k in enumerate(col):
+                at[k] = (x + (g[k].bounds[2] - g[k].bounds[0]) / 2, -i * (PIN + .3))
+                out.append(affinity.translate(g[k], *at[k]))
+            x += w + gap
+        one = affinity.translate(g['1'], *at['1']).bounds
+        left = order.index('1') % count == 0
+        arrow = (one[0] - .45 if left else one[2] + .45, at['1'][1])
+        out.append(affinity.translate(mark1() if left else affinity.scale(mark1(), -1, 1, origin=(0, 0)), *arrow))
+        body = unary_union(out)
+        if plate_ is not None:
+            a, b, c, d = body.bounds
+            body = unary_union([body, affinity.translate(plate_, (a + c) / 2 - (plate_.bounds[0] + plate_.bounds[2]) / 2, d + .3 - plate_.bounds[1])])
+        a, b, c, d = body.bounds
+        mx, my = (a + c) / 2, (b + d) / 2
+        body = affinity.translate(body, -mx, -my)
+        self.meta[id(body)] = (body, 'list', tuple(refs), [(k, names[k], (at[k][0] - mx, at[k][1] - my)) for k in order], (arrow[0] - mx, arrow[1] - my))
+        return body
+
+    def spots(self, g, side, places, space=TO_INK, vias=True, every=False):
+        """The first of the places (u, v, rot) where shape g is free. Its box stays off pads, parts and other ink; drills are avoided by the strokes (vias=True) or by the box. every: list of all free places."""
+        good = []
         x0, y0, x1, y1 = g.bounds
         f = -1 if side == 'B' else 1
         places = np.array(places, float).reshape(-1, 3)
@@ -185,7 +248,7 @@ class Art:
             found += [(i, rot) for i in idx[ok]]
         far = self.reach + max(abs(x0), abs(x1)) + max(abs(y0), abs(y1))
         if not found:
-            return None
+            return good if every else None
         body = self.wide.get((id(g), vias))
         if body is None:
             body = (g, (g if vias else box(x0, y0, x1, y1)).buffer(self.reach, quad_segs=6))     # g is kept so that its id stays unique
@@ -197,24 +260,28 @@ class Art:
             d = d[(abs(d[:, 0]) < far) & (abs(d[:, 1]) < far)] * (f, 1)
             c, s = math.cos(math.radians(rot)), math.sin(math.radians(rot))
             if not shapely.contains_xy(body, d[:, 0] * c + d[:, 1] * s, d[:, 1] * c - d[:, 0] * s).any():
-                return int(i)
-        return None
+                if not every:
+                    return int(i)
+                good.append(int(i))
+        return good if every else None
 
     def clear(self, g, side, u, v, rot, space, vias):
         return self.spots(g, side, [(u, v, rot)], space, vias) is not None
 
-    def seek(self, name, choices, at, side='F', far=0, step=.1, rots=(0,), axis=None, space=TO_INK, vias=True, quiet=False):
+    def seek(self, name, choices, at, side='F', far=0, step=.1, rots=(0,), axis=None, space=TO_INK, vias=True, quiet=False, ok=None):
         """First free place wins. choices: shapes in order of preference; at: wanted places; far: how much it may move (axis 'u' or 'v' limits the direction)."""
         n = int(far / step + .5)
         moves = sorted(((i * step, j * step) for i in (range(-n, n + 1) if axis != 'v' else (0,)) for j in (range(-n, n + 1) if axis != 'u' else (0,)) if math.hypot(i, j) <= n), key=lambda m: (round(math.hypot(*m), 3), m))
         places = [(u + du, v + dv, r) for du, dv in moves for u, v in at for r in rots]
         for g in choices:
+            if ok:
+                places = [q for q in places if ok(self.put(box(*g.bounds), *q, side))]
             for over in ((False, True) if vias else (False,)):
-                i = self.spots(g, side, places, space, over)
+                i = self.spots(g, side, places, space, over) if places else None
                 if i is not None:
                     u, v, r = places[i]
                     self.log.append((name, side, u, v, min(math.hypot(u - a, v - b) for a, b in at)))
-                    return self.add(self.put(g, u, v, r, side), side)
+                    return self.place(g, u, v, r, side)
         if not quiet:
             self.dropped.append((side, name))
         return None
@@ -243,16 +310,17 @@ class Art:
                     for w, u, v in spot:
                         self.add(self.put(w, u, v, r, side), side)
                     self.named.add(ref)
+                    self.names.append(('pins', side, (ref,), [(q.num, n, (u, v)) for (q, n), (_, u, v) in zip(pads, spot)], None))
                     return unary_union([self.put(box(*w.bounds), u, v, r, side) for w, u, v in spot])
         if not quiet:
             self.dropped.append((side, 'pin names ' + ref))
         return None
 
-    def card(self, name, names, counts, at, side='F', far=3, step=.1, plates=None):
-        """Connector card: name plate with the pin list under it, for connectors with parts too close to the pins. The list starts at the triangle, like the connector at its pin 1.
-        counts: names per line, in order of preference. Without room for the card: the plate alone near the connector."""
-        plates = plates or [tag(name), tag_small(name), tag_small(name, .85)]
-        g = [lines([p, table(names, n, w)], .3) for n in counts for p in plates for w, k in ((.9, .5), (.9, .4), (.9, .6), (.9, .7), (.82, .4), (.82, .5), (.82, .6), (.82, .7), (.75, .4), (.75, .5), (.75, .6), (.72, .7), (.72, .8))]
+    def card(self, ref, name, names, counts, at, side='F', far=3, step=.1, plates=None):
+        """Connector card: name plate with the pin list under it, for connectors with parts too close to the pins. names: pin number -> name; counts: names per line, in order of preference.
+        Without room for the card: the plate alone near the connector."""
+        plates = plates or [tag_small(name), tag_small(name, .85)]
+        g = [self.pin_list((ref,), names, side, n, w, k, p) for n in counts for p in plates for w, k in ((.9, .5), (.9, .4), (.9, .6), (.9, .7), (.82, .4), (.82, .5), (.82, .6), (.82, .7), (.75, .4), (.75, .5), (.75, .6), (.72, .7), (.72, .8))]
         if self.seek('card ' + name, g, at, side, far, step, quiet=True) is None:
             self.dropped.append((side, 'pin list of ' + name))
             self.seek('plate ' + name, plates, at, side, far, step)
@@ -263,28 +331,35 @@ class Art:
         side = side or p.side
         x0, y0, x1, y1 = p.pads[0].area.bounds
         u, v = p.at
+        others = unary_union([q.area for r, o in self.b.parts.items() if r != ref and r[:2] == 'TP' for q in o.pads if side in q.copper])
+        own = p.pads[0].area
+
+        def mine(z):                                    # a name between two pads must be clearly nearer to its own
+            return others.is_empty or z.distance(own) + .15 < z.distance(others)
         for n in names:
             for wide in wides:
                 g = lines([word(x, PIN, PIN_PEN, .2, wide) for x in n.split('|')], .25)
+                self.meta[id(g)] = (g, 'pad', (ref,), [(p.pads[0].num, n.replace('|', ' '), (0, 0))], None)
                 l, h = (g.bounds[2] - g.bounds[0]) / 2 + TO_PAD + .12, (g.bounds[3] - g.bounds[1]) / 2 + TO_PAD + .12
                 at = {'S': (u, y0 - h), 'N': (u, y1 + h), 'E': (x1 + l, v), 'W': (x0 - l, v)}
-                if self.seek('name ' + ref, [g], [at[k] for k in prefer], side, 0, space=space, quiet=True) or self.seek('name ' + ref, [g], [at[k] for k in prefer], side, far, space=space, quiet=True):
-                    return n
+                for reach in (0, far):
+                    if self.seek('name ' + ref, [g], [at[k] for k in prefer], side, reach, space=space, quiet=True, ok=mine):
+                        return n
         self.dropped.append((side, 'name %s (%s)' % (ref, names[0])))
         return None
 
     def pad_row(self, names, side, prefer='SN', far=1.2, apart=.36):
         """Names of a straight row of pads, all on one line."""
-        pads = [(unary_union([q.area for q in self.b.parts[r].pads]).bounds, n) for r, n in names]
-        mid = sum(q[0] + q[2] for q, _ in pads) / len(pads)
+        pads = [(unary_union([q.area for q in self.b.parts[r].pads]).bounds, n, r) for r, n in names]
+        mid = sum(q[0] + q[2] for q, *_ in pads) / len(pads)
         pads.sort(key=lambda x: abs(x[0][0] + x[0][2] - mid))      # from the middle outwards, so that the outer names can give way
         for wide in (1, .9, .8, .7, .62):
-            g = [word(n, PIN, PIN_PEN, .2, wide) for _, n in pads]
+            g = [word(n, PIN, PIN_PEN, .2, wide) for _, n, _ in pads]
             for i in range(int(far / .05) + 1):
                 for k in prefer:
                     n = 1 if k == 'N' else -1
                     spot = []
-                    for (q, _), w in zip(pads, g):              # a name may slip sideways by 0.4 mm
+                    for (q, *_), w in zip(pads, g):              # a name may slip sideways by 0.4 mm
                         v = (q[3] if n > 0 else q[1]) + n * (PIN / 2 + TO_PAD + .12 + i * .05)
                         for m in [k * .05 * f for k in range(9) for f in (1, -1)]:
                             z = self.put(box(*w.bounds), (q[0] + q[2]) / 2 + m, v, 0, side)
@@ -294,8 +369,9 @@ class Art:
                         else:
                             break
                     if len(spot) == len(pads):
-                        for w, _ in spot:
+                        for (w, z), (_, n, r) in zip(spot, pads):
                             self.add(w, side)
+                            self.names.append(('pad', side, (r,), [(self.b.parts[r].pads[-1].num, n, (z.centroid.x, z.centroid.y))], None))
                         return True
         self.dropped.append((side, 'row of pad names ' + names[0][0]))
         return False
@@ -331,7 +407,11 @@ class Art:
                 out.sort(key=lambda m: (round(max(abs(m[0] - u) - (x1 - x0) / 2, abs(m[1] - v) - (y1 - y0) / 2), 2), -math.hypot(m[0] - c.x, m[1] - c.y)))
                 for a, b, r, k in [(*m, k) for k in (1, .8) for m in out]:
                     g = affinity.translate(affinity.rotate(affinity.scale(mark1(), k, k, origin=(0, 0)), r + 90, origin=(0, 0)), a, b)
+                    c1 = g.centroid
+                    if any(k.area.distance(c1) < q.area.distance(c1) + .08 for k in pads if k.num != '1'):
+                        continue                        # would point at a neighbour as well
                     if self.shape('pin 1', g, s, quiet=True, space=.1):
+                        self.arrows.append((ref, s, (g.centroid.x, g.centroid.y)))
                         break
                 else:
                     self.dropped.append((s, 'pin 1 mark ' + ref))
@@ -367,7 +447,7 @@ class Art:
                 k = self.spots(h, side, p) if p else None
                 if k is not None:
                     self.log += [(name, side, u, v, math.hypot(u - at[0], v - at[1])), (name2, side, *p[k][:2], math.hypot(p[k][0] - at2[0], p[k][1] - at2[1]))]
-                    return [self.add(self.put(g, u, v, 0, side), side), self.add(self.put(h, *p[k], side), side)]
+                    return [self.place(g, u, v, 0, side), self.place(h, *p[k], side)]
             left = [m for m in left[i + 1:] if math.hypot(m[0] + at[0] - u, m[1] + at[1] - v) > .12]
         return None
 
@@ -394,7 +474,7 @@ class Art:
                     left = left[i + 1:]
             if hit:
                 self.log += [(name, side, x, y, math.hypot(abs(x) - u, y - v)) for _, x, y in hit]
-                return [self.add(self.put(q, x, y, 0, side), side) for q, x, y in hit]
+                return [self.place(q, x, y, 0, side) for q, x, y in hit]
         if not quiet:
             self.dropped.append((side, name))
         return None
@@ -561,13 +641,58 @@ class Art:
                 bad.append((s, 'thin pieces', len(thin)))
         return bad
 
+    def check_names(self):
+        """Compares every printed name with the pad it stands for, from the pad positions and nets of the board alone.
+        Lists: read line by line they must give the pads from left to right (vertical connector: one column, top to bottom), the triangle next to pin 1.
+        Names at pads: nearest to their own pad. All: the net must fit the name."""
+        bad, count = [], 0
+        for kind, side, refs, items, arrow in self.names:
+            for ref in refs:
+                pads = {q.num: q for q in self.b.parts[ref].pads if q.copper}
+                for num, n, q in items:
+                    count += 1
+                    m = NETS.get(n) or (re.escape(n) + '$' if re.match(r'M\d$', n) else None)
+                    if m is None:
+                        bad.append((side, 'no net rule for the name', ref, n))
+                    elif not re.search(m, pads[num].net):
+                        bad.append((side, 'name does not fit the net', ref, num, n, pads[num].net))
+                if kind == 'list':
+                    p = {num: self.seen(pads[num].at, side) for num, _, _ in items}
+                    flat = max(x for x, _ in p.values()) - min(x for x, _ in p.values()) > max(y for _, y in p.values()) - min(y for _, y in p.values())
+                    s = [(num, self.seen(q, side)) for num, _, q in items]
+                    read = [num for num, q in sorted(s, key=lambda i: (-round(i[1][1], 1), i[1][0]))]
+                    if read != sorted(p, key=lambda k: p[k][0] if flat else -p[k][1]):
+                        bad.append((side, 'list does not read like the connector', ref, read))
+                    if not flat and len({round(q[1], 1) for _, q in s}) < len(s):
+                        bad.append((side, 'vertical connector needs a list in one column', ref))
+                    if min(items, key=lambda i: math.dist(i[2], arrow))[0] != '1':
+                        bad.append((side, 'triangle of the list not at pin 1', ref))
+                elif kind == 'pins':
+                    for num, n, q in items:
+                        if min(pads, key=lambda k: math.dist(pads[k].at, q)) != num:
+                            bad.append((side, 'name nearer to another pin', ref, n))
+                else:
+                    rivals = [r for r in self.b.parts if r[:2] == ref[:2] and any(side in k.copper for k in self.b.parts[r].pads)]
+                    if min(rivals, key=lambda r: math.dist(self.b.parts[r].at, items[0][2])) != ref:
+                        bad.append((side, 'name nearer to another pad', ref, items[0][1]))
+        for ref, side, q in self.arrows:
+            near = min((k for k in self.b.parts[ref].pads if k.copper and k.num), key=lambda k: k.area.distance(Point(q)))
+            if near.num != '1':
+                bad.append((side, 'pin 1 triangle nearer to another pin', ref, near.num))
+        return bad, count
+
     def report(self, name):
-        bad = self.check()
+        wrong, count = self.check_names()
+        bad = self.check() + wrong
         print('%s: ink pieces F %d B %d, gold F %d B %d' % (name, len(self.ink['F']), len(self.ink['B']), len(self.gold['F']), len(self.gold['B'])))
         for n, s, u, v, d in self.log:
             if d > .75:
                 print('  moved %.1f mm: %s (%s) at %.1f, %.1f' % (d, n, s, u, v))
         print('  dropped:', ', '.join('%s (%s)' % (n, s) for s, n in self.dropped) or 'none')
+        for kind, side, refs, items, _ in self.names:
+            if kind == 'list':
+                print('  list %s (%s): %s' % ('+'.join(refs), side, ' '.join(n for _, n, _ in items)))
+        print('  names compared with the pads: %d, pin 1 triangles: %d' % (count, len(self.arrows)))
         print('  faults:', bad or 'none')
         return bad
 
@@ -587,26 +712,6 @@ def lines(rows, space=.45, align=0):
 def mark1():
     """Pin 1, points to the right."""
     return Polygon([(-.3, -.35), (.25, 0), (-.3, .35)])
-
-
-def row(names, wide=.9, first=True):
-    """Pin names in pin order in one line; the triangle stands before pin 1."""
-    g = word(' '.join(names), PIN, PIN_PEN, .2, wide)
-    return unary_union([g, affinity.translate(mark1(), g.bounds[0] - .45, 0)]) if first else g
-
-
-def table(names, count, wide=.9, gap=.4):
-    """Pin list in lines of count names, set in columns, the triangle before pin 1."""
-    g = [word(n, PIN, PIN_PEN, .2, wide) for n in names]
-    x, out = 0, []
-    for c in range(count):
-        col = g[c::count]
-        for i, w in enumerate(col):
-            out.append(affinity.translate(w, x - w.bounds[0], -i * (PIN + .3)))
-        x += max(w.bounds[2] - w.bounds[0] for w in col) + gap
-    g = unary_union(out + [affinity.translate(mark1(), -.45, 0)])
-    a, b, c, d = g.bounds
-    return affinity.translate(g, -(a + c) / 2, -(b + d) / 2)
 
 
 def lockup(title, data, h=7.0, width=None):

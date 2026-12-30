@@ -28,7 +28,8 @@ The ESC 4-in-1 has 8 layers with 2 oz inside. On its inner layers the limits are
 - **Order of priority:** pin names, connector plates, flight direction and brand, decoration. What has no room is left out and reported, never squeezed in.
 - **Limits:** strokes >= 0.15 mm, letters >= 0.8 mm, open letters 1.25 mm with 0.25 mm strokes; ink >= 0.15 mm from mask openings and >= 0.25 mm from the edge; no drill below ink or gold.
 - **One typeface:** pin names 0.8 mm, board name 1.25 mm, data line 0.85 mm (key figures / REV), both lines equally wide.
-- **Pin names** at the pins. Where parts stand too close: a list in pin order beside the connector. **The triangle is pin 1**, at the connector and in the list.
+- **Pin names** at the pins. Where parts stand too close: a list beside the connector **in the order of the pads on the board, as seen from the printed side** - a horizontal connector from left to right (long ones in two lines), a vertical one in one column from top to bottom. The triangle marks pin 1, at the connector and in the list; it is left out where it would point at two pins.
+- **Check of the names:** `silk.py` compares every name, list and triangle with pad positions and nets and ends with an error when one does not fit.
 - **Connector plate:** white letters between two cut plate ends. The solid plate with open letters is in the module for boards with room on all sides.
 - **Front of the drone:** two white chevrons on the axis; small ones where the axis is narrow, else one pair in both front corners.
 - **Rotors:** arcs round the mounting holes, gold on the outside, white on the inside, in equal pairs. Gold only on ground copper. Fewer than half of the arcs free: none on that side. Fine white line along the edge, open at chevrons and connectors.

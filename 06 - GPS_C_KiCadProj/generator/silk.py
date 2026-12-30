@@ -12,15 +12,13 @@ SETUP = {'head': 3.2}
 
 def content(a):
     a.pad_row((('TP1', 'PRG'), ('TP2', 'RST'), ('TP3', 'GND'), ('TP4', 'TX'), ('TP5', 'RX'), ('TP6', '3V3')), 'B', 'N')
-    # vias between the pads and the parts: the pin names stand in a card beside the connector, the same on both sides
-    g = [lines([p, table(list(QWIIC.values()), 2, w, k)], .3) for p in (tag('QWIIC'), tag_small('QWIIC')) for w in (.9, .82, .75) for k in (.5, .4, .6)]
-    if not any(a.twins('card QWIIC', g, (21.2, v), 'B', 2, quiet=True) for v in (5.9, -5.9)):
-        a.twins('plate QWIIC', [tag('QWIIC'), tag_small('QWIIC')], (21.2, 4.6), 'B', 2)
-        g = [table(list(QWIIC.values()), 2, w, k) for w in (.9, .82, .75) for k in (.5, .4, .6)]
-        if not a.twins('pin list QWIIC', g, (21.2, -4.8), 'B', 4, quiet=True):
-            for s in (-1, 1):
-                a.seek('pin list QWIIC', g, [(s * 21.2, -4.8), (s * 21.2, 6.5)], 'B', 3)
-    a.seek('FIX', [word('FIX', PIN, PIN_PEN, .22)], [(21.5, -9.4), (21.5, -6.6)], far=1)
+    # vias between the pads and the parts: the pin names stand in a list beside the connector. The two connectors are turned by 180 degrees, so their lists run opposite ways.
+    def pair(w, plate_=None):
+        return tuple(a.pin_list((r,), QWIIC, 'B', wide=w, plate_=plate_) for r in ('J2', 'J1'))         # left and right as seen from the top
+    if not any(a.twins('card QWIIC', [pair(w, tag_small('QWIIC')) for w in (.9, .82, .75)], (20.5, v), 'B', 2.5, .05, quiet=True) for v in (-6.5, 6.5)):
+        a.twins('plate QWIIC', [tag_small('QWIIC')], (21.2, 4.6), 'B', 2)
+        a.twins('pin list QWIIC', [pair(w) for w in (.9, .82, .75)], (20.5, -6), 'B', 4)
+    a.pad_row((('D1', 'FIX'),), 'F')
     a.marks()
 
 

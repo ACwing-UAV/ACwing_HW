@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, '..', '..', '99 - Tools', 'artwork')]
 from art import *  # noqa
 
-LINK = 'BAT GND CUR TLM M1 M2 M3 M4'.split()           # order of the FC link, same as on the FC
+LINK = {str(i + 1): n for i, n in enumerate('BAT GND CUR TLM M1 M2 M3 M4'.split())}         # pin number -> name, same as on the FC
 SETUP = {'head': 3.4}
 
 
@@ -15,8 +15,8 @@ def content(a):
     b = a.b
     link = [p for r, p in sorted(b.parts.items()) if r[0] == 'J' and len([q for q in p.pads if q.num.isdigit()]) == 8]
     for p in link:                                      # names at the pins; where parts stand too close, a card beside the connector
-        if not a.pins(p.ref, {str(i + 1): n for i, n in enumerate(LINK)}, quiet=True):
-            a.card('FC', LINK, [4, 2], [p.body.centroid.coords[0]], p.side, far=9)
+        if not a.pins(p.ref, LINK, quiet=True):
+            a.card(p.ref, 'FC', LINK, [4], [p.body.centroid.coords[0]], p.side, far=9)
     a.marks()
 
 
