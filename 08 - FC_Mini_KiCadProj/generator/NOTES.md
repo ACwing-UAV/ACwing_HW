@@ -11,4 +11,5 @@
 - U13 pad 86 is VSS in the ST pin table: its ground stub stays. ST's layout figure itself could not be opened here.
 - STEP and DXF: `00 - Docs/07 - FC_Mini_Docs`. Gerber audit on trial files: no findings.
 - Buzzer pads on one line: TP11 (21.15, -15.2), TP12 (21.15, -19.0). Only BUZZ_N and two ground vias were changed in the saved board. `full.sh` gives the same routes, but a few ground stitching vias can come out 0.2-0.4 mm away from run to run: do not rebuild once artwork lies on the board.
+- Room for a gold rim 0.31-0.51 mm from the edge, by hand in the saved board: C48 at (-19.6, -21.88), its ground via at (-18.45, -21.95), corner via at (21.13, -21.7). C48 and U8 overlap by 0.23 mm in the courtyards (body to terminal 0.23 mm): without this the rim cannot pass behind C48. The two silkscreen strokes of U8 now over the pads of C48 belong to the artwork work.
 - Open: silkscreen and artwork, final production files, spec document, review by a person.
