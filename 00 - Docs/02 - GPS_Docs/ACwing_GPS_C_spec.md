@@ -1,4 +1,4 @@
-# ACwing GPS rev C – GNSS and compass board, 50 × 50 mm
+# ACwing GPS rev A (new numbering, formerly rev C) – GNSS and compass board, 50 × 50 mm
 
 **Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-30 · **State:** layout finished without silkscreen, never built · **Project:** `06 - GPS_C_KiCadProj`
 
@@ -6,7 +6,7 @@
 
 **Receiver changed on 2026-12-24 (owner):** Teseo IV instead of Teseo III. The first layout of the same day (Teseo-LIV3FL, L1 only) is replaced.
 
-**Change of 2026-12-30: 55 × 55 → 50 × 50 mm.** The board was never built, so the name stays rev C.
+**Change of 2026-12-30: 55 × 55 → 50 × 50 mm.** The board was never built, so the revision does not move on.
 
 - Holes on **30.5 × 30.5 mm** (before 45 × 45), as on the new FC and ESC Mini. Same circuit, parts and connector pin-outs.
 - Antenna turned by 90°: the pin is now 2.5 mm left of the centre. This makes room for the module and J1.

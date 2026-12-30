@@ -1,5 +1,7 @@
 # ACwing FC rev A – universal flight controller: 1S–6S, commercial 4-in-1 ESCs, up to 8 motors
 
+> **Superseded by [ACwing FC](ACwing_FC_spec.md) (project 08), 2026-12-30.** Archived, never built.
+
 **Project:** ACwing · **Author:** Andrea Cirillo · **Overview:** [repository README](../../Readme.md)
 
 ![ACwing_FC_A](ACwing_FC_A_pcb.png)

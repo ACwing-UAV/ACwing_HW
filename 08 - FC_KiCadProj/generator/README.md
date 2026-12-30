@@ -5,6 +5,7 @@ The KiCad project in the parent folder is built from these files. Board size: `s
 | File | Role |
 |---|---|
 | `design.py` | circuit: parts, pins, nets, order codes |
+| `pinmap.py` | writes the pin map document from `design.py` |
 | `size.py` | board size, the one parameter of the outline |
 | `plan_place.py` | placement: tested blocks, coordinate descent, ejection moves; `place.py` holds the electrical neighbours |
 | `placement.json`, `islands.json`, `routes.txt` | finished placement, first In2 areas and routes (result of `local.py`) |

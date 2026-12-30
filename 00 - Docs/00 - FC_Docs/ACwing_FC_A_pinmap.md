@@ -1,5 +1,7 @@
 # ACwing FC rev A – pin map (STM32WB55CGU6, UFQFPN-48)
 
+> **Superseded by [ACwing FC](ACwing_FC_spec.md) (project 08), 2026-12-30.** Archived, never built.
+
 **Date:** 2026-10-18. **Status:** as designed in ACwing FC rev A (schematic and PCB).
 
 ## Changes from draft G

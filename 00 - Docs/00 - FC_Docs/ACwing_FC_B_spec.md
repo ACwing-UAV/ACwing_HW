@@ -1,5 +1,7 @@
 # ACwing FC rev B – Specification (draft 6, 2026-12-23)
 
+> **Superseded by [ACwing FC](ACwing_FC_spec.md) (project 08), 2026-12-30.** Archived, never built.
+
 Status: **schematic and layout complete, not yet ordered**. Project: `05 - FC_B_KiCadProj`. Two assembled boards will be ordered (owner, 2026-12-24); all vias moved off the artwork and the legend made printable on 2026-12-25 (Gerbers of an earlier date are obsolete), corner radius 3.5 mm: this design is released as the **new FC rev A**; the current rev A (STM32WB55) is archived unbuilt. "Rev B" is the working name until then; the board already carries "REV A".
 
 | Draft | Change |
