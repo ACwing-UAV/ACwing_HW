@@ -1,6 +1,6 @@
 """Pattern routes to the whole board: copies channel 4 to the others, then lays the common lines and the edge strips. usage: assemble.py <pattern work dir> [iterations] [routes to start from]
 Writes routes.json (all signal copper) and prints what is left."""
-import collections, json, sys, time
+import collections, json, os, sys, time
 import design as d, place as pl, rt
 W = sys.argv[1]; IT = int(sys.argv[2]) if len(sys.argv) > 2 else 60; G = ('GND', '3V3', 'V10', 'CUR', 'VSNS', 'TLM', 'M4'); pat = json.load(open(W + '/best.routes')); pos = json.load(open(pl.HERE + '/placement.json')); fixed, pre = {}, {}
 for n, rows in pat.items():
@@ -10,8 +10,8 @@ for n, rows in pat.items():
 ready = {(r, k) for r in d.PARTS if r[0] in 'URCT' and len(r) > 2 and any(r == q.replace('4', c, 1) for q in ['U41', 'U42'] + pl.SMALL for c in '4321') for k in d.PARTS[r]['pins']}
 t = time.time(); r, st = None, json.load(open(sys.argv[3])) if len(sys.argv) > 3 else None
 import random
-random.seed(5); T0 = time.time()
-for sd in range(1, 99):                                                           # first from nothing, then the best state without the nets in conflict and a few others
+random.seed(int(os.environ.get('SEED', 5))); T0 = time.time()
+for sd in range(int(os.environ.get('SEED', 1)), 999):                                                           # first from nothing, then the best state without the nets in conflict and a few others
     if time.time() - T0 > 520: break
     q = rt.solve(pos, start=st, it=IT, env={'ROUTER_GROW': ('1.05', '1.1', '1.2')[sd % 3], 'ROUTER_PMAX': ('12', '30')[sd % 2], 'ROUTER_TIDY': '0', 'ROUTER_SEED': str(sd), 'ROUTER_PRES0': ('.3', '.6', '1.5')[sd % 3], 'ROUTER_HIST': ('.4', '.8', '1.5', '.2')[sd % 4]}, fixed=fixed, pre=pre, ready=ready, work='/tmp/escm_build/full')
     if r is None or q['score'] <= r['score']: r = q; print(sd, q['cells'], q['fails'], sorted({h[0] for h in q['hot']}), flush=True); json.dump(r['routes'], open('/tmp/escm_build/full.routes', 'w'))

@@ -8,7 +8,7 @@ from shapely.geometry import LineString, Polygon, box
 import design as d
 import plan as pl
 from geom import pads
-LN = ('F.Cu', 'B.Cu', 'In3.Cu', 'In4.Cu') + (('In5.Cu',) if pl.N_LAYERS == 8 else ()); LI = {l: i for i, l in enumerate(LN)}; ALL = range(len(LN)); PLANE = ('GND', 'VBAT'); H = .05
+LN = ('F.Cu', 'B.Cu', 'In3.Cu', 'In4.Cu') + (('In5.Cu', 'In6.Cu') if pl.N_LAYERS == 8 else ()); LI = {l: i for i, l in enumerate(LN)}; ALL = range(len(LN)); PLANE = ('GND', 'VBAT'); H = .05
 WIDTH = {'GND': .25, 'VBAT': .3, 'V10': .2, '3V3': .15, 'SNS_P': .15, 'SNS_N': .15}
 for _n in {n for p in d.PARTS.values() for n in p['pins'].values() if n}:
     if re.match(r'(G[HL]|D[HL]|BS)[ABC]\d|M\d[ABC]$', _n): WIDTH[_n] = .2
@@ -37,7 +37,7 @@ def touched(rows, q):
     """Inner layers on which copper of the net meets the via q: only there it keeps its ring."""
     return {z[0] for z in rows if len(z) == 5 and z[0] >= 2 and min(math.dist(z[1:3], q[1:]), math.dist(z[3:5], q[1:])) < .03}
 def solve(pos, half=False, sym=False, start=None, it=60, work='/tmp/escm_build/w', fixed=None, exe='/tmp/escm_build/router%d' % len(LN), env=None, dry=False, extra_vias=(), pre=None, ready=()):
-    half = half or sym; PLANEQ = PLANE + (tuple(BUS) if sym and len(LN) == 5 else ()); buses = {} if len(LN) == 5 else BUS                # 8 layers: the common lines end in a via, In5 carries them
+    half = half or sym; PLANEQ = PLANE + (tuple(BUS) if sym and len(LN) == 6 else ()); buses = {} if len(LN) == 6 else BUS                # 8 layers: the common lines end in a via, In5 carries them
     PV = list(pl.VIAS) + [(n, u, v, .45, .2) for n, u, v in extra_vias]
     os.makedirs(work, exist_ok=True); start, fixed, pre = start or {}, fixed or {}, pre or {}
     ox, oy, W, HH = (-17.55, -7.55, 361, 303) if half else (-23.05, -20.05, 923, 803); x1, y1 = ox + (W - 1) * H, oy + (HH - 1) * H
@@ -114,7 +114,7 @@ def solve(pos, half=False, sym=False, start=None, it=60, work='/tmp/escm_build/w
         elif vias or have: groups.insert(0, vias + [('b', l, b) for l, b in have])
         if len(groups) < 2: continue
         if sym: I3 = float(os.environ.get('IN3', 1.1)); lc4 = (1, 1, 99, 99) if n in PLANEQ else (1.2, 1.2, 1.0, 1.0) if n in buses else (1, 1, I3, 1.1) if not re.match(r'G[HL]|D[HL]|BS', n) else (1, 1.05, I3, 1.3)
-        lc5 = () if len(LN) == 4 else (99,) if n in PLANE or n[:3] in ('SW_', 'CB_') else (9,) if sym else (.9,)           # In5 is kept for the common lines
+        lc5 = () if len(LN) == 4 else (99, 99) if n in PLANE or n[:3] in ('SW_', 'CB_') else (9, 99) if sym else (.9, 4 if n in PORT else 99)           # In5 is kept for the common lines
         lc = {'VBAT': (1, 1, 99, 99), 'GND': (1, 1, 99, 99), 'SW_G': (9, 1, 99, 99), 'SW_3': (9, 1, 99, 99), 'CB_G': (9, 1, 99, 99), 'CB_3': (9, 1, 99, 99)}.get(n, (1, 1, 1.0, 1.3) if not re.match(r'G[HL]|D[HL]|BS', n) else (1, 1.05, 1.1, 1.5)); used += 1
         q = ['NET %d %s %d %d %g %g %s %g %d %d %d %d %d' % (ids[n], n, cls(w / 2, clr(n), 0), cls(.225, clr(n), 1), w, clr(n), ' '.join('%g' % x for x in (*(lc4 if sym else lc), *lc5)), .6 if n in PLANEQ else .8, 99, 0, int(sym and n in buses and n[0] != 'M'), int(n in PLANEQ), len(groups))]
         for g in groups:
