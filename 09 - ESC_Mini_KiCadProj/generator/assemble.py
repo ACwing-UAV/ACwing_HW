@@ -1,0 +1,16 @@
+"""Pattern routes to the whole board: copies channel 4 to the others, then lays the common lines and the edge strips. usage: assemble.py <pattern work dir> [iterations] [routes to start from]
+Writes routes.json (all signal copper) and prints what is left."""
+import collections, json, sys, time
+import design as d, place as pl, rt
+W = sys.argv[1]; IT = int(sys.argv[2]) if len(sys.argv) > 2 else 60; G = ('GND', '3V3', 'V10', 'CUR', 'VSNS', 'TLM', 'M4'); pat = json.load(open(W + '/best.routes')); pos = json.load(open(pl.HERE + '/placement.json')); fixed, pre = {}, {}
+for n, rows in pat.items():
+    for k in (4, 3, 2, 1):
+        m = n if n in G and n != 'M4' else 'M%d' % k if n == 'M4' else n[:-1] + str(k) if n[-1] == '4' else 'M%d%s' % (k, n[2])
+        for q in rows: a = [pl.image(k, (q[i], q[i + 1], 0, 'F'))[:2] for i in range(1, len(q), 2)]; (pre if n in G else fixed).setdefault(m, []).append([q[0]] + [round(z, 4) for z in sum(a, [])])
+ready = {(r, k) for r in d.PARTS if r[0] in 'URCT' and len(r) > 2 and any(r == q.replace('4', c, 1) for q in ['U41', 'U42'] + pl.SMALL for c in '4321') for k in d.PARTS[r]['pins']}
+t = time.time(); r = rt.solve(pos, start=json.load(open(sys.argv[3])) if len(sys.argv) > 3 else None, it=IT, fixed=fixed, pre=pre, ready=ready, work='/tmp/escm_build/full')
+print('score', r['score'], 'cells', r['cells'], 'fails', r['fails'], '%.0f s' % (time.time() - t)); print(collections.Counter(h[0] for h in r['hot']).most_common(20)); print(collections.Counter((h[1], round(h[2]), round(h[3])) for h in r['hot']).most_common(16)); print(sorted({x[:60] for x in r['log'].split('\n') if x[:4] == 'FAIL'})[:20])
+json.dump(r['routes'], open('/tmp/escm_build/full.routes', 'w')); out = {n: list(q) for n, q in fixed.items()}
+for s in (pre, r['routes']):
+    for n, q in s.items(): out.setdefault(n, []).extend(q)
+json.dump(out, open(pl.HERE + '/routes.json', 'w'), separators=(',', ':'))

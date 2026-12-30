@@ -30,10 +30,10 @@ def slabs(poly, st=.1):
 _AR = [(n, [LI[l] for l in layers if l in LI], prio, Polygon(poly), slabs(poly), [b for b in slabs(Polygon(poly).buffer(-.12, join_style=2), .3)] if prio >= 4 else []) for n, layers, prio, poly in pl.AREAS]
 
 
-def solve(pos, half=False, sym=False, start=None, it=60, work='/tmp/escm_build/w', fixed=None, exe='/tmp/escm_build/router', env=None, dry=False, extra_vias=()):
+def solve(pos, half=False, sym=False, start=None, it=60, work='/tmp/escm_build/w', fixed=None, exe='/tmp/escm_build/router', env=None, dry=False, extra_vias=(), pre=None, ready=()):
     half = half or sym; PLANEQ = PLANE + (('3V3', 'V10', 'CUR', 'VSNS', 'TLM', 'M4') if sym else ())
     PV = list(pl.VIAS) + [(n, u, v, .45, .2) for n, u, v in extra_vias]
-    os.makedirs(work, exist_ok=True); start, fixed = start or {}, fixed or {}
+    os.makedirs(work, exist_ok=True); start, fixed, pre = start or {}, fixed or {}, pre or {}
     ox, oy, W, HH = (-17.55, -7.55, 361, 303) if half else (-23.05, -20.05, 923, 803); x1, y1 = ox + (W - 1) * H, oy + (HH - 1) * H
     near = lambda a, b, c, e, m=.7: not half or (c > ox - m and a < x1 + m and e > oy - m and b < y1 + m)
     PAD = {}
@@ -65,6 +65,10 @@ def solve(pos, half=False, sym=False, start=None, it=60, work='/tmp/escm_build/w
         for q in rows:
             if len(q) == 3: [P('O', l, nid(n), 0, *map(float, (q[1], q[2], q[1], q[2])), .225, .2 if l >= 2 else clr(n)) for l in ALL]
             else: P('O', q[0], nid(n), 0, *map(float, q[1:]), width(n, q[0]) / 2, .2 if q[0] >= 2 else clr(n))
+    for n, rows in pre.items():                                                             # copper of the common lines inside the channels
+        for q in rows:
+            if len(q) == 3: [P('O', l, nid(n), 0, *map(float, (q[1], q[2], q[1], q[2])), .225, .2 if l >= 2 else clr(n)) for l in ALL]
+            else: P('O', q[0], nid(n), 0, *map(float, q[1:]), width(n, q[0]) / 2, .2 if q[0] >= 2 else clr(n))
     zone = {}
     for n, layers, prio, poly, sl, inner in _AR:                                       # power areas belong to their net
         if prio < 4 or not near(*poly.bounds): continue
@@ -79,7 +83,7 @@ def solve(pos, half=False, sym=False, start=None, it=60, work='/tmp/escm_build/w
     for n in nets:
         w = WIDTH.get(n, .13); items = []
         for (r, k), qs in PAD.items():
-            if net_of((r, k)) != n or (r, k) in pl.READY or (r, k) in {('R3', '1'), ('R4', '1'), ('R5', '1'), ('R6', '1')} or half and not XL < qs[0][0] < XR or sym and not re.match(r'(U|R|C|RN|TP|Q)4', r): continue                # Kelvin taps are planned copper
+            if net_of((r, k)) != n or (r, k) in pl.READY or (r, k) in ready or (r, k) in {('R3', '1'), ('R4', '1'), ('R5', '1'), ('R6', '1')} or half and not XL < qs[0][0] < XR or sym and not re.match(r'(U|R|C|RN|TP|Q)4', r): continue                # Kelvin taps are planned copper
             for u, v, x, h, l in qs:
                 if r[:2] == 'TP': x = h = .72 * x
                 g = box(u - x / 2, v - h / 2, u + x / 2, v + h / 2)
@@ -87,7 +91,8 @@ def solve(pos, half=False, sym=False, start=None, it=60, work='/tmp/escm_build/w
                 items.append((l, (u, v, x, h)))
         vias = [(l, (u, v)) for m, u, v, *_ in pl.VIAS if m == n and near(u, v, u, v, -.2) for l in ((0, 1) if n in PLANE else ALL)]
         have = [(l, b) for l, p, bs in zone.get(n, []) if l < 2 for b in bs if near(*b, -.2)] if n not in PLANE else []
-        groups = [[i] for i in items]
+        groups = [[i] for i in items] + ([[(l, (q[1], q[2])) for l in ALL] for q in pre.get(n, []) if len(q) == 3] if n not in PLANE else [])
+        if n in PLANE: vias += [(l, (q[1], q[2])) for q in pre.get(n, []) if len(q) == 3 for l in (0, 1)]
         ev = [[(l, (float(u), float(v))) for l in ALL] for m, u, v in extra_vias if m == n]
         if n in PLANE: vias += [t for g in ev for t in g if t[0] < 2]
         else: groups += ev

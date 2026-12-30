@@ -10,6 +10,8 @@ C04, C06, C08, R04 = 'C_0402_1005Metric', 'C_0603_1608Metric', 'C_0805_2012Metri
 FET = 'PG-TDSON-8'
 RA4 = 'R_Array_Convex_4x0402'
 SHEETS, PARTS = [], {}
+VAR = os.environ.get('VAR', '')                                                    # layout study: g = no resistors at the low-side gates, s = small capacitors 0201, t = programming pads outside the channel
+C02 = 'C_0201_0603Metric' if 's' in VAR else 'C_0402_1005Metric'
 _o = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'order.json'); ORDER = json.load(open(_o)) if os.path.exists(_o) else {'1': 'ABC-', '2': 'ABC-', '3': 'ABC-'}      # which element of the arrays 22k, 2.2k, 10k serves which phase (chosen by the layout)
 
 
@@ -94,18 +96,18 @@ def channel(k):
         1: ('BOOT0', G), 2: ('PF0', None), 3: ('PF1', None), 4: ('NRST', None), 5: ('VDDA', V3), 6: ('PA0', n('BA')), 7: ('PA1', n('BN')), 8: ('PA2', None), 9: ('PA3', 'CUR'), 10: ('PA4', n('BB')),
         11: ('PA5', n('BC')), 12: ('PA6', 'VSNS'), 13: ('PA7', n('LC')), 14: ('PB0', n('LB')), 15: ('PB1', n('LA')), 16: ('VSS', G), 17: ('VDD', V3), 18: ('PA8', n('HC')), 19: ('PA9', n('HB')), 20: ('PA10', n('HA')),
         21: ('PA13', n('SWDIO')), 22: ('PA14', n('SWCLK')), 23: ('PA15', None), 24: ('PB3', None), 25: ('PB4', 'M%d' % k), 26: ('PB5', None), 27: ('PB6', 'TLM'), 28: ('PB7', None), 29: ('EP', G)}, mpn='AT32F421G8U7', lcsc='C2765098')
-    C('C%d1' % k, '100nF 25V', V3, note='VDD, pin 17'); C('C%d2' % k, '1uF 10V', V3, note='VDDA, pin 5; NRST stays open: pull-up inside, no copper on the pin')
+    C('C%d1' % k, '100nF 25V', V3, fp=C02, note='VDD, pin 17'); C('C%d2' % k, '1uF 10V', V3, note='VDDA, pin 5; NRST stays open: pull-up inside, no copper on the pin')
     block('Gate driver: inputs pulled down inside (200 k), MODE low = not inverted, DT low = 215 ns dead time')
     ic('U%d2' % k, 'DRV8300DRGER', 'VQFN-24-1EP_4x4mm_P0.5mm', {
-        1: ('INLA', n('LA')), 2: ('INLB', n('LB')), 3: ('INLC', n('LC')), 4: ('GVDD', VG), 5: ('MODE', G), 6: ('GND', G), 7: ('NC', G), 8: ('NC', G), 9: ('GLC', n('DLC')), 10: ('GLB', n('DLB')), 11: ('GLA', n('DLA')), 12: ('SHC', ph[2]),
+        1: ('INLA', n('LA')), 2: ('INLB', n('LB')), 3: ('INLC', n('LC')), 4: ('GVDD', VG), 5: ('MODE', G), 6: ('GND', G), 7: ('NC', G), 8: ('NC', G), 9: ('GLC', n(('G' if 'g' in VAR else 'D') + 'LC')), 10: ('GLB', n(('G' if 'g' in VAR else 'D') + 'LB')), 11: ('GLA', n(('G' if 'g' in VAR else 'D') + 'LA')), 12: ('SHC', ph[2]),
         13: ('GHC', n('DHC')), 14: ('BSTC', n('BSC')), 15: ('SHB', ph[1]), 16: ('GHB', n('DHB')), 17: ('BSTB', n('BSB')), 18: ('SHA', ph[0]), 19: ('GHA', n('DHA')), 20: ('BSTA', n('BSA')), 21: ('DT', G), 22: ('INHA', n('HA')), 23: ('INHB', n('HB')),
         24: ('INHC', n('HC')), 25: ('EP', G)}, mpn='DRV8300DRGER', lcsc='C3655801')
     C('C%d4' % k, '4.7uF 25V', VG, fp=C06)
     for i, x in enumerate(HALF): C('C%d%d' % (k, 5 + i), '220nF 25V', n('BS' + x), ph[i], note='Bootstrap')
-    for i, x in enumerate(HALF): R('R%d%d' % (k, 1 + i), '3.3R', n('DH' + x), n('GH' + x), note='Keeps the phase edge below 2 V/ns'); R('R%d%d' % (k, 4 + i), '3.3R', n('DL' + x), n('GL' + x))
+    for i, x in enumerate(HALF): R('R%d%d' % (k, 1 + i), '3.3R', n('DH' + x), n('GH' + x), note='Keeps the phase edge below 2 V/ns'); 'g' in VAR or R('R%d%d' % (k, 4 + i), '3.3R', n('DL' + x), n('GL' + x))
     block('Back-EMF dividers 11:1, virtual neutral, filters at the controller')
     for a, val in (('1', '22k'), ('2', '2.2k'), ('3', '10k')): part('RN%d%s' % (k, a), 'RA', '4x' + val, RA4, array(k, a, ORDER[a]), mpn={'22k': 'YC124-FR-0722KL', '2.2k': 'YC124-FR-072K2L', '10k': 'YC124-FR-0710KL'}[val], names={str(q): 'R%d.%d' % (min(q, 9 - q), 1 + (q > 4)) for q in range(1, 9)}, note='Array 4 x 0402, 1 %; one element spare')
-    for i, x in enumerate(HALF): C('C%d%d' % (k, 21 + i), '100pF 50V', n('B' + x))
+    for i, x in enumerate(HALF): C('C%d%d' % (k, 21 + i), '100pF 50V', n('B' + x), fp=C02)
     for i, x in enumerate(HALF):
         block('Half-bridge %s' % x)
         fet('Q%d%d' % (k, 1 + 2 * i), n('GH' + x), ph[i], VB, note='60 V, 1.6 mOhm; same land for BSC010N04LS6 (40 V)'); fet('Q%d%d' % (k, 2 + 2 * i), n('GL' + x), G, ph[i], note='60 V, 1.6 mOhm; same land for BSC010N04LS6 (40 V)')
@@ -117,7 +119,7 @@ def channel(k):
 for k in range(1, 5): channel(k)
 
 # ============================================================================ ORDER CODES OF THE PASSIVES (equivalents allowed)
-MPN = {('100nF 25V', C04): 'GRM155R71E104KE14D', ('10nF', C04): 'GRM155R71H103KA88D', ('1uF 10V', C04): 'GRM155R61A105KE15D', ('220nF 25V', C04): 'GRM155R61E224KE01D', ('100pF 50V', C04): 'GRM1555C1H101JA01D',
+MPN = {('100nF 25V', C04): 'GRM155R71E104KE14D', ('10nF', C04): 'GRM155R71H103KA88D', ('1uF 10V', C04): 'GRM155R61A105KE15D', ('220nF 25V', C04): 'GRM155R61E224KE01D', ('100pF 50V', C04): 'GRM1555C1H101JA01D', ('100pF 50V', 'C_0201_0603Metric'): 'GRM0335C1H101JA01D', ('100nF 25V', 'C_0201_0603Metric'): 'GRM033R61E104KE14D',
        ('4.7uF 50V', C08): 'GRM21BC71H475KE11K', ('4.7uF 25V', C06): 'GRM188R61E475KE11D', ('22uF 10V', C08): 'GRM21BR61A226ME44L', ('22uF 25V', C08): 'GRM21BR61E226ME44L'}
 
 

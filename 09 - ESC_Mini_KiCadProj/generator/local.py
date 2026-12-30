@@ -36,11 +36,11 @@ def run(sm, start, it, **e): return rt.solve(full(sm), False, True, start, it, w
 t0 = time.time()
 if os.path.exists(W + '/best.routes'): best = run(small, json.load(open(W + '/best.routes')), 12, ROUTER_PRES0='2')
 else: best = run(small, None, 60)
-L = wire(small); say('start', best['score'], 'cells', best['cells'], 'fails', best['fails'], 'wire %.0f' % L); tries = 0
+L = wire(small); say('start', best['score'], 'cells', best['cells'], 'fails', best['fails'], 'wire %.0f' % L); tries = 0; cur = best; keep = (dict(small), dict(d.ORDER), L)
 while time.time() - t0 < SECS and best['score'] > 0 and not os.path.exists(W + '/stop'):                 # touch <work>/stop ends the run
     sm = dict(small); fr = (time.time() - t0) / SECS
-    if best['hot'] and random.random() < .85:
-        n, l, x, y = random.choice(best['hot']); q = [(x, y), (2 * pl.X0 - x, -y)]
+    if cur['hot'] and random.random() < .85:
+        n, l, x, y = random.choice(cur['hot']); q = [(x, y), (2 * pl.X0 - x, -y)]
         near = sorted(sm, key=lambda r: min(math.dist(sm[r][:2], p) for p in q) * random.uniform(.4, 1.6)); r = random.choice(near[:4]) if random.random() < .7 else random.choice([r for r in sm if n[:-1] in {m[:-1] for m in NETS[r]}] or near[:3])
     else: r = random.choice(list(sm))
     u, v, a, s = sm[r]; m = random.random(); ch = [r]; fixed_side = r in pl.TOP
@@ -71,13 +71,19 @@ while time.time() - t0 < SECS and best['score'] > 0 and not os.path.exists(W + '
     if any(clash(sm, q) > 1e-3 for q in ch): order(oldo); continue
     w1 = wire(sm); tries += 1
     if w1 - L > 15: order(oldo); continue
-    skip = touched(ch); st = {n: q for n, q in best['routes'].items() if n not in skip or n in ('GND', '3V3', 'V10', 'CUR', 'VSNS', 'TLM', 'M4')}
-    try: new = run(sm, st, 8, ROUTER_PRES0=random.choice(('1', '2.5')), ROUTER_SEED=str(tries))
+    skip = touched(ch); st = {n: q for n, q in cur['routes'].items() if n not in skip or n in ('GND', '3V3', 'V10', 'CUR', 'VSNS', 'TLM', 'M4')}
+    try:
+        new = run(sm, st, 8, ROUTER_PRES0=random.choice(('1', '2.5')), ROUTER_SEED=str(tries))
+        if cur['score'] <= new['score'] < cur['score'] + 90:                       # close: a second, longer look
+            q = run(sm, new['routes'], 14, ROUTER_PRES0='.8', ROUTER_SEED=str(tries + 1)); new = q if q['score'] < new['score'] else new
     except AssertionError: order(oldo); continue
-    gain = best['score'] - new['score'] - .8 * (w1 - L) + random.choice((0, 0, 4, 12))
-    if tries % 200 == 0: say('   %d tries, %.0f s, now %d, last %d' % (tries, time.time() - t0, best['score'], new['score']))
-    if gain > 0 and new['score'] < best['score'] + 13:
-        say('%.0f s, try %d: %d -> %d (cells %d, fails %d) wire %.0f moved %s' % (time.time() - t0, tries, best['score'], new['score'], new['cells'], new['fails'], w1, ' '.join(ch)))
-        small, best, L = sm, new, w1; json.dump({r: list(p) for r, p in small.items()}, open(W + '/small.json', 'w'), indent=0); json.dump(best['routes'], open(W + '/best.routes', 'w')); json.dump(d.ORDER, open(W + '/order.json', 'w'))
+    if tries % 200 == 0: say('   %d tries, %.0f s, best %d, now %d, last %d' % (tries, time.time() - t0, best['score'], cur['score'], new['score']))
+    T = float(os.environ.get('TEMP', 7)) * (1.2 - fr); gain = cur['score'] - new['score'] - .5 * (w1 - L)
+    if gain > T * math.log(random.random() + 1e-9):
+        small, cur, L = sm, new, w1
+        if new['score'] < best['score']:
+            say('%.0f s, try %d: %d (cells %d, fails %d) wire %.0f moved %s' % (time.time() - t0, tries, new['score'], new['cells'], new['fails'], w1, ' '.join(ch)))
+            best = new; keep = (dict(small), dict(d.ORDER), L); json.dump({r: list(p) for r, p in small.items()}, open(W + '/small.json', 'w'), indent=0); json.dump(best['routes'], open(W + '/best.routes', 'w')); json.dump(d.ORDER, open(W + '/order.json', 'w'))
     else: order(oldo)
+    if cur['score'] > best['score'] + 60: small, o, L = keep; small = dict(small); order(o); cur = best                      # lost: back to the best state
 say('end', best['score'], 'tries', tries, '%.0f s' % (time.time() - t0))

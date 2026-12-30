@@ -19,6 +19,7 @@ def run(T, seed, hot=None, start=None, G=pl.G, lamx=3.0, lamp=1.5, vias=None):
         r = 'U41' if s == 'B' else 'U42'; k = next((q[0] for q in pads(r, pl.PAT[r]) if abs(q[1] - x) < .01 and abs(q[2] - y) < .01), None); return pin(r, k) if k else (x, y, s == 'B', x, y)
     for n in base: fix.setdefault(n, [term(*z) for z in pl.NETS.get(n, [])][:4])
     always = [n for n in base if n[:4] in ('GND_', '3V3_', 'V10_') or n in ('M4', 'TLM', 'CUR', 'VSNS')]; some = [n for n in base if n not in always and not n.startswith(('DH', 'GH', 'BS', 'SW'))]
+    base = [n for n in base if not (n[:2] == 'SW' and 't' in d.VAR)]; idx = {n: i for i, n in enumerate(base)}
     chips = {'F': [pl.rect('U42', pl.image(k, pl.PAT['U42']), .3) for k in (4, 3, 2)], 'B': [pl.rect('U41', pl.image(k, pl.PAT['U41']), .3) for k in (4, 3, 2)]}
     spr = [(pl.SMALL.index(a), [q[0] for q in pads(a, (0, 0, 0, 'F'))].index(k), *t[:2], int(t[2] == 'B'), w) for a, k, t, w in pl.SPRING if a in pl.SMALL]; vs = always + some
     o = ['%g %g %g %g %d %d %d' % (pl.X0, pl.DX, lamx, lamp, len(pl.SMALL) + len(vs), len(base), len(spr))]
