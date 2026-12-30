@@ -5,10 +5,10 @@ W, T, s0 = sys.argv[1], float(sys.argv[2]), int(sys.argv[3]); TA = float(sys.arg
 if os.path.exists(W + '/score'): best = float(open(W + '/score').read())
 i = s0
 while time.time() - t0 < T and not os.path.exists(W + '/stop'):
-    par = [(2, 1.5), (3, 1.5), (2, 2.5), (1.2, 1.)][i % 4]; sm, od, txt = p3.run(TA, i, lamx=par[0], lamp=par[1]); d.ORDER.update(od)
+    par = (2, 1.5); sm, od, txt = p3.run(TA, i, hot=3, lamx=par[0], lamp=par[1]); d.ORDER.update(od)
     for k in range(1, 5):
         for a in '123': d.PARTS['RN%d%s' % (k, a)]['pins'] = {str(q): n for q, n in d.array(k, a, d.ORDER[a]).items()}
-    json.dump(sm, open(pl.HERE + '/small.json', 'w'), indent=0); p2.write(json.load(open(p2.f))); r = rt.solve(json.load(open(pl.HERE + '/placement.json')), True, None, 30, work=W, env={'ROUTER_TIDY': '0'})
+    json.dump(sm, open(pl.HERE + '/small.json', 'w'), indent=0); p2.write(json.load(open(p2.f))); r = rt.solve(json.load(open(pl.HERE + '/placement.json')), False, True, None, 40, work=W, env={'ROUTER_TIDY': '0'})
     print(i, par, r['score'], 'fails', r['fails'], txt, od, file=log, flush=True)
     if r['score'] < best: best = r['score']; open(W + '/score', 'w').write(str(best)); json.dump(sm, open(W + '/small.json', 'w'), indent=0); json.dump(od, open(W + '/order.json', 'w')); json.dump(r['routes'], open(W + '/best.routes', 'w'))
     i += 1

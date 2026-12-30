@@ -3,7 +3,14 @@ import json, sys, collections, matplotlib; matplotlib.use('Agg'); import matplot
 from matplotlib.patches import Rectangle, Circle
 import design as d, plan as pl, rt
 from geom import pads
-pos = json.load(open('placement.json')); s = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else None; import place3, os; V = place3.spread(json.load(open('vias.json'))) if os.environ.get('V') else (); r = rt.solve(pos, True, s, int(sys.argv[1]), extra_vias=V); print(r['score'], r['cells'], r['fails']); print(collections.Counter(h[0] for h in r['hot']).most_common(24))
+pos = json.load(open('placement.json')); s = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else None; import place3, os; V = place3.spread(json.load(open('vias.json'))) if os.environ.get('V') else (); SY = bool(os.environ.get('SYM')); r = rt.solve(pos, not SY, SY, s, int(sys.argv[1]), extra_vias=V); print(r['score'], r['cells'], r['fails']); print(collections.Counter(h[0] for h in r['hot']).most_common(24))
+
+if SY:
+    import place as P0
+    R0 = r['routes']; R = {n: list(q) for n, q in R0.items()}
+    for n, q in R0.items():
+        for z in q: a = [P0.image(3, (z[i], z[i + 1], 0, 'F'))[:2] for i in range(1, len(z), 2)]; R.setdefault(n + "'", []).append([z[0]] + sum(a, []))
+    r['routes'] = R
 fig, ax = plt.subplots(2, 2, figsize=(26, 17)); C = plt.cm.tab20.colors; ids = {n: i for i, n in enumerate(sorted(r['routes']))}
 for l, a in enumerate(ax.flat):
     if l < 2:
@@ -18,8 +25,8 @@ for l, a in enumerate(ax.flat):
         c = C[ids[n] % 20]
         for q in rows:
             if len(q) == 3: a.add_patch(Circle(q[1:], .225 if l < 2 or l in (q[0] // 10, q[0] % 10) else .1, fc=c, ec='k', lw=.4))
-            elif q[0] == l: a.plot((q[1], q[3]), (q[2], q[4]), color=c, lw=rt.width(n, l) * 52, solid_capstyle='round')
+            elif q[0] == l: a.plot((q[1], q[3]), (q[2], q[4]), color=c, lw=rt.width(n.strip("'"), l) * 52, solid_capstyle='round')
     for h in r['hot']:
         if h[1] == l: a.plot(h[2], h[3], 'r.', ms=5)
     a.set_xlim(-17.6, .5); a.set_ylim(-6.2, 6.2); a.set_aspect('equal'); a.set_title(rt.LN[l])
-plt.tight_layout(); plt.savefig(sys.argv[2], dpi=62); json.dump(r['routes'], open('/tmp/escm_build/view.routes', 'w'))
+plt.tight_layout(); plt.savefig(sys.argv[2], dpi=62); json.dump(R0 if SY else r['routes'], open('/tmp/escm_build/view.routes', 'w'))

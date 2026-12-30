@@ -1,6 +1,7 @@
-"""Router problem from placement and planned copper; whole board or the pattern half (channels 4 and 3, the others are its copy moved by 17.1 mm).
+"""Router problem from placement and planned copper; whole board or the pattern half (channels 4 and 3, the others are its copy moved by 17.1 mm),
+or only channel 4 with its images as neighbours (sym): the common lines then end in a via and are laid on In3 afterwards.
 
-solve(pos, half, start, it) -> dict(routes, score, fails, hot, log).  routes: {net: [[layer, u, v] = via | [layer, u0, v0, u1, v1]]}
+solve(pos, half, sym, start, it) -> dict(routes, score, fails, hot, log).  routes: {net: [[layer, u, v] = via | [layer, u0, v0, u1, v1]]}
 """
 import json, math, os, re, subprocess
 from shapely.geometry import LineString, Polygon, box
@@ -29,7 +30,8 @@ def slabs(poly, st=.1):
 _AR = [(n, [LI[l] for l in layers if l in LI], prio, Polygon(poly), slabs(poly), [b for b in slabs(Polygon(poly).buffer(-.12, join_style=2), .3)] if prio >= 4 else []) for n, layers, prio, poly in pl.AREAS]
 
 
-def solve(pos, half=False, start=None, it=60, work='/tmp/escm_build/w', fixed=None, exe='/tmp/escm_build/router', env=None, dry=False, extra_vias=()):
+def solve(pos, half=False, sym=False, start=None, it=60, work='/tmp/escm_build/w', fixed=None, exe='/tmp/escm_build/router', env=None, dry=False, extra_vias=()):
+    half = half or sym; PLANEQ = PLANE + (('3V3', 'V10', 'CUR', 'VSNS', 'TLM', 'M4') if sym else ())
     PV = list(pl.VIAS) + [(n, u, v, .45, .2) for n, u, v in extra_vias]
     os.makedirs(work, exist_ok=True); start, fixed = start or {}, fixed or {}
     ox, oy, W, HH = (-17.55, -7.55, 361, 303) if half else (-23.05, -20.05, 923, 803); x1, y1 = ox + (W - 1) * H, oy + (HH - 1) * H
@@ -39,8 +41,8 @@ def solve(pos, half=False, start=None, it=60, work='/tmp/escm_build/w', fixed=No
         for num, u, v, w, h, typ in pads(r, p):
             if near(u - w / 2, v - h / 2, u + w / 2, v + h / 2, 4.0 if r[0] == 'H' else .7): PAD.setdefault((r, num), []).append((u, v, w, h, 1 if p[3] == 'B' else 0))
     net_of = lambda k: d.PARTS[k[0]]['pins'].get(k[1]) or ''
-    mine = lambda n: n not in fixed and (not half or n in PLANE or n in PORT or re.search(r'[34]$', re.sub(r'(?<=^M[34])[ABC]$', '', n)))
-    nets = sorted({n for (r, k) in PAD for n in [net_of((r, k))] if n and n != 'VBAT_IN' and mine(n)} | ({'M1', 'M2'} if half else set()))
+    mine = lambda n: n not in fixed and (n in PLANEQ or re.search(r'4$', re.sub(r'(?<=^M4)[ABC]$', '', n)) if sym else not half or n in PLANE or n in PORT or re.search(r'[34]$', re.sub(r'(?<=^M[34])[ABC]$', '', n)))
+    nets = sorted({n for (r, k) in PAD for n in [net_of((r, k))] if n and n != 'VBAT_IN' and mine(n)} | ({'M1', 'M2'} if half and not sym else set()))
     rank = lambda n: (0 if re.match(r'G[HL]|D[HL]|BS', n) else 1 if re.match(r'M\d[ABC]$', n) else 2 if re.match(r'SW_|CB_', n) else 3 if n in PLANE else 4 if n == 'V10' else 5 if re.match(r'B[ABCN]\d', n) else 6 if n != '3V3' else 7, n)
     nets.sort(key=rank); ids = {n: i + 1 for i, n in enumerate(nets)}; extra = {}; nid = lambda n: ids.get(n) or extra.setdefault(n, len(ids) + 1 + len(extra)); combos, out, lines = [(.1, .2, 2)], [], []
     def cls(*c):
@@ -72,12 +74,12 @@ def solve(pos, half=False, start=None, it=60, work='/tmp/escm_build/w', fixed=No
         P('K', 3, 2, 1, -17.0, float(min(s * 6.15, s * 20)), 17.0, float(max(s * 6.15, s * 20)), 0.0)
         for l in (0, 1): P('K', l, 2, 1, -17.0, float(min(s * 11.9, s * 20)), 17.0, float(max(s * 11.9, s * 20)), 0.0)
     for a, c in zip(pl.OUTL, pl.OUTL[1:] + pl.OUTL[:1]): [P('K', l, 2, 0, *map(float, a), *map(float, c), .32) for l in ALL if not half]
-    if half: [P('K', l, 2, 1, x0, -9.0, x2, 9.0, .065) for l in ALL for x0, x2 in ((-30., XL), (XR, 30.))]                      # borders of the pattern; the common lines end 0.2 mm before them
+    if half and not sym: [P('K', l, 2, 1, x0, -9.0, x2, 9.0, .065) for l in ALL for x0, x2 in ((-30., XL), (XR, 30.))]                      # borders of the pattern; the common lines end 0.2 mm before them
     used = 0
     for n in nets:
         w = WIDTH.get(n, .13); items = []
         for (r, k), qs in PAD.items():
-            if net_of((r, k)) != n or (r, k) in pl.READY or (r, k) in {('R3', '1'), ('R4', '1'), ('R5', '1'), ('R6', '1')} or half and not XL < qs[0][0] < XR: continue                # Kelvin taps are planned copper
+            if net_of((r, k)) != n or (r, k) in pl.READY or (r, k) in {('R3', '1'), ('R4', '1'), ('R5', '1'), ('R6', '1')} or half and not XL < qs[0][0] < XR or sym and not re.match(r'(U|R|C|RN|TP|Q)4', r): continue                # Kelvin taps are planned copper
             for u, v, x, h, l in qs:
                 if r[:2] == 'TP': x = h = .72 * x
                 g = box(u - x / 2, v - h / 2, u + x / 2, v + h / 2)
@@ -89,14 +91,15 @@ def solve(pos, half=False, start=None, it=60, work='/tmp/escm_build/w', fixed=No
         ev = [[(l, (float(u), float(v))) for l in ALL] for m, u, v in extra_vias if m == n]
         if n in PLANE: vias += [t for g in ev for t in g if t[0] < 2]
         else: groups += ev
-        if half and n in PORT:
+        if half and not sym and n in PORT:
             groups.append([(2, (XL + .2, PORT[n]))])
             if n[0] != 'M' or n in ('M1', 'M2'): groups.append([(2, (XR - .2, PORT[{'M2': 'M4', 'M1': 'M3'}.get(n, n)]))])
-        if n in PLANE: groups.insert(0, vias)                                                   # copper that exists already
+        if n in PLANEQ: groups.insert(0, vias)                                                   # copper that exists already
         elif vias or have: groups.insert(0, vias + [('b', l, b) for l, b in have])
         if len(groups) < 2: continue
+        if sym: lc4 = (1, 1, 99, 99) if n in PLANEQ else (1, 1, 99, 1.15) if not re.match(r'G[HL]|D[HL]|BS', n) else (1, 1.05, 99, 1.3)
         lc = {'VBAT': (1, 1, 99, 99), 'GND': (1, 1, 99, 99), 'SW_G': (9, 1, 99, 99), 'SW_3': (9, 1, 99, 99), 'CB_G': (9, 1, 99, 99), 'CB_3': (9, 1, 99, 99)}.get(n, (1, 1, 1.0, 1.3) if not re.match(r'G[HL]|D[HL]|BS', n) else (1, 1.05, 1.1, 1.5)); used += 1
-        q = ['NET %d %s %d %d %g %g %g %g %g %g %g %d %d %d %d %d' % (ids[n], n, cls(w / 2, clr(n), 0), cls(.225, clr(n), 1), w, clr(n), *lc, .6 if n in PLANE else .8, 99, 0, 0, int(n in PLANE), len(groups))]
+        q = ['NET %d %s %d %d %g %g %g %g %g %g %g %d %d %d %d %d' % (ids[n], n, cls(w / 2, clr(n), 0), cls(.225, clr(n), 1), w, clr(n), *(lc4 if sym else lc), .6 if n in PLANEQ else .8, 99, 0, 0, int(n in PLANEQ), len(groups))]
         for g in groups:
             q.append(str(len(g)))
             for t in g:
@@ -111,7 +114,7 @@ def solve(pos, half=False, start=None, it=60, work='/tmp/escm_build/w', fixed=No
             lines.append('I %d -1 0 0' % ids[n])
     open(work + '/router.in', 'w').write('\n'.join(['%d %d %g %g %g %d %d' % (W, HH, H, ox, oy, len(combos), len(nets))] + ['%g %g %d' % c for c in combos] + out + lines + ['END\n']))
     if dry: return
-    r = subprocess.run([exe], stdin=open(work + '/router.in'), stdout=subprocess.PIPE, stderr=open(work + '/router.log', 'w'), text=True, env={**os.environ, 'ROUTER_IT': str(it), **(env or {})}); assert r.returncode == 0, r.returncode
+    r = subprocess.run([exe], stdin=open(work + '/router.in'), stdout=subprocess.PIPE, stderr=open(work + '/router.log', 'w'), text=True, env={**os.environ, 'ROUTER_IT': str(it), **({'ROUTER_SYM': '1'} if sym else {}), **(env or {})}); assert r.returncode == 0, r.returncode
     log = open(work + '/router.log').read(); name = {i: n for n, i in ids.items()}; routes, cur, done = {}, [], set(); hot = []
     def flush(k):
         i = 0; n = name[k]
@@ -134,7 +137,7 @@ def solve(pos, half=False, start=None, it=60, work='/tmp/escm_build/w', fixed=No
     m = re.search(r'FINAL cells (\d+) fail (\d+)', log); return dict(routes=routes, cells=int(m[1]), fails=int(m[2]), score=int(m[1]) + 60 * int(m[2]), hot=hot, log=log)
 if __name__ == '__main__':
     import sys, time
-    pos = json.load(open(pl.HERE + '/placement.json')); half = sys.argv[1] == 'half'; t = time.time(); s = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else None
-    r = solve(pos, half, s, int(sys.argv[2])); print('score', r['score'], 'cells', r['cells'], 'fails', r['fails'], '%.0f s' % (time.time() - t), flush=True); json.dump(r['routes'], open('/tmp/escm_build/%s.routes' % sys.argv[1], 'w'))
+    pos = json.load(open(pl.HERE + '/placement.json')); half = sys.argv[1] == 'half'; sym = sys.argv[1] == 'sym'; t = time.time(); s = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else None
+    r = solve(pos, half, sym, s, int(sys.argv[2])); print('score', r['score'], 'cells', r['cells'], 'fails', r['fails'], '%.0f s' % (time.time() - t), flush=True); json.dump(r['routes'], open('/tmp/escm_build/%s.routes' % sys.argv[1], 'w'))
     if os.environ.get('SHORT'): sys.exit()
     import collections; print(collections.Counter(h[0] for h in r['hot']).most_common(30)); print(collections.Counter((h[1], round(h[2]), round(h[3])) for h in r['hot']).most_common(16)); print(sorted({x[:60] for x in r['log'].split('\n') if x[:4] == 'FAIL'})[:12])

@@ -34,13 +34,13 @@ def run(T, seed, hot=None, start=None, G=pl.G, lamx=3.0, lamp=1.5, vias=None):
     for n in vs:
         e = .225 + .09; o.append('%s 4 1 %d' % ('v_' + n[:9], 2 if n in always else 1)); o += ['0 0 0 0 %g %g %g %g' % (-e, -e, e, e)] * 8 + [str(idx[n])] * (2 if n in always else 1); u, v = (vias or {}).get(n, (-8.5, 0)); o.append('%g %g 0 0 0' % (u, v))
     for a in spr: o.append('%d %d %g %g %d %g' % a)
-    r = subprocess.run([A, str(T), str(seed)] + ([str(hot)] if hot else []), input='\n'.join(o) + '\n', capture_output=True, text=True, check=True); sm, od = {}, {}; i = 0
+    r = subprocess.run([A, str(T), str(seed)] + ([str(hot)] if hot else []) + (['x'] if os.environ.get('XDEB') else []), input='\n'.join(o) + '\n', capture_output=True, text=True, check=True); sm, od = {}, {}; i = 0
     for l in r.stdout.split('\n'):
         if not l: continue
         n, x, y, a, s, q = l.split()
         if n[:2] == 'v_': V[vs[i]] = (float(x), float(y), int(s) == 3); i += 1; continue
         sm[n] = [float(x), float(y), int(a), 'FB'[int(s)]]; od.update({n[-1]: PERM[int(q)]} if n[:2] == 'RN' else {})
-    run.vias = V; return sm, od, r.stderr.strip()
+    run.vias = V; t = r.stderr.strip().split('\n'); run.x = [(base[int(a.split()[1])], base[int(a.split()[2])]) + tuple(a.split()[4:]) for a in t[1:]]; return sm, od, t[0]
 def spread(V):
     """Vias of the pattern for both channels of the half: [(net, u, v)]"""
     out = []

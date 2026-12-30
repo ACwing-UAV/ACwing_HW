@@ -36,7 +36,11 @@ static inline double cr(const edge_t *e, const edge_t *f) {
     if (fmax(e->a, e->c) < fmin(f->a, f->c) || fmax(f->a, f->c) < fmin(e->a, e->c) || fmax(e->b, e->d) < fmin(f->b, f->d) || fmax(f->b, f->d) < fmin(e->b, e->d)) return 0;
     if (side(e->a, e->b, e->c, e->d, f->a, f->b) * side(e->a, e->b, e->c, e->d, f->c, f->d) >= 0 || side(f->a, f->b, f->c, f->d, e->a, e->b) * side(f->a, f->b, f->c, f->d, e->c, e->d) >= 0) return 0;
     if (e->s0 > 1 || f->s0 > 1) return .1; if (e->s0 == e->s1 && f->s0 == f->s1) return e->s0 == f->s0 ? 1.0 : .15; return .45; }
-static double crossnet(int n) { double c = 0; for (int i = 0; i < NE[n]; i++) for (int k = 0; k < 6; k++) for (int m = 0; m < NN; m++) { if (m == n && k == 0) continue; double w = m == n ? .5 : 1; for (int j = 0; j < NE[m]; j++) { edge_t f = im(E[m][j], k); c += w * cr(&E[n][i], &f); } } return c; }
+static double BB[MN][4];
+static void bbox(int n) { double *b = BB[n]; b[0] = b[1] = 1e9; b[2] = b[3] = -1e9; for (int j = 0; j < NE[n]; j++) { const edge_t *e = &E[n][j]; b[0] = fmin(b[0], fmin(e->a, e->c)); b[1] = fmin(b[1], fmin(e->b, e->d)); b[2] = fmax(b[2], fmax(e->a, e->c)); b[3] = fmax(b[3], fmax(e->b, e->d)); } }
+static void imr(double *r, int k);
+static double crossnet(int n) { bbox(n); double c = 0; const double *a = BB[n]; for (int m = 0; m < NN; m++) for (int k = 0; k < 6; k++) { if (m == n && k == 0) continue; double b[4]; memcpy(b, BB[m], 32); imr(b, k); if (b[0] > a[2] || a[0] > b[2] || b[1] > a[3] || a[1] > b[3]) continue; double w = m == n ? .5 : 1;
+        for (int j = 0; j < NE[m]; j++) { edge_t f = im(E[m][j], k); for (int i = 0; i < NE[n]; i++) c += w * cr(&E[n][i], &f); } } return c; }
 static void rect(int p, double *r) { const double *q = P[p].r[S[p].s][S[p].r]; r[0] = S[p].x + q[0]; r[1] = S[p].y + q[1]; r[2] = S[p].x + q[2]; r[3] = S[p].y + q[3]; }
 static void imr(double *r, int k) { if (k & 1) { double a = 2 * X0 - r[2], b = -r[3], c = 2 * X0 - r[0], d = -r[1]; r[0] = a; r[1] = b; r[2] = c; r[3] = d; } double o = (k >> 1) == 1 ? DX : (k >> 1) == 2 ? -DX : 0; r[0] += o; r[2] += o; }
 static double ov(const double *a, const double *b) { double w = fmin(a[2], b[2]) - fmax(a[0], b[0]), h = fmin(a[3], b[3]) - fmax(a[1], b[1]); return w > 0 && h > 0 ? w * h + .15 * fmin(w, h) : 0; }
@@ -46,10 +50,10 @@ static double bad(int p) { double a[4], b = 0; int via = P[p].sides == 4; if (vi
 /* track over a part or a via on its side (Liang-Barsky); body = how much smaller the part is taken */
 static int hit(const edge_t *e, const double *r, double body) { double t0 = 0, t1 = 1, d[2] = {e->c - e->a, e->d - e->b}, o[2] = {e->a, e->b}; for (int i = 0; i < 2; i++) { double lo = r[i] + body, hi = r[i + 2] - body; if (lo > hi) lo = hi = (r[i] + r[i + 2]) / 2; if ((o[i] < lo && o[i] + d[i] < lo) || (o[i] > hi && o[i] + d[i] > hi)) return 0; if (fabs(d[i]) < 1e-9) continue; double a = (lo - o[i]) / d[i], b = (hi - o[i]) / d[i]; if (a > b) { double t = a; a = b; b = t; } if (a > t0) t0 = a; if (b < t1) t1 = b; if (t0 > t1) return 0; } return 1; }
 static int owns(int n, int p) { for (int k = 0; k < P[p].npin; k++) if (P[p].net[S[p].q][k] == n) return 1; return 0; }
-static double pairs(int m, int p) { double c = 0, R[4]; int via = P[p].sides == 4; if (via && !act[p]) return 0; int own = owns(m, p); for (int k = 0; k < 6; k++) { if (own && k == 0) continue; rect(p, R); imr(R, k); if (R[2] < -19 || R[0] > 2) continue;
+static double pairs(int m, int p) { double c = 0, R[4]; int via = P[p].sides == 4; if (via && !act[p]) return 0; int own = owns(m, p); for (int k = 0; k < 6; k++) { if (own && k == 0) continue; rect(p, R); imr(R, k); if (R[0] > BB[m][2] || R[2] < BB[m][0] || R[1] > BB[m][3] || R[3] < BB[m][1]) continue;
         for (int j = 0; j < NE[m]; j++) { const edge_t *e = &E[m][j]; double w = e->s0 > 1 ? 0 : e->s0 != e->s1 ? .4 : via ? 1 : e->s0 == S[p].s; if (w > 0) c += w * hit(e, R, via ? .06 : .14); } } return c; }
 static double chips(int m) { double c = 0; for (int j = 0; j < NE[m]; j++) { const edge_t *e = &E[m][j]; if (e->s0 > 1) continue; for (int i = 0; i < NC[e->s0]; i++) c += 1.5 * hit(e, CH[e->s0][i], .95); } return c; }
-static double over(const char *cn, const char *cp) { double c = 0; for (int m = 0; m < NN; m++) { if (!cn || cn[m]) c += chips(m); for (int p = 0; p < NP; p++) if (!cn || cn[m] || cp[p]) c += pairs(m, p); } return c; }
+static double over(const char *cn, const char *cp) { double c = 0; for (int m = 0; m < NN; m++) if (!cn || cn[m]) bbox(m); for (int m = 0; m < NN; m++) { if (!cn || cn[m]) c += chips(m); for (int p = 0; p < NP; p++) if (!cn || cn[m] || cp[p]) c += pairs(m, p); } return c; }
 static double spring(int p) { double e = 0; for (int i = 0; i < NS; i++) if (SP[i].part == p) e += SP[i].w * dst(S[p].x + P[p].px[S[p].s][S[p].r][SP[i].pin] - SP[i].x, S[p].y + P[p].py[S[p].s][S[p].r][SP[i].pin] - SP[i].y, S[p].s, SP[i].s); return e; }
 static double WL(void) { double e = 0; for (int n = 0; n < NN; n++) e += F[n].w * LEN[n]; for (int p = 0; p < NP; p++) e += spring(p); return e; }
 static double X(void) { double e = 0; for (int n = 0; n < NN; n++) e += crossnet(n); return e / 2; }
@@ -63,7 +67,7 @@ int main(int c, char **v) {
         for (int k = 0; k < q->npin; k++) for (int n = 0; n < NN; n++) { int u = 0; for (int m = 0; m < q->nperm; m++) u |= q->net[m][k] == n; if (u) usr[n][nusr[n]][0] = p, usr[n][nusr[n]++][1] = k; } }
     for (int i = 0; i < NS; i++) scanf("%d %d %lf %lf %d %lf", &SP[i].part, &SP[i].pin, &SP[i].x, &SP[i].y, &SP[i].s, &SP[i].w);
     static int nv[MN]; for (int n = 0; n < NN; n++) { nv[n] = -1; for (int i = 0; i < nusr[n]; i++) if (P[usr[n][i][0]].sides == 4) nv[n] = usr[n][i][0]; }
-    for (int n = 0; n < NN; n++) tree(n); double hot = c > 3 ? atof(v[3]) : 6; clock_t t0 = clock(); double fr = 0; long it = 0; 
+    for (int n = 0; n < NN; n++) tree(n), bbox(n); double hot = c > 3 ? atof(v[3]) : 6; clock_t t0 = clock(); double fr = 0; long it = 0; 
     while (1) { if (!(it++ & 255)) { fr = (clock() - t0) / (double)CLOCKS_PER_SEC / T; if (fr >= 1) break; }
         double Te = hot * pow(1 - fr, 2.5) + .03, lam = 3 + 37 * fr; int a = rand() % NP, b = -1; pos_t oa = S[a], ob = {0}; double m = frnd();
         if (m < .5) { double sg = .08 + 2.5 * (1 - fr) * frnd(); S[a].x += gs() * sg; S[a].y += gs() * sg; } else if (m < .62) { if (P[a].sides == 4) { int n = P[a].net[0][0]; if (!NE[n]) continue; int j = rand() % NE[n]; if (E[n][j].s0 > 1) j = 0; double t = frnd(); S[a].x = E[n][j].a + t * (E[n][j].c - E[n][j].a) + .3 * gs(); S[a].y = E[n][j].b + t * (E[n][j].d - E[n][j].b) + .3 * gs(); } else S[a].r = rand() & 3; } else if (m < .72) { if (P[a].sides != 3) continue; S[a].s ^= 1; } else if (m < .8) { if (P[a].nperm < 3) continue; S[a].q = rand() % P[a].nperm; }
@@ -74,8 +78,9 @@ int main(int c, char **v) {
         S[a] = oa; if (b >= 0) S[b] = ob; double e0 = lam * bad(a) + spring(a) + (b >= 0 ? lam * bad(b) + spring(b) : 0); for (int i = 0; i < k; i++) { int w = nv[nt[i]]; if (w >= 0 && w != a && w != b) e0 += lam * bad(w); } e0 += LAMP * over(seen, cp);
         double e1; int ka[40]; for (int i = 0; i < k; i++) ka[i] = nv[nt[i]] >= 0 ? act[nv[nt[i]]] : 0; S[a] = oa; if (b >= 0) S[b] = ob;
         static edge_t KE[40][ME]; int kn[40]; double kl[40]; for (int i = 0; i < k; i++) { e0 += F[nt[i]].w * LEN[nt[i]] + LAMX * crossnet(nt[i]); }
-        for (int i = 0; i < k; i++) { memcpy(KE[i], E[nt[i]], sizeof KE[0]); kn[i] = NE[nt[i]]; kl[i] = LEN[nt[i]]; } S[a] = na; if (b >= 0) S[b] = nb; for (int i = 0; i < k; i++) tree(nt[i]);
+        for (int i = 0; i < k; i++) { memcpy(KE[i], E[nt[i]], sizeof KE[0]); kn[i] = NE[nt[i]]; kl[i] = LEN[nt[i]]; } S[a] = na; if (b >= 0) S[b] = nb; for (int i = 0; i < k; i++) tree(nt[i]), bbox(nt[i]);
         e1 = lam * bad(a) + spring(a) + (b >= 0 ? lam * bad(b) + spring(b) : 0); for (int i = 0; i < k; i++) { int w = nv[nt[i]]; if (w >= 0 && w != a && w != b) e1 += lam * bad(w); e1 += F[nt[i]].w * LEN[nt[i]] + LAMX * crossnet(nt[i]); } e1 += LAMP * over(seen, cp);
-        if (e1 > e0 && frnd() > exp(-(e1 - e0) / Te)) { S[a] = oa; if (b >= 0) S[b] = ob; for (int i = 0; i < k; i++) { memcpy(E[nt[i]], KE[i], sizeof KE[0]); NE[nt[i]] = kn[i]; LEN[nt[i]] = kl[i]; if (nv[nt[i]] >= 0) act[nv[nt[i]]] = ka[i]; } } }
-    fprintf(stderr, "moves %ld length %.1f crossings %.1f over parts %.1f overlap %.3f\n", it, WL(), X(), over(NULL, NULL), O());
+        if (e1 > e0 && frnd() > exp(-(e1 - e0) / Te)) { S[a] = oa; if (b >= 0) S[b] = ob; for (int i = 0; i < k; i++) { memcpy(E[nt[i]], KE[i], sizeof KE[0]); NE[nt[i]] = kn[i]; LEN[nt[i]] = kl[i]; bbox(nt[i]); if (nv[nt[i]] >= 0) act[nv[nt[i]]] = ka[i]; } } }
+    fprintf(stderr, "cost %.0f moves %ld length %.1f crossings %.1f over parts %.1f overlap %.3f\n", WL() + LAMX * X() + LAMP * over(NULL, NULL), it, WL(), X(), over(NULL, NULL), O());
+    if (c > 4) for (int n = 0; n < NN; n++) for (int i = 0; i < NE[n]; i++) for (int k = 0; k < 6; k++) for (int m = 0; m < NN; m++) for (int j = 0; j < NE[m]; j++) { edge_t f = im(E[m][j], k); double w = (m == n && k == 0) || (k == 0 && m < n) ? 0 : cr(&E[n][i], &f); if (w > .3) fprintf(stderr, "X %d %d image %d %.2f at %.1f %.1f\n", n, m, k, w, (E[n][i].a + E[n][i].c) / 2, (E[n][i].b + E[n][i].d) / 2); }
     for (int p = 0; p < NP; p++) printf("%s %.3f %.3f %d %d %d\n", P[p].name, S[p].x, S[p].y, S[p].r * 90, P[p].sides == 4 ? 2 + act[p] : S[p].s, S[p].q); return 0; }

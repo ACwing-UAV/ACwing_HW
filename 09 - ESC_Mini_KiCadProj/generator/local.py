@@ -24,7 +24,7 @@ def clash(sm, r):
     return b
 NETS = {r: {n for n in d.PARTS[r]['pins'].values() if n} for r in small}
 def touched(rs):
-    n = {x for r in rs for x in NETS[r]}; return {x.replace('4', k) if x not in rt.PORT and '4' in x else x for x in n for k in '43'}
+    n = {x for r in rs for x in NETS[r]}; return {x for x in n}
 def wire(sm): return sum(pl.W.get(n[:2], 1.) * pl.mst(pl.NETS.get(n, []) + [(q[1], q[2], sm[r][3]) for r in sm for q in pl.pads(r, sm[r]) if d.PARTS[r]['pins'].get(q[0]) == n]) for n in ALLN) + sum(w * pl.dist(next((q[1], q[2], sm[a][3]) for q in pl.pads(a, sm[a]) if q[0] == k), t) for a, k, t, w in pl.SPRING)
 ALLN = {n for r in small for n in NETS[r] if n not in ('GND', 'VBAT', '3V3', 'V10')}
 def order(o):
@@ -32,10 +32,10 @@ def order(o):
     for k in range(1, 5):
         for a in '123': d.PARTS['RN%d%s' % (k, a)]['pins'] = {str(q): n for q, n in d.array(k, a, d.ORDER[a]).items()}
 if os.path.exists(W + '/order.json'): order(json.load(open(W + '/order.json')))
-def run(sm, start, it, **e): return rt.solve(full(sm), True, start, it, work=W, env={'ROUTER_TIDY': '0', **e})
+def run(sm, start, it, **e): return rt.solve(full(sm), False, True, start, it, work=W, env={'ROUTER_TIDY': '0', **e})
 t0 = time.time()
 if os.path.exists(W + '/best.routes'): best = run(small, json.load(open(W + '/best.routes')), 12, ROUTER_PRES0='2')
-else: best = run(small, None, 40)
+else: best = run(small, None, 60)
 L = wire(small); say('start', best['score'], 'cells', best['cells'], 'fails', best['fails'], 'wire %.0f' % L); tries = 0
 while time.time() - t0 < SECS and best['score'] > 0 and not os.path.exists(W + '/stop'):                 # touch <work>/stop ends the run
     sm = dict(small); fr = (time.time() - t0) / SECS
@@ -70,12 +70,12 @@ while time.time() - t0 < SECS and best['score'] > 0 and not os.path.exists(W + '
             if c and len(ch) < 5: ch.append(random.choice(c))
     if any(clash(sm, q) > 1e-3 for q in ch): order(oldo); continue
     w1 = wire(sm); tries += 1
-    if w1 - L > 25: order(oldo); continue
-    skip = touched(ch); st = {n: q for n, q in best['routes'].items() if n not in skip or n in rt.PLANE}
-    try: new = run(sm, st, 8, ROUTER_PRES0='2.5', ROUTER_SEED=str(tries))
+    if w1 - L > 15: order(oldo); continue
+    skip = touched(ch); st = {n: q for n, q in best['routes'].items() if n not in skip or n in ('GND', '3V3', 'V10', 'CUR', 'VSNS', 'TLM', 'M4')}
+    try: new = run(sm, st, 8, ROUTER_PRES0=random.choice(('1', '2.5')), ROUTER_SEED=str(tries))
     except AssertionError: order(oldo); continue
     gain = best['score'] - new['score'] - .8 * (w1 - L) + random.choice((0, 0, 4, 12))
-    if tries % 25 == 0: say('   %d tries, %.0f s, now %d, last %d' % (tries, time.time() - t0, best['score'], new['score']))
+    if tries % 200 == 0: say('   %d tries, %.0f s, now %d, last %d' % (tries, time.time() - t0, best['score'], new['score']))
     if gain > 0 and new['score'] < best['score'] + 13:
         say('%.0f s, try %d: %d -> %d (cells %d, fails %d) wire %.0f moved %s' % (time.time() - t0, tries, best['score'], new['score'], new['cells'], new['fails'], w1, ' '.join(ch)))
         small, best, L = sm, new, w1; json.dump({r: list(p) for r, p in small.items()}, open(W + '/small.json', 'w'), indent=0); json.dump(best['routes'], open(W + '/best.routes', 'w')); json.dump(d.ORDER, open(W + '/order.json', 'w'))

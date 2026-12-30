@@ -79,11 +79,18 @@ static int search(net_t *n, int nid, const vec_t *src, double tx0, double ty0, d
     return -1;
 }
 static void unstamp(net_t *n) { for (int c = 0; c < NC; c++) { for (int k = 0; k < n->occ_n[c]; k++) occ[c][n->occ_idx[c][k]]--; free(n->occ_idx[c]); n->occ_idx[c] = NULL; n->occ_n[c] = 0; } }
+static int SYM;                                                                    /* pattern: images turned by 180 degrees (cells RX-x, RY-y) and moved by +-TX cells */
+#define RX 360
+#define RY 302
+#define TX 342
 static void restamp(net_t *n) {
-    int P = W * H; for (int c = 0; c < NC; c++) { vec_t v = {0}; mepoch++; double cl = fmax(n->clr, cclr[c]);
+    int P = W * H; for (int c = 0; c < NC; c++) { vec_t v = {0}; double cl = fmax(n->clr, cclr[c]); mepoch++;
+      for (int im = 0; im < (SYM ? 6 : 1); im++) { if (im && !n->plane) mepoch++; double o = (im >> 1) == 1 ? TX * h : (im >> 1) == 2 ? -TX * h : 0;
         for (int k = 0; k + 1 < n->npath; k++) { int a = n->path[k], b = n->path[k + 1]; if (a < 0 || b < 0) continue; int la = a / P, lb = b / P; a %= P; b %= P;
             double ax = ox + a % W * h, ay = oy + a / W * h, bx = ox + b % W * h, by = oy + b / W * h;
-            if (la == lb) each(la, 0, ax, ay, bx, by, n->width / 2 + chw[c] + cl + (la >= INNER ? EXTRA(cl) : 0.), stamp, c, &v); else for (int l = 0; l < NL; l++) { double g = cvia[c] ? fmax(cl, .13) : cl; int bare = HC >= 0 && l >= INNER && l != la && l != lb && !n->plane; if (c == HC && l < INNER) continue; each(l, 0, ax, ay, ax, ay, (bare ? .1 : .225) + chw[c] + g + (l >= INNER ? EXTRA(g) : 0.), stamp, c, &v); } }
+            if (im & 1) { ax = 2 * ox + RX * h - ax; bx = 2 * ox + RX * h - bx; ay = 2 * oy + RY * h - ay; by = 2 * oy + RY * h - by; } ax += o; bx += o;
+            if (im && (fmax(ax, bx) < ox - 1 || fmin(ax, bx) > ox + W * h + 1)) continue;
+            if (la == lb) each(la, 0, ax, ay, bx, by, n->width / 2 + chw[c] + cl + (la >= INNER ? EXTRA(cl) : 0.), stamp, c, &v); else for (int l = 0; l < NL; l++) { double g = cvia[c] ? fmax(cl, .13) : cl; int bare = HC >= 0 && l >= INNER && l != la && l != lb && !n->plane; if (c == HC && l < INNER) continue; each(l, 0, ax, ay, ax, ay, (bare ? .1 : .225) + chw[c] + g + (l >= INNER ? EXTRA(g) : 0.), stamp, c, &v); } } }
         for (int k = 0; k < v.n; k++) occ[c][v.a[k]]++; n->occ_idx[c] = v.a; n->occ_n[c] = v.n; } }
 static void route_plane(net_t *n, int nid);
 static int viabad(net_t *n, int q); static int viabad2(net_t *n, int q, int la, int lb);
@@ -153,6 +160,7 @@ static int *bpath[MAXN], bnp[MAXN], bcells = 1 << 30;
 static void keep_best(int bad) { if (bad >= bcells) return; bcells = bad; for (int k = 1; k <= NN; k++) { bpath[k] = realloc(bpath[k], (net[k].npath + 1) * sizeof(int)); if (net[k].npath) memcpy(bpath[k], net[k].path, net[k].npath * sizeof(int)); bnp[k] = net[k].npath; } }
 static void load_best(void) { for (int k = 1; k <= NN; k++) if (net[k].ngroup > 1 || net[k].plane) { net_t *n = &net[k]; unstamp(n); n->path = realloc(n->path, (bnp[k] + 1) * sizeof(int)); if (bnp[k]) memcpy(n->path, bpath[k], bnp[k] * sizeof(int)); n->npath = bnp[k]; n->fail = 0; restamp(n); } }
 int main(void) {
+    SYM = getenv("ROUTER_SYM") != NULL;
     char t[32]; if (scanf("%d %d %lf %lf %lf %d %d", &W, &H, &h, &ox, &oy, &NC, &NN) != 7) return 1; N = NL * W * H;
     for (int c = 0; c < NC; c++) { if (scanf("%lf %lf %d", &chw[c], &cclr[c], &cvia[c]) != 3) return 1; if (cvia[c] == 2) { HC = c; cvia[c] = 1; } own[c] = calloc(N, 2); occ[c] = calloc(N, 1); }
     hist = calloc(N, 4); mult = malloc(N * 4); quiet = calloc(N, 1); dist = malloc((N + 1) * 4); prev = malloc((N + 1) * 4); ep = calloc(N + 1, 4); mark = calloc(N, 4); vban = calloc(W * H, 4); lab = calloc(N, 4); pdir = malloc(N); tgt = calloc(N, 1); for (int i = 0; i < N; i++) mult[i] = 1;
@@ -166,7 +174,7 @@ int main(void) {
         else if (!strcmp(t, "I")) { if (scanf("%d %d %lf %lf", &k, &l, &x0, &y0) != 4) return 2; net_t *q = &net[k]; q->path = realloc(q->path, (q->npath + 1) * sizeof(int)); q->path[q->npath++] = l < 0 ? -1 : id(l, (int)lround((x0 - ox) / h), (int)lround((y0 - oy) / h)); }   /* earlier route */
         else if (!strcmp(t, "NET")) { if (scanf("%d", &k) != 1) return 2; net_t *q = &net[k]; if (scanf("%31s %d %d %lf %lf %lf %lf %lf %lf %lf %d %d %d %d %d", q->name, &q->cls, &q->via, &q->width, &q->clr, &q->layercost[0], &q->layercost[1], &q->layercost[2], &q->layercost[3], &q->viacost, &q->maxvia, &q->quiet_ok, &q->noisy, &q->plane, &q->ngroup) != 15) return 2;
             for (int g = 0; g < q->ngroup; g++) { int np; vec_t v = {0}; if (scanf("%d", &np) != 1) return 2; while (np--) { if (scanf("%d %d %lf %lf %lf %lf", &l, &box, &x0, &y0, &x1, &y1) != 6) return 2; mepoch++;
-                    if (box) each(l, 1, x0, y0, x1, y1, 1e-3, stamp, 0, &v); else each(l, 0, x0, y0, x1, y1, h * .75, stamp, 0, &v); } q->cells[g] = v.a; q->ncell[g] = v.n; if (!v.n) fprintf(stderr, "no cells: %s group %d\n", q->name, g); } } }
+                    if (box) each(l, 1, x0, y0, x1, y1, 1e-3, stamp, 0, &v); else each(l, 0, x0, y0, x1, y1, h * .75, stamp, 0, &v); } q->cells[g] = v.a; q->ncell[g] = v.n; if (!v.n) if (g) fprintf(stderr, "no cells: %s group %d\n", q->name, g); } } }
     for (int k = 1; k <= NN; k++) if (net[k].npath) restamp(&net[k]); else net[k].fail = 1;
     hstep = (float)par("ROUTER_HIST", .25); pres = par("ROUTER_PRES0", .6); int best = 1 << 30, stall = 0, shakes = 0;
     static int ord[MAXN]; for (int k = 1; k <= NN; k++) ord[k] = k; int seed = (int)par("ROUTER_SEED", 0); srand((unsigned)seed);     /* with a seed the order of the nets changes in every pass */
