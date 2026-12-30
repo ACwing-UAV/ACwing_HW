@@ -2,6 +2,8 @@
 
 part(ref, kind, value, footprint, {pin: net}, mpn=..., lcsc=..., note=...); a net of None is a no-connect pin.
 """
+HALF, RADIUS = 25.0, 3.5                                                          # board 50 x 50 mm, corner radius
+HOLE, HEAD = 15.25, 3.5                                                           # holes on 30.5 x 30.5 mm; radius kept free around each (M3 washer, 7 mm)
 G, V3 = 'GND', '3V3'
 C04, C06, R04, L04 = 'C_0402_1005Metric', 'C_0603_1608Metric', 'R_0402_1005Metric', 'L_0402_1005Metric'
 SH4 = 'JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal'
@@ -40,7 +42,7 @@ C('C2', '4.7uF', V3, fp=C06, mpn='GRM188R61C475KAAJD')
 C('C3', '100nF', V3, mpn='GRM155R71C104KA88D', note='VCC pin 8')
 C('C4', '100nF', V3, mpn='GRM155R71C104KA88D', note='VBAT pin 6')
 R('R6', '100k', V3, 'GPS_RX', mpn='RC0402FR-07100KL', note='Keeps the UART input high')
-block('Compass (I2C 0x1E), front edge, 22 mm from every screw')
+block('Compass (I2C 0x1E), front edge, 16 mm from every screw')
 ic('U3', 'IIS2MDCTR', 'LGA-12_2x2mm_P0.5mm', {1: ('SCL', 'SCL'), 2: ('NC', None), 3: ('CS', V3), 4: ('SDA', 'SDA'), 5: ('C1', 'MAG_C1'), 6: ('GND', G), 7: ('DRDY', None), 8: ('GND', G),
    9: ('VDD', V3), 10: ('VDD_IO', V3), 11: ('NC', None), 12: ('NC', None)}, mpn='IIS2MDCTR')
 C('C6', '220nF', 'MAG_C1', mpn='GRM155R71C224KA12D')

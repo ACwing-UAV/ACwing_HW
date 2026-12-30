@@ -4,13 +4,14 @@ usage: cad run build_board.py <project dir> <GPS rev A/B project dir> <netlist>
 """
 import json, os, re, sys
 from copy import deepcopy
+from design import HALF, RADIUS
 OUT, REVA, NET = sys.argv[1:4]
 B = os.path.join(OUT, 'ACwing_GPS_C.kicad_pcb')
 t = open(os.path.join(REVA, 'ACwing_GPS_B.kicad_pcb')).read()
 head = t[:t.index('\n\t(footprint ')]
-head = re.sub(r'aux_axis_origin [^)]*', 'aux_axis_origin 122.5 127.5', head); head = re.sub(r'grid_origin [^)]*', 'grid_origin 122.5 127.5', head)
+head = re.sub(r'aux_axis_origin [^)]*', 'aux_axis_origin %g %g' % (150 - HALF, 100 + HALF) + '', head); head = re.sub(r'grid_origin [^)]*', 'grid_origin %g %g' % (150 - HALF, 100 + HALF) + '', head)
 
-H, r, X0, Y0 = 27.5, 3.5, 150, 100
+H, r, X0, Y0 = HALF, RADIUS, 150, 100
 k = r * (1 - 2 ** -.5)
 line = lambda a, b: '\n\t(gr_line (start %g %g) (end %g %g) (stroke (width 0.1) (type solid)) (layer "Edge.Cuts"))' % (*a, *b)
 arc = lambda a, m, b: '\n\t(gr_arc (start %.4f %.4f) (mid %.4f %.4f) (end %.4f %.4f) (stroke (width 0.1) (type solid)) (layer "Edge.Cuts"))' % (*a, *m, *b)
