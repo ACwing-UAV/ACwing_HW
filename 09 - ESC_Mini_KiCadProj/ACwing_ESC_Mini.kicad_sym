@@ -1,6 +1,390 @@
 (kicad_symbol_lib
 	(version 20220914)
 	(generator kicad_symbol_editor)
+	(symbol "4x10k"
+		(pin_names
+			(offset 0.762))
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "4x10k"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "ki_description" "4x10k"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(symbol "4x10k_0_1"
+			(rectangle
+				(start -12.7 7.62)
+				(end 12.7 -5.08)
+				(stroke
+					(width 0.254)
+					(type default))
+				(fill
+					(type background))))
+		(symbol "4x10k_1_1"
+			(pin passive line
+				(at -15.24 5.08 0)
+				(length 2.54)
+				(name "R1.1"
+					(effects
+						(font
+							(size 1 1))))
+				(number "1"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -15.24 2.54 0)
+				(length 2.54)
+				(name "R1.2"
+					(effects
+						(font
+							(size 1 1))))
+				(number "8"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -15.24 0 0)
+				(length 2.54)
+				(name "R2.1"
+					(effects
+						(font
+							(size 1 1))))
+				(number "2"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -15.24 -2.54 0)
+				(length 2.54)
+				(name "R2.2"
+					(effects
+						(font
+							(size 1 1))))
+				(number "7"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 15.24 -2.54 180)
+				(length 2.54)
+				(name "R3.1"
+					(effects
+						(font
+							(size 1 1))))
+				(number "3"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 15.24 0 180)
+				(length 2.54)
+				(name "R3.2"
+					(effects
+						(font
+							(size 1 1))))
+				(number "6"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 15.24 2.54 180)
+				(length 2.54)
+				(name "R4.1"
+					(effects
+						(font
+							(size 1 1))))
+				(number "4"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 15.24 5.08 180)
+				(length 2.54)
+				(name "R4.2"
+					(effects
+						(font
+							(size 1 1))))
+				(number "5"
+					(effects
+						(font
+							(size 1 1)))))))
+	(symbol "4x2.2k"
+		(pin_names
+			(offset 0.762))
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "4x2.2k"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "ki_description" "4x2.2k"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(symbol "4x2.2k_0_1"
+			(rectangle
+				(start -12.7 7.62)
+				(end 12.7 -5.08)
+				(stroke
+					(width 0.254)
+					(type default))
+				(fill
+					(type background))))
+		(symbol "4x2.2k_1_1"
+			(pin passive line
+				(at -15.24 5.08 0)
+				(length 2.54)
+				(name "R1.1"
+					(effects
+						(font
+							(size 1 1))))
+				(number "1"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -15.24 2.54 0)
+				(length 2.54)
+				(name "R1.2"
+					(effects
+						(font
+							(size 1 1))))
+				(number "8"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -15.24 0 0)
+				(length 2.54)
+				(name "R2.1"
+					(effects
+						(font
+							(size 1 1))))
+				(number "2"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -15.24 -2.54 0)
+				(length 2.54)
+				(name "R2.2"
+					(effects
+						(font
+							(size 1 1))))
+				(number "7"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 15.24 -2.54 180)
+				(length 2.54)
+				(name "R3.1"
+					(effects
+						(font
+							(size 1 1))))
+				(number "3"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 15.24 0 180)
+				(length 2.54)
+				(name "R3.2"
+					(effects
+						(font
+							(size 1 1))))
+				(number "6"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 15.24 2.54 180)
+				(length 2.54)
+				(name "R4.1"
+					(effects
+						(font
+							(size 1 1))))
+				(number "4"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 15.24 5.08 180)
+				(length 2.54)
+				(name "R4.2"
+					(effects
+						(font
+							(size 1 1))))
+				(number "5"
+					(effects
+						(font
+							(size 1 1)))))))
+	(symbol "4x22k"
+		(pin_names
+			(offset 0.762))
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "4x22k"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "ki_description" "4x22k"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(symbol "4x22k_0_1"
+			(rectangle
+				(start -12.7 7.62)
+				(end 12.7 -5.08)
+				(stroke
+					(width 0.254)
+					(type default))
+				(fill
+					(type background))))
+		(symbol "4x22k_1_1"
+			(pin passive line
+				(at -15.24 5.08 0)
+				(length 2.54)
+				(name "R1.1"
+					(effects
+						(font
+							(size 1 1))))
+				(number "1"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -15.24 2.54 0)
+				(length 2.54)
+				(name "R1.2"
+					(effects
+						(font
+							(size 1 1))))
+				(number "8"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -15.24 0 0)
+				(length 2.54)
+				(name "R2.1"
+					(effects
+						(font
+							(size 1 1))))
+				(number "2"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at -15.24 -2.54 0)
+				(length 2.54)
+				(name "R2.2"
+					(effects
+						(font
+							(size 1 1))))
+				(number "7"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 15.24 -2.54 180)
+				(length 2.54)
+				(name "R3.1"
+					(effects
+						(font
+							(size 1 1))))
+				(number "3"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 15.24 0 180)
+				(length 2.54)
+				(name "R3.2"
+					(effects
+						(font
+							(size 1 1))))
+				(number "6"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 15.24 2.54 180)
+				(length 2.54)
+				(name "R4.1"
+					(effects
+						(font
+							(size 1 1))))
+				(number "4"
+					(effects
+						(font
+							(size 1 1)))))
+			(pin passive line
+				(at 15.24 5.08 180)
+				(length 2.54)
+				(name "R4.2"
+					(effects
+						(font
+							(size 1 1))))
+				(number "5"
+					(effects
+						(font
+							(size 1 1)))))))
 	(symbol "AT32F421G8U7"
 		(pin_names
 			(offset 0.762))

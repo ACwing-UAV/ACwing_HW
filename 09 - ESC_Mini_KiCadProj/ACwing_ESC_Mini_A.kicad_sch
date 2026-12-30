@@ -51,7 +51,7 @@
 			)
 		)
 		(instances
-			(project ""
+			(project "ACwing_ESC_Mini_A"
 				(path "/9997a504-7c5d-5e49-a7ad-328de1b6c26e"
 					(page "3")
 				)
@@ -96,7 +96,7 @@
 			)
 		)
 		(instances
-			(project ""
+			(project "ACwing_ESC_Mini_A"
 				(path "/9997a504-7c5d-5e49-a7ad-328de1b6c26e"
 					(page "2")
 				)
@@ -141,7 +141,7 @@
 			)
 		)
 		(instances
-			(project ""
+			(project "ACwing_ESC_Mini_A"
 				(path "/9997a504-7c5d-5e49-a7ad-328de1b6c26e"
 					(page "5")
 				)
@@ -186,7 +186,7 @@
 			)
 		)
 		(instances
-			(project ""
+			(project "ACwing_ESC_Mini_A"
 				(path "/9997a504-7c5d-5e49-a7ad-328de1b6c26e"
 					(page "6")
 				)
@@ -231,7 +231,7 @@
 			)
 		)
 		(instances
-			(project ""
+			(project "ACwing_ESC_Mini_A"
 				(path "/9997a504-7c5d-5e49-a7ad-328de1b6c26e"
 					(page "4")
 				)
