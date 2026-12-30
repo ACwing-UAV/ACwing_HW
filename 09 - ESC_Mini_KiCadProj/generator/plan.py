@@ -50,7 +50,7 @@ area('VBAT', (B, F), 5, NOTCH); area('GND', (F,), 4, box(17.25, -14.2, 22.65, -6
 for i in range(7): via('VBAT_IN', 18.22, 1.65 + .61 * i, .6, .3); via('VBAT_IN', 17.63, 1.65 + .61 * i, .5, .25)
 for i in range(6): (via('VBAT_IN', 18.9 + .7 * i, 1.68, .6, .3) if i != 3 else None); via('VBAT_IN', 18.9 + .7 * i, 2.27, .6, .3) if False else None
 for i in range(4): [via('VBAT', u, 9.88 + .62 * i, .6, .3) for u in (17.6, 18.22) if i < 3]; [via('VBAT', u, -4.66 - .62 * i, .6, .3) for u in (17.6, 18.22) if i < 3]
-for i in range(6): (via('VBAT', 18.9 + .7 * i, 11.4, .6, .3) if i < 4 else None); (via('VBAT', 18.9 + .7 * i, -6.12, .6, .3) if i in (0, 4, 5) else None)
+for i in range(6): (via('VBAT', 18.9 + .7 * i, 11.4, .6, .3) if i < 3 else None); (via('VBAT', 18.9 + .7 * i, -6.12, .6, .3) if i in (0, 4, 5) else None)
 for v in (-4.35, -4.95, -5.5): via('VBAT', 22.42, v, .5, .25)
 for i in range(4): [via('VBAT', 19.1 + .65 * j, 12.05 + .65 * i, .6, .3) for j in range(3)] if i < 3 else None
 for v in (-6.95, -7.57, -8.19, -10.3, -10.92, -11.54, -12.16): [via('GND', u, v, .6, .3) for u in (17.65, 18.27)]          # the gap lets the lines of the current amplifier out

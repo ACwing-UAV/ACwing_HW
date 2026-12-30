@@ -135,5 +135,5 @@
 			(xyz 0 0 0)
 		)
 	)
-(fp_rect (start -1.345 -0.595) (end 1.345 0.595) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
+(fp_rect (start -1.325 -0.575) (end 1.325 0.575) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
 )

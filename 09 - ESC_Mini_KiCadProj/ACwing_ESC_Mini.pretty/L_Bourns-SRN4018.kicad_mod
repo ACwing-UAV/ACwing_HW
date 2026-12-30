@@ -34,5 +34,5 @@
     (scale (xyz 1 1 1))
     (rotate (xyz 0 0 0))
   )
-(fp_rect (start -2.395 -2.120) (end 2.395 2.120) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
+(fp_rect (start -2.375 -2.100) (end 2.375 2.100) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
 )
