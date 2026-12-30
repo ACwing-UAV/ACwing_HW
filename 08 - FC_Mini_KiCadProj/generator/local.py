@@ -24,13 +24,13 @@ def dump(f):
     pos = {r: [round(u['at'][0] + x, 3), round(u['at'][1] + y, 3), rot % 360, s] for u in pp.UN for r, x, y, rot, s in u['parts']}
     pos |= {'C%d' % (76 + i): [-16.1 - pp.X, -19.6 - pp.X * .5 - (1.3 + pp.X * .2) * i, 0, 'B'] for i in range(3)}; json.dump(pos, open(f, 'w'), indent=0)
 def islands(): subprocess.run([sys.executable, 'islands.py'], cwd=G, stdout=open(W + '/isl.log', 'w'), check=True)
-t0 = time.time()
+t0 = time.time(); (os.path.exists(W + '/best.score') and os.remove(W + '/best.score'))
 if resume: shutil.copy(W + '/best.isl', G + '/islands.json'); score, txt, wire = route(W + '/best.json', 'warm', INIT=W + '/best.routes', HIST=W + '/best.hist', SAVE=W + '/best.routes', HISTOUT=W + '/best.hist')
 else:
     shutil.copy(W + '/best.json', G + '/placement.json'); islands(); shutil.copy(G + '/islands.json', W + '/best.isl')
     score, txt, wire = route(W + '/best.json', 'cold', SAVE=W + '/best.routes', HISTOUT=W + '/best.hist')
 shutil.copy(W + '/hot.txt', W + '/best.hot'); say('start', score, txt, '%.0f s' % (time.time() - t0)); random.seed(SEED); np.random.seed(SEED); LAM = 400.; tries = 0; same = 0
-PEER = os.environ.get('PEER'); open(W + '/best.score', 'w').write(str(score))
+PEER = os.environ.get('PEER'); time.sleep(5); open(W + '/best.score', 'w').write(str(score))
 while time.time() - t0 < SECS :
     if PEER and os.path.exists(PEER + '/best.score') and int(open(PEER + '/best.score').read() or 10 ** 6) + 25 < score:                          # the other chain is clearly ahead: go on from there
         for a in ('json', 'routes', 'hist', 'hot', 'score'): shutil.copy(PEER + '/best.' + a, W + '/best.' + a)
@@ -54,7 +54,7 @@ while time.time() - t0 < SECS :
         for w in sorted(c, key=lambda w: random.random() - len(w['parts'])): pp.best(w, LAM)
     moved = [v['name'] for v in mov if (v['at'], v['k'], v['side']) != (old[id(v)][1], old[id(v)][2], old[id(v)][3])]
     e1 = pp.energy(LAM)
-    if not moved or e1 - e0 > 90 or (c1 := len(pp.clash())) > c0: continue
+    if not moved or e1 - e0 > 90 or (c1 := len(pp.clash())) > max(c0, 1): continue
     dump(W + '/try.json'); q, txt, w1 = route(W + '/try.json', 'warm', INIT=W + '/best.routes', HIST=W + '/best.hist', SAVE=W + '/try.routes', HISTOUT=W + '/try.hist')
     gain = 30 * (c0 - c1) + score - q - .3 * (e1 - e0) + (wire - w1 if wire < 1e8 else 0) + random.choice((0, 0, 0, 5, 15)) * (score > 40)
     if gain > 0 and (q <= score or score > 12):
