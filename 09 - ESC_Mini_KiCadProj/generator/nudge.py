@@ -3,7 +3,7 @@ import collections, itertools, json, math, sys
 import design as d, place as pl, plan, rt
 from geom import pads
 from shapely.geometry import LineString, Point, box
-W = sys.argv[1]; pos = json.load(open(pl.HERE + '/placement.json')); R = json.load(open(W + '/best.routes')); COMMON = ('GND', '3V3', 'V10', 'CUR', 'VSNS', 'TLM'); IN = tuple(l for l in rt.ALL if l >= 2)
+W = sys.argv[1]; pos = json.load(open(pl.HERE + '/placement.json')); R = json.load(open(W + '/best.routes')); R = {n: [q for q in z if len(q) == 3 or math.dist(q[1:3], q[3:5]) > 1e-6] for n, z in R.items()}; COMMON = ('GND', '3V3', 'V10', 'CUR', 'VSNS', 'TLM'); IN = tuple(l for l in rt.ALL if l >= 2)
 def name(n, k): return n if n in COMMON else 'M%d' % k if n == 'M4' else 'M%d%s' % (k, n[2]) if n[0] == 'M' else n[:-1] + str(k)
 FIXED = collections.defaultdict(list)
 for ref, p in pos.items():
@@ -43,7 +43,7 @@ def bad(R):
     return out
 def cost(x): return sum(.02 + a[0] for a in x)
 B = bad(R); print('gaps too small', len(B), 'cost %.3f' % cost(B)); [print('  ', b) for b in B[:14]]
-OFF = [(i * s, j * s) for s in (.05, .1, .15, .2, .25) for i, j in itertools.product((-1, 0, 1), repeat=2) if i or j]
+OFF = [(i * s, j * s) for s in (.05, .1, .15, .2, .25, .3, .35, .4, .45) for i, j in itertools.product((-1, 0, 1), repeat=2) if i or j]
 for rnd in range(6):
     if not B: break
     c0 = cost(B)
@@ -55,5 +55,16 @@ for rnd in range(6):
             new = list(rows); p = [round(q[1] + dx, 4), round(q[2] + dy, 4)]; new[i] = [q[0], *p]; new += [[l, q[1], q[2], *p] for l in lay]; c = cost(bad({**R, n: new}))
             if c < best[0] - 1e-6: best = (c, new)
         if best[1]: R[n] = best[1]; c0 = best[0]; print('moved via', n, i, 'cost %.3f' % c0, flush=True)
+    for n, i in sorted({x for b in B for x, t in ((b[2], b[3]), (b[6], b[5])) if x and t == 'seg'}, key=str):          # a track steps aside, with 45 degree ends
+        rows = R[n]; q = rows[i]; L = math.dist(q[1:3], q[3:5]); best = (c0, None)
+        if L < .06: continue
+        dx, dy = (q[3] - q[1]) / L, (q[4] - q[2]) / L; f = 1 if min(abs(dx), abs(dy)) < 1e-6 else math.sqrt(2)
+        for t in (.02, .03, .05, .07, .1, .15, .2):
+            for sg in (1, -1):
+                if L < 2 * t: continue
+                a = [round(q[1] + t * (dx - sg * dy), 4), round(q[2] + t * (dy + sg * dx), 4)]; e = [round(q[3] + t * (-dx - sg * dy), 4), round(q[4] + t * (-dy + sg * dx), 4)]
+                new = list(rows); new[i] = [q[0], *a, *e]; new += [[q[0], q[1], q[2], *a], [q[0], *e, q[3], q[4]]]; c = cost(bad({**R, n: new}))
+                if c < best[0] - 1e-6: best = (c, new)
+        if best[1]: R[n] = best[1]; c0 = best[0]; print('moved track', n, i, 'cost %.3f' % c0, flush=True)
     B = bad(R)
 print('left', len(B), B[:10]); json.dump(R, open(W + '/best.routes', 'w')); sys.exit(bool(B))
