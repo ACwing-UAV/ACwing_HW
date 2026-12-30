@@ -56,8 +56,8 @@ def array(k, a, order):
 # ============================================================================ 1. POWER AND INTERFACE
 sheet('Power')
 block('Battery input 3S-6S (NOT protected against reversal), current shunts, surge protection')
-part('J2', 'PAD', 'BAT +', 'WirePad_4x6mm', {1: VI}, names={'1': 'BAT+'}, note='Solder the 470 uF 35 V low-ESR capacitor on the battery leads')
-part('J3', 'PAD', 'BAT -', 'WirePad_4x6mm', {1: G}, names={'1': 'BAT-'})
+part('J2', 'PAD', 'BAT +', 'WirePad_3.4x6mm', {1: VI}, names={'1': 'BAT+'}, note='Solder the 470 uF 35 V low-ESR capacitor on the battery leads')
+part('J3', 'PAD', 'BAT -', 'WirePad_3.4x6mm', {1: G}, names={'1': 'BAT-'})
 for r in ('R1', 'R2'): part(r, 'R', '0.3mR 6W', 'R_Shunt_2512_CSS2H', {1: VI, 2: VB}, mpn='CSS2H-2512R-L300F', note='Two in parallel: 0.15 mOhm')
 part('D1', 'TVS', 'SMBJ26A', 'D_SMB', {1: VB, 2: G}, mpn='SMBJ26A', note='Unidirectional 26 V, clamp 42.1 V at 14 A')
 for c in ('C1',): C(c, '4.7uF 50V', VB, fp=C08, note='At the battery input')

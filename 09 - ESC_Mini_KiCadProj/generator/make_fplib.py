@@ -49,12 +49,12 @@ def shunt():
     write('R_Shunt_2512_CSS2H', 'Bourns CSS2H-2512R, 0.3 mOhm, 6.35 x 3.05 mm, pads 1.8 x 3.4 mm', [pad(1, -2.6, 0, 1.8, 3.4, shape='rect', extra=' (zone_connect 2)'), pad(2, 2.6, 0, 1.8, 3.4, shape='rect', extra=' (zone_connect 2)')], (3.6, 1.8), 'R_Shunt_2512_CSS2H')
 def wire(w, h):
     write('WirePad_%gx%gmm' % (w, h), 'Solder pad for a wire, no paste', [pad(1, 0, 0, w, h, '"F.Cu" "F.Mask"', ' (zone_connect 2)')], (w / 2 + .1, h / 2 + .1), attr='smd exclude_from_pos_files exclude_from_bom')
-fet(); shunt(); wire(4, 6); wire(3.3, 3.2)
+fet(); shunt(); wire(3.4, 6); wire(3.3, 3.2)
 write('TestPoint_Pad_D1.0mm', 'Test pad 1.0 mm', [pad(1, 0, 0, 1, 1, '"F.Cu" "F.Mask"', shape='circle')], (.6, .6), attr='smd exclude_from_pos_files exclude_from_bom')
 open(os.path.join(LIB, 'MountingHole_4.0mm_M3_Grommet.kicad_mod'), 'w').write(open(os.path.join(FC, 'ACwing.pretty', 'MountingHole_4.0mm_M3_Grommet.kicad_mod')).read().replace('(end 4 0)', '(end 3.4 0)').replace('8 mm keep-out', '3.4 mm radius keep-out'))
 quad('QFN-28-1EP_4x4mm_P0.4mm', 'AT32F421 QFN28, 4 x 4 x 0.75 mm, 0.4 mm pitch, lead 0.2 x 0.4 mm, exposed pad 2.4 mm = ground, open thermal vias; courtyard = body + 0.07 mm, lands reach 2.25 mm', 28, .4, 1.9, .7, .2, 2.4, 'QFN-28_4x4mm')
 quad('VQFN-24-1EP_4x4mm_P0.5mm', 'TI RGE VQFN24, 4 x 4 x 1 mm, 0.5 mm pitch, exposed pad 2.45 mm = ground, open thermal vias; courtyard = body + 0.07 mm, lands reach 2.25 mm', 24, .5, 1.9, .7, .24, 2.45, 'VQFN-24_4x4mm')
-GEN = {'MountingHole_4.0mm_M3_Grommet', 'PG-TDSON-8', 'R_Shunt_2512_CSS2H', 'WirePad_4x6mm', 'WirePad_3.3x3.2mm', 'TestPoint_Pad_D1.0mm', 'QFN-28-1EP_4x4mm_P0.4mm', 'VQFN-24-1EP_4x4mm_P0.5mm'}
+GEN = {'MountingHole_4.0mm_M3_Grommet', 'PG-TDSON-8', 'R_Shunt_2512_CSS2H', 'WirePad_3.4x6mm', 'WirePad_3.3x3.2mm', 'TestPoint_Pad_D1.0mm', 'QFN-28-1EP_4x4mm_P0.4mm', 'VQFN-24-1EP_4x4mm_P0.5mm'}
 NEW = {}
 
 
