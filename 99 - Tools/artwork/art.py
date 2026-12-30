@@ -1,0 +1,587 @@
+"""Common artwork of the ACwing boards: typeface, tags, pin names, chevrons, logo, and a collision check for everything that is printed.
+
+Rule of the module: an element is printed only where it is free. Elements are tried in the order in which the board script asks for them, may move to the nearest free place,
+and are dropped and reported when there is none. All shapes are drawn as the reader sees them; the bottom is mirrored here.
+"""
+import math
+import os
+import re
+import uuid
+
+import numpy as np
+import shapely
+from shapely import affinity, prepared
+from shapely.geometry import LineString, Point, Polygon, box
+from shapely.ops import unary_union
+
+from board import SIDES, Board
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SPACE = uuid.UUID('5b0e1f0c-7c55-4a63-9f43-51a4f1f0a0aa')
+
+# the family: one set of sizes for all boards, mm
+PEN = .15                       # thinnest stroke
+PIN, PIN_PEN = .8, .15          # pin and pad names
+DATA, DATA_PEN = .85, .15       # data line under the title
+TITLE, TITLE_PEN = 1.25, .2     # board name
+TAG, NEG, NEG_PEN = 1.75, 1.25, .25     # name plate: height, open letters
+TO_PAD, TO_EDGE, TO_PART, TO_DRILL, TO_INK = .15, .25, .1, .1, .15       # clearances of the ink
+GOLD_IN, GOLD_VIA = .1, .1      # ground copper beyond a gold opening, opening to via ring
+CHEVRON = (1.5, .95, .42)       # half width, rise, thickness
+
+GLYPH = {' ': '', '+': '03 43/25 21', '-': '03 33', '/': '00 36', '.': '00 00', '0': '10 01 05 16 36 45 41 30 10', '1': '15 26 20', '2': '05 16 36 45 44 00 40', '3': '05 16 36 45 44 33 42 41 30 10 01/13 33',
+         '4': '16 02 42/30 34', '5': '46 06 04 34 43 41 30 10 01', '6': '45 36 16 05 01 10 30 41 42 33 03', '7': '06 46 10', '8': '10 01 02 13 04 05 16 36 45 44 33 42 41 30 10/13 33',
+         '9': '01 10 30 41 45 36 16 05 04 13 43', 'A': '00 05 16 36 45 40/02 42', 'B': '00 06 36 45 44 33 42 41 30 00/03 33', 'C': '45 36 16 05 01 10 30 41', 'D': '00 06 36 45 41 30 00',
+         'E': '40 00 06 46/03 33', 'F': '00 06 46/03 33', 'G': '45 36 16 05 01 10 30 41 43 23', 'H': '00 06/40 46/03 43', 'I': '00 06', 'J': '01 10 30 41 46', 'K': '00 06/46 13 40/03 13', 'L': '06 00 40',
+         'M': '00 06 23 46 40', 'N': '00 06 40 46', 'O': '10 01 05 16 36 45 41 30 10', 'P': '00 06 36 45 44 33 03', 'Q': '10 01 05 16 36 45 41 30 10/22 40', 'R': '00 06 36 45 44 33 03/23 40',
+         'S': '45 36 16 05 04 13 33 42 41 30 10 01', 'T': '06 46/26 20', 'U': '06 01 10 30 41 46', 'V': '06 20 46', 'W': '06 10 34 50 66', 'X': '00 46/06 40', 'Y': '06 23 46/23 20', 'Z': '06 46 00 40'}
+
+
+def parts_of(g):
+    return [p for p in getattr(g, 'geoms', [g]) if not p.is_empty and p.geom_type == 'Polygon']
+
+
+# ------------------------------------------------------------------ shapes, centred on the origin, as the reader sees them
+def word(s, h, pen, gap=.3, wide=1.0):
+    """Word in the display letters: strokes on a 4 x 6 grid, corners cut at 45 degrees like the wordmark. h = height over the strokes, gap in units of h."""
+    k, x, out = (h - pen) / 6, 0, []
+    for c in s:
+        st = [[(int(p[0]) * k * wide, int(p[1]) * k) for p in q.split()] for q in GLYPH[c].split('/')] if GLYPH[c] else []
+        out += [affinity.translate(LineString(q) if q[0] != q[-1] or len(q) > 2 else Point(q[0]), x).buffer(pen / 2, cap_style='square', join_style='mitre', mitre_limit=1.6) for q in st]
+        x += (max(p[0] for q in st for p in q) + pen if st else h * .22) + gap * h
+    g = unary_union(out)
+    a, b, c, d = g.bounds
+    return affinity.translate(g, -(a + c) / 2, -h / 2)
+
+
+def fit(s, h, pen, width):
+    """Word that fills exactly the width by its letter spacing, or gets narrower letters when it is too long."""
+    a, b = (word(s, h, pen, g).bounds for g in (.2, .4))
+    a, b = a[2] - a[0], b[2] - b[0]
+    if width >= a:
+        return word(s, h, pen, .2 + .2 * (width - a) / (b - a) if b > a else .2)
+    for i in range(1, 40):
+        g = word(s, h, pen, .2, 1 - i * .01)
+        if g.bounds[2] - g.bounds[0] <= width:
+            return g
+    raise ValueError((s, h, width))
+
+
+def plate(w, h, cut=.45):
+    """Name plate: 45 degree cut on two opposite corners."""
+    return Polygon([(-w / 2, -h / 2), (w / 2 - cut, -h / 2), (w / 2, -h / 2 + cut), (w / 2, h / 2), (-w / 2 + cut, h / 2), (-w / 2, h / 2 - cut)])
+
+
+def tag(s):
+    """White plate with open letters."""
+    g = word(s, NEG, NEG_PEN, .26)
+    return plate(g.bounds[2] - g.bounds[0] + .8, TAG).difference(g)
+
+
+def tag_small(s, wide=1.0):
+    """The same plate where there is no room for it: white letters between its two ends."""
+    g = word(s, .95, .18, .24, wide)
+    w, h = g.bounds[2] - g.bounds[0] + 1.3, 1.25
+    return unary_union([g, plate(w, h, .35).difference(box(.38 - w / 2, -h, w / 2 - .38, h))])
+
+
+def chevron(k=1.0):
+    w, h, t = (x * k for x in CHEVRON)
+    y = -(h + t) / 2
+    return Polygon([(-w, y), (0, y + h), (w, y), (w, y + t), (0, y + h + t), (-w, y + t)])
+
+
+_logo = {}
+
+
+def logo(h, wordmark=True):
+    """Company logo from logo_9mm.kicad_mod, scaled only. wordmark=False: the drone alone, for places too small for the letters."""
+    if not _logo:
+        t = open(os.path.join(HERE, 'logo_9mm.kicad_mod')).read()
+        _logo[0] = [Polygon([(float(x), -float(y)) for x, y in re.findall(r'\(xy ([-\d.]+) ([-\d.]+)\)', m[1])]) for m in re.finditer(r'\(fp_poly\s+\(pts(.*?)\)\s+\(stroke', t, re.S)]
+    g = _logo[0]
+    if not wordmark:
+        low = min(p.bounds[1] for p in g)
+        g = [p for p in g if p.bounds[1] > low + 2.0]
+    g = unary_union([p.buffer(0) for p in g])
+    a, b, c, d = g.bounds
+    k = h / (d - b)
+    return affinity.scale(affinity.translate(g, -(a + c) / 2, -(b + d) / 2), k, k, origin=(0, 0))
+
+
+def swoosh(r, t, a0, a1, n=40):
+    """Arc of a rotor round the origin, t wide in the middle, pointed ends that stay printable; degrees."""
+    p = [(math.radians(a0 + (a1 - a0) * i / n), (PEN + (t - PEN) * math.sin(math.pi * i / n) ** .7) / 2) for i in range(n + 1)]
+    return Polygon([((r + w) * math.cos(a), (r + w) * math.sin(a)) for a, w in p] + [((r - w) * math.cos(a), (r - w) * math.sin(a)) for a, w in reversed(p)])
+
+
+def band(r, t, a0, a1, n=48):
+    p = [math.radians(a0 + (a1 - a0) * i / n) for i in range(n + 1)]
+    return Polygon([((r + t / 2) * math.cos(a), (r + t / 2) * math.sin(a)) for a in p] + [((r - t / 2) * math.cos(a), (r - t / 2) * math.sin(a)) for a in reversed(p)])
+
+
+# ------------------------------------------------------------------ the board with its free areas
+class Art:
+    def __init__(self, path, hidden=(), head=0):
+        """hidden: areas (side, polygon) where ink would not be seen; head: radius of screw head, nut or grommet at the mounting holes."""
+        self.b = b = Board(path)
+        self.holes = [p.at for r, p in sorted(b.parts.items()) if re.match(r'H\d', r)]
+        hidden = list(hidden) + [(s, Point(h).buffer(head)) for h in self.holes for s in SIDES if head]
+        self.ink = {s: [] for s in SIDES}
+        self.gold = {s: [] for s in SIDES}
+        self.dropped, self.log, self.named = [], [], set()
+        drills = [(u, v, d) for u, v, _, d, _ in b.vias] + [(*q.at, q.drill) for p in b.parts.values() for q in p.pads if q.drill]
+        self.drill = unary_union([Point(u, v).buffer(d / 2) for u, v, d in drills])
+        self.points = np.array([(u, v) for u, v, d in drills if d <= .4]).reshape(-1, 2)
+        self.reach = max([d / 2 for _, _, d in drills if d <= .4], default=.1) + TO_DRILL
+        rings = unary_union([Point(u, v).buffer(d / 2) for u, v, d, _, _ in b.vias])
+        self.block, self.solid, self.stay, self.open = {}, {}, {}, {}
+        for s in SIDES:
+            self.open[s] = unary_union([q.open[s] for p in b.parts.values() for q in p.pads if s in q.open])
+            bodies = [p.body for p in b.parts.values() if p.side == s and p.ref[0] != 'H' and p.ref[:3] != 'FID' and p.ref[:2] != 'TP'] + [g for t, g in hidden if t == s]
+            hard = [self.open[s].buffer(TO_PAD, quad_segs=8), unary_union([Point(u, v).buffer(d / 2 + TO_PAD) for u, v, d in drills if d > .4]), b.outline.buffer(5).difference(b.outline.buffer(-TO_EDGE))]
+            self.solid[s] = unary_union(hard + [g.buffer(TO_PART, join_style='mitre') for g in bodies])
+            self.block[s] = unary_union([self.solid[s], self.drill.buffer(TO_DRILL, quad_segs=6)])
+            ground = b.ground[s].buffer(-GOLD_IN)
+            foreign = unary_union([g for n, g in b.tracks[s] if n.lstrip('/') != 'GND'])
+            self.stay[s] = ground.difference(unary_union([rings.buffer(GOLD_VIA), foreign.buffer(GOLD_IN), self.block[s]]))
+        self._taken()
+
+    def _taken(self):
+        self.used = {s: unary_union(self.ink[s] + self.gold[s]) for s in SIDES}
+        self.test = {s: prepared.prep(self.block[s]) for s in SIDES}
+        self.near = {s: prepared.prep(self.solid[s]) for s in SIDES}
+
+    def put(self, g, u, v, rot=0, side='F'):
+        g = affinity.rotate(g, rot, origin=(0, 0))
+        return affinity.translate(affinity.scale(g, -1, 1, origin=(0, 0)) if side == 'B' else g, u, v)
+
+    def free(self, g, side, gold=False, space=TO_INK):
+        if gold and not self.stay[side].covers(g):
+            return False
+        return not self.test[side].intersects(g) and g.distance(self.used[side]) >= space
+
+    def add(self, g, side='F', gold=False):
+        (self.gold if gold else self.ink)[side].append(g)
+        self.used[side] = unary_union([self.used[side], g])
+        return g
+
+    def spots(self, g, side, places, space=TO_INK, vias=True):
+        """The first of the places (u, v, rot) where shape g is free. Its box stays off pads, parts and other ink; drills are avoided by the strokes (vias=True) or by the box."""
+        x0, y0, x1, y1 = g.bounds
+        f = -1 if side == 'B' else 1
+        places = np.array(places, float).reshape(-1, 3)
+        found = []
+        for rot in dict.fromkeys(places[:, 2]):
+            idx = np.nonzero(places[:, 2] == rot)[0]
+            h = affinity.rotate(box(x0, y0, x1, y1), rot, origin=(0, 0)).bounds
+            u, v = places[idx, 0], places[idx, 1]
+            q = shapely.box(u + min(f * h[0], f * h[2]), v + h[1], u + max(f * h[0], f * h[2]), v + h[3])
+            ok = ~shapely.intersects(self.solid[side], q)
+            if not self.used[side].is_empty:
+                ok[ok] = shapely.distance(self.used[side], q[ok]) >= space
+            found += [(i, rot) for i in idx[ok]]
+        far = self.reach + max(abs(x0), abs(x1)) + max(abs(y0), abs(y1))
+        body = (g if vias else box(x0, y0, x1, y1)).buffer(self.reach, quad_segs=6)
+        shapely.prepare(body)
+        for i, rot in sorted(found):
+            d = self.points - places[i, :2]
+            d = d[(abs(d[:, 0]) < far) & (abs(d[:, 1]) < far)] * (f, 1)
+            c, s = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+            if not shapely.contains_xy(body, d[:, 0] * c + d[:, 1] * s, d[:, 1] * c - d[:, 0] * s).any():
+                return int(i)
+        return None
+
+    def clear(self, g, side, u, v, rot, space, vias):
+        return self.spots(g, side, [(u, v, rot)], space, vias) is not None
+
+    def seek(self, name, choices, at, side='F', far=0, step=.1, rots=(0,), axis=None, space=TO_INK, vias=True, quiet=False):
+        """First free place wins. choices: shapes in order of preference; at: wanted places; far: how much it may move (axis 'u' or 'v' limits the direction)."""
+        n = int(far / step + .5)
+        moves = sorted(((i * step, j * step) for i in (range(-n, n + 1) if axis != 'v' else (0,)) for j in (range(-n, n + 1) if axis != 'u' else (0,)) if math.hypot(i, j) <= n), key=lambda m: (round(math.hypot(*m), 3), m))
+        places = [(u + du, v + dv, r) for du, dv in moves for u, v in at for r in rots]
+        for g in choices:
+            for over in ((False, True) if vias else (False,)):
+                i = self.spots(g, side, places, space, over)
+                if i is not None:
+                    u, v, r = places[i]
+                    self.log.append((name, side, u, v, min(math.hypot(u - a, v - b) for a, b in at)))
+                    return self.add(self.put(g, u, v, r, side), side)
+        if not quiet:
+            self.dropped.append((side, name))
+        return None
+
+    # -------------------------------------------------------------- pin names, pad names, marks
+    def pins(self, ref, names, side=None, far=.7, quiet=False, least=.72):
+        """Name beside every pin, away from the body, all starting on one line. All of them or none."""
+        p = self.b.parts[ref]
+        side = side or p.side
+        pads = [(q, names[q.num]) for q in p.pads if q.num in names and q.copper]
+        c = p.body.centroid
+        mu, mv = (sum(q.at[i] for q, _ in pads) / len(pads) for i in (0, 1))
+        flat = abs(pads[0][0].at[0] - pads[-1][0].at[0]) > abs(pads[0][0].at[1] - pads[-1][0].at[1])
+        du, dv = (0, math.copysign(1, mv - c.y)) if flat else (math.copysign(1, mu - c.x), 0)
+        for wide in [w for w in (1, .9, .8, .72) if w >= least]:
+            g = [word(n, PIN, PIN_PEN, .2, wide) for _, n in pads]
+            for i, side_step in ((i, k * .05) for i in range(int(far / .05) + 1) for k in (0, 1, -1, 2, -2, 3, -3, 4, -4)):
+                o = TO_PAD + .06 + i * .05
+                spot = []
+                for (q, n), w in zip(pads, g):
+                    x0, y0, x1, y1 = q.area.bounds
+                    l = (w.bounds[2] - w.bounds[0]) / 2
+                    spot.append((w, q.at[0] + side_step if flat else (x1 + o + l if du > 0 else x0 - o - l), (y1 + o + l if dv > 0 else y0 - o - l) if flat else q.at[1] + side_step))
+                r = 90 if flat else 0
+                if all(self.clear(w, side, u, v, r, .1, True) for w, u, v in spot):
+                    for w, u, v in spot:
+                        self.add(self.put(w, u, v, r, side), side)
+                    self.named.add(ref)
+                    return unary_union([self.put(box(*w.bounds), u, v, r, side) for w, u, v in spot])
+        if not quiet:
+            self.dropped.append((side, 'pin names ' + ref))
+        return None
+
+    def card(self, name, names, counts, at, side='F', far=3, step=.1, plates=None):
+        """Connector card: name plate with the pin list under it, for connectors with parts too close to the pins. The list starts at the triangle, like the connector at its pin 1.
+        counts: names per line, in order of preference. Without room for the card: the plate alone near the connector."""
+        plates = plates or [tag(name), tag_small(name), tag_small(name, .85)]
+        g = [lines([p, table(names, n, w)], .3) for n in counts for p in plates for w, k in ((.9, .5), (.9, .4), (.9, .6), (.9, .7), (.82, .4), (.82, .5), (.82, .6), (.82, .7), (.75, .4), (.75, .5), (.75, .6), (.72, .7), (.72, .8))]
+        if self.seek('card ' + name, g, at, side, far, step, quiet=True) is None:
+            self.dropped.append((side, 'pin list of ' + name))
+            self.seek('plate ' + name, plates, at, side, far, step)
+
+    def pad_name(self, ref, *names, far=.8, side=None, prefer='SNEW'):
+        """Name at a test or solder pad: below, above, beside; shorter variants last."""
+        p = self.b.parts[ref]
+        side = side or p.side
+        x0, y0, x1, y1 = p.pads[0].area.bounds
+        u, v = p.at
+        for n in names:
+            for wide in (1, .85, .72):
+                g = lines([word(x, PIN, PIN_PEN, .2, wide) for x in n.split('|')], .25)
+                l, h = (g.bounds[2] - g.bounds[0]) / 2 + TO_PAD + .12, (g.bounds[3] - g.bounds[1]) / 2 + TO_PAD + .12
+                at = {'S': (u, y0 - h), 'N': (u, y1 + h), 'E': (x1 + l, v), 'W': (x0 - l, v)}
+                if self.seek('name ' + ref, [g], [at[k] for k in prefer], side, 0, quiet=True) or self.seek('name ' + ref, [g], [at[k] for k in prefer], side, far, quiet=True):
+                    return n
+        self.dropped.append((side, 'name %s (%s)' % (ref, names[0])))
+        return None
+
+    def pad_row(self, names, side, prefer='SN', far=1.2):
+        """Names of a straight row of pads, all on one line."""
+        pads = [(unary_union([q.area for q in self.b.parts[r].pads]).bounds, n) for r, n in names]
+        for wide in (1, .9, .8, .7, .62):
+            g = [word(n, PIN, PIN_PEN, .2, wide) for _, n in pads]
+            for i in range(int(far / .05) + 1):
+                for k in prefer:
+                    n = 1 if k == 'N' else -1
+                    spot = []
+                    for (q, _), w in zip(pads, g):              # a name may slip sideways by 0.4 mm
+                        v = (q[3] if n > 0 else q[1]) + n * (PIN / 2 + TO_PAD + .12 + i * .05)
+                        for m in [k * .05 * f for k in range(9) for f in (1, -1)]:
+                            z = self.put(box(*w.bounds), (q[0] + q[2]) / 2 + m, v, 0, side)
+                            if self.clear(w, side, (q[0] + q[2]) / 2 + m, v, 0, .1, True) and all(z.distance(x[1]) >= .36 for x in spot):
+                                spot.append((self.put(w, (q[0] + q[2]) / 2 + m, v, 0, side), z))
+                                break
+                        else:
+                            break
+                    if len(spot) == len(pads):
+                        for w, _ in spot:
+                            self.add(w, side)
+                        return True
+        self.dropped.append((side, 'row of pad names ' + names[0][0]))
+        return False
+
+    def marks(self, skip=()):
+        """Pin 1: one small triangle that points at the pad. Diodes and LEDs: bar at the cathode (pad 1)."""
+        for ref, p in sorted(self.b.parts.items()):
+            pads = [q for q in p.pads if q.copper and q.num]
+            one = [q for q in pads if q.num == '1']
+            if ref in skip or ref in self.named or not one:
+                continue
+            q, s = one[0], p.side
+            x0, y0, x1, y1 = q.area.bounds
+            u, v = q.at
+            c = p.body.centroid
+            if re.match(r'(D|LED)\d', ref) and len(pads) == 2:
+                o = [k for k in pads if k is not q][0]
+                flat = abs(o.at[0] - u) > abs(o.at[1] - v)
+                n = math.copysign(1, u - o.at[0]) if flat else math.copysign(1, v - o.at[1])
+                for d in (TO_PAD + .14, TO_PAD + .24):
+                    g = box((x1 if n > 0 else x0) + n * d - .1, y0, (x1 if n > 0 else x0) + n * d + .1, y1) if flat else box(x0, (y1 if n > 0 else y0) + n * d - .1, x1, (y1 if n > 0 else y0) + n * d + .1)
+                    if self.shape('cathode', g, s, quiet=True, space=.1):
+                        break
+                else:
+                    self.dropped.append((s, 'cathode bar ' + ref))
+            elif ref[0] in 'UJ' and len({k.num for k in pads}) >= 5 or (ref[0] == 'J' and len(pads) > 3):
+                t = Polygon([(-.35, -.25), (.35, -.25), (0, .3)])              # points up
+                e = TO_PAD + .34
+                out = []
+                for d in (0, .1, .2, .3, .45, .6, .75):
+                    out += [(u, y0 - e - d, 0), (u, y1 + e + d, 180), (x0 - e - d, v, -90), (x1 + e + d, v, 90)]
+                far = max(math.hypot(a - c.x, b - c.y) for a, b, _ in out)
+                out.sort(key=lambda m: (round(max(abs(m[0] - u) - (x1 - x0) / 2, abs(m[1] - v) - (y1 - y0) / 2), 2), -math.hypot(m[0] - c.x, m[1] - c.y)))
+                for a, b, r, k in [(*m, k) for k in (1, .8) for m in out]:
+                    g = affinity.translate(affinity.rotate(affinity.scale(mark1(), k, k, origin=(0, 0)), r + 90, origin=(0, 0)), a, b)
+                    if self.shape('pin 1', g, s, quiet=True, space=.1):
+                        break
+                else:
+                    self.dropped.append((s, 'pin 1 mark ' + ref))
+
+    # -------------------------------------------------------------- brand
+    def front(self, at, side='F', small=(), corners=None):
+        """Flight direction: two chevrons on the axis, pointing to the front. Without room for them a strip of small ones on the axis (small: places), or one in each front corner (corners: u, v)."""
+        def strip(n, k, d):
+            return unary_union([affinity.translate(chevron(k), 0, (i - (n - 1) / 2) * d) for i in range(n)])
+        g = self.seek('flight direction', [strip(2, 1, 1)], [(0, v) for v in at], side, 1.5, .05, axis='v', quiet=True) if at else None
+        if g is None and small:
+            g = self.seek('flight direction', [strip(3, .42, .62), strip(2, .42, .62), strip(3, .36, .55), strip(2, .36, .55)], [(0, v) for v in small], side, 1.5, .05, axis='v', quiet=True)
+        if g is None and corners:
+            g = self.twins('flight direction', [strip(2, 1, 1), strip(2, .8, .8), strip(1, 1, 1)], corners, side, 2.5)
+        elif g is None:
+            self.dropped.append((side, 'flight direction'))
+        return g
+
+    def twins(self, name, choices, at, side='F', far=2, step=.1, quiet=False):
+        """The same shape left and right of the axis, only when both have room."""
+        n = int(far / step + .5)
+        u, v = at
+        for g in choices:
+            for i, j in sorted(((i, j) for i in range(-n, n + 1) for j in range(-n, n + 1)), key=lambda m: math.hypot(*m)):
+                p = [(s * (u + i * step), v + j * step) for s in (-1, 1)]
+                if all(self.clear(g, side, x, y, 0, TO_INK, True) for x, y in p):
+                    return [self.add(self.put(g, x, y, 0, side), side) for x, y in p]
+        if not quiet:
+            self.dropped.append((side, name))
+        return None
+
+    def name(self, title, data, side, at, h=7.0, far=4, least=5.4, step=.1):
+        """Logo with board name and data line, all on one axis. The gap below the logo and the width of the lines may give way to vias; without room for that, both look for their own places."""
+        n = int(far / step + .5)
+        w = [max(x.bounds[2] - x.bounds[0] for x in (word(title, TITLE, TITLE_PEN, .24), word(data, DATA, DATA_PEN, .22))) * k for k in (1, 1.04, 1.08, .96, 1.12, 1.16, 1.2)]
+        text = [lockup(title, data, 0, x) for x in w]
+        for i in range(int((h - least) / .2 + 1.5)):
+            g = logo(h - i * .2)
+            for u, v0 in at:
+                for j in sorted(range(-n, n + 1), key=abs):
+                    v = v0 + j * step
+                    if not self.clear(g, side, u, v, 0, TO_INK, True):
+                        continue
+                    for gap in (.9, 1, 1.1, 1.2, .8, 1.3, 1.4, 1.5, 1.6, .7, 1.7, 1.8, 1.9, 2, 2.1):
+                        for x in text:
+                            z = v + g.bounds[1] - gap - x.bounds[3]
+                            if self.clear(x, side, u, z, 0, TO_INK, True):
+                                self.log.append(('logo %.1f mm with name' % (h - i * .2), side, u, v, abs(j * step)))
+                                self.add(self.put(x, u, z, 0, side), side)
+                                return self.add(self.put(g, u, v, 0, side), side)
+        self.dropped.append((side, 'logo and name as one block'))
+        if self.seek('board name', text, at, side, far * 3, .1, axis='v'):
+            self.seek('logo', [logo(h - i * .2) for i in range(int((h - least) / .2 + 1.5))], at, side, far * 3, .1, axis='v')
+
+    def sign(self, side, at, h=6.0, far=6, least=5.4):
+        """Logo alone."""
+        return self.seek('logo', [logo(h - i * .2) for i in range(int((h - least) / .2 + 1.5))], at, side, far, .1)
+
+    # -------------------------------------------------------------- decoration: in equal pairs or not at all
+    def closed(self, side, gold=False):
+        """What decoration must keep off, made symmetric to the axis."""
+        g = unary_union([self.block[side], self.used[side].buffer(.3, quad_segs=2)])
+        if gold:
+            g = unary_union([g, self.b.outline.buffer(5).difference(self.stay[side])])
+        g = g.simplify(.01)
+        return unary_union([g, affinity.scale(g, -1, 1, origin=(0, 0))])
+
+    def rotors(self, r=4.9, slack=.6, t=.5, sides=SIDES, arm=True, outside=60, inside=(12, 82)):
+        """The four rotors of the logo at board scale: round every mounting hole a gold arc on the outside, two white ones and the arm on the inside.
+        An arc takes the longest free stretch and always ends in a point; the radius is common to the board side and gives way by slack to pass the vias."""
+        for s in sides:
+            stop = {k: prepared.prep(self.closed(s, k)) for k in (False, True)}
+            right = [h for h in self.holes if h[0] > 0]
+
+            def stretch(h, rad, a0, a1, gold):
+                step, best, run = 3, None, None
+                for a in range(int(a0), int(a1) + 1, step):
+                    p = affinity.translate(band(rad, t, a - step / 2, a + step / 2, 2), *h)
+                    if stop[gold].intersects(p):
+                        run = None
+                        continue
+                    run = (run[0], a) if run else (a, a)
+                    if best is None or run[1] - run[0] > best[1] - best[0]:
+                        best = run
+                return best if best and math.radians(best[1] - best[0]) * rad > 2.6 else None
+
+            def plan(rad):
+                out = []
+                for h in right:
+                    q = math.degrees(math.atan2(h[1], h[0])) if abs(h[1]) > 1 else 0
+                    for a0, a1, gold in ((q - outside, q + outside, True), (q + 180 + inside[0], q + 180 + inside[1], False), (q + 180 - inside[1], q + 180 - inside[0], False)):
+                        x = stretch(h, rad, a0, a1, gold)
+                        if x:
+                            out.append((h, x, gold))
+                return out
+            radii = sorted((r + i * .1 for i in range(-int(slack * 10 + .5), int(slack * 10 + .5) + 1)), key=lambda x: abs(x - r))
+            plans = [(rad, plan(rad)) for rad in radii]
+            rad, best = max(plans, key=lambda x: round(sum(a[1] - a[0] for _, a, _ in x[1]) / 12))
+            for h, (a0, a1), gold in best:
+                g = affinity.translate(swoosh(rad, t, a0, a1), *h)
+                for m in (g, affinity.scale(g, -1, 1, origin=(0, 0))):
+                    self.add(m, s, gold)
+            self.log.append(('rotors, radius %.1f mm, %d arcs of %d' % (rad, 2 * len(best), 6 * len(right)), s, 0, 0, 0))
+            if arm:                                     # all four or none
+                out = []
+                for h in right:
+                    d = -math.copysign(1, h[1])
+                    g = [affinity.translate(LineString([(.7, -d * .7), (-.7, d * .7)]).buffer(.27, cap_style='flat'), h[0] - .05 * off, h[1] + d * .05 * off) for off in sorted(range(58, 92), key=lambda i: abs(i - 72))]
+                    out.append(next((q for q in g if not stop[False].intersects(q)), None))
+                if all(out):
+                    for g in out:
+                        for m in (g, affinity.scale(g, -1, 1, origin=(0, 0))):
+                            self.add(m, s)
+
+    def edge(self, sides=SIDES, inset=.3, width=.22, least=2.5, gap=2.6):
+        """Fine line along the board edge, open at the front where the chevrons stand and at connectors; pieces shorter than least are left out."""
+        b, o = self.b, self.b.outline
+        ring = o.buffer(-inset, quad_segs=24).difference(o.buffer(-inset - width, quad_segs=24)).difference(box(-gap, 0, gap, 99)).intersection(box(0, -99, 99, 99))
+        x, y = b.w / 2, b.h / 2
+        for s in sides:
+            stop = [self.closed(s)]
+            for p in b.parts.values():
+                x0, y0, x1, y1 = p.body.bounds
+                if p.side != s or p.ref[0] not in 'JU' or min(x - max(abs(x0), abs(x1)), y - max(abs(y0), abs(y1))) > 1.2:
+                    continue
+                g = [box(x0, y0 if y1 < 0 else y1, x1, -99 if y1 < 0 else 99)] if y - max(abs(y0), abs(y1)) < 1.2 else [box(x1 if x0 > 0 else x0, y0, 99 if x0 > 0 else -99, y1)]
+                stop += [z for q in g for z in (q.buffer(.5, join_style='mitre'), affinity.scale(q, -1, 1, origin=(0, 0)).buffer(.5, join_style='mitre'))]
+            half = [max(parts_of(p.buffer(-PEN / 2 + .005).buffer(PEN / 2 - .005)), key=lambda g: g.area, default=None) for p in parts_of(ring.difference(unary_union(stop)))]
+            both = unary_union([m for q in half if q and q.area >= least * width for m in (q, affinity.scale(q, -1, 1, origin=(0, 0)))])
+            for q in parts_of(both.buffer(.004)):
+                self.add(q, s)
+
+    def shape(self, name, g, side='F', gold=False, space=TO_INK, quiet=False):
+        """Piece in board coordinates, whole or not at all."""
+        if self.free(g, side, gold, space):
+            return self.add(g, side, gold)
+        if not quiet:
+            self.dropped.append((side, name))
+        return None
+
+    # -------------------------------------------------------------- output
+    def write(self, path=None):
+        """Replaces all graphics on the legend and mask layers of the board file. Copper, parts and vias are not touched."""
+        text = strip(self.b.text)
+        out = []
+
+        def poly(p, layer):
+            out.append('\t(gr_poly\n\t\t(pts\n\t\t\t%s\n\t\t)\n\t\t(stroke\n\t\t\t(width 0)\n\t\t\t(type solid)\n\t\t)\n\t\t(fill yes)\n\t\t(layer "%s")\n\t\t(uuid "%s")\n\t)' % (
+                ' '.join('(xy %.4f %.4f)' % (self.b.cx + x, self.b.cy - y) for x, y in p), layer, uuid.uuid5(SPACE, '%s %d' % (layer, len(out)))))
+
+        def emit(g, layer):
+            for p in parts_of(g):
+                if p.interiors:                         # cut through the hole, 0.01 mm overlap hides the cut
+                    x = Polygon(p.interiors[0]).centroid.x
+                    y0, y1 = p.bounds[1] - 1, p.bounds[3] + 1
+                    emit(p.intersection(box(-99, y0, x + .005, y1)), layer)
+                    emit(p.intersection(box(x - .005, y0, 99, y1)), layer)
+                elif p.area > .004:
+                    poly(list(p.exterior.coords)[:-1], layer)
+        for s in SIDES:
+            for g in self.ink[s]:
+                emit(g, s + '.SilkS')
+            for g in self.gold[s]:
+                emit(g, s + '.Mask')
+        i = text.rindex('\n)')
+        m = text.rfind('\n\t(embedded_fonts')
+        i = m if m > 0 else i
+        open(path or self.b.path, 'w').write(text[:i] + '\n' + '\n'.join(out) + text[i:])
+        return len(out)
+
+    def check(self):
+        """Independent look at the result; returns the list of faults."""
+        bad = []
+        for s in SIDES:
+            ink, gold = unary_union(self.ink[s]), unary_union(self.gold[s])
+            for what, g, d in (('drill below ink', self.drill, 0), ('ink on open copper', self.open[s], TO_PAD - .01), ('ink at the edge', self.b.outline.exterior, TO_EDGE - .01)):
+                if not ink.is_empty and ink.distance(g) <= d:
+                    bad.append((s, what, round(ink.distance(g), 3)))
+            if not gold.is_empty:
+                if not self.b.ground[s].covers(gold):
+                    bad.append((s, 'gold outside the ground copper'))
+                if gold.distance(self.drill) < .1:
+                    bad.append((s, 'via in gold'))
+                if gold.distance(ink) < TO_INK - .01:
+                    bad.append((s, 'ink at gold', round(gold.distance(ink), 3)))
+            thin = [round(p.buffer(-PEN / 2 + .012).area, 3) for g in self.ink[s] for p in parts_of(g) if p.buffer(-PEN / 2 + .012).is_empty]
+            if thin:
+                bad.append((s, 'thin pieces', len(thin)))
+        return bad
+
+    def report(self, name):
+        bad = self.check()
+        print('%s: ink pieces F %d B %d, gold F %d B %d' % (name, len(self.ink['F']), len(self.ink['B']), len(self.gold['F']), len(self.gold['B'])))
+        for n, s, u, v, d in self.log:
+            if d > .75:
+                print('  moved %.1f mm: %s (%s) at %.1f, %.1f' % (d, n, s, u, v))
+        print('  dropped:', ', '.join('%s (%s)' % (n, s) for s, n in self.dropped) or 'none')
+        print('  faults:', bad or 'none')
+        return bad
+
+
+def lines(rows, space=.45, align=0):
+    """Rows of finished shapes, first one on top, as one block round the origin. align -1 left, 0 centred, 1 right."""
+    high = [g.bounds[3] - g.bounds[1] for g in rows]
+    y, out = (sum(high) + space * (len(rows) - 1)) / 2, []
+    for g, h in zip(rows, high):
+        x0, y0, x1, _ = g.bounds
+        out.append(affinity.translate(g, -(x0 if align < 0 else x1 if align > 0 else (x0 + x1) / 2), y - h - y0))
+        y -= h + space
+    g = unary_union(out)
+    return affinity.translate(g, -(g.bounds[0] + g.bounds[2]) / 2, 0)
+
+
+def mark1():
+    """Pin 1, points to the right."""
+    return Polygon([(-.3, -.35), (.25, 0), (-.3, .35)])
+
+
+def row(names, wide=.9, first=True):
+    """Pin names in pin order in one line; the triangle stands before pin 1."""
+    g = word(' '.join(names), PIN, PIN_PEN, .2, wide)
+    return unary_union([g, affinity.translate(mark1(), g.bounds[0] - .45, 0)]) if first else g
+
+
+def table(names, count, wide=.9, gap=.4):
+    """Pin list in lines of count names, set in columns, the triangle before pin 1."""
+    g = [word(n, PIN, PIN_PEN, .2, wide) for n in names]
+    x, out = 0, []
+    for c in range(count):
+        col = g[c::count]
+        for i, w in enumerate(col):
+            out.append(affinity.translate(w, x - w.bounds[0], -i * (PIN + .3)))
+        x += max(w.bounds[2] - w.bounds[0] for w in col) + gap
+    g = unary_union(out + [affinity.translate(mark1(), -.45, 0)])
+    a, b, c, d = g.bounds
+    return affinity.translate(g, -(a + c) / 2, -(b + d) / 2)
+
+
+def lockup(title, data, h=7.0, width=None):
+    """Logo, board name and data line on one axis, both lines equally wide."""
+    g = word(title, TITLE, TITLE_PEN, .3)
+    d = word(data, DATA, DATA_PEN, .24)
+    w = width or max(g.bounds[2] - g.bounds[0], d.bounds[2] - d.bounds[0])
+    text = lines([fit(title, TITLE, TITLE_PEN, w), fit(data, DATA, DATA_PEN, w)], .55)
+    return lines([logo(h), text], .95) if h else text
+
+
+def run(draw, board, **kw):
+    """Draws the artwork of one board and writes it into the file. The graphics that footprints bring along are also taken out of the library, so that both stay equal."""
+    a = Art(board, **kw)
+    draw(a)
+    bad = a.report(os.path.basename(board))
+    print('  items written:', a.write())
+    for lib in os.listdir(os.path.dirname(os.path.abspath(board))):
+        if lib.endswith('.pretty'):
+            lib = os.path.join(os.path.dirname(os.path.abspath(board)), lib)
+            for f in os.listdir(lib):
+                if f.endswith('.kicad_mod'):
+                    old = open(os.path.join(lib, f)).read()
+                    new = strip(old)
+                    if new != old:
+                        open(os.path.join(lib, f), 'w').write(new)
+    return 1 if bad else 0
