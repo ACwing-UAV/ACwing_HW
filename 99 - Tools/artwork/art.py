@@ -85,11 +85,11 @@ def tag(s):
     return plate(g.bounds[2] - g.bounds[0] + .8, TAG).difference(g)
 
 
-def tag_small(s, wide=1.0):
+def tag_small(s, wide=1.0, h=.95, pen=.18, high=1.25, end_=.38, gap=.27):
     """The same plate where there is no room for it: white letters between its two ends."""
-    g = word(s, .95, .18, .24, wide)
-    w, h = g.bounds[2] - g.bounds[0] + 1.3, 1.25
-    return unary_union([g, plate(w, h, .35).difference(box(.38 - w / 2, -h, w / 2 - .38, h))])
+    g = word(s, h, pen, .24, wide)
+    w = g.bounds[2] - g.bounds[0] + 2 * (end_ + gap)
+    return unary_union([g, plate(w, high, .35).difference(box(end_ - w / 2, -high, w / 2 - end_, high))])
 
 
 def chevron(k=1.0):
@@ -129,9 +129,11 @@ def band(r, t, a0, a1, n=48):
 
 # ------------------------------------------------------------------ the board with its free areas
 class Art:
-    def __init__(self, path, hidden=(), head=0):
+    def __init__(self, path, hidden=(), head=0, soft=()):
         """hidden: areas (side, polygon) where ink would not be seen; head: radius of screw head, nut or grommet at the mounting holes."""
         self.b = b = Board(path)
+        self.soft = [v for v in b.vias if any(math.hypot(v[0] - x, v[1] - y) < .002 for x, y in soft)]     # stitching vias that may give way, see make_room.py
+        b.vias = [v for v in b.vias if v not in self.soft]
         self.holes = [p.at for r, p in sorted(b.parts.items()) if re.match(r'H\d', r)]
         hidden = list(hidden) + [(s, Point(h).buffer(head)) for h in self.holes for s in SIDES if head]
         self.ink = {s: [] for s in SIDES}
@@ -169,7 +171,7 @@ class Art:
     def free(self, g, side, gold=False, space=TO_INK):
         if gold and not self.stay[side].covers(g):
             return False
-        return not self.test[side].intersects(g) and g.distance(self.used[side]) >= space
+        return not self.test[side].intersects(g) and (self.used[side].is_empty or g.distance(self.used[side]) >= space)
 
     def add(self, g, side='F', gold=False):
         (self.gold if gold else self.ink)[side].append(g)
@@ -327,7 +329,7 @@ class Art:
             self.dropped.append((side, 'pin list of ' + name))
             self.seek('plate ' + name, plates, at, side, far, step)
 
-    def pad_name(self, ref, *names, far=.8, side=None, prefer='SNEW', wides=(1, .85, .72), space=TO_INK):
+    def pad_name(self, ref, *names, far=.8, side=None, prefer='SNEW', wides=(1, .85, .72), space=TO_INK, quiet=False):
         """Name at a test or solder pad: below, above, beside; shorter variants last."""
         p = self.b.parts[ref]
         side = side or p.side
@@ -347,7 +349,8 @@ class Art:
                 for reach in (0, far):
                     if self.seek('name ' + ref, [g], [at[k] for k in prefer], side, reach, space=space, quiet=True, ok=mine):
                         return n
-        self.dropped.append((side, 'name %s (%s)' % (ref, names[0])))
+        if not quiet:
+            self.dropped.append((side, 'name %s (%s)' % (ref, names[0])))
         return None
 
     def pad_row(self, names, side, prefer='SN', far=1.2, apart=.36):
@@ -520,9 +523,21 @@ class Art:
         return self.seek('logo', [logo(h - i * .1) for i in range(int((h - least) / .1 + 1.5))], at, side, far, step)
 
     # -------------------------------------------------------------- decoration: in equal pairs or not at all
-    def keep_edge(self, width=.8):
+    def keep_edge(self, width=.8, area=None):
         """Keeps names and logo off the strip along the board edge that belongs to the rim. Call it first."""
         ring = self.b.outline.buffer(60).difference(self.b.outline.buffer(-width))
+        ring = ring if area is None else ring.intersection(area)
+        for s in SIDES:
+            self.solid[s] = unary_union([self.solid[s], ring])
+            shapely.prepare(self.solid[s])
+            self.near[s] = prepared.prep(self.solid[s])
+
+    def keep_holes(self, radius=4.15, gap=(113, 147)):
+        """Keeps names and logos off the ring round the mounting holes that belongs to the rotors; gap: sector between the blades (and its mirror image) that stays open for them."""
+        def wedge(a0, a1):
+            return Polygon([(0, 0)] + [(9 * math.cos(math.radians(a)), 9 * math.sin(math.radians(a))) for a in np.linspace(a0, a1, 9)])
+        g = Point(0, 0).buffer(radius).difference(unary_union([wedge(*gap), wedge(450 - gap[1], 450 - gap[0])]))
+        ring = unary_union([affinity.translate(affinity.scale(g, math.copysign(1, h[0]), math.copysign(1, h[1]), origin=(0, 0)), *h) for h in self.holes])
         for s in SIDES:
             self.solid[s] = unary_union([self.solid[s], ring])
             shapely.prepare(self.solid[s])
@@ -585,6 +600,127 @@ class Art:
                     for g in out:
                         for m in (g, affinity.scale(g, -1, 1, origin=(0, 0))):
                             self.add(m, s)
+
+    def cards(self, places, sizes, step=.05, pairs=()):
+        """All connector names on cards of one size, the largest with which every one finds room beside its connector. places: name -> (side, wanted place, far)."""
+        for size in sizes:
+            def all_of_them():
+                for m, n, at, far in pairs:
+                    if not self.twins('cards %s, %s' % (m, n), [(tag_small(m, **size), tag_small(n, **size))], at, 'F', far, step, quiet=True):
+                        return False
+                return all([self.seek('card ' + n, [tag_small(n, **size)], [at], s, far, step, quiet=True) is not None for n, (s, at, far) in places.items()])
+            if self.attempt([all_of_them]):
+                return size
+        for n, (s, at, far) in list(places.items()) + [(n, ('F', (at[0] * f, at[1]), far)) for m, o, at, far in pairs for n, f in ((m, -1), (o, 1))]:
+            self.seek('card ' + n, [tag_small(n, **sizes[-1])], [at], s, far, step)
+        return None
+
+    def pin_one(self, refs, far=1.6):
+        """Triangle at pin 1 of every connector, at the end of the row or in front of the pin; clearly nearer to pin 1 than to any other pad of the connector."""
+        for ref in refs:
+            p = self.b.parts[ref]
+            s = p.side
+            one = [q for q in p.pads if q.num == '1' and q.copper][0]
+            rest = unary_union([q.area for q in p.pads if q.copper and q is not one])
+            x0, y0, x1, y1 = one.area.bounds
+            u, v = one.at
+            c = p.body.centroid
+            best = None
+            for k in (1.15, 1, .85):
+                g0 = affinity.scale(mark1(), k, k, origin=(0, 0))
+                for turn, du, dv in ((0, -1, 0), (180, 1, 0), (90, 0, -1), (-90, 0, 1)):
+                    g = affinity.rotate(g0, turn, origin=(0, 0))
+                    r = .3 * k + TO_PAD + .04
+                    for d in np.arange(0, far, .05):
+                        for e in np.arange(0, .65, .05):
+                            for f in ((1, -1) if e else (1,)):
+                                a = (x0 - r - d if du < 0 else x1 + r + d) if du else u + e * f
+                                b = (y0 - r - d if dv < 0 else y1 + r + d) if dv else v + e * f
+                                z = affinity.translate(g, a, b)
+                                near = z.distance(one.area)
+                                if near + .12 > z.distance(rest):
+                                    continue
+                                cost = d + 1.5 * e + (1.15 - k) * 2 + (.25 if (a - c.x) * (u - c.x) + (b - c.y) * (v - c.y) < 0 else 0)
+                                if (best is None or cost < best[0]) and self.free(z, s, space=.12):
+                                    best = (cost, z)
+            if best:
+                self.add(best[1], s)
+                self.arrows.append((ref, s, (best[1].centroid.x, best[1].centroid.y)))
+                self.named.add(ref)
+            else:
+                self.dropped.append((s, 'pin 1 mark ' + ref))
+
+    def blades(self, radii=(3.95, 3.9, 3.85, 3.8, 3.75, 3.74), pens=(.42, .4, .38, .36), inside=(181, 269), longest=(52, 34), least=(22, 20), inner=3.54, sides=SIDES):
+        """The rotors of the family for boards without room round the holes: one blade outside, two inside, the same at every hole, mirrored from corner to corner, close to the grommet.
+        Outside gold on every side whose ground copper allows it at all holes, else white. Lengths are common to the board: the longest that every hole carries."""
+        def make(rad, a, half, h):
+            return affinity.translate(affinity.scale(swoosh(rad, t, a - half, a + half), math.copysign(1, h[0]), math.copysign(1, h[1]), origin=(0, 0)), *h)
+
+        def fits(rad, a, half, s, gold):
+            g = [make(rad, a, half, h) for h in self.holes]
+            return all((not gold or self.stay[s].covers(x)) and not self.test[s].intersects(x) and (self.used[s].is_empty or x.distance(self.used[s]) >= .2) for x in g)
+        best = None
+        for rad, t in [(r, w) for w in pens for r in radii]:
+            if rad - t / 2 < inner:
+                continue
+            two = next((k for k in range(longest[1], least[1] - 1, -1) if all(fits(rad, a, k, s, False) for a in inside for s in sides)), 0)
+            for gold in (sides, sides[1:], sides[:1], ()) if two else ():
+                one = next((k for k in range(longest[0], least[0] - 1, -1) if all(fits(rad, 45, k, s, s in gold) for s in sides)), 0)
+                if one and two:
+                    score = one + 2 * two + 40 * len(gold) + 100 * t
+                    if best is None or score > best[0]:
+                        best = (score, rad, one, two, gold, t)
+        if not best:
+            self.dropped.append(('F+B', 'rotors'))
+            return None
+        _, rad, one, two, gold, t = best
+        for s in sides:
+            for a, k, g in ((45, one, s in gold), (inside[0], two, False), (inside[1], two, False)):
+                for h in self.holes:
+                    self.add(make(rad, a, k, h), s, g)
+            self.log.append(('blades %.2f mm wide, radius %.2f mm, outside %d deg %s, inside 2 x %d deg' % (t, rad, 2 * one, 'gold' if s in gold else 'white', 2 * two), s, 0, 0, 0))
+        return best
+
+    def echo(self, want=12, width=.22, first=.51, least=2.4, sides=SIDES):
+        """White line inside the gold rim, round the corners: one distance for the board, equally long on both arms, left and right and on both sides; front and rear corners may differ in length."""
+        o = self.b.outline
+        found = None
+        for d in np.arange(first + .16 + width / 2, 1.35, .02):
+            line = o.buffer(-d, quad_segs=48).exterior
+            total, arms = 0, {}
+            for y in (1, -1):
+                c = line.project(Point(self.b.w / 2, y * self.b.h / 2))
+                pts = [np.array([line.interpolate((c + f * x) % line.length).coords[0] for x in np.arange(0, want / 2 + .01, .05)]) for f in (1, -1)]
+                ok = np.ones(len(pts[0]), bool)
+                for s in sides:
+                    for q in pts:
+                        for m in (1, -1):
+                            z = shapely.buffer(shapely.points(q * (m, 1)), width / 2)
+                            ok &= ~shapely.intersects(self.block[s], z) & (shapely.distance(self.used[s], z) >= .15 if not self.used[s].is_empty else True)
+                n = len(ok) if ok.all() else int(np.argmin(ok))
+                arms[y] = (n - 1) * .05 - .02 if n > 1 and 2 * (n - 1) * .05 >= least else 0
+                total += arms[y]
+            if total and (found is None or total - (d - first) > found[0]):
+                found = (total - (d - first), d, arms)
+        if not found:
+            self.dropped.append(('F+B', 'echo'))
+            return None
+        _, d, arms = found
+        for y, arm in arms.items():
+            if not arm:
+                self.dropped.append(('F+B', 'echo at the %s corners' % ('front' if y > 0 else 'rear')))
+                continue
+            edge_ = []
+            for off, cut in ((-width / 2, 0), (width / 2, width)):                      # 45 degree ends, longer outside like the rim
+                line = o.buffer(-d - off, quad_segs=48).exterior
+                c = line.project(Point(self.b.w / 2, y * self.b.h / 2))
+                edge_.append([line.interpolate((c + x) % line.length).coords[0] for x in np.linspace(-arm + cut, arm - cut, 90)])
+            g = Polygon(edge_[0] + edge_[1][::-1]).buffer(0)
+            for s in sides:
+                for m in (g, affinity.scale(g, -1, 1, origin=(0, 0))):
+                    self.add(m, s)
+        self.log.append(('echo %.2f mm from the edge, front %.1f mm, rear %.1f mm long' % (d, 2 * arms[1], 2 * arms[-1]), 'F+B', 0, 0, 0))
+        return d, arms
 
     # -------------------------------------------------------------- edge
     @staticmethod

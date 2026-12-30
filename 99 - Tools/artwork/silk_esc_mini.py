@@ -7,30 +7,32 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, '..', '..', '99 - Tools', 'artwork')]
 from art import *  # noqa
 
-LINK = {str(i + 1): n for i, n in enumerate('BAT GND CUR TLM M1 M2 M3 M4'.split())}         # pin number -> name, same as on the FC
 SETUP = {'head': 3.4}
+ZONES = {}                                              # parts that no ground via may move away from: {'U1': 1.5}
+SIZES = [dict(h=.95, pen=.18, high=1.25, wide=w) for w in (1, .92, .85)] + [dict(h=.85, pen=.16, high=1.15, wide=w) for w in (1, .92, .85)]       # cards as on the FC Mini
 
 
 def content(a):
-    a.keep_edge()
     b = a.b
+    v = b.h / 2
+    a.keep_edge(1.1, unary_union([box(-99, v - 9, 99, 99), box(-99, -99, 99, 9 - v)]))      # rim and echo
+    a.keep_holes()
     link = [p for r, p in sorted(b.parts.items()) if r[0] == 'J' and len([q for q in p.pads if q.num.isdigit()]) == 8]
-    for p in link:                                      # names at the pins; where parts stand too close, a card beside the connector
-        if not a.pins(p.ref, LINK, quiet=True):
-            a.card(p.ref, 'FC', LINK, [4], [p.body.centroid.coords[0]], p.side, far=9)
-    a.marks()
+    a.pin_one([p.ref for p in link])
+    a.cards({'FC': (p.side, p.body.centroid.coords[0], 9) for p in link}, SIZES)
+    # to add with the final references: a.pad_name / a.pad_row for battery, motor and test pads
 
 
 def brand(a):
     v = a.b.h / 2
-    a.front([v - 2], 'F', small=[v - 2], corners=(9, v - 3))
-    a.front([v - 2], 'B', small=[v - 2], corners=(9, v - 3))
     a.name('ESC MINI', '2S-6S / REV A', 'B', [(0, 2)], 7, 8)
+    a.front(None, 'F', corners=(9, v - 3), same=True)
 
 
 def decorate(a):
-    a.rotors()
     a.rim()
+    a.echo(12)
+    a.blades()
 
 
 if __name__ == '__main__':

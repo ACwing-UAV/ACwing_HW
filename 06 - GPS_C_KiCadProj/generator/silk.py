@@ -8,6 +8,7 @@ from art import *  # noqa
 
 QWIIC = {'1': 'GND', '2': '3V3', '3': 'SDA', '4': 'SCL'}
 SETUP = {'head': 3.2}
+ZONES = {'U3': 3}                                       # no ground via moves here: compass
 
 
 def content(a):
@@ -33,6 +34,7 @@ def brand(a):
 def decorate(a):
     a.rotors()
     a.rim()
+    a.echo(14)
 
 
 if __name__ == '__main__':

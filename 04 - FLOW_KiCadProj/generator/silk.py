@@ -8,6 +8,7 @@ from art import *  # noqa
 
 QWIIC = {'1': 'GND', '2': '3V3', '3': 'SDA', '4': 'SCL'}
 SETUP = {}
+ZONES = {}
 
 
 def content(a):
@@ -28,6 +29,7 @@ def brand(a):
 def decorate(a):
     a.rotors(r=2.75, slack=.4, t=.4, arm=False, inside=(14, 110))
     a.rim()
+    a.echo(10)
 
 
 if __name__ == '__main__':

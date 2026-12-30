@@ -99,7 +99,10 @@ class Board:
             if sub(t, 'layer')[0][1][1:] == '.Cu' and s in SIDES:
                 p = [num(t, k)[:2] for k in ('start', 'mid', 'end') if sub(t, k)]
                 self.tracks[s].append((self._net(t), LineString([self.uv(*q) for q in p]).buffer(num(t, 'width')[0] / 2)))
+        self.inner = [(sub(x, 'layer')[0][1], self._net(x), LineString([self.uv(*num(x, k)[:2]) for k in ('start', 'end')]).buffer(num(x, 'width')[0] / 2)) for x in sub(n, 'segment') if sub(x, 'layer')[0][1].startswith('In')]
+        self.ends = [(self._net(x), self.uv(*num(x, k)[:2])) for x in sub(n, 'segment') for k in ('start', 'end')]
         self.ground = {s: [] for s in SIDES}
+        self.fills = [(sub(q, 'layer')[0][1], (sub(z, 'net_name') or [[0, self._net(z)]])[0][1], Polygon([self.uv(float(p[1]), float(p[2])) for p in sub(sub(q, 'pts')[0], 'xy')]).buffer(0)) for z in sub(n, 'zone') for q in sub(z, 'filled_polygon')]
         for z in sub(n, 'zone'):
             name = (sub(z, 'net_name') or [[0, self._net(z)]])[0][1]
             if name.lstrip('/') != 'GND':
@@ -154,6 +157,7 @@ class Board:
             pad.num, pad.kind, pad.net, pad.at, pad.area = q[1], q[2], self._net(q), (u, v), affinity.translate(g, u, v)
             m = num(q, 'solder_mask_margin') or num(f, 'solder_mask_margin') or [self.margin]
             pad.open = {s: pad.area.buffer(m[0], join_style='mitre') for s in SIDES if any(x in ('*.Mask', s + '.Mask', 'F&B.Mask') for x in layers)}
+            pad.clear = (num(q, 'clearance') or num(f, 'clearance') or [0])[0]
             pad.copper = [s for s in SIDES if any(x in ('*.Cu', s + '.Cu', 'F&B.Cu') for x in layers)]
             d = sub(q, 'drill')
             pad.drill = max([float(x) for x in d[0][1:] if isinstance(x, str) and re.match(r'^[\d.]+$', x)], default=0) if d else 0
