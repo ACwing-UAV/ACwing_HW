@@ -37,7 +37,7 @@ UN = [block(LDO, (13, -8), 'U3', free='both'), block(MCU, (0, 0), 'U4'), block(U
       block('U2 L2 C16 C15', (3.9, 18.6 + X), 'U2', 'B', 0, 'macro'), dict(parts=[('J8', 0, 0, 270, 'B')], at=[14.35 + X, 0.0], side='B', k=0, free='near', name='J8', anchor='J8')]
 for r, p in FIX.items(): UN.append(dict(parts=[(r, 0, 0, p[2], p[3])], at=[p[0], p[1]], side=p[3], k=0, free=False, name=r, anchor=r))
 for u in UN:
-    if u['name'] == 'U8': u['parts'] = [(r, .4, -1.58, rot, s) if r == 'C48' else (r, x, y, rot, s) for r, x, y, rot, s in u['parts']]      # clear of the round corner
+    if u['name'] == 'U8': u['parts'] = [(r, 1.01, -1.58, rot, s) if r == 'C48' else (r, x, y, rot, s) for r, x, y, rot, s in u['parts']]      # clear of the round corner
 UN.append(dict(parts=[('LED%d' % (6 + i), 2.0 * i, 0, 90, 'T') for i in (0, -1, 1)], at=[13.4, 20.9 + X], side='T', k=0, free='T', name='LED6', anchor='LED6'))      # green, yellow, red in one row
 used = {q[0] for u in UN for q in u['parts']}
 BOT = {'Q3', 'Q1', 'FB1', 'C14', 'FID4', 'FID5', 'FID6', *('TP%d' % i for i in (*range(1, 11), 13, 14)), 'C10', 'R6', 'R5', 'C12', 'C11', 'R7', 'C13', 'R8'}; TOPS = {'R3', 'R4', 'C6', 'R30', 'R31', 'R62', 'R63', 'R64', 'R65', 'D1', 'F1', 'FID1', 'FID2', 'FID3', 'D5', 'Q2', 'U10', 'U12'}
