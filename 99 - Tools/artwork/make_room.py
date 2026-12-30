@@ -3,6 +3,7 @@
 A via may move (0.5 mm at most) only when it is a mere stitching via: net GND, no track on it, not at a pad, at least 1 mm from every signal via, not in a protected zone (ZONES in silk.py:
 part -> margin in mm). The new place keeps clear of all other copper on all layers, of holes, edge and artwork, and no signal via gets a longer way to its nearest ground via.
 Without such a place it is removed when another ground via stands within 2.6 mm; otherwise the artwork gives way.
+ROOM in silk.py: boxes u0, v0, u1, v1 outside of which no via moves.
 usage: make_room.py <silk.py> <board.kicad_pcb> [strip along the edge in mm: only vias in it may move]
 """
 import importlib.util
@@ -38,7 +39,7 @@ def main(silk, path, strip=None, fixed=frozenset()):
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
     b = Board(path)
-    soft = [v[:2] for v in movable(b, getattr(m, 'ZONES', {}), strip) if v[:2] not in fixed]
+    soft = [v[:2] for v in movable(b, getattr(m, 'ZONES', {}), strip) if v[:2] not in fixed and any(x0 <= v[0] <= x1 and y0 <= v[1] <= y1 for x0, y0, x1, y1 in getattr(m, 'ROOM', [(-999, -999, 999, 999)]))]
     a = Art(path, soft=soft, **m.SETUP)
     m.content(a), m.brand(a), m.decorate(a)
     print('dropped with free vias:', a.dropped or 'none')
