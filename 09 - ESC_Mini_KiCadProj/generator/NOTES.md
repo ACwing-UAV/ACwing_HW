@@ -1,6 +1,6 @@
 # ESC Mini rev A - state of the layout work
 
-**State (2026-12-30, evening):** the channel pattern closes: 0 conflicts on 6 layers (`state/`: placement, element order, routes of channel 4). Next is the whole board (`assemble.py`).
+**State (2026-12-30, evening):** **correction:** the 0 conflicts of the evening were wrong: the router did not count tracks under the pads of parts moved later. True value 126 cells (`router.c`, conflict() repaired). 8 layers chosen: the closed common lines need In5. Next is the whole board (`assemble.py`).
 
 - Pattern: channel 4 (front left) is drawn once; 3 = turned 180 degrees round (-8.55, 0), 2 and 1 = moved by 17.1 mm. `rt.py sym` routes only channel 4 with its images as neighbours, so all channels get the same copper; common lines end in a via.
 - `place.py` table and geometry, `place2.py` edge strips, `place3.py` + `anneal.c` small parts and vias (length, crossings, room on BOTH sides for every via), `local.py` placement <-> routing (stop: `touch <work>/stop`; never kill by name, other agents run a `local.py` too), `hand.py` moves by hand.

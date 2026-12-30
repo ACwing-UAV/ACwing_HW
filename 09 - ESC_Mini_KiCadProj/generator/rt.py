@@ -35,7 +35,7 @@ def touched(rows, q):
     """Inner layers on which copper of the net meets the via q: only there it keeps its ring."""
     return {z[0] for z in rows if len(z) == 5 and z[0] >= 2 and min(math.dist(z[1:3], q[1:]), math.dist(z[3:5], q[1:])) < .03}
 def solve(pos, half=False, sym=False, start=None, it=60, work='/tmp/escm_build/w', fixed=None, exe='/tmp/escm_build/router%d' % len(LN), env=None, dry=False, extra_vias=(), pre=None, ready=()):
-    half = half or sym; PLANEQ = PLANE
+    half = half or sym; PLANEQ = PLANE + (tuple(BUS) if sym and len(LN) == 5 else ()); buses = {} if len(LN) == 5 else BUS                # 8 layers: the common lines end in a via, In5 carries them
     PV = list(pl.VIAS) + [(n, u, v, .45, .2) for n, u, v in extra_vias]
     os.makedirs(work, exist_ok=True); start, fixed, pre = start or {}, fixed or {}, pre or {}
     ox, oy, W, HH = (-17.55, -7.55, 361, 303) if half else (-23.05, -20.05, 923, 803); x1, y1 = ox + (W - 1) * H, oy + (HH - 1) * H
@@ -46,7 +46,7 @@ def solve(pos, half=False, sym=False, start=None, it=60, work='/tmp/escm_build/w
             if near(u - w / 2, v - h / 2, u + w / 2, v + h / 2, 4.0 if r[0] == 'H' else .7): PAD.setdefault((r, num), []).append((u, v, w, h, 1 if p[3] == 'B' else 0))
     net_of = lambda k: d.PARTS[k[0]]['pins'].get(k[1]) or ''
     mine = lambda n: n not in fixed and (n in PLANEQ or n in BUS or re.search(r'4$', re.sub(r'(?<=^M4)[ABC]$', '', n)) if sym else not half or n in PLANE or n in PORT or re.search(r'[34]$', re.sub(r'(?<=^M[34])[ABC]$', '', n)))
-    nets = sorted({n for (r, k) in PAD for n in [net_of((r, k))] if n and n != 'VBAT_IN' and mine(n)} | ({'M1', 'M2'} if half and not sym else {'MX4'} if sym else set()))
+    nets = sorted({n for (r, k) in PAD for n in [net_of((r, k))] if n and n != 'VBAT_IN' and mine(n)} | ({'M1', 'M2'} if half and not sym else {'MX4'} if sym and buses else set()))
     rank = lambda n: (0 if re.match(r'G[HL]|D[HL]|BS', n) else 1 if re.match(r'M\d[ABC]$', n) else 2 if re.match(r'SW_|CB_', n) else 3 if n in PLANE else 4 if n == 'V10' else 5 if re.match(r'B[ABCN]\d', n) else 6 if n != '3V3' else 7, n)
     nets.sort(key=rank); ids = {n: i + 1 for i, n in enumerate(nets)}; extra = {}; nid = lambda n: ids.get(n) or extra.setdefault(n, len(ids) + 1 + len(extra)); combos, out, lines = [(.1, .2, 2)], [], []
     def cls(*c):
@@ -103,14 +103,14 @@ def solve(pos, half=False, sym=False, start=None, it=60, work='/tmp/escm_build/w
         if half and not sym and n in PORT:
             groups.append([(2, (XL + .2, PORT[n]))])
             if n[0] != 'M' or n in ('M1', 'M2'): groups.append([(2, (XR - .2, PORT[{'M2': 'M4', 'M1': 'M3'}.get(n, n)]))])
-        if sym and n in BUS: groups += [[(2, (XL, BUS[n]))]] + ([[(2, (XR, BUS[n]))]] if n != 'M4' else [])
+        if sym and n in buses: groups += [[(2, (XL, BUS[n]))]] + ([[(2, (XR, BUS[n]))]] if n != 'M4' else [])
         if n in PLANEQ: groups.insert(0, vias)                                                   # copper that exists already
         elif vias or have: groups.insert(0, vias + [('b', l, b) for l, b in have])
         if len(groups) < 2: continue
-        if sym: I3 = float(os.environ.get('IN3', 1.3)); lc4 = (1, 1, 99, 99) if n in PLANEQ else (1.2, 1.2, 1.0, 1.0) if n in BUS else (1, 1, I3, 1.15) if not re.match(r'G[HL]|D[HL]|BS', n) else (1, 1.05, I3, 1.3)
+        if sym: I3 = float(os.environ.get('IN3', 1.1)); lc4 = (1, 1, 99, 99) if n in PLANEQ else (1.2, 1.2, 1.0, 1.0) if n in buses else (1, 1, I3, 1.1) if not re.match(r'G[HL]|D[HL]|BS', n) else (1, 1.05, I3, 1.3)
         lc5 = () if len(LN) == 4 else (99,) if n in PLANE or n[:3] in ('SW_', 'CB_') else (9,) if sym else (.9,)           # In5 is kept for the common lines
         lc = {'VBAT': (1, 1, 99, 99), 'GND': (1, 1, 99, 99), 'SW_G': (9, 1, 99, 99), 'SW_3': (9, 1, 99, 99), 'CB_G': (9, 1, 99, 99), 'CB_3': (9, 1, 99, 99)}.get(n, (1, 1, 1.0, 1.3) if not re.match(r'G[HL]|D[HL]|BS', n) else (1, 1.05, 1.1, 1.5)); used += 1
-        q = ['NET %d %s %d %d %g %g %s %g %d %d %d %d %d' % (ids[n], n, cls(w / 2, clr(n), 0), cls(.225, clr(n), 1), w, clr(n), ' '.join('%g' % x for x in (*(lc4 if sym else lc), *lc5)), .6 if n in PLANEQ else .8, 99, 0, int(sym and n in BUS and n[0] != 'M'), int(n in PLANEQ), len(groups))]
+        q = ['NET %d %s %d %d %g %g %s %g %d %d %d %d %d' % (ids[n], n, cls(w / 2, clr(n), 0), cls(.225, clr(n), 1), w, clr(n), ' '.join('%g' % x for x in (*(lc4 if sym else lc), *lc5)), .6 if n in PLANEQ else .8, 99, 0, int(sym and n in buses and n[0] != 'M'), int(n in PLANEQ), len(groups))]
         for g in groups:
             q.append(str(len(g)))
             for t in g:
