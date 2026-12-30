@@ -20,3 +20,11 @@ for b in blocks('zone'):
     m = re.search(r'\(net "([^"]*)', b); net = m[1].lstrip('/') if m else ''
     for f in re.finditer(r'\(filled_polygon\s+\(layer "([^"]*)"\)(.*?)\n\t\t\)', b, re.S):
         FILL.append((net, LAY.index(f[1]), [num(x) for x in re.findall(r'\(xy ([^)]*)\)', f[2])]))
+
+
+def region(pts):
+    """Filled polygon of KiCad (holes joined by slits) as a clean shape; buffer(0) alone can lose most of it."""
+    from shapely.geometry import Polygon
+    from shapely.validation import make_valid
+    from shapely.ops import unary_union
+    g = make_valid(Polygon(pts)); return unary_union([q for q in getattr(g, 'geoms', [g]) if q.geom_type in ('Polygon', 'MultiPolygon')])

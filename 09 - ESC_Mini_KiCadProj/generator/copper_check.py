@@ -10,7 +10,7 @@ from shapely.strtree import STRtree
 import design as d
 from boardfile import *
 uv = lambda p: (p[0] - 150, 100 - p[1]); S, V = defaultdict(list), []
-for n, l, p in FILL: S[l, n].append(Polygon([uv(q) for q in p]).buffer(0))
+for n, l, p in FILL: S[l, n].append(region([uv(q) for q in p]))
 for a, c, w, l, n in TR: S[l, n].append(LineString([uv(a), uv(c)]).buffer(w / 2, 16))
 for p, n, vs, vd in VS:
     q = Point(uv(p))

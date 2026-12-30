@@ -37,11 +37,18 @@ for s in (1, -1):
     for u in (-16.65, -11.275, -5.825, -.45, .45, 5.825, 11.275, 16.65):
         for i in range(8): via('VBAT', u, s * (7.72 + .56 * i))
     for u in (-7.8, -3.9, 0, 3.9, 7.8): via('VBAT', u, s * 12.65)
-    for u, v in [(0, 13.71), (0, 14.25), (0, 14.8)] + [(e * a, b) for e in (1, -1) for a, b in ((1.95, 13.71), (3.9, 13.71), (3.9, 14.25), (3.9, 14.8), (5.85, 13.71), (7.8, 14.25), (7.8, 14.8), (9.4, 13.71), (11.6, 13.71))]: via('GND', u, s * v)
+    for u, v in [(0, 13.71), (0, 14.27), (0, 14.83)] + [(e * a, b) for e in (1, -1) for a, b in ((1.95, 13.71), (3.9, 13.71), (3.9, 14.27), (3.9, 14.83), (5.85, 13.71), (7.8, 14.27), (7.8, 14.83), (9.4, 13.71), (11.6, 13.71))]: via('GND', u, s * v)
 # planes
 area('VBAT', (I2,), 1, [(-22.6, -14.4), (-18.9, -14.4), (-18.9, -11.8), (-13.85, -11.8), (-11.7, -15.05), (11.7, -15.05), (13.85, -11.8), (17.1, -11.8), (17.1, -6.45), (22.65, -6.45), (22.65, 14.6), (18.8, 14.6), (18.8, 11.8), (13.85, 11.8), (11.7, 15.05), (-11.7, 15.05), (-13.85, 11.8), (-18.9, 11.8), (-18.9, 14.4), (-22.6, 14.4)])
 area('VBAT', (I3,), 1, [(-22.6, 6.3), (16.6, 6.3), (16.6, -6.3), (-17.1, -6.3), (-17.1, -11.8), (-13.85, -11.8), (-11.7, -15.05), (11.7, -15.05), (13.85, -11.8), (17.1, -11.8), (17.1, -6.45), (22.65, -6.45), (22.65, 14.6), (18.8, 14.6), (18.8, 11.8), (13.85, 11.8), (11.7, 15.05), (-11.7, 15.05), (-13.85, 11.8), (-22.6, 11.8)])
-for l in (F, *INNER, B): area('GND', (l,), 0, [(x * (1 - .3 / 20), y * (1 - .3 / 20)) for x, y in OUTL])
+from shapely.geometry import Polygon as _P
+RIM = [(x * (1 - .3 / 20), y * (1 - .3 / 20)) for x, y in OUTL]
+for l in (F, *INNER, B):                                                                 # on the supply layers the ground stays outside the supply area: no ground crumbs in its via holes
+    g = _P(RIM)
+    for n, ly, prio, poly in list(AREAS):
+        if n == 'VBAT' and prio == 1 and l in ly: g = g.difference(_P(poly).buffer(.05, join_style=2))
+    for q in getattr(g, 'geoms', [g]):
+        if q.area > .5: area('GND', (l,), 0, list(q.exterior.coords)[:-1])
 NOPOUR = box(-22.8, -6.3, 17.3, 6.3)                                                      # In5 carries the common lines here: no ground pour, so the ground vias have no ring on it; In6 is the solid ground beside it
 # right strip: battery pads above, shunts below
 area('VBAT_IN', (F,), 5, [(17.25, 1.35), (22.65, 1.35), (22.65, 9.05), (18.55, 9.05), (18.55, 6.3), (17.25, 6.3)]); area('VBAT_IN', (B,), 5, box(17.25, -.5, 22.65, 5.75)); area('VBAT', (B,), 5, [(17.25, 9.15), (22.65, 9.15), (22.65, 12.8), (20.7, 12.8), (20.7, 14.3), (18.8, 14.3), (18.8, 11.75), (17.25, 11.75)])
@@ -77,3 +84,9 @@ for _i, _u in enumerate(CHIPS):
                 _b = (_a[0], math.copysign(1.1, _a[1])) if abs(_a[1]) > abs(_a[0]) else (math.copysign(1.1, _a[0]), _a[1])
                 if max(abs(_b[0]), abs(_b[1])) - 1.1 > .01: _b = _b
                 SEGS.append(('GND', F if _r == 'U42' else B, .2, (round(_q[1], 4), round(_q[2], 4)), (round(_u + _b[0], 4), round(_b[1], 4))))
+# pads that need more than one via: a solid area round the pad, copper.py boost fills it with vias where all layers are free
+BOOST = [('D1', '1', 1.7, 10), ('D1', '2', 2.2, 10), ('C81', '1', .75, 3), ('C81', '2', .75, 3), ('C85', '1', .75, 3), ('C85', '2', .75, 3), ('D2', '2', .7, 3), ('D3', '2', .7, 3), ('C1', '2', .7, 3), ('J1', '1', .7, 2), ('J1', '2', .7, 2), ('C83', '2', .6, 2), ('C87', '2', .6, 2)]
+BAREA = {}
+_pos = json.load(open(HERE + '/placement.json'))
+for _r, _k, _e, _n in BOOST:
+    _q = next(q for q in geom.pads(_r, _pos[_r]) if q[0] == _k); _net = _d.PARTS[_r]['pins'][_k]; _b = box(max(_q[1] - _q[3] / 2 - _e, -22.6), _q[2] - _q[4] / 2 - _e, min(_q[1] + _q[3] / 2 + _e, 22.6), _q[2] + _q[4] / 2 + _e); BAREA[_r, _k] = (_net, _b, _n)
