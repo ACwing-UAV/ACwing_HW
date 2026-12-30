@@ -40,7 +40,7 @@ for p, n in VI: obs.append(Point(uv(p)).buffer(R * 2 + (.25 if n == 'GND' else .
 for r, hu, hv in ns['SENS']: u, v = pos[r][:2]; obs.append(box(u - hu, v - hv, u + hu, v + hv).buffer(R))
 for x0, y0, x1, y1 in ns['CARD_KO']: obs.append(box(x0, y0, x1, y1).buffer(R))
 for m in ns['MOAT']: obs.append(Polygon(m).buffer(R + .1))
-obs.append(box(-E, -1.8, -20.1 - X, 8.6))                                  # antenna area of the radio module
+obs.append(box(-E, -2.15, -20.1 - X, 8.9))                                  # antenna area of the radio module
 for n, l, _, poly in ns['ZONES']:
     if l == 'In2.Cu' and n != 'GND': obs.append(Polygon(poly).buffer(.1))              # leaves the supply areas whole
 tree = STRtree(obs); gnd = {l: [Polygon([uv(q) for q in p]) for n, k, p in FILL if n == 'GND' and k == l] for l in (0, 3)}
@@ -56,9 +56,26 @@ FAST = ('SD_', 'IMU', 'USB', 'BLE', 'M', 'QW', 'RC', 'AUX', 'B33', 'SENS', 'TLM'
 miss = 0
 for p, n in VI:                                                           # return path beside every signal via
     if not n.startswith(FAST) or near(*uv(p)) < 1.2: continue
-    c = [(math.dist(uv(p), (u, v)) - .3 * s, u, v) for u, v, s in C if s and math.dist(uv(p), (u, v)) < 1.6 and near(u, v) > .7]
+    c = [(math.dist(uv(p), (u, v)) - .3 * s, u, v) for u, v, s in C if math.dist(uv(p), (u, v)) < 1.6 and near(u, v) > .7]
     if c: add(*min(c)[1:])
-    else: miss += 1
+# tight places: finer steps and the least clearance of the board, also where only In1 and In2 can be joined
+obs2 = []; cl = lambda n: .215 if n[:4] in ('VBAT', 'BUCK') else .16 if n[:5] in ('USB_D', 'USB_C') else .115
+for k, qs in PAD.items():
+    for u, v, w, h, ls in qs: obs2.append(box(u - w / 2, v - h / 2, u + w / 2, v + h / 2).buffer(R + (3.2 if k[0][0] == 'H' else .7 if k[0][:3] == 'FID' else .125 if net_of(k) == 'GND' else .21 if len(list(ls)) == 4 or not net_of(k) and d.PARTS[k[0]]['kind'] != 'IC' else cl(net_of(k)))))
+for a, c, w, l, n in TR:
+    if n != 'GND': obs2.append(LineString([uv(a), uv(c)]).buffer(R + w / 2 + cl(n)))
+for p, n in VI: obs2.append(Point(uv(p)).buffer(R * 2 + (.12 if n == 'GND' else cl(n))))
+k0 = len(PAD_ := [q for qs in PAD.values() for q in qs]) + sum(t[4] != 'GND' for t in TR) + len(VI); obs2 += obs[k0:]; t2 = STRtree(obs2); lim = lambda u, v: max(abs(u), abs(v)) < E - .6 and math.hypot(max(abs(u) - E + 3.5, 0), max(abs(v) - E + 3.5, 0)) < 2.9
+OFF = sorted((math.hypot(i, j) * .05, i * .05, j * .05) for i in range(-40, 41) for j in range(-40, 41) if .55 < math.hypot(i, j) * .05 <= 2.0)
+SIG = [uv(p) for p, n in VI if n not in ('GND', '3V3_D', '+5V', 'VBUS', '3V3_S', '5V_S') and n[:4] not in ('VBAT', 'BUCK', '5V_B')]
+for r_ in (1.2, 1.6, 2.0):
+    for x, y in sorted(SIG, key=lambda q: -near(*q)):
+        if near(x, y) < (1.2 if r_ < 2 else 2.4): continue
+        for g, i, j in OFF:
+            if g > r_: break
+            u, v = x + i, y + j
+            if lim(u, v) and near(u, v) > .575 and len(t2.query(Point(u, v), 'within')) == 0: add(u, v); break
+miss = sum(near(*q) > 1.2 for q in SIG); print('signal vias', len(SIG), 'nearest ground via, mean %.2f, worst %.2f mm' % (sum(near(*q) for q in SIG) / len(SIG), max(near(*q) for q in SIG)))
 for step in (2, 1):                                                       # regular stitching of the outer pours
     for u, v, s in C:
         if s == step and near(u, v) > (2.4 if s == 2 else 3.2): add(u, v)
