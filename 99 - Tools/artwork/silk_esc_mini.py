@@ -12,6 +12,7 @@ SETUP = {'head': 3.4}
 
 
 def content(a):
+    a.keep_edge()
     b = a.b
     link = [p for r, p in sorted(b.parts.items()) if r[0] == 'J' and len([q for q in p.pads if q.num.isdigit()]) == 8]
     for p in link:                                      # names at the pins; where parts stand too close, a card beside the connector

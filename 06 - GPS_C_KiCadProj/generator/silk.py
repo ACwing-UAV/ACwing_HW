@@ -26,7 +26,7 @@ def content(a):
 def brand(a):
     a.front([22.6, 20])
     a.front([18, 16], 'B')
-    a.name('GPS COMPASS', 'L1+L5 / I2C / REV C', 'F', [(0, -18.5)], 6.4)
+    a.name('GPS COMPASS', 'L1+L5 / I2C / REV C', 'F', [(0, -16.8)], 7)
     a.seek('logo', [logo(h) for h in (6, 5.8, 5.6, 5.4)], [(0, -13)], 'B', 4, .1, axis='v')
 
 

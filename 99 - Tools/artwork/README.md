@@ -1,6 +1,6 @@
 # Common artwork
 
-`art.py` typeface, plates, pin lists, chevrons, logo, rotors, edge line and the collision check; `board.py` reads the board file; `view.py` quick picture. Needs Python with shapely and numpy.
+`art.py` typeface, plates, pin lists, chevrons, logo, rotors, gold rim and the collision check; `board.py` reads the board file; `view.py` quick picture. Needs Python with shapely and numpy.
 
 **After a layout change:** `python3 "<board folder>/generator/silk.py"`. It removes the old legend (also the outlines in the footprints and the library), computes the free areas again, moves or drops elements and lists them. Every pin name, list and pin 1 triangle is compared with the pads and nets of the board (a new name needs a line in `NETS`). Exit code 1 = a rule is broken. Copper, vias and parts are never touched. Then run `99 - Tools/board_audit/plot.sh <board> <folder>` and the DRC.
 

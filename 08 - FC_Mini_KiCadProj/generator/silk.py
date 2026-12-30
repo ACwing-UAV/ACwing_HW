@@ -30,7 +30,7 @@ def content(a):
         a.seek('name ' + name, [label(name)], [at], 'F', far, .05)
     a.seek('name AUX', [label('AUX')], [(-11.3, -20.4)], 'B', 1.2, .05)
     a.pad_name('TP11', 'BUZ+', prefer='N', wides=(.85,))
-    a.pad_name('TP12', 'BUZ-', prefer='N', wides=(.85,))
+    a.pad_name('TP12', 'BUZ-', prefer='S', wides=(.85,))
     for r, *n in (('TP1', 'DIO'), ('TP2', 'CLK'), ('TP3', 'RST'), ('TP4', '3V3'), ('TP5', 'GND'), ('TP9', '5V'), ('TP10', 'GND'), ('TP13', 'TX'), ('TP14', 'RX'),
                   ('TP6', 'BLE|DIO', 'BLE DIO'), ('TP7', 'BLE CLK', 'BLE|CLK'), ('TP8', 'BLE RST', 'BLE|RST')):
         a.pad_name(r, *n, space=.2, prefer='S' if r in ('TP6', 'TP8') else 'SNEW')

@@ -26,13 +26,14 @@ The ESC 4-in-1 has 8 layers with 2 oz inside. On its inner layers the limits are
 **Common system since 2026-12-30**, for FC Mini, GPS C 50 x 50, Flow A, ESC Mini and all later boards. Drawn by `99 - Tools/artwork/` and the `silk.py` of each board; the sizes stand in `art.py`.
 
 - **Order of priority:** pin names, connector plates, flight direction and brand, decoration. What has no room is left out and reported, never squeezed in.
-- **Limits:** strokes >= 0.15 mm, letters >= 0.8 mm, open letters 1.25 mm with 0.25 mm strokes; ink >= 0.15 mm from mask openings and >= 0.25 mm from the edge; no drill below ink or gold.
+- **Limits:** strokes >= 0.15 mm, letters >= 0.8 mm, open letters 1.25 mm with 0.25 mm strokes; ink >= 0.15 mm from mask openings and >= 0.8 mm from the edge where the rim runs; no drill below ink or gold.
 - **One typeface:** pin names 0.8 mm, board name 1.25 mm, data line 0.85 mm (key figures / REV), both lines equally wide.
 - **Pin names** at the pins. Where parts stand too close: a list beside the connector **in the order of the pads on the board, as seen from the printed side** - a horizontal connector from left to right (long ones in two lines), a vertical one in one column from top to bottom. The triangle marks pin 1, at the connector and in the list; it is left out where it would point at two pins.
 - **Check of the names:** `silk.py` compares every name, list and triangle with pad positions and nets and ends with an error when one does not fit.
-- **Connector plate:** white letters between two cut plate ends. The solid plate with open letters is in the module for boards with room on all sides.
+- **Connector name:** white letters between two cut plate ends. **Dense boards (FC Mini, choice of the owner):** plain letters 0.95 mm directly beside the connector, and only connector names, board name with revision, logos, test and solder pad names, flight direction and rim - no pin lists, no pin 1 or polarity marks, no names of LEDs and buttons, nothing round the holes.
 - **Front of the drone:** two white chevrons on the axis; small ones where the axis is narrow, else one pair in both front corners.
-- **Rotors:** arcs round the mounting holes, gold on the outside, white on the inside, in equal pairs. Gold only on ground copper. Fewer than half of the arcs free: none on that side. Fine white line along the edge, open at chevrons and connectors.
+- **Rotors:** arcs round the mounting holes, gold on the outside, white on the inside, in equal pairs. Gold only on ground copper. Fewer than half of the arcs free: none on that side.
+- **Edge: gold rim** of exposed ground copper, 0.2 mm wide, 0.31 to 0.51 mm from the edge, ends cut at 45 degrees. The figure is worked out once per board: what blocks it on one side, left or right, opens it everywhere, so both sides carry the same symmetric rim. No end inside a rounded corner, no piece under 8 mm, no metal at antennas. For an unbroken rim keep ground copper along the edge, drills >= 0.61 mm and pads >= 0.7 mm from it.
 - **Logo** from `logo_9mm.kicad_mod`, scaled only, >= 5.4 mm high (below that its strokes fall under 0.15 mm).
 - No reference designators, no part outlines. Bar = cathode. Blue mask, white legend, ENIG.
 
