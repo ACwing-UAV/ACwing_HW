@@ -35,7 +35,7 @@ P = lambda *a: out.append(' '.join(str(round(x, 4)) if isinstance(x, float) else
 
 # ---- inner layer: slow nets only, only where In2 is ground
 SLOW = {'QWA_EN', 'QWB_EN', 'QWA_FLT', 'QWB_FLT', 'BOOT0', 'NRST', 'WB_NRST', 'WB_BOOT0', 'WB_SWDIO', 'WB_SWCLK', 'SWDIO', 'SWCLK', 'UART6_TX', 'UART6_RX', 'LED_DIN', 'LED_FAULT_A', 'LED_STAT', 'LED_STAT_A', 'LED_PWR_A',
-        'BUZZER', 'BUZZ_G', 'RC_RX', 'RC_TX', 'RC_RX_MCU', 'RC_TX_MCU', 'AUX_RX', 'AUX_TX', 'AUX_RX_MCU', 'AUX_TX_MCU', 'BLE_TX', 'BLE_RX', 'BLE_CTS', 'BLE_RTS', 'TLM_A', 'TLM_B', 'TLM_A_IN', 'TLM_B_IN', 'SD_DET', 'HS_GATE'} if os.environ.get('INNER', '1') != '0' else set()
+        'BUZZER', 'BUZZ_G', 'RC_RX', 'RC_TX', 'RC_RX_MCU', 'RC_TX_MCU', 'AUX_RX', 'AUX_TX', 'AUX_RX_MCU', 'AUX_TX_MCU', 'BLE_TX', 'BLE_RX', 'BLE_CTS', 'BLE_RTS', 'TLM_A_IN', 'TLM_B_IN', 'SD_DET', 'HS_GATE'} if os.environ.get('INNER', '1') != '0' else set()
 if os.environ.get('INNER') == 'all': SLOW = set(plan)
 LL = (0, 1, 2)
 # ---- obstacles

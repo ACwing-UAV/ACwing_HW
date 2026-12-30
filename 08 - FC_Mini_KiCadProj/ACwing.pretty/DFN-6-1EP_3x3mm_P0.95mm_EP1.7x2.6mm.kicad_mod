@@ -54,13 +54,13 @@
 		)
 	)
 	(attr smd)
-	(solder_mask_margin 0.02)
+	(solder_mask_margin 0.017)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
 		(start -1.5 -1.61)
 		(end 1.5 -1.61)
 		(stroke
-			(width 0.12)
+			(width 0.15)
 			(type solid)
 		)
 		(layer "F.SilkS")
@@ -70,7 +70,7 @@
 		(start -1.5 1.61)
 		(end 1.5 1.61)
 		(stroke
-			(width 0.12)
+			(width 0.15)
 			(type solid)
 		)
 		(layer "F.SilkS")
@@ -81,7 +81,7 @@
 			(xy -1.84 -1.36) (xy -2.32 -1.36) (xy -1.84 -1.84) (xy -1.84 -1.36)
 		)
 		(stroke
-			(width 0.12)
+			(width 0.15)
 			(type solid)
 		)
 		(fill yes)
