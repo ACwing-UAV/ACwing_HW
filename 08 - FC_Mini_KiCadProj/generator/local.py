@@ -13,7 +13,7 @@ ENV = dict(os.environ, FCW=W, PROBE='1', HOT=W + '/hot.txt'); log = open(W + '/l
 FREEZE = set(os.environ.get('FREEZE', 'U1 Q3 F1 FB1 Q1 U2').split())                    # battery path and converters stay as planned
 def say(*a): print(*a, file=log, flush=True)
 def cc(out, it): subprocess.run(['gcc', '-Ofast', '-march=native', '-DITER=%d' % it, '-o', out, G + '/router.c', '-lm'], check=True)
-cc(W + '/cold', COLD); cc(W + '/warm', 14)
+cc(W + '/cold', COLD); cc(W + '/warm', int(os.environ.get('WARM', 18)))
 def route(place, exe, **env):
     shutil.copy(place, G + '/placement.json')
     open(W + '/p.kicad_pcb', 'w').write('(kicad_pcb\n)\n'); shutil.copy(W + '/' + exe, W + '/router')
@@ -56,7 +56,7 @@ while time.time() - t0 < SECS :
     moved = [v['name'] for v in mov if (v['at'], v['k'], v['side']) != (old[id(v)][1], old[id(v)][2], old[id(v)][3])]
     e1 = pp.energy(LAM)
     if not moved or e1 - e0 > 90 or (c1 := len(pp.clash())) > max(c0, 1): continue
-    dump(W + '/try.json'); q, txt, w1 = route(W + '/try.json', 'warm', INIT=W + '/best.routes', HIST=W + '/best.hist', SAVE=W + '/try.routes', HISTOUT=W + '/try.hist')
+    dump(W + '/try.json'); q, txt, w1 = route(W + '/try.json', 'warm', INIT=W + '/best.routes', HIST=random.choice((W + '/best.hist', W + '/none')), SAVE=W + '/try.routes', HISTOUT=W + '/try.hist')
     gain = 30 * (c0 - c1) + score - q - .3 * (e1 - e0) + (wire - w1 if wire < 1e8 else 0) + random.choice((0, 0, 0, 5, 15)) * (score > 40)
     if gain > 0 and (q <= score or score > 12):
         say('%.0f s, try %d: %d -> %d (%s) cost %.0f -> %.0f moved %s' % (time.time() - t0, tries, score, q, txt, e0, e1, ' '.join(moved[:9]))); score = q; wire = w1

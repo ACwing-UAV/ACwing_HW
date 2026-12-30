@@ -49,7 +49,7 @@ def tree(net, other):
         if len(P) > 1: lines.append(LineString([(A[i], A[j]) for i, j in P]))
     print(net, 'vias', len(T), 'not joined', lost); return unary_union(lines)
 order = sys.argv[2:] or ['+5V', '3V3_D']; a = tree(order[0], None); from shapely import contains_xy
-b = tree(order[1], contains_xy(a.buffer(.12), X, Y)); room = box(.5 - E, .5 - E, E - .5, E - .5).difference(unary_union([box(-E, -E, -15.4 - SX, -11), box(-E, -3.2, -18.8 - SX, 10)] + [LineString([p, q]).buffer(w / 2 + .16) for p, q, w in wires]))
+b = tree(order[1], contains_xy(a.buffer(.12), X, Y)); room = box(.5 - E, .5 - E, E - .5, E - .5).difference(unary_union([box(-E, -E, -15.4 - SX, -11), box(-E, -3.2, -18.8 - SX, 10)] + [LineString([p, q]).buffer(w / 2 + .45) for p, q, w in wires]))
 g = {order[0]: a.buffer(W).difference(b.buffer(.45)).intersection(room)}; g[order[1]] = b.buffer(W).difference(g[order[0]].buffer(.2)).intersection(room)
 out = []; txt = ''; T = re.sub(r'\n\t\(zone \(net "(3V3_D|\+5V)"\) \(layer "In2.Cu"\)[^\n]*', '', T)
 for i, net in enumerate(order):

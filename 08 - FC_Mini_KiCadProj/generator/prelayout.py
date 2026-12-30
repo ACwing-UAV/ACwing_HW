@@ -111,6 +111,12 @@ def drop(ref, num, count=1, w=None, prefer=None, reach=1.6):
             if min(abs(u - a[0]), abs(v - a[1]), abs(abs(u - a[0]) - abs(v - a[1]))) < 1e-3 and via_ok(u, v, net) and seg_ok(a, (u, v), ww, net, ly):
                 via(u, v, net); seg(a, (u, v), ww, net, ly); k += 1
                 if k == count: break
+        have = [x for x in VIAS if x[2] == net and rect_dist(x[0], x[1], q) < 2.2]
+        while 0 < k < count:                                  # the rest beside the vias already there
+            c = [(rect_dist(x[0] + i * .05, x[1] + j * .05, q) + .2 * math.hypot(i, j) * .05, x[0] + i * .05, x[1] + j * .05, x) for x in have for i in range(-24, 25) for j in range(-24, 25) if (i == 0 or j == 0 or abs(i) == abs(j)) and math.hypot(i, j) * .05 >= .6]
+            for s, u, v, x in sorted(c):
+                if via_ok(u, v, net) and seg_ok(x[:2], (u, v), .3, net, ly): seg(x[:2], (u, v), .3, net, ly); via(u, v, net); have.append((u, v, net)); k += 1; break
+            else: break
         done += k
         if k == 0 and reach < 3: return drop(ref, num, 1, 0.2, prefer, 3.2)
         if k < count: print('drop', ref, num, net, k, 'of', count)
@@ -156,6 +162,8 @@ def spines():
     path([p('C2', '1')] + m((-9.1, 10.67)) + [p('C1', '1')] + m((-13.0, 10.67)), .8, 'VBAT', B); path([p('R2', '1')] + m((-11.36, 10.9)), .3, 'VBAT', B); path(m((-13.0, 10.7), (-14.12, 10.7)), .6, 'VBAT', B); path([p('C3', '1')] + m((-12.9, 9.3), (-12.9, 10.67)), .4, 'VBAT', B)
     path(m((-19.88, 11.35), (-21.95, 11.35)), .6, 'BUCK_LX', B); path(m((-21.95, 11.4)) + [p('C7', '2')], .4, 'BUCK_LX', B); path(m((-21.15, 11.3), (-21.15, 7.7), (-20.4, 7.0)), .5, 'BUCK_LX', B)
     path([p('L1', '2'), p('C8', '1'), p('C9', '1')], 1.0, '5V_BUCK', B)
+    a, b = p('C9', '1'), p('Q1', '3'); path([a, (a[0], a[1] + 1.32), (b[0] + 1.03, a[1] + 1.32), b], .5, '5V_BUCK', B)            # to the source switch
+    path([(PAD['Q3', '2'][1][2] - 1.5, p('FB1', '1')[1]), p('FB1', '1')], .8, 'VBAT_SW', B)
     path([p('U2', '6'), p('L2', '1')], .5, 'B33_SW', B); path([p('C16', '2')] + moved('U2', [(10.95, 14.5)]), .4, 'B33_SW', B); 
     for c in ('C17', 'C18'):
         if pos[c][3] == 'B' and math.dist(p('L2', '2'), p(c, '1')) < 5: path([p('L2', '2'), p(c, '1')], .8, '3V3_D', B)

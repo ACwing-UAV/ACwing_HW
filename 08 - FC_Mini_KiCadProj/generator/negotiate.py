@@ -128,7 +128,7 @@ for n, e in list(plan.items()) + [(n, None) for n in PLANE]:
             for l, _, z in t: a, b = max(z[3] / 2 - w / 2, .03), max(z[4] / 2 - w / 2, .03); q.append('%d 1 %.4f %.4f %.4f %.4f' % (l, z[1] - a, z[2] - b, z[1] + a, z[2] + b))
             net_line += q
         continue
-    w = WIDTH.get(n, e.get('width', W0)); L = e['layers']; lc = [L.get(x, 99) if isinstance(L, dict) else 1 if x in L else 99 for x in ('F.Cu', 'B.Cu')] + [1.25 if n in SLOW else 99]
+    w = WIDTH.get(n, e.get('width', W0)); L = e['layers']; lc = [L.get(x, 99) if isinstance(L, dict) else 1 if x in L else 99 for x in ('F.Cu', 'B.Cu')] + [1.6 if n in SLOW else 99]
     q = ['NET %d %s %d 0 %d %d %g %g %g %g %g %g %d %d %d %d' % (ids[n], n, ids[n], cls(w / 2, clr(n)), cls(.225, clr(n), 1), w, clr(n), *lc, 5.0 if n.startswith('USB_') and 'CC' not in n else 2.5 if n.startswith(('IMU1_S', 'IMU2_S', 'SD_CK')) else 1.4, e.get('vias', 99), n in QUIET_NETS, n not in CALM, len(groups))]
     for g in groups.values():
         q.append(str(len(g)))
