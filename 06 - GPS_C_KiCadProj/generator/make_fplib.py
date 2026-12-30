@@ -20,8 +20,8 @@ def patch(name):
 
 
 def hole(name):
-    circ = ''.join('  (fp_circle (center 0 0) (end 3.9 0) (stroke (width 0.05) (type solid)) (fill none) (layer "%s.CrtYd"))\n' % s for s in 'FB')
-    return HEAD % (name, '3.2 mm hole, no copper, 7.8 mm keep-out for a nylon screw head', 'exclude_from_pos_files exclude_from_bom') + TXT % name + circ + '  (pad "" np_thru_hole circle (at 0 0) (size 3.2 3.2) (drill 3.2) (layers "*.Cu" "*.Mask") (clearance 0.5)))\n'
+    circ = ''.join('  (fp_circle (center 0 0) (end %g 0) (stroke (width 0.05) (type solid)) (fill none) (layer "%s.CrtYd"))\n' % (d.HEAD, s) for s in 'FB')
+    return HEAD % (name, '3.2 mm hole, no copper, %g mm keep-out for a nylon screw head and washer' % (2 * d.HEAD), 'exclude_from_pos_files exclude_from_bom') + TXT % name + circ + '  (pad "" np_thru_hole circle (at 0 0) (size 3.2 3.2) (drill 3.2) (layers "*.Cu" "*.Mask") (clearance 0.5)))\n'
 
 
 OWN = {'Taoglas_GVLB25x.A_25x25mm_Pin': patch, 'MountingHole_3.2mm_Keepout': hole}

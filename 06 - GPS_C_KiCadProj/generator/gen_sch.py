@@ -137,7 +137,7 @@ class Sheet:
 
     def write(self, path, paper):
         doc = [S('kicad_sch'), [S('version'), 20230121], [S('generator'), S('eeschema')], [S('uuid'), ROOT], [S('paper'), paper],
-               [S('title_block'), [S('title'), 'ACwing GPS rev C - GNSS (ST Teseo) and compass, 55 x 55 mm'], [S('date'), '2026-12-24'], [S('rev'), 'C'], [S('company'), 'ACwing - Andrea Cirillo']],
+               [S('title_block'), [S('title'), 'ACwing GPS rev C - GNSS (ST Teseo) and compass, 50 x 50 mm'], [S('date'), '2026-12-30'], [S('rev'), 'C'], [S('company'), 'ACwing - Andrea Cirillo']],
                [S('lib_symbols')] + [[S('symbol'), LIB + ':' + n] + libs[n][0][2:] for n in sorted(self.used)]] + self.items + [[S('sheet_instances'), [S('path'), '/', [S('page'), '1']]]]
         open(os.path.join(path, self.file), 'w').write(dump(doc) + '\n')
 

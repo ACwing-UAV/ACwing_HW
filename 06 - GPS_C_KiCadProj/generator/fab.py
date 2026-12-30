@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BOARD = os.path.join(HERE, '..', 'ACwing_GPS_C.kicad_pcb')
 NAME = 'ACwing_GPS_C'
 LAYERS = 'F.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts'
-HALF = 27.5                                   # board half size: the centroid origin is the lower left corner
+HALF = design.HALF                                   # board half size: the centroid origin is the lower left corner
 MAKERS = [('GVLB', 'Taoglas'), ('GRM|BLM', 'Murata'), ('CL[0-9]', 'Samsung Electro-Mechanics'), ('CGA', 'TDK'), ('RC0', 'Yageo'), ('0437', 'Littelfuse'), ('XAL', 'Coilcraft'), ('SWPA', 'Sunlord'),
           ('NX2', 'NDK'), ('B3U', 'Omron'), ('SM0', 'JST'), ('TYPE-C', 'HRO (Korean Hroparts)'), ('DM3', 'Hirose'), ('XL-', 'Xinglight'), ('LTST', 'Lite-On'), ('BZT', 'Diodes Inc.')]
 KINDS = {'ANT': 'GNSS patch antenna', 'CONN': 'Connector', 'C': 'Capacitor MLCC', 'R': 'Resistor 1 %', 'FB': 'Ferrite bead', 'L': 'RF inductor', 'F': 'Fuse', 'D': 'Diode', 'DD': 'Dual diode', 'TVS': 'TVS diode', 'PMOS': 'P-channel MOSFET',
@@ -99,10 +99,10 @@ def drawing(out, parts, place):
         page.setFont('Helvetica', 8)
         page.drawString(12 * mm, A4[1] - 19 * mm, 'Filled pad = pin 1 (cathode of diodes and D1). Front edge up. Scale 3.4 : 1. The board has no reference designators on purpose.')
         page.setLineWidth(1)
-        page.roundRect(X(-HALF) if sign > 0 else X(HALF), Y(-HALF), 2 * HALF * k, 2 * HALF * k, 3.5 * k)
+        page.roundRect(X(-HALF) if sign > 0 else X(HALF), Y(-HALF), 2 * HALF * k, 2 * HALF * k, design.RADIUS * k)
         page.setLineWidth(.4)
-        for u in (-22.5, 22.5):
-            for v in (-22.5, 22.5):
+        for u in (-design.HOLE, design.HOLE):
+            for v in (-design.HOLE, design.HOLE):
                 page.circle(X(u), Y(v), 1.6 * k)
         for ref in sorted(parts, key=natural):
             if place[ref][3] != side:

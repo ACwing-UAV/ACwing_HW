@@ -5,8 +5,8 @@
 	(uuid "d259a907-6bd1-50a4-a7a5-75b1b4ec819a")
 	(paper "A2")
 	(title_block
-		(title "ACwing GPS rev C - GNSS (ST Teseo) and compass, 55 x 55 mm")
-		(date "2026-12-24")
+		(title "ACwing GPS rev C - GNSS (ST Teseo) and compass, 50 x 50 mm")
+		(date "2026-12-30")
 		(rev "C")
 		(company "ACwing - Andrea Cirillo")
 	)
@@ -1682,6 +1682,18 @@
 		)
 		(uuid "f5b28438-038a-5de3-8b53-4e4eb039b2f1")
 	)
+	(text "Compass (I2C 0x1E), front edge, 16 mm from every screw"
+		(exclude_from_sim no)
+		(at 16.44 165.76 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "0799184e-18c2-5ebe-ad6d-b0170e1b0e9a")
+	)
 	(text "Passive stacked patch antenna, L1/E1/B1/G1 and L5/E5a, and matching places"
 		(exclude_from_sim no)
 		(at 16.44 23.52 0)
@@ -1717,18 +1729,6 @@
 			(justify left bottom)
 		)
 		(uuid "4ea94150-6406-5be4-aa48-ffe389968c2d")
-	)
-	(text "Compass (I2C 0x1E), front edge, 22 mm from every screw"
-		(exclude_from_sim no)
-		(at 16.44 165.76 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "5c952b81-8aa6-51b4-881d-a106fa0629d7")
 	)
 	(text "Qwiic in and through (I2C pull-ups on the flight controller)"
 		(exclude_from_sim no)
