@@ -12,6 +12,7 @@ ZONES = {}
 
 
 def content(a):
+    a.pin_one(('J1', 'J2'))
     a.pins('J1', QWIIC)
     a.pins('J2', QWIIC)
     a.pad_row((('TP1', 'CLK'), ('TP2', 'DIO'), ('TP3', 'GND'), ('TP4', 'RST'), ('TP5', '3V3')), 'B')
@@ -27,7 +28,7 @@ def brand(a):
 
 
 def decorate(a):
-    a.rotors(r=2.75, slack=.4, t=.4, arm=False, inside=(14, 110))
+    a.rotors(r=2.75, slack=.4, t=.4, inside=(14, 110))
     a.rim()
     a.echo(10)
 

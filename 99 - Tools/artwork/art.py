@@ -139,6 +139,7 @@ class Art:
         self.ink = {s: [] for s in SIDES}
         self.gold = {s: [] for s in SIDES}
         self.dropped, self.log, self.named, self.wide = [], [], set(), {}
+        self.cards, self.pin1 = [], []
         self.meta, self.names, self.arrows = {}, [], []      # what the printed names stand for, see check_names
         drills = [(u, v, d) for u, v, _, d, _ in b.vias] + [(*q.at, q.drill) for p in b.parts.values() for q in p.pads if q.drill]
         self.drill = unary_union([Point(u, v).buffer(d / 2) for u, v, d in drills])
@@ -551,8 +552,8 @@ class Art:
         g = g.buffer(.012, quad_segs=2).simplify(.008)
         return unary_union([g, affinity.scale(g, -1, 1, origin=(0, 0))])
 
-    def rotors(self, r=4.9, slack=.6, t=.5, sides=SIDES, arm=True, outside=60, inside=(12, 82)):
-        """The four rotors of the logo at board scale: round every mounting hole a gold arc on the outside, two white ones and the arm on the inside.
+    def rotors(self, r=4.9, slack=.6, t=.5, sides=SIDES, outside=60, inside=(12, 82)):
+        """The four rotors of the logo at board scale: round every mounting hole a gold arc on the outside, two white ones on the inside.
         An arc takes the longest free stretch and always ends in a point; the radius is common to the board side and gives way by slack to pass the vias."""
         for s in sides:
             stop = {k: prepared.prep(self.closed(s, k)) for k in (False, True)}
@@ -590,63 +591,85 @@ class Art:
                 for m in (g, affinity.scale(g, -1, 1, origin=(0, 0))):
                     self.add(m, s, gold)
             self.log.append(('rotors, radius %.1f mm, %d arcs of %d' % (rad, 2 * len(best), 6 * len(right)), s, 0, 0, 0))
-            if arm:                                     # all four or none
-                out = []
-                for h in right:
-                    d = -math.copysign(1, h[1])
-                    g = [affinity.translate(LineString([(.7, -d * .7), (-.7, d * .7)]).buffer(.27, cap_style='flat'), h[0] - .05 * off, h[1] + d * .05 * off) for off in sorted(range(58, 92), key=lambda i: abs(i - 72))]
-                    out.append(next((q for q in g if not stop[False].intersects(q)), None))
-                if all(out):
-                    for g in out:
-                        for m in (g, affinity.scale(g, -1, 1, origin=(0, 0))):
-                            self.add(m, s)
 
-    def cards(self, places, sizes, step=.05, pairs=()):
-        """All connector names on cards of one size, the largest with which every one finds room beside its connector. places: name -> (side, wanted place, far)."""
+    def name_cards(self, places, sizes, gap=.5, side_edge=.66, step=.05, pairs=()):
+        """Connector names, all by one rule: a horizontal card of one common size at the outer short end of the connector (the end that faces away from its neighbour), gap mm beside it,
+        on the axis of the connector body, as far as the board edge allows. places: reference -> (name, end), end 'left', 'right', 'front', 'rear' as seen from the top.
+        A card without room there goes on in the same direction or a little sideways; every deviation is reported.
+        pairs: (reference, reference) left and right of the board axis, placed as exact mirror images."""
+        def spot(ref, name, end_, size):
+            p = self.b.parts[ref]
+            x0, y0, x1, y1 = unary_union([q.area for q in p.pads if q.copper] + [p.body]).bounds
+            c = p.body.centroid
+            g = tag_small(name, **size)
+            w, h = g.bounds[2], g.bounds[3]
+            lim = self.b.w / 2 - side_edge - w
+            if end_ in ('left', 'right'):
+                f = 1 if end_ == 'right' else -1
+                return g, p.side, (f * w + (x1 if f > 0 else x0) + f * gap, c.y), (f, 0, 1)
+            f = 1 if end_ == 'front' else -1
+            return g, p.side, (max(-lim, min(lim, c.x)), (y1 if f > 0 else y0) + f * (gap + h)), (0, f, math.copysign(1, c.x))
+        way = sorted(((a, b) for a in range(41) for b in range(-26, 27)), key=lambda q: (abs(q[1]) * 2.5 + q[0], abs(q[1]), q[1]))
+        miss = None
         for size in sizes:
-            def all_of_them():
-                for m, n, at, far in pairs:
-                    if not self.twins('cards %s, %s' % (m, n), [(tag_small(m, **size), tag_small(n, **size))], at, 'F', far, step, quiet=True):
-                        return False
-                return all([self.seek('card ' + n, [tag_small(n, **size)], [at], s, far, step, quiet=True) is not None for n, (s, at, far) in places.items()])
-            if self.attempt([all_of_them]):
+            old, log, miss = ({s: list(g) for s, g in self.ink.items()}, dict(self.used)), [], None
+            seconds = {b: a for a, b in pairs}
+            for ref in [r for r in places if r not in seconds]:
+                group = [ref] + [b for b, a in seconds.items() if a == ref]
+                able = None
+                for r in group:
+                    name, end_ = places[r]
+                    g, s, (u, v), d = spot(r, name, end_, size)
+                    body = plate(2 * g.bounds[2], 2 * g.bounds[3], .35)                  # the real outline with its cut corners, not its box
+                    m = [(u + (d[0] * a + abs(d[1]) * d[2] * b) * step, v + (d[1] * a + abs(d[0]) * b) * step, 0) for a, b in way]
+                    good = {k for k, q in enumerate(m) if abs(q[0]) <= self.b.w / 2 - side_edge - g.bounds[2] + .001 and self.near[s].disjoint(self.put(body, *q, s))
+                            and (self.used[s].is_empty or self.put(body, *q, s).distance(self.used[s]) >= .2) and self.put(g, *q, s).distance(self.drill) >= TO_DRILL}
+                    able = good if able is None else able & good
+                if not able:
+                    miss = places[ref][0]
+                    break
+                i = min(able)
+                for r in group:
+                    name, end_ = places[r]
+                    g, s, (u, v), d = spot(r, name, end_, size)
+                    a, b = way[i]
+                    q = (u + (d[0] * a + abs(d[1]) * d[2] * b) * step, v + (d[1] * a + abs(d[0]) * b) * step, 0)
+                    self.add(self.put(g, *q, s), s)
+                    log.append((name, s, *q[:2], gap + a * step, b * step))
+            if miss is None:
+                self.cards = log
+                self.log.append(('cards %s' % size, 'F+B', 0, 0, 0))
                 return size
-        for n, (s, at, far) in list(places.items()) + [(n, ('F', (at[0] * f, at[1]), far)) for m, o, at, far in pairs for n, f in ((m, -1), (o, 1))]:
-            self.seek('card ' + n, [tag_small(n, **sizes[-1])], [at], s, far, step)
+            self.ink, self.used = old
+        self.dropped.append(('F+B', 'connector cards, no room for ' + miss))
         return None
 
-    def pin_one(self, refs, far=1.6):
-        """Triangle at pin 1 of every connector, at the end of the row or in front of the pin; clearly nearer to pin 1 than to any other pad of the connector."""
+    def pin_one(self, refs, k=1.15, apart=.6, off=.3):
+        """Pin 1 of a connector, one standard for all boards: triangle beside pin 1 at the end of the row, pointing along the row at the pad, apart mm from it, off mm from the pad centre
+        away from the body. Another place only when this one is blocked; that is reported."""
         for ref in refs:
             p = self.b.parts[ref]
             s = p.side
-            one = [q for q in p.pads if q.num == '1' and q.copper][0]
-            rest = unary_union([q.area for q in p.pads if q.copper and q is not one])
+            q = {x.num: x for x in p.pads if x.copper and x.num.isdigit()}
+            one, two, c = q['1'], q['2'], p.body.centroid
+            dx, dy = one.at[0] - two.at[0], one.at[1] - two.at[1]
+            flat = abs(dx) > abs(dy)
+            f = math.copysign(1, dx if flat else dy)
             x0, y0, x1, y1 = one.area.bounds
-            u, v = one.at
-            c = p.body.centroid
-            best = None
-            for k in (1.15, 1, .85):
-                g0 = affinity.scale(mark1(), k, k, origin=(0, 0))
-                for turn, du, dv in ((0, -1, 0), (180, 1, 0), (90, 0, -1), (-90, 0, 1)):
-                    g = affinity.rotate(g0, turn, origin=(0, 0))
-                    r = .3 * k + TO_PAD + .04
-                    for d in np.arange(0, far, .05):
-                        for e in np.arange(0, .65, .05):
-                            for f in ((1, -1) if e else (1,)):
-                                a = (x0 - r - d if du < 0 else x1 + r + d) if du else u + e * f
-                                b = (y0 - r - d if dv < 0 else y1 + r + d) if dv else v + e * f
-                                z = affinity.translate(g, a, b)
-                                near = z.distance(one.area)
-                                if near + .12 > z.distance(rest):
-                                    continue
-                                cost = d + 1.5 * e + (1.15 - k) * 2 + (.25 if (a - c.x) * (u - c.x) + (b - c.y) * (v - c.y) < 0 else 0)
-                                if (best is None or cost < best[0]) and self.free(z, s, space=.12):
-                                    best = (cost, z)
-            if best:
-                self.add(best[1], s)
-                self.arrows.append((ref, s, (best[1].centroid.x, best[1].centroid.y)))
-                self.named.add(ref)
+            g = affinity.scale(mark1(), k, k, origin=(0, 0))
+            g = affinity.rotate(g, (180 if f > 0 else 0) if flat else (-90 if f > 0 else 90), origin=(0, 0))
+            tries = sorted(((a, o) for a in np.arange(.2, 1.3, .05) for o in np.arange(-.6, .85, .05)), key=lambda m: abs(m[0] - apart) + abs(m[1] - off))
+            for a, o in [(apart, off)] + tries:
+                if flat:
+                    z = affinity.translate(g, (x1 if f > 0 else x0) + f * (a + .25 * k), one.at[1] + math.copysign(1, one.at[1] - c.y) * o)
+                else:
+                    z = affinity.translate(g, one.at[0] + math.copysign(1, one.at[0] - c.x) * o, (y1 if f > 0 else y0) + f * (a + .25 * k))
+                if self.free(z, s, space=.12):
+                    self.add(z, s)
+                    self.arrows.append((ref, s, (z.centroid.x, z.centroid.y)))
+                    self.named.add(ref)
+                    self.pin1.append((ref, 'standard' if (a, o) == (apart, off) else 'moved to %.2f / %.2f mm' % (a, o)))
+                    break
             else:
                 self.dropped.append((s, 'pin 1 mark ' + ref))
 
@@ -748,7 +771,7 @@ class Art:
         half = substring(loop, start, start + LineString(ring).length / 2)
         stop = []
         for s in SIDES:
-            stop += [self.open[s].buffer(TO_PAD), self.drill.buffer(.099), unary_union([g for g in self.ink[s] + self.gold[s]] or [Point(99, 99)]).buffer(.25)]
+            stop += [self.open[s].buffer(TO_PAD), self.drill.buffer(.099), unary_union([g for g in self.ink[s] + self.gold[s]] or [Point(99, 99)]).buffer(.145)]
             stop += [p.body.buffer(.25, join_style='mitre') for p in b.parts.values() if p.side == s and p.ref[0] != 'H' and p.ref[:3] != 'FID' and p.ref[:2] != 'TP']
             if gold:
                 stop.append(o.buffer(3).difference(b.ground[s].buffer(-.005)))
@@ -940,6 +963,10 @@ class Art:
         for n, s, u, v, d in self.log:
             if d > .75:
                 print('  moved %.1f mm: %s (%s) at %.1f, %.1f' % (d, n, s, u, v))
+        for n, s, u, v, g, x in self.cards:
+            print('  card %-8s (%s) at %.2f, %.2f: %.2f mm beside the connector%s' % (n, s, u, v, g, ', %.2f mm off the rule line' % x if abs(x) > .01 else ''))
+        if self.pin1:
+            print('  pin 1 marks:', ', '.join('%s %s' % x for x in self.pin1))
         print('  dropped:', ', '.join('%s (%s)' % (n, s) for s, n in self.dropped) or 'none')
         for kind, side, refs, items, _ in self.names:
             if kind == 'list':
