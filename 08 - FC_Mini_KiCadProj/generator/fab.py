@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BOARD = os.path.join(HERE, '..', 'ACwing_FC_Mini_A.kicad_pcb')
 NAME = 'ACwing_FC_Mini_A'
 LAYERS = 'F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts'
-HALF = 27.5                                   # board half size: the centroid origin is the lower left corner
+from size import E as HALF                                   # board half size: the centroid origin is the lower left corner
 MAKERS = [('GRM|BLM', 'Murata'), ('CL[0-9]', 'Samsung Electro-Mechanics'), ('CGA', 'TDK'), ('RC0', 'Yageo'), ('0437', 'Littelfuse'), ('XAL', 'Coilcraft'), ('SWPA', 'Sunlord'),
           ('NX2', 'NDK'), ('B3U', 'Omron'), ('SM0', 'JST'), ('TYPE-C', 'HRO (Korean Hroparts)'), ('DM3', 'Hirose'), ('XL-', 'Xinglight'), ('LTST', 'Lite-On'), ('BZT', 'Diodes Inc.')]
 KINDS = {'C': 'Capacitor MLCC', 'R': 'Resistor 1 %', 'FB': 'Ferrite bead', 'L': 'Power inductor', 'F': 'Fuse', 'D': 'Diode', 'DD': 'Dual diode', 'TVS': 'TVS diode', 'PMOS': 'P-channel MOSFET',

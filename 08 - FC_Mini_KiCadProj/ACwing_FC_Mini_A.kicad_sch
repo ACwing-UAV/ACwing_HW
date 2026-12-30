@@ -5,9 +5,9 @@
 	(uuid "d259a907-6bd1-50a4-a7a5-75b1b4ec819a")
 	(paper "A4")
 	(title_block
-		(title "ACwing FC rev B - flight controller, STM32H743 + STM32WB5MMG, 2S-6S")
+		(title "ACwing FC Mini rev A - flight controller, STM32H743 + STM32WB5MMG, 2S-6S")
 		(date "2026-12-23")
-		(rev "B")
+		(rev "A")
 		(company "ACwing - Andrea Cirillo")
 		(comment 1 "All active parts from STMicroelectronics")
 		(comment 2 "Generated from generator/design.py")

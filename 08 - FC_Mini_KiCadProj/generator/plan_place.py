@@ -54,6 +54,7 @@ KO += [('T', (-E, MOD - 6.3, -19.6 - X, MOD + 6.3)), ('B', (-E, MOD - 6.3, -19.0
 KO += [('B', (-E, -E, -16.2 - X, -17.6 - X)), ('B', (JU - 5.05, -21.9 - X, JU + 5.05, -15.3 - X))]                                                                    # below the compass; USB shell legs
 KO += [(s, (-17.0 - X, -E, -15.2 - X, -17.0)) for s in 'TB']                                                                                      # slot in the planes beside the compass, with its bridges
 KO += [('T', (-10.5, -10.5, 4.4, -9.7)), ('T', (-10.5, -10.5, -9.7, -3.4))]                                                               # USB pair
+KO += [('B', (-5.4, 19.5, -3.6, 20.35))]                                                                                                      # ground vias of the battery pin
 G = .13; STEP = .25; n = int(E / STEP); AX = np.arange(-n, n + 1) * STEP
 SUP = {'GND', '3V3_D', '+5V', None}
 NW = {'BUCK_LX': 3, 'HSE_IN': 3, 'HSE_OUT': 3, 'VBUS': 1.6, 'VBAT': 7, 'VBAT_IN': 14, 'VBAT_F': 9, 'VBAT_SW': 14, '5V_BUCK': 5, 'HS_GATE': 2, 'VCAP': .5, 'B33_SW': 3, '3V3_S': .4, 'QWA_3V3': .8, 'QWB_3V3': .8, 'SD_CK': 2.5, 'SD_CK_MCU': 2, 'IMU1_SCK_S': 3, 'IMU2_SCK_S': 3, 'IMU1_SCK': 3, 'IMU2_SCK': 3, **{'IMU%d_%s' % (i, k): 1.8 for i in (1, 2) for k in ('MISO', 'MOSI', 'CS')}, 'USB_DP': 2, 'USB_DM': 2, 'USB_C_DP': 3, 'USB_C_DM': 3, 'VCAP': 1}
@@ -240,7 +241,7 @@ if __name__ == '__main__':
     T = 0; eject(int(os.environ.get('EJ', 1200)), lam, float(os.environ.get('ET', 6)))
     for u in mov: best(u, lam)
     c = clash(); print('cost %.0f' % energy(lam), 'clashes', len(c), c[:14])
-    pos_c = {'C%d' % (76 + i): [-16.1 - X, -19.6 - X * .5 - (1.3 + X * .2) * i, 0, 'B'] for i in range(3)}
+    pos_c = {'C%d' % (76 + i): [-16.1 - X, -19.75 - X * .5 - (1.2 + X * .2) * i, 0, 'B'] for i in range(3)}
     pos = {r: [round(u['at'][0] + x, 3), round(u['at'][1] + y, 3), rot % 360, s] for u in UN for r, x, y, rot, s in u['parts']} | pos_c
     json.dump(pos, open(sys.argv[3] if len(sys.argv) > 3 else 'placement.json', 'w'), indent=0)
     wl = {}

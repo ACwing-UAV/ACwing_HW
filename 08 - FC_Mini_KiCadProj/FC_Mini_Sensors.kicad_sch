@@ -5,9 +5,9 @@
 	(uuid "2d43f9ca-2765-54a0-9d63-fabbb1d2b16d")
 	(paper "A3")
 	(title_block
-		(title "ACwing FC rev B - Sensors")
+		(title "ACwing FC Mini rev A - Sensors")
 		(date "2026-12-23")
-		(rev "B")
+		(rev "A")
 		(company "ACwing - Andrea Cirillo")
 	)
 	(lib_symbols

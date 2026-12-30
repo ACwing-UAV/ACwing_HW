@@ -56,7 +56,7 @@
 		(center -1.09 0)
 		(end -1.04 0)
 		(stroke
-			(width 0.15)
+			(width 0.1)
 			(type solid)
 		)
 		(fill no)

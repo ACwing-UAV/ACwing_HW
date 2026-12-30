@@ -22,7 +22,7 @@ def route(place, exe, **env):
     t = open(W + '/router.log').read().split('\n')[-2].split(); return int(t[-1]), ' '.join(t[1:-2]), .04 * float(t[-5]) + .25 * int(t[-3])
 def dump(f):
     pos = {r: [round(u['at'][0] + x, 3), round(u['at'][1] + y, 3), rot % 360, s] for u in pp.UN for r, x, y, rot, s in u['parts']}
-    pos |= {'C%d' % (76 + i): [-16.1 - pp.X, -19.6 - pp.X * .5 - (1.3 + pp.X * .2) * i, 0, 'B'] for i in range(3)}; json.dump(pos, open(f, 'w'), indent=0)
+    pos |= {'C%d' % (76 + i): [-16.1 - pp.X, -19.75 - pp.X * .5 - (1.2 + pp.X * .2) * i, 0, 'B'] for i in range(3)}; json.dump(pos, open(f, 'w'), indent=0)
 def islands(): subprocess.run([sys.executable, 'islands.py'], cwd=G, stdout=open(W + '/isl.log', 'w'), check=True)
 t0 = time.time(); (os.path.exists(W + '/best.score') and os.remove(W + '/best.score'))
 if resume and os.environ.get('NEWISL'): shutil.copy(W + '/best.json', G + '/placement.json'); islands(); shutil.copy(G + '/islands.json', W + '/best.isl')

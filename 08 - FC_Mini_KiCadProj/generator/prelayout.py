@@ -118,7 +118,7 @@ def drop(ref, num, count=1, w=None, prefer=None, reach=1.6):
                 if via_ok(u, v, net) and seg_ok(x[:2], (u, v), .3, net, ly): seg(x[:2], (u, v), .3, net, ly); via(u, v, net); have.append((u, v, net)); k += 1; break
             else: break
         done += k
-        if k == 0 and reach < 3: return drop(ref, num, 1, 0.2, prefer, 3.2)
+        if k == 0 and reach < 3: return drop(ref, num, count, min(ww, .3), prefer, 3.2)
         if k < count: print('drop', ref, num, net, k, 'of', count)
     return done
 
@@ -162,7 +162,7 @@ def spines():
     path([p('C2', '1')] + m((-9.1, 10.67)) + [p('C1', '1')] + m((-13.0, 10.67)), .8, 'VBAT', B); path([p('R2', '1')] + m((-11.36, 10.9)), .3, 'VBAT', B); path(m((-13.0, 10.7), (-14.12, 10.7)), .6, 'VBAT', B); path([p('C3', '1')] + m((-12.9, 9.3), (-12.9, 10.67)), .4, 'VBAT', B)
     path(m((-19.88, 11.35), (-21.95, 11.35)), .6, 'BUCK_LX', B); path(m((-21.95, 11.4)) + [p('C7', '2')], .4, 'BUCK_LX', B); path(m((-21.15, 11.3), (-21.15, 7.7), (-20.4, 7.0)), .5, 'BUCK_LX', B)
     path([p('L1', '2'), p('C8', '1'), p('C9', '1')], 1.0, '5V_BUCK', B)
-    a, b = p('C9', '1'), p('Q1', '3'); path([a, (a[0], a[1] + 1.32), (b[0] + 1.03, a[1] + 1.32), b], .5, '5V_BUCK', B)            # to the source switch
+    a, b = p('C9', '1'), p('Q1', '3'); path([a, (a[0] - .35, a[1] + .25), (a[0] - 1.42, a[1] + 1.32), (b[0] + 1.03, a[1] + 1.32), b], .5, '5V_BUCK', B)            # to the source switch
     path([(PAD['Q3', '2'][1][2] - 1.5, p('FB1', '1')[1]), p('FB1', '1')], .8, 'VBAT_SW', B)
     path([p('U2', '6'), p('L2', '1')], .5, 'B33_SW', B); path([p('C16', '2')] + moved('U2', [(10.95, 14.5)]), .4, 'B33_SW', B); 
     for c in ('C17', 'C18'):
@@ -181,7 +181,7 @@ def main():
     u, v = PAD['U1', '17'][0][2:4]
     for i, j in ((0, 0), (0.55, 0), (-0.55, 0), (0, 0.55), (0, -0.55), (1.15, 0), (-1.15, 0), (0, 1.15), (0, -1.15)): VIAS.append((u + i, v + j, 'GND'))   # between the paste openings
     big = {('D1', '2'): 3, ('D2', '2'): 3, ('C1', '2'): 2, ('C2', '2'): 2, ('C8', '2'): 2, ('C9', '2'): 2, ('C17', '2'): 2, ('C18', '2'): 2, ('C15', '2'): 2, ('C15', '1'): 2, ('Q1', '2'): 3, ('D3', '1'): 2,
-           ('C17', '1'): 2, ('C18', '1'): 2, ('J1', '2'): 2, ('J2', '2'): 1, ('C3', '2'): 1}
+           ('C17', '1'): 2, ('C18', '1'): 2, ('J1', '2'): 3, ('J2', '2'): 1, ('C3', '2'): 1}
     for r, k in (('J1', '1'), ('F1', '1'), ('F1', '2'), ('D1', '1'), ('Q3', '3'), ('Q3', '2'), ('FB1', '1'), ('FB1', '2'), ('J7', 'A9'), ('D3', '2')):      # battery and USB current changes layer through three vias
         q = PAD[r, k][0]
         if q[7] == 'F' and any(x[6] == q[6] and x[7] == 'B' and x[0][0] not in 'CR' for x in PADS): big[r, k] = 3
@@ -205,6 +205,7 @@ def main():
         txt.append(keepout('MEMS %s ring' % r, [ly], box(u - a, v - b, u + a, v + b), 'not_allowed'))
         txt.append(keepout('MEMS %s vias' % r, [ly], body, 'allowed').replace('(tracks not_allowed)', '(tracks allowed)'))
         if r in ('U7', 'U8'): txt.append(keepout('MEMS %s bottom' % r, ['B.Cu'], body, 'allowed'))   # IMUs: the other side lies behind two planes
+    txt.append(keepout('ANTENNA', ['F.Cu', 'In1.Cu', 'In2.Cu', 'B.Cu'], box(-E, pos['U13'][1] - 5.2, -E + 2.6, pos['U13'][1] + 5.2), 'not_allowed').replace('(tracks not_allowed)', '(tracks allowed)'))      # tracks: only the ground stub of pad 86
     for i, poly in enumerate(MOAT): txt.append(keepout('MOAT %d' % i, ['F.Cu', 'In1.Cu', 'In2.Cu', 'B.Cu'], poly, 'not_allowed'))
     for a, b, w, net, ly in SEGS: txt.append('\t(segment (start %s) (end %s) (width %g) (layer "%s") (net "%s") (uuid "%s"))' % (XY(*a), XY(*b), w, ly, net, uid()))
     for a, b, net in VIAS: txt.append('\t(via (at %s) (size 0.45) (drill 0.2) (layers "F.Cu" "B.Cu") (net "%s") (uuid "%s"))' % (XY(a, b), net, uid()))

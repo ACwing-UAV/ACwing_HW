@@ -5,9 +5,9 @@
 	(uuid "6e8a98ed-aff6-579f-b41c-47eea3e28eb7")
 	(paper "A2")
 	(title_block
-		(title "ACwing FC rev B - Connectors")
+		(title "ACwing FC Mini rev A - Connectors")
 		(date "2026-12-23")
-		(rev "B")
+		(rev "A")
 		(company "ACwing - Andrea Cirillo")
 	)
 	(lib_symbols

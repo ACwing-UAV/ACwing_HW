@@ -49,7 +49,7 @@ def solve(net, h):
     I, J, C = map(np.concatenate, (I, J, C)); I, J = I.astype(int), J.astype(int)
     rhs, where = np.zeros(N), {}
     for k, cur in LOAD[net].items():
-        q = PAD[k][0]; l = list(q[4])[0]; ii = [idx[l, a, b] for a in range(cell(0, 100 - q[1] - q[3] / 2)[0], cell(0, 100 - q[1] + q[3] / 2)[0] + 1) for b in range(cell(150 + q[0] - q[2] / 2, 0)[1], cell(150 + q[0] + q[2] / 2, 0)[1] + 1)]
+        q = PAD[k][-1 if k == ('Q3', '2') else 0]; l = list(q[4])[0]; ii = [idx[l, a, b] for a in range(cell(0, 100 - q[1] - q[3] / 2)[0], cell(0, 100 - q[1] + q[3] / 2)[0] + 1) for b in range(cell(150 + q[0] - q[2] / 2, 0)[1], cell(150 + q[0] + q[2] / 2, 0)[1] + 1)]
         ii = [i for i in ii if i >= 0]; rhs[ii] -= cur / len(ii); where[k] = ii
     comp = connected_components(csr_matrix((np.ones(len(I)), (I, J)), (N, N)), directed=False)[1]; main = comp[where[next(iter(where))][0]]
     lost = [k for k, ii in where.items() if comp[ii[0]] != main]; keep = comp == main; new = -np.ones(N, int); new[keep] = np.arange(keep.sum()); e = keep[I]; i, j, c = new[I[e]], new[J[e]], C[e]; m = keep.sum()

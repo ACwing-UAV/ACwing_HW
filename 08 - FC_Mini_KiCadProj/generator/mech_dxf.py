@@ -11,11 +11,16 @@ import ezdxf
 import geom
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-HALF, RADIUS, HOLE = 27.5, 3.5, 22.5
+from size import E as HALF
+RADIUS, HOLE = 3.5, 15.25
 TALL = {'L1': 5.1, 'J5': 4.25, 'J6': 4.25, 'J7': 3.2, 'L2': 3.0, 'J1': 2.95, 'J2': 2.95, 'J3': 2.95, 'J4': 2.95, 'D1': 2.3, 'D2': 2.3, 'Q3': 1.8, 'U4': 1.6, 'SW1': 1.6, 'U13': 1.4, 'J8': 1.9}
 SENSORS = {'U5': 'IMU1', 'U6': 'IMU2', 'U7': 'BARO', 'U8': 'MAG'}
-PLUGS = {'PLUG ESC A': (-12.5, 27.5, -1.5, 37.5), 'PLUG ESC B': (1.5, 27.5, 12.5, 37.5), 'PLUG QWIIC A': (27.5, 6.5, 37.5, 13.5), 'PLUG QWIIC B': (27.5, -2.5, 37.5, 4.5),
-         'PLUG ELRS': (-14.3, -41.5, -6.0, -27.5), 'PLUG AUX': (-4.8, -41.5, 3.5, -27.5), 'PLUG USB-C': (3.4, -57.5, 15.4, -27.9), 'SD CARD': (-10.0, -47.5, 2.0, -27.5)}
+_p = json.load(open(os.path.join(HERE, 'placement.json'))); _u = lambda r, a: (_p[r][0] - a, _p[r][0] + a); _v = lambda r, a: (_p[r][1] - a, _p[r][1] + a)
+def _front(r, a, n): return (_u(r, a)[0], HALF, _u(r, a)[1], HALF + n)
+def _right(r, a, n): return (HALF, _v(r, a)[0], HALF + n, _v(r, a)[1])
+def _rear(r, a, n): return (_u(r, a)[0], -HALF - n, _u(r, a)[1], -HALF)
+PLUGS = {'PLUG ESC A': _front('J1', 5.5, 10), 'PLUG ESC B': _front('J2', 5.5, 10), 'PLUG QWIIC A': _right('J3', 3.5, 10), 'PLUG QWIIC B': _right('J4', 3.5, 10),
+         'PLUG ELRS, AUX (BELOW)': _rear('J5', 4.2, 14), 'PLUG USB-C': _rear('J7', 6, 30), 'SD CARD (BELOW)': _right('J8', 6, 16)}
 
 
 def box(page, layer, x0, y0, x1, y1, text=''):
@@ -50,9 +55,9 @@ def main():
         box(page, 'SENSORS', *geom.court(ref, place[ref]), name)
     for name, area in PLUGS.items():
         box(page, 'CABLE_ENVELOPES', *area, name)
-    for i in range(1, 5):
+    for i in range(5, 8):
         box(page, 'LEDS', *geom.court('LED%d' % i, place['LED%d' % i]))
-    box(page, 'ANTENNA_KEEPOUT', -52.5, -14.0, -24.95, 6.0, 'NO METAL / CARBON')
+    box(page, 'ANTENNA_KEEPOUT', -HALF - 25, _p['U13'][1] - 10, -HALF + 2.6, _p['U13'][1] + 10, 'NO METAL / CARBON')
     doc.saveas(sys.argv[1])
 
 

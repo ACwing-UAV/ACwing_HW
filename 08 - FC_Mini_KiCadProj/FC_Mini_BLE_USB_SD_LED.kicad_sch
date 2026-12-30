@@ -5,9 +5,9 @@
 	(uuid "d2829aaf-3ff1-52ac-a30a-27452bfcf6c6")
 	(paper "A1")
 	(title_block
-		(title "ACwing FC rev B - BLE USB SD LED")
+		(title "ACwing FC Mini rev A - BLE USB SD LED")
 		(date "2026-12-23")
-		(rev "B")
+		(rev "A")
 		(company "ACwing - Andrea Cirillo")
 	)
 	(lib_symbols
