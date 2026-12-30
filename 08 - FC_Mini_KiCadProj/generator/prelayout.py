@@ -17,7 +17,7 @@ HVN = {'VBAT', 'VBAT_IN', 'VBAT_F', 'VBAT_SW', 'VBAT_DMP', 'BUCK_LX', 'BUCK_BOOT
 PADS = []            # (ref, num, u, v, w, h, net, layers)
 for r, p in pos.items():
     for num, u, v, w, h, typ in pads(r, p):
-        PADS.append((r, num, u, v, w, h, d.PARTS[r]['pins'].get(num), 'FB' if typ != 'smd' else ('F' if p[3] == 'T' else 'B')))
+        PADS.append((r, num, u, v, w, h, '~' if typ.startswith('np') else d.PARTS[r]['pins'].get(num), 'FB' if typ != 'smd' else ('F' if p[3] == 'T' else 'B')))
 PAD = {}
 for q in PADS: PAD.setdefault((q[0], q[1]), []).append(q)
 SENS = [('U5', 1.75, 1.5), ('U6', 1.75, 1.5), ('U7', 1.2, 1.2), ('U8', 1.2, 1.2)]   # no via under a MEMS package
@@ -32,7 +32,7 @@ def seg_pt(p, a, b):
     return math.dist(p, (a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])))
 def seg_seg(a, b, c, e):
     k = 12; return min(seg_pt((a[0] + (b[0] - a[0]) * i / k, a[1] + (b[1] - a[1]) * i / k), c, e) for i in range(k + 1))
-def clr(n1, n2): return 0.16 if 'USB_D' in str(n1) + str(n2) or 'USB_C_' in str(n1) + str(n2) else 0.21 if (n1 in HVN) != (n2 in HVN) or (n1 in HVN and n1 != n2) else 0.135
+def clr(n1, n2): return 0.21 if '~' in (n1, n2) else 0.16 if 'USB_D' in str(n1) + str(n2) or 'USB_C_' in str(n1) + str(n2) else 0.21 if (n1 in HVN) != (n2 in HVN) or (n1 in HVN and n1 != n2) else 0.135
 
 
 AREA = {n_: unary_union([Polygon(q).buffer(-.28) for m_, _, q in ISL if m_ == n_]) for n_ in ('3V3_D', '+5V')}
@@ -79,7 +79,11 @@ def link(cap, pin):
     if side and abs(m[1] - b[3]) < b[5] / 2 - .08: pts = [a[2:4], m]
     elif not side and abs(m[0] - b[2]) < b[4] / 2 - .08: pts = [a[2:4], m]
     else: pts = [a[2:4], m, b[2:4]]
-    if all(seg_ok(p, q, .2, net, 'F.Cu') for p, q in zip(pts, pts[1:])): path(pts, .2, net)
+    s = lambda x: math.copysign(1, x)
+    if side: x0 = a[2] + s(b[2] - a[2]) * (a[4] / 2 - .1); dy = b[3] - a[3]; dy -= s(dy) * (b[5] / 2 - .1); alt = [a[2:4], (x0, a[3]), (x0 + s(b[2] - a[2]) * abs(dy), a[3] + dy)]; alt.append((b[2], alt[-1][1]))
+    else: y0 = a[3] + s(b[3] - a[3]) * (a[5] / 2 - .1); dx = b[2] - a[2]; dx -= s(dx) * (b[4] / 2 - .1); alt = [a[2:4], (a[2], y0), (a[2] + dx, y0 + s(b[3] - a[3]) * abs(dx))]; alt.append((alt[-1][0], b[3]))
+    for pts in (pts, alt):
+        if all(seg_ok(p, q, .2, net, 'F.Cu') for p, q in zip(pts, pts[1:])): path(pts, .2, net); break
     else: print('no direct link', cap, pin)
 
 
@@ -99,12 +103,12 @@ def drop(ref, num, count=1, w=None, prefer=None, reach=1.6):
         if count == 1 and net == 'GND':                       # a ground via of a neighbour within reach serves both pads
             for x in sorted((x for x in VIAS if x[2] == net and .3 <= rect_dist(x[0], x[1], q) <= 1.3), key=lambda x: rect_dist(x[0], x[1], q)):
                 a = (min(max(x[0], q[2] - q[4] / 2 + .1), q[2] + q[4] / 2 - .1), min(max(x[1], q[3] - q[5] / 2 + .1), q[3] + q[5] / 2 - .1))
-                if seg_ok(a, x[:2], .2, net, ly): seg(a, x[:2], .2, net, ly); k = 1; break
+                if min(abs(x[0] - a[0]), abs(x[1] - a[1]), abs(abs(x[0] - a[0]) - abs(x[1] - a[1]))) < 1e-3 and seg_ok(a, x[:2], .2, net, ly): seg(a, x[:2], .2, net, ly); k = 1; break
             if k: done += 1; continue
         for s, u, v in sorted(c):
             # the stub leaves the pad perpendicular to the side facing the via
             a = (min(max(u, q[2] - q[4] / 2 + ww / 2), q[2] + q[4] / 2 - ww / 2), min(max(v, q[3] - q[5] / 2 + ww / 2), q[3] + q[5] / 2 - ww / 2))
-            if via_ok(u, v, net) and seg_ok(a, (u, v), ww, net, ly):
+            if min(abs(u - a[0]), abs(v - a[1]), abs(abs(u - a[0]) - abs(v - a[1]))) < 1e-3 and via_ok(u, v, net) and seg_ok(a, (u, v), ww, net, ly):
                 via(u, v, net); seg(a, (u, v), ww, net, ly); k += 1
                 if k == count: break
         done += k
@@ -136,7 +140,7 @@ ZONES = [('GND', l, 0, ALL) for l in ('F.Cu', 'In1.Cu', 'In2.Cu', 'B.Cu')] + [
     ('B33_SW', 'B.Cu', 6, moved('U2', [(9.2, 13.0), (10.3, 13.0), (10.3, 13.6), (11.6, 13.6), (11.6, 14.9), (12.7, 14.9), (12.7, 15.6), (10.3, 15.6), (10.3, 16.3), (9.2, 16.3)])),
 ] + [(n_, 'In2.Cu', p_, [tuple(q) for q in poly_]) for n_, p_, poly_ in ISL]
 # Slot in every plane beside the magnetometer; the mounting hole closes the next side: supply return current does not flow under U8
-MOAT = [box(-16.3 - X, -E, -15.9 - X, -18.9)]
+MOAT = [box(-16.3 - X, -E, -15.9 - X, -17.1)]
 SOLID = {'BUCK_LX', '5V_BUCK', 'VBAT', 'B33_SW'}
 
 
@@ -174,6 +178,9 @@ def main():
         q = PAD[r, k][0]
         if q[7] == 'F' and any(x[6] == q[6] and x[7] == 'B' and x[0][0] not in 'CR' for x in PADS): big[r, k] = 3
     seg(PAD['U13', '84'][0][2:4], PAD['U13', '75'][0][2:4], 0.25, 'GND')
+    a, b, m, q = PAD['U14', '4'][0], PAD['U14', '6'][0], PAD['U4', '71'][0], PAD['U4', '70'][0]            # USB pair round the MCU corner, top only: D+ inside
+    path([a[2:4], (a[2], -10.25), (a[2] - .35, -9.9), (-9.5, -9.9), (-9.9, -9.5), (-9.9, m[3] - .4), (-9.5, m[3]), m[2:4]], .2, 'USB_DP')
+    path([b[2:4], (b[2], -10.65), (b[2] - .4, -10.25), (-9.65, -10.25), (-10.25, -9.65), (-10.25, q[3] - .4), (-9.85, q[3]), q[2:4]], .2, 'USB_DM')
     a = PAD['U13', '86'][0][2:4]; b = (-22.35 - X, 8.95); seg(a, (b[0], a[1] + b[0] - a[0]), .2, 'GND'); seg((b[0], a[1] + b[0] - a[0]), b, .2, 'GND'); via(*b, 'GND')      # corner pad of the module at the antenna strip
     skip = {('U13', '84'), ('U1', '17'), ('J7', 'S1'), ('C19', '9')}
     for c, k in (('C29', '48'), ('C30', '73'), ('C22', '11'), ('C23', '27'), ('C24', '50'), ('C25', '75'), ('C26', '100'), ('C27', '6')): link(c, k)

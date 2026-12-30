@@ -3,7 +3,7 @@ F, B = 'F.Cu', 'B.Cu'
 FB = {F: 1, B: 1.15}
 n = lambda *a, **k: [dict({'net': x}, **k) for x in a]
 STEPS = [
-    ('USB', n('USB_DP', 'USB_DM', 'USB_C_DP', 'USB_C_DM', width=0.2, layers={F: 1, B: 1.6})),
+    ('USB', n('USB_DP', 'USB_DM', width=0.2, layers=[F], vias=0) + n('USB_C_DP', 'USB_C_DM', width=0.2, layers={F: 1, B: 1.6})),
     ('buck', [dict(net='x', pads=('U1.1', 'R5.1'), layers=[F, B], width=0.2)] + n('BUCK_BOOT', 'BUCK_FB', 'BUCK_COMP', 'BUCK_CZ', 'BUCK_CS', 'BUCK_FSW', 'BUCK_ILIM', 'BUCK_SS', width=0.2, layers=[F, B]) + n('BUCK_VCC', 'VBAT_DMP', 'VBAT', 'VBAT_IN', 'VBAT_F', 'VBAT_SW', width=0.3, layers=[F, B])
         + n('B33_BOOT', 'B33_FB', width=0.2, layers=[F, B]) + n('B33_SW', width=0.4, layers=[F])),
     ('clock and references', n('HSE_IN', 'HSE_OUT', layers=[F], vias=0) + n('VCAP', width=0.15, layers=FB) + n('3V3_A', 'VREF', width=0.2, layers=FB) + n('NRST', 'BOOT0', layers=FB)),

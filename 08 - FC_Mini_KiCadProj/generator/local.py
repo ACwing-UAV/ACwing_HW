@@ -25,6 +25,7 @@ def dump(f):
     pos |= {'C%d' % (76 + i): [-16.1 - pp.X, -19.6 - pp.X * .5 - (1.3 + pp.X * .2) * i, 0, 'B'] for i in range(3)}; json.dump(pos, open(f, 'w'), indent=0)
 def islands(): subprocess.run([sys.executable, 'islands.py'], cwd=G, stdout=open(W + '/isl.log', 'w'), check=True)
 t0 = time.time(); (os.path.exists(W + '/best.score') and os.remove(W + '/best.score'))
+if resume and os.environ.get('NEWISL'): shutil.copy(W + '/best.json', G + '/placement.json'); islands(); shutil.copy(G + '/islands.json', W + '/best.isl')
 if resume: shutil.copy(W + '/best.isl', G + '/islands.json'); score, txt, wire = route(W + '/best.json', 'warm', INIT=W + '/best.routes', HIST=W + '/best.hist', SAVE=W + '/best.routes', HISTOUT=W + '/best.hist')
 else:
     shutil.copy(W + '/best.json', G + '/placement.json'); islands(); shutil.copy(G + '/islands.json', W + '/best.isl')

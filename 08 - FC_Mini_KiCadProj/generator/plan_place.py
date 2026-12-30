@@ -52,7 +52,8 @@ cross = lambda u, v: [(u - a, v - b, u + a, v + b) for a, b in ((3.8, 1.75), (1.
 KO = [(s, b) for i in (-1, 1) for j in (-1, 1) for b in cross(i * HOLE, j * HOLE) for s in 'TB']
 KO += [('T', (-E, MOD - 6.3, -19.6 - X, MOD + 6.3)), ('B', (-E, MOD - 6.3, -19.0 - X, MOD + 6.3))]                                                  # antenna
 KO += [('B', (-E, -E, -16.2 - X, -17.6 - X)), ('B', (JU - 5.05, -21.9 - X, JU + 5.05, -15.3 - X))]                                                                    # below the compass; USB shell legs
-KO += [(s, (-17.0 - X, -E, -15.2 - X, -18.8)) for s in 'TB']                                                                                      # slot in the planes beside the compass, with its bridges
+KO += [(s, (-17.0 - X, -E, -15.2 - X, -17.0)) for s in 'TB']                                                                                      # slot in the planes beside the compass, with its bridges
+KO += [('T', (-10.5, -10.5, 4.4, -9.7)), ('T', (-10.5, -10.5, -9.7, -3.4))]                                                               # USB pair
 G = .13; STEP = .25; n = int(E / STEP); AX = np.arange(-n, n + 1) * STEP
 SUP = {'GND', '3V3_D', '+5V', None}
 NW = {'BUCK_LX': 3, 'HSE_IN': 3, 'HSE_OUT': 3, 'VBUS': 1.6, 'VBAT': 7, 'VBAT_IN': 14, 'VBAT_F': 9, 'VBAT_SW': 14, '5V_BUCK': 5, 'HS_GATE': 2, 'VCAP': .5, 'B33_SW': 3, '3V3_S': .4, 'QWA_3V3': .8, 'QWB_3V3': .8, 'SD_CK': 2.5, 'SD_CK_MCU': 2, 'IMU1_SCK_S': 3, 'IMU2_SCK_S': 3, 'IMU1_SCK': 3, 'IMU2_SCK': 3, **{'IMU%d_%s' % (i, k): 1.8 for i in (1, 2) for k in ('MISO', 'MOSI', 'CS')}, 'USB_DP': 2, 'USB_DM': 2, 'USB_C_DP': 3, 'USB_C_DM': 3, 'VCAP': 1}
