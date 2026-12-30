@@ -46,7 +46,7 @@ def free_for(net, r=.225, gap=.21):
 if STEP == 'boost':
     side = {(r, k): 'B.Cu' if pos[r][3] == 'B' else 'F.Cu' for r, k in pl.BAREA}; obs = {n: free_for(n) for n in ('GND', 'VBAT')}; tot = {}
     for (r, k), (n, b, want) in pl.BAREA.items():
-        new.append('\t(zone (net "%s") (layer "%s") (uuid "%s") (name "BOOST_%s_%s") (hatch edge 0.5) (priority 3) (connect_pads yes (clearance 0.2)) (min_thickness 0.15) (fill yes (thermal_gap 0.15) (thermal_bridge_width 0.25) (island_removal_mode 0)) (polygon (pts %s)))' % (n, side[r, k], uid(), r, k, xy(b)))
+        if n != 'GND': new.append('\t(zone (net "%s") (layer "%s") (uuid "%s") (name "BOOST_%s_%s") (hatch edge 0.5) (priority 3) (connect_pads yes (clearance 0.2)) (min_thickness 0.15) (fill yes (thermal_gap 0.15) (thermal_bridge_width 0.25) (island_removal_mode 0)) (polygon (pts %s)))' % (n, side[r, k], uid(), r, k, xy(b)))
         c = Polygon(b).centroid; room = Polygon(b).buffer(-.225).difference(obs[n]); x0, y0, x1, y1 = Polygon(b).bounds; got = 0
         for i, j in sorted(((i, j) for i in range(math.ceil(x0 / .05), int(x1 / .05) + 1) for j in range(math.ceil(y0 / .05), int(y1 / .05) + 1)), key=lambda q: math.dist((q[0] * .05, q[1] * .05), (c.x, c.y))):
             q = Point(i * .05, j * .05)

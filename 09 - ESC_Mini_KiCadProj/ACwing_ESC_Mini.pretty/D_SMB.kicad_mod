@@ -28,8 +28,8 @@
   (fp_line (start -0.64944 0.00102) (end 0.50118 -0.79908) (layer F.Fab) (width 0.1))
   
   
-  (pad 1 smd rect (at -2.15 0) (size 2.5 2.3) (layers F.Cu F.Paste F.Mask))
-  (pad 2 smd rect (at 2.15 0) (size 2.5 2.3) (layers F.Cu F.Paste F.Mask))
+  (pad 1 smd rect (at -2.15 0) (size 2.5 2.3) (layers F.Cu F.Paste F.Mask) (zone_connect 2))
+  (pad 2 smd rect (at 2.15 0) (size 2.5 2.3) (layers F.Cu F.Paste F.Mask) (zone_connect 2))
   (model ${KISYS3DMOD}/Diode_SMD.3dshapes/D_SMB.wrl
     (at (xyz 0 0 0))
     (scale (xyz 1 1 1))

@@ -89,6 +89,7 @@ for fp in sorted({p['fp'] for p in d.PARTS.values()} - GEN):
         n = [[float(x) for x in re.search(r'\(at ([-\d. ]+)\)', q)[1].split()[:2] + re.search(r'\(size ([-\d. ]+)\)', q)[1].split()] for q in t.replace('\n', ' ').split('(pad ')[1:] if 'Cu' in q]; body = {'SOT-23-6': (.8, 1.45), 'D_SOD-123F': (1.4, .9), 'D_SMB': (2.3, 1.97), 'L_Bourns-SRN4018': (2, 2)}.get(fp, (0, 0))
         w, h = max([abs(a) + c / 2 for a, _, c, _ in n] + [body[0] ]) + .1, max([abs(b) + e / 2 for _, b, _, e in n] + [body[1] ]) + .1
         t = strip(t, ('fp_line', 'fp_rect', 'fp_poly', 'fp_circle'), ('CrtYd',)); t = t[:t.rindex(')')] + '(fp_rect (start %.3f %.3f) (end %.3f %.3f) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))\n)\n' % (-w, -h, w, h)
+    if fp == 'D_SMB': t = re.sub(r'(\(pad "?[12]"? smd rect )', r'\1', t); t = re.sub(r'(\(pad "?[12]"? smd rect \(at [^)]*\) \(size [^)]*\) \(layers [^)]*\))', r'\1 (zone_connect 2)', t)      # surge diode: solid to the pours
     if fp[:3] == 'JST':                                                                 # courtyard along pads and body, so that the grommet beside the corner fits
         t = strip(t, ('fp_line', 'fp_rect', 'fp_poly'), ('CrtYd',)); t = t[:t.rindex(')')] + '(fp_poly (pts (xy -3.95 -2.9) (xy 3.95 -2.9) (xy 3.95 -1.5) (xy 5.1 -1.5) (xy 5.1 .85) (xy 5.5 .85) (xy 5.5 2.9) (xy -5.5 2.9) (xy -5.5 .85) (xy -5.1 .85) (xy -5.1 -1.5) (xy -3.95 -1.5)) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))\n)\n'
     open(dst, 'w').write(t); print(fp, src.split('/')[-2])
