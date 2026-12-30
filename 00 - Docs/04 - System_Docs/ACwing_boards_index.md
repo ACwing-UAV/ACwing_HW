@@ -1,0 +1,28 @@
+# ACwing boards – what is current, what is archived (2026-12-30)
+
+## Current family, all rev A
+
+| Board | Size, holes | Layers | State | Specification |
+|---|---|---|---|---|
+| FC | 46 × 46 mm, 30.5 × 30.5 | 4 | layout and artwork finished, not built | `ACwing_FC_spec.md` |
+| ESC 4-in-1 | 46 × 40 mm, 30.5 × 30.5 | 8 | layout and artwork finished, not built | `ACwing_ESC_spec.md` |
+| GPS and compass | 50 × 50 mm, 30.5 × 30.5 | 2 | layout and artwork finished, not built | `ACwing_GPS_spec.md` |
+| Optical flow | 21 × 25 mm | 2 | layout and artwork finished, not built | `03 - FLOW_Docs/README.md` |
+
+**No current production files.** Those in the ESC and Flow folders are older than the artwork: do not order from them.
+
+## Archived: do not order, do not design against them
+
+| Board | Replaced by |
+|---|---|
+| FC rev A and rev B (55 × 55 mm) | FC 46 × 46 mm |
+| ESC 4-in-1 55 × 55 mm (45 × 45 holes) | ESC 46 × 40 mm |
+| ESC 1S | nothing: set aside, can be taken up again |
+| GPS rev A, rev B, rev C at 55 × 55 mm | GPS 50 × 50 mm |
+
+Files: `90 - Archive` in the hardware repository; tag `before-archive` = state before the move.
+
+## Still written for the old boards
+
+- Frame handover and plan for Mech B1 (`ACwing_frame_B1_mechanical_handover.md`, `ACwing_B1_electronics_reply_and_plan.md`): FC 55 × 55 mm, holes 45 × 45 mm. The mechanics needs the new handover `ACwing_FC_HANDOVER_MECH.md`, an adapter 45 to 30.5 mm and GPS holes on 30.5 mm.
+- Firmware: the axes of both IMUs have changed, see `ACwing_FC_HANDOVER_FW.md`.

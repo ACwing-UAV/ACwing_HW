@@ -1,6 +1,6 @@
 # ACwing GPS rev A (new numbering, formerly rev C) – GNSS and compass board, 50 × 50 mm
 
-**Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-30 · **State:** layout finished without silkscreen, never built · **Project:** `03 - GPS_KiCadProj`
+**Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-30 · **State:** layout and artwork finished, never built · **Project:** `03 - GPS_KiCadProj`
 
 **[C]** = calculated, **[E]** = estimate. Nothing has been measured.
 
@@ -11,12 +11,12 @@
 - Holes on **30.5 × 30.5 mm** (before 45 × 45), as on the new FC and ESC. Same circuit, parts and connector pin-outs.
 - Antenna turned by 90°: the pin is now 2.5 mm left of the centre. This makes room for the module and J1.
 - **Fault of the 55 mm layout corrected:** the supply from J1 to J2 ran past the compass. With 0.3 A to the next device it would have made about 109 µT there [C], twice the field of the earth. The former check left out exactly these tracks. The supply now runs along the rear edge, the compass has its own branch: 1.2 µT [C].
-- No silkscreen: it follows for all boards together. `silk_areas.py` reserves room for it, `make.sh` runs a `silk.py` when it exists.
+- Artwork of the board family, drawn by `silk.py`.
 - Production files: none yet for this size. Those of the 55 mm board are in the archive; do not order from them.
 
-## 1. What changes from rev B
+## 1. What changes from the archived 40 × 40 mm board (old rev B)
 
-| | Rev B | Rev C |
+| | Old rev B | This board |
 |---|---|---|
 | Board | 40 × 40 mm, holes 20 × 20 | **50 × 50 mm, holes 30.5 × 30.5 mm Ø3.2**, corner radius 3.5 mm, 1.0 mm, 2 layers |
 | Receiver | Teseo-LIV4F | **Teseo-LIV4F** (Teseo IV) |
@@ -84,7 +84,7 @@ All active parts are from ST again. The module has its own 4.7 kΩ I²C pull-ups
 
 ## 6. Open points before the order
 
-0. Silkscreen, then new production files and audit (`99 - Tools/publish.sh`).
+0. New production files and audit (`99 - Tools/publish.sh`) after the owner has approved the artwork.
 1. Compare the antenna footprint once with the Taoglas drawing.
 2. Stock of the Teseo-LIV4F: irregular. On 2026-12-24 the ST store, Mouser and DigiKey showed none; RS showed 143 pieces (275-1388).
 3. First board: network analyser on L1 and L5, or signal strength in both bands against a known receiver.

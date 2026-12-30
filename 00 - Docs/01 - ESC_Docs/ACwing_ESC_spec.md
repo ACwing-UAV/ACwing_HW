@@ -1,6 +1,6 @@
 # ACwing ESC rev A – Specification (2026-12-30)
 
-4-in-1 brushless ESC for Mech B1, class of the Flywoo GOKU G55M. Status: **schematic and routed board complete, checked by calculation only; nothing has been built or measured.** File names still say `ESC`. The 55 × 55 mm ESC 4-in-1 stays on hold: do not order it.
+4-in-1 brushless ESC for Mech B1, class of the Flywoo GOKU G55M. Status: **schematic, routed board and artwork complete, checked by calculation only; nothing has been built or measured.** The 55 × 55 mm ESC 4-in-1 is archived: do not order it.
 
 ![Outer copper layers](ACwing_ESC_layout.png)
 
@@ -98,6 +98,6 @@ Current per motor, all four together, 6S, 40 °C air (`thermal.py`, BSC016N06NS)
 4. The magnetometer needs a correction with the current, or the external one.
 5. Compact assembly: 0.20 mm between small parts at the drivers.
 6. Mechanics, unchanged: adapter 45 × 45 to 30.5 × 30.5 mm; ELRS receiver at least 2.5 mm forward; the bottom parts at the left edge are 1.8 mm high.
-7. Artwork: ground runs from 0.30 mm at the corners and free edges. Vias stand in the 0.30–0.55 mm strip only at the battery pads and at two places on the left edge. Largest area without vias and pads: 4.5 × 3 mm; the wanted 7.5 × 3 mm is not possible.
+7. Artwork, done on 2026-12-30: no room for logo and rotors; nine ground vias moved by up to 0.25 mm, no track and no part changed. Ground runs from 0.30 mm at the corners and free edges. Vias stand in the 0.30–0.55 mm strip only at the battery pads and at two places on the left edge. Largest area without vias and pads: 4.5 × 3 mm; the wanted 7.5 × 3 mm is not possible.
 
-Rebuild: `generator/NOTES.md`. Production files: `ACwing_ESC_production`.
+Rebuild: `generator/NOTES.md`. **`ACwing_ESC_production` is older than the artwork: do not order from it.** New files follow after the owner has approved the artwork.
