@@ -1,4 +1,4 @@
-"""Artwork of the FC Mini. usage: silk.py [board.kicad_pcb] - run it again after every change of the layout."""
+"""Artwork of the FC. usage: silk.py [board.kicad_pcb] - run it again after every change of the layout."""
 import os
 import sys
 
@@ -36,8 +36,8 @@ def content(a):
 
 def brand(a):
     # top: logo and board name on one axis, equally wide
-    text = [lines([fit('FC MINI', TITLE * k, TITLE_PEN * k, w), word('REV A', DATA * k, DATA_PEN, .3)], .55) for k in (1.12, 1) for w in (6.6, 6.25, 6.1, 5.9, 5.7)]
-    a.name('FC MINI', 'REV A', 'F', [(-14.45 + i * .05 * s, -3.95) for i in range(8) for s in (1, -1)], 6.4, 1, step=.05, text=text)
+    text = [lines([fit('FC', TITLE * k, TITLE_PEN * k, w), word('REV A', DATA * k, DATA_PEN, .3)], .55) for k in (1.12, 1) for w in (6.6, 6.25, 6.1, 5.9, 5.7)]
+    a.name('FC', 'REV A', 'F', [(-14.45 + i * .05 * s, -3.95) for i in range(8) for s in (1, -1)], 6.4, 1, step=.05, text=text)
     a.front(None, 'F', corners=(19.4, 20), same=True)   # one pair for both sides, at the same place
 
 
@@ -48,4 +48,4 @@ def decorate(a):
 
 
 if __name__ == '__main__':
-    sys.exit(run(lambda a: (content(a), brand(a), decorate(a)), sys.argv[1] if len(sys.argv) > 1 else HERE + '/../ACwing_FC_Mini_A.kicad_pcb', **SETUP))
+    sys.exit(run(lambda a: (content(a), brand(a), decorate(a)), sys.argv[1] if len(sys.argv) > 1 else HERE + '/../ACwing_FC.kicad_pcb', **SETUP))

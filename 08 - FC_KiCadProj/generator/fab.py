@@ -23,8 +23,8 @@ import design
 import geom
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BOARD = os.path.join(HERE, '..', 'ACwing_FC_Mini_A.kicad_pcb')
-NAME = 'ACwing_FC_Mini_A'
+BOARD = os.path.join(HERE, '..', 'ACwing_FC.kicad_pcb')
+NAME = 'ACwing_FC'
 LAYERS = 'F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts'
 from size import E as HALF                                   # board half size: the centroid origin is the lower left corner
 MAKERS = [('GRM|BLM', 'Murata'), ('CL[0-9]', 'Samsung Electro-Mechanics'), ('CGA', 'TDK'), ('RC0', 'Yageo'), ('0437', 'Littelfuse'), ('XAL', 'Coilcraft'), ('SWPA', 'Sunlord'),

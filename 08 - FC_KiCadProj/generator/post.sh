@@ -1,5 +1,5 @@
 # Routed board to finished board: wide power copper, ground stitching, slivers, checks
-set -e; cd "$(dirname "$0")"; B=../ACwing_FC_Mini_A.kicad_pcb; W=/tmp/fcm_build; cp $W/routed.kicad_pcb $B
+set -e; cd "$(dirname "$0")"; B=../ACwing_FC.kicad_pcb; W=/tmp/fcm_build; cp $W/routed.kicad_pcb $B
 fill() { cad run refill.py $B > $W/fill.log 2>&1 || { tail -3 $W/fill.log; exit 1; }; }
 drc() { cad kicad_pcb drc $B --json > $W/drc.json 2>/dev/null || true; }
 python3 "../../99 - Tools/board_audit/house_rules.py" $B ../ACwing.pretty; fill

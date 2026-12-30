@@ -8,7 +8,7 @@
 
 **Change of 2026-12-30: 55 × 55 → 50 × 50 mm.** The board was never built, so the name stays rev C.
 
-- Holes on **30.5 × 30.5 mm** (before 45 × 45), as on the new FC Mini and ESC Mini. Same circuit, parts and connector pin-outs.
+- Holes on **30.5 × 30.5 mm** (before 45 × 45), as on the new FC and ESC Mini. Same circuit, parts and connector pin-outs.
 - Antenna turned by 90°: the pin is now 2.5 mm left of the centre. This makes room for the module and J1.
 - **Fault of the 55 mm layout corrected:** the supply from J1 to J2 ran past the compass. With 0.3 A to the next device it would have made about 109 µT there [C], twice the field of the earth. The former check left out exactly these tracks. The supply now runs along the rear edge, the compass has its own branch: 1.2 µT [C].
 - No silkscreen: it follows for all boards together. `silk_areas.py` reserves room for it, `make.sh` runs a `silk.py` when it exists.
@@ -69,7 +69,7 @@ All active parts are from ST again. The module has its own 4.7 kΩ I²C pull-ups
 - Outline and heights: `ACwing_GPS_C_mech_outline.dxf`, `ACwing_GPS_C.step`.
 - Top: antenna **8.3 mm** with the glue. Bottom: connectors 2.95 mm, module 2.5 mm, antenna pin about 1 mm.
 - Origin = board centre, u right, v front, seen from above. Outline ±25.0 mm, corner radius 3.5. Holes Ø3.2 at (±15.25, ±15.25). Antenna ±12.5 mm, centred.
-- **Screws: M3 nylon, head on the top up to Ø6 mm.** Free beside the antenna corner [C]: 1.14 mm with a 5.5 mm head, 0.89 mm with 6 mm, only 0.39 mm with a 7 mm washer (do not use one on the top). Screwdriver shaft up to Ø6 mm; a socket wrench does not fit, so the nut or spacer goes below. There the nearest part is 6.75 mm from the screw axis. 40 × 40 mm holes would give more room, but no common spacing with the FC Mini and ESC Mini: not needed.
+- **Screws: M3 nylon, head on the top up to Ø6 mm.** Free beside the antenna corner [C]: 1.14 mm with a 5.5 mm head, 0.89 mm with 6 mm, only 0.39 mm with a 7 mm washer (do not use one on the top). Screwdriver shaft up to Ø6 mm; a socket wrench does not fit, so the nut or spacer goes below. There the nearest part is 6.75 mm from the screw axis. 40 × 40 mm holes would give more room, but no common spacing with the FC and ESC Mini: not needed.
 - **No steel**: the compass is at (0, +21.75), 16.6 mm from the front holes and 30.9 mm from both connectors.
 - J1 and J2 are flush with the right and left edge at v = 0, on the bottom.
 - Keep 10 mm free beside each connector for the plug. Nothing above the antenna; a thin plastic cover needs a new check of the reception.

@@ -1,4 +1,4 @@
-"""ACwing FC Mini rev A - circuit description (single source for schematic, BoM and checks).
+"""ACwing FC rev A - circuit description (single source for schematic, BoM and checks).
 
 part(ref, kind, value, footprint, {pin: net}, mpn=..., lcsc=..., note=...)
 A net of None is a no-connect pin.

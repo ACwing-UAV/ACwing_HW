@@ -1,4 +1,4 @@
-/* Grid router with negotiated congestion (rip-up and re-route) for the ACwing FC Mini: outer layers and pieces of In2.
+/* Grid router with negotiated congestion (rip-up and re-route) for the ACwing FC: outer layers and pieces of In2.
  * Supply and ground pads are objects of their own: each looks for a free place for its via over the plane of its net, and pays for the space it takes.
  * Reads a problem from stdin (see negotiate.py), writes the routed polylines to stdout.
  * Obstacles are kept exactly: one owner map and one congestion map for every (half width, clearance) class. */

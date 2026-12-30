@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from size import E
 from copy import deepcopy
 OUT, REVA, NET = sys.argv[1:4]
-B = os.path.join(OUT, 'ACwing_FC_Mini_A.kicad_pcb')
+B = os.path.join(OUT, 'ACwing_FC.kicad_pcb')
 t = open(os.path.join(REVA, 'ACwing_FC_A.kicad_pcb')).read()
 head = t[:t.index('\n\t(footprint ')]
 head = re.sub(r'aux_axis_origin [^)]*', 'aux_axis_origin %g %g' % (150 - E, 100 + E) + '', head); head = re.sub(r'grid_origin [^)]*', 'grid_origin %g %g' % (150 - E, 100 + E) + '', head)
@@ -22,7 +22,7 @@ edge = (line((l + r, T), (R_ - r, T)) + arc((R_ - r, T), (R_ - k, T + k), (R_, T
 open(B, 'w').write(head + edge + '\n)\n')
 
 pro = json.load(open(os.path.join(REVA, 'ACwing_FC_A.kicad_pro')))
-pro['meta']['filename'] = 'ACwing_FC_Mini_A.kicad_pro'
+pro['meta']['filename'] = 'ACwing_FC.kicad_pro'
 base = {c['name']: c for c in pro['net_settings']['classes']}
 def cls(name, prio, **kw):
     c = dict(base['Default'], name=name, priority=prio); c.update(kw); return c

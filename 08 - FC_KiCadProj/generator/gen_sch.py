@@ -6,7 +6,7 @@ import json, os, sys, uuid
 import design as d
 from sexp import S, dump
 
-OUT, NAME, LIB = sys.argv[1], 'ACwing_FC_Mini_A', 'ACwing'
+OUT, NAME, LIB = sys.argv[1], 'ACwing_FC', 'ACwing'
 NS = uuid.UUID('9d2c7f0a-5c1e-4b7a-8f55-0a1b2c3d4e5f')
 P = 2.54
 uid = lambda *k: str(uuid.uuid5(NS, '/'.join(map(str, k))))
@@ -102,7 +102,7 @@ def make_symbol(p):
 class Sheet:
     def __init__(self, name, page):
         self.name, self.page, self.items, self.used = name, page, [], set()
-        self.uuid = uid('sheet', name); self.file = 'FC_Mini_%s.kicad_sch' % name
+        self.uuid = uid('sheet', name); self.file = 'FC_%s.kicad_sch' % name
 
     def text(self, s, x, y, size=1.27, bold=False):
         self.items.append([S('text'), s, [S('at'), x, y, 0], eff(size, just='left bottom', bold=bold), [S('uuid'), uid('t', self.name, s, x, y)]])
@@ -137,7 +137,7 @@ class Sheet:
 
     def write(self, path, paper):
         doc = [S('kicad_sch'), [S('version'), 20230121], [S('generator'), S('eeschema')], [S('uuid'), uid('file', self.name)], [S('paper'), paper],
-               [S('title_block'), [S('title'), 'ACwing FC Mini rev A - ' + self.name.replace('_', ' ')], [S('date'), '2026-12-23'], [S('rev'), 'A'], [S('company'), 'ACwing - Andrea Cirillo']],
+               [S('title_block'), [S('title'), 'ACwing FC rev A - ' + self.name.replace('_', ' ')], [S('date'), '2026-12-23'], [S('rev'), 'A'], [S('company'), 'ACwing - Andrea Cirillo']],
                [S('lib_symbols')] + [[S('symbol'), LIB + ':' + n] + libs[n][0][2:] for n in sorted(self.used)]] + self.items
         open(os.path.join(path, self.file), 'w').write(dump(doc) + '\n')
 
@@ -175,7 +175,7 @@ for i, (name, blocks) in enumerate(d.SHEETS, 2):
     s = Sheet(name, i); paper, w, h = PAPER[name]; layout(s, blocks, w, h); s.write(OUT, paper); sheets.append(s)
 
 root = [S('kicad_sch'), [S('version'), 20230121], [S('generator'), S('eeschema')], [S('uuid'), ROOT], [S('paper'), 'A4'],
-        [S('title_block'), [S('title'), 'ACwing FC Mini rev A - flight controller, STM32H743 + STM32WB5MMG, 2S-6S'], [S('date'), '2026-12-23'], [S('rev'), 'A'], [S('company'), 'ACwing - Andrea Cirillo'],
+        [S('title_block'), [S('title'), 'ACwing FC rev A - flight controller, STM32H743 + STM32WB5MMG, 2S-6S'], [S('date'), '2026-12-23'], [S('rev'), 'A'], [S('company'), 'ACwing - Andrea Cirillo'],
          [S('comment'), 1, 'All active parts from STMicroelectronics'], [S('comment'), 2, 'Generated from generator/design.py']], [S('lib_symbols')]]
 for i, s in enumerate(sheets):
     X, Y = 30 + (i % 3) * 80, 40 + (i // 3) * 50

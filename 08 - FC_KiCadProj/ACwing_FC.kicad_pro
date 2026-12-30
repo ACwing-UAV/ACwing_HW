@@ -403,7 +403,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "ACwing_FC_Mini_A.kicad_pro",
+    "filename": "ACwing_FC.kicad_pro",
     "version": 4
   },
   "net_settings": {
@@ -638,8 +638,8 @@
     "legacy_lib_list": [],
     "top_level_sheets": [
       {
-        "filename": "ACwing_FC_Mini_A.kicad_sch",
-        "name": "ACwing_FC_Mini_A",
+        "filename": "ACwing_FC.kicad_sch",
+        "name": "ACwing_FC",
         "uuid": "00000000-0000-0000-0000-000000000000"
       }
     ]

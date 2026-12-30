@@ -5,7 +5,7 @@
 	(uuid "d259a907-6bd1-50a4-a7a5-75b1b4ec819a")
 	(paper "A4")
 	(title_block
-		(title "ACwing FC Mini rev A - flight controller, STM32H743 + STM32WB5MMG, 2S-6S")
+		(title "ACwing FC rev A - flight controller, STM32H743 + STM32WB5MMG, 2S-6S")
 		(date "2026-12-23")
 		(rev "A")
 		(company "ACwing - Andrea Cirillo")
@@ -39,7 +39,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "FC_Mini_MCU.kicad_sch"
+		(property "Sheetfile" "FC_MCU.kicad_sch"
 			(at 110 66 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -51,7 +51,7 @@
 			)
 		)
 		(instances
-			(project "ACwing_FC_Mini_A"
+			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a"
 					(page "3")
 				)
@@ -84,7 +84,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "FC_Mini_Connectors.kicad_sch"
+		(property "Sheetfile" "FC_Connectors.kicad_sch"
 			(at 30 116 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -96,7 +96,7 @@
 			)
 		)
 		(instances
-			(project "ACwing_FC_Mini_A"
+			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a"
 					(page "5")
 				)
@@ -129,7 +129,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "FC_Mini_Power.kicad_sch"
+		(property "Sheetfile" "FC_Power.kicad_sch"
 			(at 30 66 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -141,7 +141,7 @@
 			)
 		)
 		(instances
-			(project "ACwing_FC_Mini_A"
+			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a"
 					(page "2")
 				)
@@ -174,7 +174,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "FC_Mini_BLE_USB_SD_LED.kicad_sch"
+		(property "Sheetfile" "FC_BLE_USB_SD_LED.kicad_sch"
 			(at 110 116 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -186,7 +186,7 @@
 			)
 		)
 		(instances
-			(project "ACwing_FC_Mini_A"
+			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a"
 					(page "6")
 				)
@@ -219,7 +219,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "FC_Mini_Sensors.kicad_sch"
+		(property "Sheetfile" "FC_Sensors.kicad_sch"
 			(at 190 66 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -231,7 +231,7 @@
 			)
 		)
 		(instances
-			(project "ACwing_FC_Mini_A"
+			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a"
 					(page "4")
 				)

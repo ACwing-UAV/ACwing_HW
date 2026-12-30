@@ -1,7 +1,7 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('KiCad electronic assembly'),'2;1');
-FILE_NAME('ACwing_FC_Mini_A.step','2026-12-30T20:20:02',('Pcbnew'),(
+FILE_NAME('ACwing_FC.step','2026-12-30T20:20:02',('Pcbnew'),(
     'Kicad'),'Open CASCADE STEP processor 7.6','KiCad to STEP converter'
   ,'Unknown');
 FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
@@ -15,7 +15,7 @@ DATA;
 #4 = PRODUCT_DEFINITION_SHAPE('','',#5);
 #5 = PRODUCT_DEFINITION('design','',#6,#9);
 #6 = PRODUCT_DEFINITION_FORMATION('','',#7);
-#7 = PRODUCT('ACwing_FC_Mini_A 1','ACwing_FC_Mini_A 1','',(#8));
+#7 = PRODUCT('ACwing_FC 1','ACwing_FC 1','',(#8));
 #8 = PRODUCT_CONTEXT('',#2,'mechanical');
 #9 = PRODUCT_DEFINITION_CONTEXT('part definition',#2,'design');
 #10 = SHAPE_REPRESENTATION('',(#11,#15,#19,#23,#27,#31,#35,#39,#43,#47,
@@ -155000,7 +155000,7 @@ SHAPE_REPRESENTATION_RELATIONSHIP() );
 #146785 = PRODUCT_DEFINITION_SHAPE('','',#146786);
 #146786 = PRODUCT_DEFINITION('design','',#146787,#146790);
 #146787 = PRODUCT_DEFINITION_FORMATION('','',#146788);
-#146788 = PRODUCT('ACwing_FC_Mini_A_PCB','ACwing_FC_Mini_A_PCB','',(
+#146788 = PRODUCT('ACwing_FC_PCB','ACwing_FC_PCB','',(
     #146789));
 #146789 = PRODUCT_CONTEXT('',#2,'mechanical');
 #146790 = PRODUCT_DEFINITION_CONTEXT('part definition',#2,'design');

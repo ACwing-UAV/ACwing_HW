@@ -253,7 +253,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/9d66d3b0-f413-5b68-a3db-218077c8ccd9")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -482,7 +482,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/cdf49d3d-c4e2-5a8e-9e8d-1ee8f73dc9ec")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -1821,7 +1821,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/62717655-f320-5c57-9b05-030df36ff1b5")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -2039,7 +2039,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/f3c1a949-1bd7-5909-a62e-99f04608ebbc")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -2244,7 +2244,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/adce9715-8538-56c6-a350-241eda1bff4a")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -2473,7 +2473,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/18d44be5-fbe6-56bc-ae8d-939e893ce968")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -2636,7 +2636,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/a7d55ebd-5213-5297-bf3d-2dab22f17f19")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -2915,7 +2915,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/744050ec-6a08-52bc-9925-44f1fb4f536e")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -3133,7 +3133,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/52d01339-01d4-5f8a-996c-b712de00cd7f")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -3338,7 +3338,7 @@
 		)
 		(path "/cd78d46e-43d1-5f47-94b7-f9022bd6d892/631c1b9d-b76b-5b50-a765-40d8e576fe75")
 		(sheetname "/Sensors/")
-		(sheetfile "FC_Mini_Sensors.kicad_sch")
+		(sheetfile "FC_Sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -3629,7 +3629,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/b466468b-5ac9-5e1c-83dc-52fdc24de632")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -3772,7 +3772,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/052808b4-0472-57a3-bb46-560ad2ceddaa")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -3990,7 +3990,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/b637ce5d-62f0-5da2-be1a-57b4afb076ee")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -4195,7 +4195,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/fc7afe1b-d4a2-5b7c-8322-20a86aaad0e9")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -4385,7 +4385,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/9008349f-2e2d-5bb0-a48c-874207c3d876")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -4477,7 +4477,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/7ab607dc-9b97-5657-a039-01df4cceea83")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -4603,7 +4603,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/cb943c2d-7c8e-5315-8b23-8c612d31f70a")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -4832,7 +4832,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/66d2af66-1a7f-5a33-be79-88f2cbe0bc82")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -5230,7 +5230,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/dd1fbd23-eb27-5399-ad72-e8a39a2da649")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -5448,7 +5448,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/b15c8005-9890-5796-86a9-6c5fd176e891")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -5666,7 +5666,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/36fb4166-dd9b-5588-8819-7bd97bb71b56")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -5922,7 +5922,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/eac82067-c2ae-555d-80c3-a80f62b0186b")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -6143,7 +6143,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/59cd9891-bdec-5e7c-a5ab-8cf3650acfe5")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -6421,7 +6421,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/a4418292-6829-5238-82b3-b05c3d869f72")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -6611,7 +6611,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/4f9dea44-dc4c-5dbb-92e2-0119a4a7bd32")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -6724,7 +6724,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/b813827f-9578-5809-96b5-21029fd8a514")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -6929,7 +6929,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/431e14a0-8080-54ce-a925-e9c1cc1834ee")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -7134,7 +7134,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/a323dea8-90d6-5489-a7bf-46efadbf4539")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -7339,7 +7339,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/942d804f-07da-530d-9b66-77bdbbbb579a")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -7544,7 +7544,7 @@
 		)
 		(path "/cd78d46e-43d1-5f47-94b7-f9022bd6d892/ff05e0e1-2d91-5977-985e-d257e7c086c8")
 		(sheetname "/Sensors/")
-		(sheetfile "FC_Mini_Sensors.kicad_sch")
+		(sheetfile "FC_Sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -7765,7 +7765,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/d6bd05d4-a259-5381-88c6-027f2c366cd5")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -8030,7 +8030,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/8f7d90e7-96ef-5c3c-9376-e493c73a2615")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -8235,7 +8235,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/915b4eec-4b36-56d9-9e83-4ed1cfe41fd7")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -8453,7 +8453,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/75224746-3dcf-56d9-8ae2-6715a001ab63")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -8658,7 +8658,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/7f150392-0140-59d0-becf-cc4a820b6272")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -8863,7 +8863,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/198b48cd-3623-5865-8010-07b503b9590a")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -9081,7 +9081,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/108d0555-2bb6-5637-8d5f-585e81944523")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -9319,7 +9319,7 @@
 		)
 		(path "/cd78d46e-43d1-5f47-94b7-f9022bd6d892/419d4547-f956-5ee2-94c2-e52d8bf6ee2c")
 		(sheetname "/Sensors/")
-		(sheetfile "FC_Mini_Sensors.kicad_sch")
+		(sheetfile "FC_Sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -9524,7 +9524,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/99f67004-91b3-5442-85ee-20ea178c34e7")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -9742,7 +9742,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/092ca96b-5b53-53ac-ad13-201282022ebe")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -9947,7 +9947,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/e2fccfd9-8c9a-5861-a35e-d946297fc896")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -10152,7 +10152,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/d08bc0c8-a229-5226-b2bc-416d1e3f68bb")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -10370,7 +10370,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/8fe5a1d3-0e65-5753-9ba4-75c2f8ebed87")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -10688,7 +10688,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/06f8dfb7-556c-5241-827d-b8be86fb2122")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -10909,7 +10909,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/907cecbd-ee35-5897-91a6-17b37b938da3")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -11123,7 +11123,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/b0651b84-d787-5aed-b752-d38228d80ed0")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -11341,7 +11341,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/06fc1718-829d-5a9c-bceb-1c8ef11ba3d5")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -11566,7 +11566,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/c0319460-6288-53ff-b6e0-4a6836b64964")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -11771,7 +11771,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/2b2aa12b-a22e-5030-a6b0-b73af69c833d")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -11963,7 +11963,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/1a6c8f5c-cf0a-5f0f-a345-29b56b5ec9be")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -12119,7 +12119,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/32653779-02dd-5cb2-9145-81e67d1036b4")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -12324,7 +12324,7 @@
 		)
 		(path "/cd78d46e-43d1-5f47-94b7-f9022bd6d892/80f302fd-a8b0-5d72-bed9-493d013fa5a4")
 		(sheetname "/Sensors/")
-		(sheetfile "FC_Mini_Sensors.kicad_sch")
+		(sheetfile "FC_Sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -12529,7 +12529,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/85e6623e-ed4b-5caa-a64c-4fb788f7c9b7")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -12734,7 +12734,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/94685812-9c64-54a3-a98f-821342369aff")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -12975,7 +12975,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/29f4f1c8-3eb7-5b7c-ba30-7cf4480fb373")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -13082,7 +13082,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/59942ee1-05f1-5520-9cd0-af21835f1955")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -13287,7 +13287,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/400a5646-f9a8-500d-9ae5-d0398ff6badf")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -13492,7 +13492,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/974f7608-8618-55e3-b822-01a635112053")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -13702,7 +13702,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/7c6c5858-43c7-54bb-8c4e-e70e995fe200")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -13828,7 +13828,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/b624d39f-c88d-536c-acbb-7f26ecf8b5a3")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -14046,7 +14046,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/08d39eba-eb09-57d2-bbce-33677fade07f")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -14264,7 +14264,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/4882b53c-1faf-5713-90f6-7b9b108d1944")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -14482,7 +14482,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/eba1adf8-9b28-55ef-b19d-48fdbd8d2a04")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -14700,7 +14700,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/5069edd2-20cd-5ffe-a787-e4860baf45d3")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -15005,7 +15005,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/94e70a92-d548-5240-b6ac-26eec4758f96")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -15210,7 +15210,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/a4094320-4222-58ae-9d24-3fa7d1ad4f2a")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -15476,7 +15476,7 @@
 		)
 		(path "/cd78d46e-43d1-5f47-94b7-f9022bd6d892/b69b0fb2-d2e2-58f6-8154-0e3c7507ea5d")
 		(sheetname "/Sensors/")
-		(sheetfile "FC_Mini_Sensors.kicad_sch")
+		(sheetfile "FC_Sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -15785,7 +15785,7 @@
 		)
 		(path "/cd78d46e-43d1-5f47-94b7-f9022bd6d892/49d5eb1d-eecf-528d-a048-58d6bc975094")
 		(sheetname "/Sensors/")
-		(sheetfile "FC_Mini_Sensors.kicad_sch")
+		(sheetfile "FC_Sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -16003,7 +16003,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/e3c241f9-19dd-5f57-bb61-63548438f0a7")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -16241,7 +16241,7 @@
 		)
 		(path "/cd78d46e-43d1-5f47-94b7-f9022bd6d892/70281acd-d079-5054-8692-476f47b6a83d")
 		(sheetname "/Sensors/")
-		(sheetfile "FC_Mini_Sensors.kicad_sch")
+		(sheetfile "FC_Sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -16446,7 +16446,7 @@
 		)
 		(path "/cd78d46e-43d1-5f47-94b7-f9022bd6d892/3881b906-8d8e-57bd-990a-10d0efe91118")
 		(sheetname "/Sensors/")
-		(sheetfile "FC_Mini_Sensors.kicad_sch")
+		(sheetfile "FC_Sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -16651,7 +16651,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/305548b6-6632-5d9f-98aa-4af1893b883f")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -16856,7 +16856,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/9e761d6c-2e77-568a-bba9-9497508ca5d2")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -17061,7 +17061,7 @@
 		)
 		(path "/cd78d46e-43d1-5f47-94b7-f9022bd6d892/d48c1492-7b98-5c41-ae47-4a111a289d9a")
 		(sheetname "/Sensors/")
-		(sheetfile "FC_Mini_Sensors.kicad_sch")
+		(sheetfile "FC_Sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -17266,7 +17266,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/a94bca27-d7e8-51dc-885d-7be4e5a4e6e3")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -17471,7 +17471,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/52433451-263a-53f0-8537-dedc84112bae")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -17689,7 +17689,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/dfadc1b3-0cfd-5aaa-98df-9481053a10f6")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -17907,7 +17907,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/0dde816f-a11e-5327-bd40-8ace7aeaa4b2")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -18112,7 +18112,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/27596cd1-ea4c-590b-92bd-06ff5ecebf89")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -18381,7 +18381,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/71bf29e1-580b-5e87-a86a-47b1b1859dda")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -18602,7 +18602,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/c0828d54-e240-5557-b317-f8fa38fed953")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -19596,7 +19596,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/17ba2ef3-ee45-5f4b-b5f3-6252eb5cc867")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -19716,7 +19716,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/a5bcce0e-2460-549c-8080-41de0a8271cc")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -20118,7 +20118,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/b3e561b7-9a49-5d7b-91f1-199313d5f81d")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -20356,7 +20356,7 @@
 		)
 		(path "/cd78d46e-43d1-5f47-94b7-f9022bd6d892/6144f86d-e5ca-58fe-83c1-4b526047e1ed")
 		(sheetname "/Sensors/")
-		(sheetfile "FC_Mini_Sensors.kicad_sch")
+		(sheetfile "FC_Sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -20561,7 +20561,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/8186b0a1-5eed-5df3-b465-7c9a675113cc")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -20782,7 +20782,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/f036ab01-25d5-5112-bf2f-3a4d04cdac7d")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -21047,7 +21047,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/830b4e4d-a87b-5121-93da-a552b5a23448")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -21266,7 +21266,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/132aeb4a-f4b3-54e0-b1a9-a1d6a79edacb")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -21471,7 +21471,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/5b869565-5d5d-5748-9a36-a511cc6999e8")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -21689,7 +21689,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/02ed481e-03db-5002-b0db-4a3855f5decb")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -21960,7 +21960,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/7496d1da-ba26-53b7-98b8-d58ccb4a9e3c")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -22165,7 +22165,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/fe28bf04-e883-5290-9277-414835089ab9")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -22355,7 +22355,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/7b8797f2-8dba-5a59-8913-1e284a86e232")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -22468,7 +22468,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/d61ea712-e3fc-5f06-9ece-0d94d902c067")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -22673,7 +22673,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/29228b44-583c-59b7-a0af-fa685784b387")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -22891,7 +22891,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/09f21111-2b65-5cab-93f0-560ede874c79")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -23096,7 +23096,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/a8b87534-5cb1-53c9-ab5b-336dd0cbfcdc")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -23374,7 +23374,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/8869dc82-e0d7-5c77-ae14-9b494e85fd9e")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -23598,7 +23598,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/4b0cb1ae-286d-5d54-84c3-cde8e9baa4b3")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -23798,7 +23798,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/0ba8be42-043c-52d8-aaa0-15efb64f7bbd")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -23918,7 +23918,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/65438467-bb6f-5d25-8f7e-d2d12973ad9c")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -24118,7 +24118,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/2f0c27d5-d35d-5f4e-a37b-ca7028feac9e")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -24238,7 +24238,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/57c08dcc-f30f-5250-9f7d-9b1aa499a93b")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -24449,7 +24449,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/7930e079-65d1-5b7b-a2c6-1147553fe512")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -24660,7 +24660,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/541950bb-1179-5923-9489-9d12e5705931")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -24871,7 +24871,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/bf44e6f6-7f6f-562d-a87d-ecd37b7d5bcd")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -25096,7 +25096,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/339782ec-d46f-5b3f-88b3-760a79f2f7ff")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -25333,7 +25333,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/c955c43f-ea5d-5122-ab23-5fb593041248")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -25724,7 +25724,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/afdd9787-bda8-5a88-8a61-8dfba1898b4e")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -25935,7 +25935,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/ba2f0b47-3cd1-58dc-9421-11de8f7d325a")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -26146,7 +26146,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/216e7b7a-92eb-569c-85f5-6c1fe4905343")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -26357,7 +26357,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/675b99ca-31fe-5cb7-ae7c-e9b7b7981b19")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -26568,7 +26568,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/53d197ca-3519-5afc-8f7a-51312bb84abb")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -26768,7 +26768,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/a7e3d40a-1ecd-5680-9060-e62df1246e14")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -26905,7 +26905,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/fab8a4f0-2da5-582e-bf44-45b5c3f6b464")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -27160,7 +27160,7 @@
 		)
 		(path "/cd78d46e-43d1-5f47-94b7-f9022bd6d892/1cdcc14f-fd66-52ff-b5e3-9bd4e61825dc")
 		(sheetname "/Sensors/")
-		(sheetfile "FC_Mini_Sensors.kicad_sch")
+		(sheetfile "FC_Sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -27360,7 +27360,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/965ac9ab-b9ed-5139-977e-ae8832a13c2e")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -27506,7 +27506,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/d068e4bf-ac1d-52d5-a5cf-d8d759599ae9")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -27853,7 +27853,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/a2185c0e-dc26-5e4f-9d9d-ae3622859e5a")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -28078,7 +28078,7 @@
 		)
 		(path "/cd78d46e-43d1-5f47-94b7-f9022bd6d892/2e693b7d-ef65-5d7f-b992-13bab289969c")
 		(sheetname "/Sensors/")
-		(sheetfile "FC_Mini_Sensors.kicad_sch")
+		(sheetfile "FC_Sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -28289,7 +28289,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/51e84ca5-5b80-59b9-94f8-4f3ffdf7f4ba")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -28500,7 +28500,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/09f565b6-699c-566a-93cd-9018999a883a")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -28725,7 +28725,7 @@
 		)
 		(path "/cd78d46e-43d1-5f47-94b7-f9022bd6d892/57ded71c-e303-5912-aca6-34690591dffc")
 		(sheetname "/Sensors/")
-		(sheetfile "FC_Mini_Sensors.kicad_sch")
+		(sheetfile "FC_Sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -28950,7 +28950,7 @@
 		)
 		(path "/cd78d46e-43d1-5f47-94b7-f9022bd6d892/f175df7f-73bd-5213-861e-aed04a403431")
 		(sheetname "/Sensors/")
-		(sheetfile "FC_Mini_Sensors.kicad_sch")
+		(sheetfile "FC_Sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -29161,7 +29161,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/c3018a88-2ac2-5193-8904-1eb37edf051d")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -29372,7 +29372,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/c926c89e-3e1d-57fd-89ba-1b262dd92b9e")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -29567,7 +29567,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/53587704-e2fa-5647-b856-bd02e610f212")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -29668,7 +29668,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/8397796e-6c89-5f91-bf40-39c0a7116a18")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -29802,7 +29802,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/882b9af0-6623-5ec1-b05d-a79354c67126")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -30027,7 +30027,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/02ef8fa6-5222-5ee1-a39f-770cb671e89e")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -30238,7 +30238,7 @@
 		)
 		(path "/cd78d46e-43d1-5f47-94b7-f9022bd6d892/7073403f-24a3-5559-aa7e-23ebfd681b94")
 		(sheetname "/Sensors/")
-		(sheetfile "FC_Mini_Sensors.kicad_sch")
+		(sheetfile "FC_Sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -30594,7 +30594,7 @@
 		)
 		(path "/cd78d46e-43d1-5f47-94b7-f9022bd6d892/709c4e3b-4310-5e5d-91cc-5c9132817e86")
 		(sheetname "/Sensors/")
-		(sheetfile "FC_Mini_Sensors.kicad_sch")
+		(sheetfile "FC_Sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -30819,7 +30819,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/7d1255df-fabd-5479-9325-3f0b91ef638b")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -31030,7 +31030,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/b76c5759-3049-5d42-9ec5-8c8ad0102750")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -31226,7 +31226,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/1d8c326f-a1fb-5c81-bc49-045c18ed0347")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -31327,7 +31327,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/4bfabcd7-55a9-598f-8633-6e8e4864ae80")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -31447,7 +31447,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/1ccb65c6-8707-5dd6-8f38-b2618b2c5b56")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -31672,7 +31672,7 @@
 		)
 		(path "/cd78d46e-43d1-5f47-94b7-f9022bd6d892/a64c1804-f256-5ab1-a3a9-ad1985c76cd7")
 		(sheetname "/Sensors/")
-		(sheetfile "FC_Mini_Sensors.kicad_sch")
+		(sheetfile "FC_Sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -31897,7 +31897,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/f2ec7350-4e2a-5085-82a2-c72b0f3074cf")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -32117,7 +32117,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/f833432b-8f47-593e-bf49-9d2a39260d35")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -32237,7 +32237,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/dbafe41d-ae50-5449-a4ed-e6cc8e44e18d")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -32463,7 +32463,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/31cbb080-e7fa-5faa-88ec-c07cf88efb54")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -32674,7 +32674,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/3866057b-6233-5b7e-9115-6649691fa3e4")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -32900,7 +32900,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/bdae28a7-15a2-5aa7-9738-cc922a4e05d5")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -33125,7 +33125,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/5028c133-453a-59b4-be07-b23d504084fb")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -33387,7 +33387,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/61781c46-2a8d-55cd-a441-c14b4a7d6346")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -33615,7 +33615,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/fb931f3f-581e-57a5-b6b0-a6aa5f03d6f3")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -33916,7 +33916,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/009612ec-8fdf-52d1-9d18-a84b4bf2078b")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -34167,7 +34167,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/2243860b-b33f-522f-bfbc-92de9857922a")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -34500,7 +34500,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/5306c637-e59e-55f9-9fb3-d183f1dab289")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -34711,7 +34711,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/91377f71-fcb4-5713-be77-203bedb55eac")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -34936,7 +34936,7 @@
 		)
 		(path "/cd78d46e-43d1-5f47-94b7-f9022bd6d892/15168762-9887-53c2-accd-b621f653cf8c")
 		(sheetname "/Sensors/")
-		(sheetfile "FC_Mini_Sensors.kicad_sch")
+		(sheetfile "FC_Sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -35147,7 +35147,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/f095b1a9-0781-5d66-a19a-82cf02878ca4")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -35384,7 +35384,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/54bfbc15-8dc8-5139-b367-b4223126b576")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -35537,7 +35537,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/913d1fab-2021-59d1-a130-8348d58c471d")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -35762,7 +35762,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/ab84deda-44cb-5028-b341-6cd4194de7a2")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -36007,7 +36007,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/5f38ac52-8ae6-5cfb-afa6-a7714146f0e5")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -36232,7 +36232,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/32fa719c-d0db-5391-ba5a-5396984be449")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -36443,7 +36443,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/edaf42cf-94cf-556a-82ff-b68d32a36f31")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -36643,7 +36643,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/7b1ccef7-b1f4-5fca-bbe9-9cd0a0ac1820")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -36752,7 +36752,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/bd82c81d-6a73-5759-8d68-c98fa47e9150")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -36886,7 +36886,7 @@
 		)
 		(path "/cd78d46e-43d1-5f47-94b7-f9022bd6d892/d35ec052-e02d-512f-8cbc-63a6caf66b86")
 		(sheetname "/Sensors/")
-		(sheetfile "FC_Mini_Sensors.kicad_sch")
+		(sheetfile "FC_Sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -37114,7 +37114,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/20b9a1ad-a69f-561b-8083-9f7389e17856")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -37399,7 +37399,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/8d0889b1-ce17-5bfc-9963-f1c4c24f56f2")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -37525,7 +37525,7 @@
 		)
 		(path "/cd78d46e-43d1-5f47-94b7-f9022bd6d892/3407305e-2abc-5ebb-a340-e567e1d69491")
 		(sheetname "/Sensors/")
-		(sheetfile "FC_Mini_Sensors.kicad_sch")
+		(sheetfile "FC_Sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -37750,7 +37750,7 @@
 		)
 		(path "/cd78d46e-43d1-5f47-94b7-f9022bd6d892/620dd76f-ab91-5999-99dc-498b2e3dce57")
 		(sheetname "/Sensors/")
-		(sheetfile "FC_Mini_Sensors.kicad_sch")
+		(sheetfile "FC_Sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -37975,7 +37975,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/b7f06ee0-2bea-5413-835d-abda943ae31e")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -38212,7 +38212,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/92701209-a2ea-5e8d-b2a9-ef00d8218dab")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -38365,7 +38365,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/61db41b3-e5a0-524e-8f5b-1db449f97566")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -38590,7 +38590,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/7dba6028-b42f-57c7-85f0-b24bc8f39d3f")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -38815,7 +38815,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/feeec002-c4c5-55fc-bca6-bda771b26d20")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -39026,7 +39026,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/bc2d58bb-b664-5de4-9b79-c3aa088e85cc")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -39237,7 +39237,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/98dd7965-2d31-519a-8f29-5493ec1b7963")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -39462,7 +39462,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/ec37d7a6-c267-58fc-9b7c-87a9d6a15106")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -39673,7 +39673,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/43b18b0b-f2b0-5cd0-ad0a-138118cfd770")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -39898,7 +39898,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/319e87a1-2298-5ba3-aa5a-d09b67836209")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -40109,7 +40109,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/c3070427-8c1e-5154-8396-79ffc5c96a73")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -40320,7 +40320,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/fa5a2a6d-89d8-5538-87e6-a4939f92df0c")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -40532,7 +40532,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/52e4be74-474d-55a6-8b5d-c2a97a80c69d")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -40732,7 +40732,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/b38e57ec-aeca-5aa2-bc5b-576833296d76")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -40855,7 +40855,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/f1488d81-8f53-5ac8-87ad-0cec685523d0")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -41554,7 +41554,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/4a196441-20e3-5f9f-8ec6-bcdfd2b60b5a")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -41766,7 +41766,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/16228f1b-1c8e-5788-bf35-fb0353df5d59")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -41977,7 +41977,7 @@
 		)
 		(path "/cd78d46e-43d1-5f47-94b7-f9022bd6d892/9c460941-5dae-5136-b83c-fe0bb1b51d03")
 		(sheetname "/Sensors/")
-		(sheetfile "FC_Mini_Sensors.kicad_sch")
+		(sheetfile "FC_Sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -42333,7 +42333,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/26796473-03e6-5c0f-b93a-561ad762cc2b")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -42558,7 +42558,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/cca832b5-dc8a-5c78-8bb5-a766cf2c817f")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -42783,7 +42783,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/16d78e36-0660-545b-b423-039b6b69bc5e")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -42994,7 +42994,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/537afe4e-4fe9-5da9-8dc7-02a332a3164a")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -43219,7 +43219,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/c3a3e7d7-568f-5c41-998d-a4911d16f9c2")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -43442,7 +43442,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/2530fe87-d6e9-5700-a5f6-da8599a0802f")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -43886,7 +43886,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/70606651-c826-5355-891d-0ba1bbfcde80")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -44111,7 +44111,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/5b692d9f-5a3d-5253-872c-f2b1fa5f76f8")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -44337,7 +44337,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/e6cb1d72-e64a-5f0b-9935-631ee6d6f4de")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -44565,7 +44565,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/f191a6ff-166d-5e7a-a0f4-1d07bd433f57")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -44851,7 +44851,7 @@
 		)
 		(path "/cd78d46e-43d1-5f47-94b7-f9022bd6d892/ab72cd9d-2cf6-5447-af2d-16442b7954df")
 		(sheetname "/Sensors/")
-		(sheetfile "FC_Mini_Sensors.kicad_sch")
+		(sheetfile "FC_Sensors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -45076,7 +45076,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/da50fe06-84b5-529a-b624-69390d5d04d1")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -45287,7 +45287,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/fccfb866-a524-5961-94b2-73826cdf6446")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -45512,7 +45512,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/84bfdfdf-f1df-510c-b306-705a84a036bb")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -45723,7 +45723,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/ed01e9ba-01ca-5d43-82d0-a9ef16f7e22c")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -45934,7 +45934,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/31e7023c-5e53-5ce8-8d8d-463e949b30ac")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -46134,7 +46134,7 @@
 		)
 		(path "/cc1f8b41-987c-5aa9-881a-b25cfca8a8c2/93959811-d868-5977-abc6-d56805423272")
 		(sheetname "/BLE_USB_SD_LED/")
-		(sheetfile "FC_Mini_BLE_USB_SD_LED.kicad_sch")
+		(sheetfile "FC_BLE_USB_SD_LED.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -46280,7 +46280,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/d58afe27-1222-5161-9103-6af5f679c112")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -46556,7 +46556,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/b27841e6-41d1-5a21-847a-41ad78778da5")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -46781,7 +46781,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/1abbca80-8249-5506-9ad7-1e26ceb204c9")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -46993,7 +46993,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/c07bbcf4-8700-579f-b857-de56c1004e26")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -47218,7 +47218,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/21ab83a8-286e-55d0-ae5b-a2d4c00b7a8c")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -47469,7 +47469,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/cfa5ae58-8575-59f9-9ed2-e8dbbed03ac2")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -47791,7 +47791,7 @@
 		)
 		(path "/09cd6487-e946-5dc6-93b4-3611394277a8/4a2ae5bd-8c67-52ef-9008-052820d46b9d")
 		(sheetname "/MCU/")
-		(sheetfile "FC_Mini_MCU.kicad_sch")
+		(sheetfile "FC_MCU.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -47925,7 +47925,7 @@
 		)
 		(path "/397d293e-9974-5530-b92b-799c8f61baa5/76866602-4d8a-5f8f-ab46-90d9b7afb91e")
 		(sheetname "/Connectors/")
-		(sheetfile "FC_Mini_Connectors.kicad_sch")
+		(sheetfile "FC_Connectors.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -48136,7 +48136,7 @@
 		)
 		(path "/b1be316d-3ed8-5ebf-b0a7-379ed22b469e/0d466207-d8a1-5f31-93d5-cd7efd9da0ca")
 		(sheetname "/Power/")
-		(sheetfile "FC_Mini_Power.kicad_sch")
+		(sheetfile "FC_Power.kicad_sch")
 		(units
 			(unit
 				(name "A")

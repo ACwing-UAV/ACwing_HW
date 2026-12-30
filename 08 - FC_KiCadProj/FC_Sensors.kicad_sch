@@ -5,7 +5,7 @@
 	(uuid "2d43f9ca-2765-54a0-9d63-fabbb1d2b16d")
 	(paper "A3")
 	(title_block
-		(title "ACwing FC Mini rev A - Sensors")
+		(title "ACwing FC rev A - Sensors")
 		(date "2026-12-23")
 		(rev "A")
 		(company "ACwing - Andrea Cirillo")
@@ -3503,7 +3503,7 @@
 			(uuid "88656ffd-cd3f-58ea-99dc-c6929fe07515")
 		)
 		(instances
-			(project "ACwing_FC_Mini_A"
+			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cd78d46e-43d1-5f47-94b7-f9022bd6d892"
 					(reference "C77")
 					(unit 1)
@@ -3605,7 +3605,7 @@
 			(uuid "e061d248-0cb0-53a0-8453-57b4331dd3da")
 		)
 		(instances
-			(project "ACwing_FC_Mini_A"
+			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cd78d46e-43d1-5f47-94b7-f9022bd6d892"
 					(reference "C44")
 					(unit 1)
@@ -3707,7 +3707,7 @@
 			(uuid "b7c8ba5a-d217-5cf4-8e78-7e9bbcc5f47d")
 		)
 		(instances
-			(project "ACwing_FC_Mini_A"
+			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cd78d46e-43d1-5f47-94b7-f9022bd6d892"
 					(reference "R20")
 					(unit 1)
@@ -3809,7 +3809,7 @@
 			(uuid "02be7c47-f295-527b-8271-c6dc739f5b8d")
 		)
 		(instances
-			(project "ACwing_FC_Mini_A"
+			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cd78d46e-43d1-5f47-94b7-f9022bd6d892"
 					(reference "C76")
 					(unit 1)
@@ -3900,7 +3900,7 @@
 			(uuid "a3fa9541-e5ea-5525-ac7d-dd501e005081")
 		)
 		(instances
-			(project "ACwing_FC_Mini_A"
+			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cd78d46e-43d1-5f47-94b7-f9022bd6d892"
 					(reference "R25")
 					(unit 1)
@@ -4002,7 +4002,7 @@
 			(uuid "b814ed7b-1020-5487-b0dc-a92d7bffb53f")
 		)
 		(instances
-			(project "ACwing_FC_Mini_A"
+			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cd78d46e-43d1-5f47-94b7-f9022bd6d892"
 					(reference "C47")
 					(unit 1)
@@ -4104,7 +4104,7 @@
 			(uuid "112db394-eac4-54e8-9eda-34f8dc1a2f0d")
 		)
 		(instances
-			(project "ACwing_FC_Mini_A"
+			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cd78d46e-43d1-5f47-94b7-f9022bd6d892"
 					(reference "C45")
 					(unit 1)
@@ -4206,7 +4206,7 @@
 			(uuid "58299a8d-a065-579c-9691-85d679c535c3")
 		)
 		(instances
-			(project "ACwing_FC_Mini_A"
+			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cd78d46e-43d1-5f47-94b7-f9022bd6d892"
 					(reference "C43")
 					(unit 1)
@@ -4308,7 +4308,7 @@
 			(uuid "e7604b78-d4bd-5d31-ac11-0ae5bdf2f656")
 		)
 		(instances
-			(project "ACwing_FC_Mini_A"
+			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cd78d46e-43d1-5f47-94b7-f9022bd6d892"
 					(reference "C50")
 					(unit 1)
@@ -4410,7 +4410,7 @@
 			(uuid "c9c6e9c6-8d00-5c68-b352-abd8591b6f84")
 		)
 		(instances
-			(project "ACwing_FC_Mini_A"
+			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cd78d46e-43d1-5f47-94b7-f9022bd6d892"
 					(reference "C78")
 					(unit 1)
@@ -4529,7 +4529,7 @@
 			(uuid "8641c4b8-e93c-5973-a837-fe3a61b2c27e")
 		)
 		(instances
-			(project "ACwing_FC_Mini_A"
+			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cd78d46e-43d1-5f47-94b7-f9022bd6d892"
 					(reference "U8")
 					(unit 1)
@@ -4631,7 +4631,7 @@
 			(uuid "682a953f-e362-5fcd-933c-05394b88c83e")
 		)
 		(instances
-			(project "ACwing_FC_Mini_A"
+			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cd78d46e-43d1-5f47-94b7-f9022bd6d892"
 					(reference "C48")
 					(unit 1)
@@ -4756,7 +4756,7 @@
 			(uuid "4ab8e2d6-bfb4-58c6-881f-b662fa48c8a6")
 		)
 		(instances
-			(project "ACwing_FC_Mini_A"
+			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cd78d46e-43d1-5f47-94b7-f9022bd6d892"
 					(reference "U5")
 					(unit 1)
@@ -4858,7 +4858,7 @@
 			(uuid "62572536-9a61-5904-a8e4-37723300ab9c")
 		)
 		(instances
-			(project "ACwing_FC_Mini_A"
+			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cd78d46e-43d1-5f47-94b7-f9022bd6d892"
 					(reference "R22")
 					(unit 1)
@@ -4949,7 +4949,7 @@
 			(uuid "70945163-b4cb-5a0c-b02c-cda10340203c")
 		)
 		(instances
-			(project "ACwing_FC_Mini_A"
+			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cd78d46e-43d1-5f47-94b7-f9022bd6d892"
 					(reference "C49")
 					(unit 1)
@@ -5074,7 +5074,7 @@
 			(uuid "906a3a24-a408-5837-a27e-bdca178f303c")
 		)
 		(instances
-			(project "ACwing_FC_Mini_A"
+			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cd78d46e-43d1-5f47-94b7-f9022bd6d892"
 					(reference "U6")
 					(unit 1)
@@ -5176,7 +5176,7 @@
 			(uuid "b9d09300-6a57-518c-818d-579f47e468d6")
 		)
 		(instances
-			(project "ACwing_FC_Mini_A"
+			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cd78d46e-43d1-5f47-94b7-f9022bd6d892"
 					(reference "R21")
 					(unit 1)
@@ -5278,7 +5278,7 @@
 			(uuid "505c2ad4-387a-5342-892a-0361e1e3e8a4")
 		)
 		(instances
-			(project "ACwing_FC_Mini_A"
+			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cd78d46e-43d1-5f47-94b7-f9022bd6d892"
 					(reference "R23")
 					(unit 1)
@@ -5391,7 +5391,7 @@
 			(uuid "7639465d-9c4a-5875-b2cf-de9aec4cba56")
 		)
 		(instances
-			(project "ACwing_FC_Mini_A"
+			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cd78d46e-43d1-5f47-94b7-f9022bd6d892"
 					(reference "U7")
 					(unit 1)
@@ -5493,7 +5493,7 @@
 			(uuid "3297526a-a2ff-5459-a7e2-5883279d6a18")
 		)
 		(instances
-			(project "ACwing_FC_Mini_A"
+			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cd78d46e-43d1-5f47-94b7-f9022bd6d892"
 					(reference "C42")
 					(unit 1)
@@ -5584,7 +5584,7 @@
 			(uuid "1b4c1f76-e400-596b-bf0d-3f26691e1765")
 		)
 		(instances
-			(project "ACwing_FC_Mini_A"
+			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cd78d46e-43d1-5f47-94b7-f9022bd6d892"
 					(reference "C46")
 					(unit 1)
@@ -5686,7 +5686,7 @@
 			(uuid "b64abd1f-112e-5246-9088-b4ff571565e8")
 		)
 		(instances
-			(project "ACwing_FC_Mini_A"
+			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cd78d46e-43d1-5f47-94b7-f9022bd6d892"
 					(reference "C41")
 					(unit 1)
@@ -5777,7 +5777,7 @@
 			(uuid "8464f1b0-38b5-50ab-a928-ce52bf60b06f")
 		)
 		(instances
-			(project "ACwing_FC_Mini_A"
+			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/cd78d46e-43d1-5f47-94b7-f9022bd6d892"
 					(reference "R24")
 					(unit 1)

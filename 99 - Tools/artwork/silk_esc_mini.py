@@ -9,7 +9,7 @@ from art import *  # noqa
 
 SETUP = {'head': 3.4}
 ZONES = {}                                              # parts that no ground via may move away from: {'U1': 1.5}
-SIZES = [dict(h=.95, pen=.18, high=1.25, wide=w) for w in (1, .92, .85)] + [dict(h=.85, pen=.16, high=1.15, wide=w) for w in (1, .92, .85)]       # cards as on the FC Mini
+SIZES = [dict(h=.95, pen=.18, high=1.25, wide=w) for w in (1, .92, .85)] + [dict(h=.85, pen=.16, high=1.15, wide=w) for w in (1, .92, .85)]       # cards as on the FC
 
 
 def content(a):

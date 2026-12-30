@@ -1,4 +1,4 @@
-# FC Mini board generator
+# FC board generator
 
 The KiCad project in the parent folder is built from these files. Board size: `size.py` (46 mm; `FCM_SIZE=48` for a 48 x 48 mm variant, which needs its own placement and routes).
 
