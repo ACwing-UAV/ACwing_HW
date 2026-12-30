@@ -17,7 +17,7 @@ The KiCad project in the parent folder is built from these files. Board size: `s
 | `copper_check.py`, `angle_check.py`, `verify.py`, `dc_check.py`, `emi_check.py`, `drc_list.py` | checks |
 | `view_copper.py`, `view_place.py` | pictures |
 | `silk.py` | old silkscreen, not used (artwork comes later) |
-| `fab.py`, `mech_dxf.py` | production files and outline (not yet run for this board) |
+| `fab.py`, `mech_dxf.py` | production files and mechanical outline |
 
 `bash full.sh` builds and checks everything (about 3 minutes).
 Needs `cad` (text-to-cad), gcc, numpy, scipy, shapely, opencv and pyamg.
