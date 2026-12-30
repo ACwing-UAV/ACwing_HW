@@ -43,11 +43,13 @@ area('VBAT', (I3,), 1, [(-22.6, 6.3), (16.6, 6.3), (16.6, -6.3), (-17.1, -6.3), 
 for l in (F, I1, I2, I3, I4, B): area('GND', (l,), 0, [(x * (1 - .3 / 20), y * (1 - .3 / 20)) for x, y in OUTL])
 # right strip: battery pads above, shunts below
 area('VBAT_IN', (F,), 5, [(17.25, 1.35), (22.65, 1.35), (22.65, 9.05), (18.55, 9.05), (18.55, 6.3), (17.25, 6.3)]); area('VBAT_IN', (B,), 5, box(17.25, -.5, 22.65, 5.75)); area('VBAT', (B,), 5, [(17.25, 9.15), (22.65, 9.15), (22.65, 12.8), (20.7, 12.8), (20.7, 14.3), (18.8, 14.3), (18.8, 11.75), (17.25, 11.75)])
-area('VBAT', (B,), 5, box(17.25, -6.45, 22.65, -4.0)); area('VBAT', (F,), 5, box(17.25, -6.45, 22.65, -4.0)); area('GND', (F,), 4, box(17.25, -14.2, 22.65, -6.65)) if False else None
+NOTCH = [(17.25, -6.45), (19.7, -6.45), (19.7, -5.8), (21.5, -5.8), (21.5, -6.45), (22.65, -6.45), (22.65, -4.0), (17.25, -4.0)]          # room for the sense pair of the amplifier
+area('VBAT', (B, F), 5, NOTCH); area('GND', (F,), 4, box(17.25, -14.2, 22.65, -6.65)) if False else None
 for i in range(8): [via('VBAT_IN', u, 1.65 + .61 * i, .6, .3) for u in (17.55, 18.2) if i or u]
 for i in range(6): via('VBAT_IN', 18.9 + .7 * i, 1.68, .6, .3); via('VBAT_IN', 18.9 + .7 * i, 2.27, .6, .3) if False else None
 for i in range(4): [via('VBAT', u, 9.5 + .62 * i, .6, .3) for u in (17.55, 18.2)]; [via('VBAT', u, -4.3 - .6 * i, .6, .3) for u in (17.55, 18.2)]
-for i in range(6): via('VBAT', 18.9 + .7 * i, 11.4, .6, .3); via('VBAT', 18.9 + .7 * i, -6.12, .6, .3)
+for i in range(6): via('VBAT', 18.9 + .7 * i, 11.4, .6, .3); (via('VBAT', 18.9 + .7 * i, -6.12, .6, .3) if i in (0, 4, 5) else None)
+for v in (-4.35, -4.95, -5.5): via('VBAT', 22.42, v, .5, .25)
 for i in range(4): [via('VBAT', 19.1 + .65 * j, 12.05 + .65 * i, .6, .3) for j in range(3)] if i < 3 else None
 for v in (-6.95, -7.57, -8.19, -10.3, -10.92, -11.54, -12.16): [via('GND', u, v, .6, .3) for u in (17.65, 18.27)]          # the gap lets the lines of the current amplifier out
 # exposed pads of driver and controller, one above the other: open vias on the cross between the paste openings

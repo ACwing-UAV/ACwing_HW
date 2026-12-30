@@ -72,7 +72,7 @@ while time.time() - t0 < SECS and best['score'] > 0 and not os.path.exists(W + '
     if any(clash(sm, q) > 1e-3 for q in ch): order(oldo); continue
     w1 = wire(sm); tries += 1
     if w1 - L > 15: order(oldo); continue
-    skip = touched(ch); st = {n: q for n, q in cur['routes'].items() if n not in skip or n in ('GND', '3V3', 'V10', 'CUR', 'VSNS', 'TLM', 'M4')}
+    skip = touched(ch); st = {n: q for n, q in cur['routes'].items() if n not in skip or n == 'GND'}
     try:
         new = run(sm, st, 8, ROUTER_PRES0=random.choice(('1', '2.5')), ROUTER_SEED=str(tries))
         if cur['score'] <= new['score'] < cur['score'] + 90:                       # close: a second, longer look

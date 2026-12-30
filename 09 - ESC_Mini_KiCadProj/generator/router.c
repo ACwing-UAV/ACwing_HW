@@ -85,7 +85,7 @@ static int SYM;                                                                 
 #define TX 342
 static void restamp(net_t *n) {
     int P = W * H; for (int c = 0; c < NC; c++) { vec_t v = {0}; double cl = fmax(n->clr, cclr[c]); mepoch++;
-      for (int im = 0; im < (SYM ? 6 : 1); im++) { if (im && !n->plane) mepoch++; double o = (im >> 1) == 1 ? TX * h : (im >> 1) == 2 ? -TX * h : 0;
+      for (int im = 0; im < (SYM ? 6 : 1); im++) { if (im && !n->plane && !n->noisy) mepoch++;                                 /* noisy = common line: its image is the same net */ double o = (im >> 1) == 1 ? TX * h : (im >> 1) == 2 ? -TX * h : 0;
         for (int k = 0; k + 1 < n->npath; k++) { int a = n->path[k], b = n->path[k + 1]; if (a < 0 || b < 0) continue; int la = a / P, lb = b / P; a %= P; b %= P;
             double ax = ox + a % W * h, ay = oy + a / W * h, bx = ox + b % W * h, by = oy + b / W * h;
             if (im & 1) { ax = 2 * ox + RX * h - ax; bx = 2 * ox + RX * h - bx; ay = 2 * oy + RY * h - ay; by = 2 * oy + RY * h - by; } ax += o; bx += o;

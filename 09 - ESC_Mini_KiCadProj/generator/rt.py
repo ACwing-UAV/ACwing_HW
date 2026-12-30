@@ -17,6 +17,7 @@ def width(n, l): return max(WIDTH.get(n, .13), .15 if l >= 2 else 0)
 def clr(n): return .13 if re.match(r'(VBAT|SW_|CB_|M\d[ABC]$|G[HL][ABC]|D[HL][ABC]|BS)', n) else .12
 PORT = {'3V3': 1.6, 'V10': -1.6, 'CUR': 2.4, 'VSNS': 2.8, 'TLM': -2.4, 'M4': 3.4, 'M3': -3.4, 'M2': 3.0, 'M1': -3.0}      # In3: where the common lines cross the borders of the halves
 XL, XR = -17.1, 0.0
+BUS = {'3V3': .4, 'V10': 1.1, 'CUR': 1.7, 'VSNS': 2.2, 'TLM': 2.7, 'MX4': 3.3, 'M4': 3.9}                              # the same for the one-channel pattern; the image runs at -v. MX = line that only passes (M1, M2)
 def slabs(poly, st=.1):
     """Polygon as horizontal boxes (exact where the sides are upright)."""
     P = poly if hasattr(poly, 'bounds') else Polygon(poly); ys = sorted({round(y, 4) for _, y in P.exterior.coords}); out = []
@@ -30,8 +31,11 @@ def slabs(poly, st=.1):
 _AR = [(n, [LI[l] for l in layers if l in LI], prio, Polygon(poly), slabs(poly), [b for b in slabs(Polygon(poly).buffer(-.12, join_style=2), .3)] if prio >= 4 else []) for n, layers, prio, poly in pl.AREAS]
 
 
+def touched(rows, q):
+    """Inner layers on which copper of the net meets the via q: only there it keeps its ring."""
+    return {z[0] for z in rows if len(z) == 5 and z[0] >= 2 and min(math.dist(z[1:3], q[1:]), math.dist(z[3:5], q[1:])) < .03}
 def solve(pos, half=False, sym=False, start=None, it=60, work='/tmp/escm_build/w', fixed=None, exe='/tmp/escm_build/router', env=None, dry=False, extra_vias=(), pre=None, ready=()):
-    half = half or sym; PLANEQ = PLANE + (('3V3', 'V10', 'CUR', 'VSNS', 'TLM', 'M4') if sym else ())
+    half = half or sym; PLANEQ = PLANE
     PV = list(pl.VIAS) + [(n, u, v, .45, .2) for n, u, v in extra_vias]
     os.makedirs(work, exist_ok=True); start, fixed, pre = start or {}, fixed or {}, pre or {}
     ox, oy, W, HH = (-17.55, -7.55, 361, 303) if half else (-23.05, -20.05, 923, 803); x1, y1 = ox + (W - 1) * H, oy + (HH - 1) * H
@@ -41,8 +45,8 @@ def solve(pos, half=False, sym=False, start=None, it=60, work='/tmp/escm_build/w
         for num, u, v, w, h, typ in pads(r, p):
             if near(u - w / 2, v - h / 2, u + w / 2, v + h / 2, 4.0 if r[0] == 'H' else .7): PAD.setdefault((r, num), []).append((u, v, w, h, 1 if p[3] == 'B' else 0))
     net_of = lambda k: d.PARTS[k[0]]['pins'].get(k[1]) or ''
-    mine = lambda n: n not in fixed and (n in PLANEQ or re.search(r'4$', re.sub(r'(?<=^M4)[ABC]$', '', n)) if sym else not half or n in PLANE or n in PORT or re.search(r'[34]$', re.sub(r'(?<=^M[34])[ABC]$', '', n)))
-    nets = sorted({n for (r, k) in PAD for n in [net_of((r, k))] if n and n != 'VBAT_IN' and mine(n)} | ({'M1', 'M2'} if half and not sym else set()))
+    mine = lambda n: n not in fixed and (n in PLANEQ or n in BUS or re.search(r'4$', re.sub(r'(?<=^M4)[ABC]$', '', n)) if sym else not half or n in PLANE or n in PORT or re.search(r'[34]$', re.sub(r'(?<=^M[34])[ABC]$', '', n)))
+    nets = sorted({n for (r, k) in PAD for n in [net_of((r, k))] if n and n != 'VBAT_IN' and mine(n)} | ({'M1', 'M2'} if half and not sym else {'MX4'} if sym else set()))
     rank = lambda n: (0 if re.match(r'G[HL]|D[HL]|BS', n) else 1 if re.match(r'M\d[ABC]$', n) else 2 if re.match(r'SW_|CB_', n) else 3 if n in PLANE else 4 if n == 'V10' else 5 if re.match(r'B[ABCN]\d', n) else 6 if n != '3V3' else 7, n)
     nets.sort(key=rank); ids = {n: i + 1 for i, n in enumerate(nets)}; extra = {}; nid = lambda n: ids.get(n) or extra.setdefault(n, len(ids) + 1 + len(extra)); combos, out, lines = [(.1, .2, 2)], [], []
     def cls(*c):
@@ -63,7 +67,7 @@ def solve(pos, half=False, sym=False, start=None, it=60, work='/tmp/escm_build/w
         for l, p in pl.KEEP: [P('K', LI[x], 2, 1, *map(float, q), 0.0) for x in l for q in slabs(p)]
     for n, rows in fixed.items():
         for q in rows:
-            if len(q) == 3: [P('O', l, nid(n), 0, *map(float, (q[1], q[2], q[1], q[2])), .225, .2 if l >= 2 else clr(n)) for l in ALL]
+            if len(q) == 3: fl = touched(rows, q); [P('O', l, nid(n), 0, *map(float, (q[1], q[2], q[1], q[2])), .225 if l < 2 or l in fl else .1, .2 if l >= 2 else clr(n)) for l in ALL]
             else: P('O', q[0], nid(n), 0, *map(float, q[1:]), width(n, q[0]) / 2, .2 if q[0] >= 2 else clr(n))
     for n, rows in pre.items():                                                             # copper of the common lines inside the channels
         for q in rows:
@@ -74,8 +78,8 @@ def solve(pos, half=False, sym=False, start=None, it=60, work='/tmp/escm_build/w
         if prio < 4 or not near(*poly.bounds): continue
         for l in layers: zone.setdefault(n, []).append((l, poly, inner)); [P('O', l, nid(n), 1, *map(float, q), 0.0, .2) for q in sl if near(*q)]
     for s in (1, -1):
-        for b in ((-23., 6.2, 16.7, 20.), (-17.0, 6.2, 23., 20.), (17., -6.6, 23., 6.6)): y = sorted((s * b[1], s * b[3])); P('K', 2, 2, 1, float(b[0]), float(y[0]), float(b[2]), float(y[1]), 0.0)          # In3: VBAT outside the centre
-        P('K', 3, 2, 1, -17.0, float(min(s * 6.15, s * 20)), 17.0, float(max(s * 6.15, s * 20)), 0.0)
+        for b in ((-23., 6.2, 16.7, 20.), (-17.0, 6.2, 23., 20.), (17., -6.6, 23., 6.6)): y = sorted((s * b[1], s * b[3])); P('K', 2, 0, 1, float(b[0]), float(y[0]), float(b[2]), float(y[1]), 0.0)          # In3: VBAT outside the centre
+        P('K', 3, 0, 1, -17.0, float(min(s * 6.15, s * 20)), 17.0, float(max(s * 6.15, s * 20)), 0.0)
         for l in (0, 1): P('K', l, 2, 1, -17.0, float(min(s * 11.9, s * 20)), 17.0, float(max(s * 11.9, s * 20)), 0.0)
     for a, c in zip(pl.OUTL, pl.OUTL[1:] + pl.OUTL[:1]): [P('K', l, 2, 0, *map(float, a), *map(float, c), .32) for l in ALL if not half]
     if half and not sym: [P('K', l, 2, 1, x0, -9.0, x2, 9.0, .065) for l in ALL for x0, x2 in ((-30., XL), (XR, 30.))]                      # borders of the pattern; the common lines end 0.2 mm before them
@@ -99,12 +103,13 @@ def solve(pos, half=False, sym=False, start=None, it=60, work='/tmp/escm_build/w
         if half and not sym and n in PORT:
             groups.append([(2, (XL + .2, PORT[n]))])
             if n[0] != 'M' or n in ('M1', 'M2'): groups.append([(2, (XR - .2, PORT[{'M2': 'M4', 'M1': 'M3'}.get(n, n)]))])
+        if sym and n in BUS: groups += [[(2, (XL, BUS[n]))]] + ([[(2, (XR, BUS[n]))]] if n != 'M4' else [])
         if n in PLANEQ: groups.insert(0, vias)                                                   # copper that exists already
         elif vias or have: groups.insert(0, vias + [('b', l, b) for l, b in have])
         if len(groups) < 2: continue
-        if sym: I3 = float(os.environ.get('IN3', 1.3)); lc4 = (1, 1, 99, 99) if n in PLANEQ else (1, 1, I3, 1.15) if not re.match(r'G[HL]|D[HL]|BS', n) else (1, 1.05, I3, 1.3)
+        if sym: I3 = float(os.environ.get('IN3', 1.3)); lc4 = (1, 1, 99, 99) if n in PLANEQ else (1.2, 1.2, 1.0, 1.0) if n in BUS else (1, 1, I3, 1.15) if not re.match(r'G[HL]|D[HL]|BS', n) else (1, 1.05, I3, 1.3)
         lc = {'VBAT': (1, 1, 99, 99), 'GND': (1, 1, 99, 99), 'SW_G': (9, 1, 99, 99), 'SW_3': (9, 1, 99, 99), 'CB_G': (9, 1, 99, 99), 'CB_3': (9, 1, 99, 99)}.get(n, (1, 1, 1.0, 1.3) if not re.match(r'G[HL]|D[HL]|BS', n) else (1, 1.05, 1.1, 1.5)); used += 1
-        q = ['NET %d %s %d %d %g %g %g %g %g %g %g %d %d %d %d %d' % (ids[n], n, cls(w / 2, clr(n), 0), cls(.225, clr(n), 1), w, clr(n), *(lc4 if sym else lc), .6 if n in PLANEQ else .8, 99, 0, 0, int(n in PLANEQ), len(groups))]
+        q = ['NET %d %s %d %d %g %g %g %g %g %g %g %d %d %d %d %d' % (ids[n], n, cls(w / 2, clr(n), 0), cls(.225, clr(n), 1), w, clr(n), *(lc4 if sym else lc), .6 if n in PLANEQ else .8, 99, 0, int(sym and n in BUS and n[0] != 'M'), int(n in PLANEQ), len(groups))]
         for g in groups:
             q.append(str(len(g)))
             for t in g:
