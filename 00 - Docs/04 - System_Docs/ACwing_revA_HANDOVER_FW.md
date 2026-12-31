@@ -41,7 +41,7 @@ Base target `AT32DEV_F421` (groups AT_B, AT_045): no pin differs. An own target 
 | Poles | of the motor fitted |
 
 - M1 rear right, M2 front right, M3 rear left, M4 front left.
-- The FC has no pass-through for the AM32 tool: program, set and read back each controller over SWD before stacking (SWDIO on the bottom; SWCLK, 3.3 V, ground on the top).
+- The FC has no pass-through for the AM32 tool: program, set and read back each controller over SWD before stacking (all pads on the bottom, one-sided fixture; coordinates in the ESC specification, section 6).
 - Motor lines low at power-up, otherwise the AM32 bootloader does not start the motor firmware.
 
 ## 4. Later

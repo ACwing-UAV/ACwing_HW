@@ -40,7 +40,7 @@ def main():
     place = json.load(open(os.path.join(HERE, 'placement.json')))
     doc = ezdxf.new('R2010', setup=True)
     doc.units = ezdxf.units.MM
-    for name, colour in (('OUTLINE', 7), ('HOLES_D4', 1), ('HARDWARE_MAX_D6_8_NYLON_ONLY', 6), ('PARTS_TOP', 5), ('PARTS_BOTTOM', 4), ('WIRE_PADS', 2), ('CABLE_ENVELOPES', 30)):
+    for name, colour in (('OUTLINE', 7), ('HOLES_D4', 1), ('HARDWARE_MAX_D6_8_NYLON_ONLY', 6), ('PARTS_TOP', 5), ('PARTS_BOTTOM', 4), ('WIRE_PADS', 2), ('FIXTURE_PADS_BOTTOM', 1), ('CABLE_ENVELOPES', 30)):
         doc.layers.add(name, color=colour)
     page = doc.modelspace()
     outline(page)
@@ -50,6 +50,11 @@ def main():
         elif part['kind'] == 'PAD' and place[ref][3] == 'F':
             net = list(part['pins'].values())[0]
             box(page, 'WIRE_PADS', *geom.court(ref, place[ref]), PADS.get(ref, net))
+    for ref, part in design.PARTS.items():
+        if ref[:2] == 'TP' and place[ref][3] == 'B':
+            u, v = place[ref][:2]
+            page.add_circle((u, v), .5, dxfattribs={'layer': 'FIXTURE_PADS_BOTTOM'})
+            page.add_text(list(part['pins'].values())[0], height=.5, dxfattribs={'layer': 'FIXTURE_PADS_BOTTOM', 'insert': (u + .6, v - .25)})
     y = place['J1'][1]                                  # everything leaves at the right edge: battery leads (AWG14, 3.5 mm outside) in front of and behind the plug
     box(page, 'CABLE_ENVELOPES', HX, y - 5, HX + 10, y + 5, 'PLUG FC')
     for ref, name in PADS.items():

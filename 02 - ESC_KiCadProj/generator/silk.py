@@ -51,12 +51,18 @@ def content(a):
     a.pin_one(['J1'])
     a.seek('name FC', [word('FC', 1.05, .18, .26), word('FC', 1, .18, .24), word('FC', 1, .18, .22, .85)], [(17.58, 4.0)], 'F', .6, .05, rots=(90,))
     logo_top(a)
-    # programming pads: one letter, C = SWCLK (top), D = SWDIO (bottom)
+    # programming pads, all on the bottom: one letter, C = SWCLK, D = SWDIO; supply for the fixture beside them
     for n in (1, 2, 3, 4):
-        a.pad_name('TP%d2' % n, 'C', net='SWCLK of one ESC', rots=(0, 90), wides=(1,), far=1, prefer='E' if n == 4 else 'SNEW')          # n = 4: away from the wordmark
+        a.pad_name('TP%d2' % n, 'C', net='SWCLK of one ESC', rots=(0, 90), wides=(1,), far=1)
         a.pad_name('TP%d1' % n, 'D', net='SWDIO of one ESC', rots=(0, 90), wides=(1,), far=1)
     for r, n in (('TP3', 'V10'), ('TP2', 'GND'), ('TP1', '3V3')):
-        a.pad_name(r, n, rots=(0, 90), far=.6)
+        a.pad_name(r, n, rots=(0, 90), far=.6 if r in ('TP1', 'TP2', 'TP3') else 2.4)
+
+
+def fixture(a):
+    """Names of the supply pads of the fixture, last: they must not displace the arcs."""
+    a.pad_name('TP5', 'GND', 'G', rots=(0, 90), far=1.2, wides=(1, .85))
+    a.pad_name('TP4', '3V3', rots=(0, 90), far=2.4, quiet=True)
 
 
 def logo_top(a):
@@ -100,4 +106,4 @@ def decorate(a):
 
 
 if __name__ == '__main__':
-    sys.exit(run(lambda a: (content(a), brand(a), decorate(a)), sys.argv[1] if len(sys.argv) > 1 else HERE + '/../ACwing_ESC.kicad_pcb', **SETUP))
+    sys.exit(run(lambda a: (content(a), brand(a), decorate(a), fixture(a)), sys.argv[1] if len(sys.argv) > 1 else HERE + '/../ACwing_ESC.kicad_pcb', **SETUP))

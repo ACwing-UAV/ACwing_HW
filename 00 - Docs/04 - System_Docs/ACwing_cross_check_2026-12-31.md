@@ -11,6 +11,7 @@ Boards FC, ESC, GPS, Flow rev A, frame Mech B1, firmware main b023be8. Four inde
 | ESC | C14, C24, C34, C44: 4.7 → **10 µF** 25 V 0603 (GRM188R61E106MA73D, C91606) | TI asks for at least 10 µF at GVDD of the DRV8300 |
 | FC | D1 SMAJ26A → **SMAJ30A**, same package | same voltage as the TVS of the ESC: both clamp together and the 2 A fuse of the FC can blow in flight |
 | FC | R70, 10 kΩ from WB_BOOT0 to ground, on the top at (−13.55, 9.8) | BOOT0 of the Bluetooth module had no defined level until the H7 runs |
+| ESC | All SWD pads, 3.3 V and ground on the bottom | a programming fixture has to touch one side only |
 | ESC | STEP and DXF added | needed for the adapter |
 | Documents | ESC settings and assembly rules, compass, cable, Bluetooth programming, GPS address on the Flow page | contradictions between documents |
 

@@ -1,4 +1,4 @@
-== ger_d  46.00 x 44.00 mm
+== g8  46.00 x 44.00 mm
   ok   F_Cu gap between nets              min 0.120
   ok   F_Cu gap inside a net              min 0.147
   ok   F_Cu track width                   min 0.130
@@ -41,9 +41,9 @@
   ok   B legend on open copper (mm2)      
   ok   B legend stroke                    
   ok   B legend thin artwork              
-  ok   B vias under the artwork           6 filled and capped
+  ok   B vias under the artwork           15 filled and capped
   ok   B solder mask web                  min 0.140
   ok   B legend to edge 0.15              
-  vias 828, holes {0.2: 466, 0.25: 333, 0.3: 29, 4.0: 4}
+  vias 824, holes {0.2: 462, 0.25: 333, 0.3: 29, 4.0: 4}
 
 boards with findings: none
