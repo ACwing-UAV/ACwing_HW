@@ -12,7 +12,7 @@
 | Thickness | 1.6 | 1.0 | 1.0 |
 | Holes on 30.5 × 30.5 [D] | Ø4.0 | Ø4.0 | Ø3.2 |
 | Hardware at the hole, at most | **Ø6.8, nylon only** | Ø7.8, not magnetic | top Ø6, nylon |
-| Highest part above / below [M] | 2.95 / 1.8 | 4.25 / 5.2 | 8.3 / 2.95 |
+| Highest part above / below [M] | 2.95 / 2.0 | 4.25 / 5.2 | 8.3 / 2.95 |
 | Mass | 14.9 g without leads [C] | 11 g [E] | 25 g [C] |
 | 3D, outline | `ACwing_ESC.step`, `ACwing_ESC_mech_outline.dxf` | `ACwing_FC.step`, `ACwing_FC_mech_outline.dxf` | `ACwing_GPS.step`, `ACwing_GPS_mech_outline.dxf` |
 
@@ -26,11 +26,12 @@ Details of the FC: `ACwing_FC_HANDOVER_MECH.md`. MOSFETs, chips, coils and shunt
 | BAT+ / BAT− , top | right edge u 18.7 … 22.2: v 4.9 … 11.1 / v −13.3 … −7.1 |
 | J1 to the FC, top | **right edge, between the battery pads**, v −6.7 … 4.3, pin 1 to the rear (v −4.7), plug to the right; 2.2 mm free between plug and battery wire |
 | TVS, top | left edge, v −11.2 … −4.2, 2.44 high |
-| Coils, bottom | left edge, v −6.7 … −2.5 and 8.4 … 12.6, 1.8 high |
+| Coils, bottom | left edge, v −6.7 … −2.5 and 8.4 … 12.6, 2.0 high |
 
 - **Metal at the holes can join battery and motor phase**: the MOSFET lands start 3.40 mm from the axis, battery on the top, a phase on the bottom. Use nylon and a bush 4.0 / 3.0.
 - Mount the ESC rigidly.
-- Capacitor 470 µF 35 V at BAT+ / BAT−, leads at most 20 mm: provide a holder there.
+- Capacitor 470 µF 35 V at BAT+ / BAT−, leads at most 20 mm: provide a holder there, better for two (above 6 A per motor for more than some seconds).
+- **Battery leads:** BAT− runs under the plug of J1, 5 mm below the pads, and is twisted with BAT+ from there; clip needed. Never over the plug. Compass of the GPS at 34 A: 2.5 µT, against 10.2 µT with 40 mm untwisted leads [C].
 - Calculated board temperature 71–85 °C at high load: ASA or PC next to it, no PETG.
 
 ## 3. Stack
@@ -45,13 +46,14 @@ Details of the FC: `ACwing_FC_HANDOVER_MECH.md`. MOSFETs, chips, coils and shunt
 - **Adapter 45 → 30.5 mm**, assembled beforehand, about 3.6 g [E]. Posts inside the core do not fit: the hole axis is 1.16 mm from the wall of the bay.
 - The 45 mm screws stay, they hold the arms; their nuts lie partly under the ESC.
 - GPS: the arches (v 17 … 21.6) and the cover posts do not fit. Link strips 45 → 30.5 below the GPS, about 2 g [E]; new fixing for the cover.
-- Air: openings in the gap between ESC and FC. In still air the ESC carries only 3.2 A per motor.
+- Air: openings in the gap between ESC and FC, **none above the FC**: 5 % of the propeller wake at the barometer is 0.4 m of height [C]. In still air the ESC carries only 3.2 A per motor.
 
 ## 4. Cable FC – ESC
 
 - Eight single silicone wires, JST-SH 8 at both ends, **pin 1 to pin 1**, about 80 mm; length after a mock-up. Solder the battery leads with the plug pulled out.
 - It leaves the FC at the front edge and enters the ESC at the right edge. **Laid flat it arrives reversed and puts the battery on M4, which destroys the FC.** Half a twist, then check all eight wires with a meter.
 - Path: from the right edge round the front right corner, up to the FC. It crosses the BAT+ lead and the wires of M2: fix it so that it touches neither. The left side with the Bluetooth antenna stays free (`99 - Tools/antenna_check`).
+- **Lock the plugs at both ends** (clip or removable glue): an interruption of 0.3 ms resets the FC, in flight that is a crash.
 - A clip is needed: the front right propeller passes close by (8–9 mm were measured at the left corner, check it here).
 - Keep the wires off the microSD slot and the Qwiic plugs at the right edge of the FC.
 
@@ -59,13 +61,13 @@ Details of the FC: `ACwing_FC_HANDOVER_MECH.md`. MOSFETs, chips, coils and shunt
 
 - Bluetooth antenna: left edge of the FC, no metal, carbon or battery in u −48 … −20.4, v −6.6 … 13.4. No cable either.
 - Compass of the FC at (−20.0, −20.4), of the GPS at (0, 21.75): no steel, no battery lead, no magnetic buzzer.
-- Barometer of the FC at (−19.25, −9.0): soft foam, no airflow.
+- Barometer of the FC at (−19.25, −9.0): closed cap of soft foam, a small static hole in the cover away from the arms.
 - ELRS receiver: its seat (v 18.8 … 31.8) collides with the ESC and the motor wires; move it forward past v 22 plus the wire bend.
 - microSD at the right edge of the FC and USB-C at the rear must stay reachable.
 
 ## 6. To do
 
-1. Adapter, GPS strips, cover, receiver seat, cable clip, capacitor holder.
+1. Adapter, GPS strips, cover, receiver seat, cable clip, plug locks, capacitor holder, clip for the battery leads.
 2. Parts list: 12 mm standoffs, nylon, grommets, boards.
 3. Mass: 244–255 g outdoors [E]; weigh before counting on less than 250 g.
 4. Tap test of the FC on its grommets.

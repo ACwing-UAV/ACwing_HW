@@ -17,11 +17,15 @@ As `fc_b` the board accepts images with the old matrices, and refuses all new on
 | # | Item | Value / where |
 |---|---|---|
 | 4 | **Compass**: sensor axes are left-handed, every matrix needs determinant −1 | `BOARD_MAG_MAP`, `APP_GPS_MAG_MAP`, `MAG_AXIS_MAP`; tools `calibMagAxes.m:122`, `magcalib.py:57`: try all 48 matrices, sign from the known dip |
-| 5 | **Current** scale 0.015 V/A, now 0.016 | `BOARD_CUR_V_PER_A`, `battery.md`, `test_batt.c`. Add an offset: 0.7–2.5 A read low through the ground contact of J1 |
+| 5 | **Current**: scale **0.0147 V/A** (now 0.016), `CUR_ZERO_MAX_V` **0.120** (now 0.040) | `BOARD_CUR_V_PER_A`, `cur_sum.c`, `battery.md`, `test_batt.c`. R71 and R72 of the FC lift the zero by 69 mV, so it stays positive and is learned at rest; an open wire reads far above 0.120 V and is refused. Learn it with a warm board |
 | 6 | **Kill switch of the radio** effective whenever its link is valid | `rc_switches.c`, `arm_edge()` |
 | 7 | Drivers for red LED (PD14, high = on) and buzzer (PE13), driven by faults and battery level | none exists in the H7 firmware |
 | 8 | Link lost: land for the first flights, not climb to 30 m | `fsAppLong`, `fsRadio`, `rthAlt`; best in the profile of Mech B1 (`frame.c`) |
 | 9 | Vehicle model of Mech B1: 3.5 inch, lever 60.5 mm, 3.43 N | `vehicle-model.md` still has 3 inch, 55 mm, 2.88 N |
+| 10 | **Raw record of both IMUs** (1920 Hz or more, larger file) | the log has 50 Hz: vibration cannot be seen, `gyroNotch` cannot be set |
+| 11 | `IMU_ODR=1920` | at 960 Hz the blades fold into 0–90 Hz at 17 400–21 000 rpm |
+| 12 | Heading from the compass of the GPS board | the FC compass cannot be corrected with the total current |
+| 13 | PMW3901: hold NRESET low, release after 50 ms, software reset | its supply rises faster than the data sheet asks |
 
 ## 3. AM32 on the ESC
 
@@ -37,6 +41,7 @@ Base target `AT32DEV_F421` (groups AT_B, AT_045): no pin differs. An own target 
 | 3D mode | off |
 | PWM | 24 kHz |
 | Dead time | at least 400 ns (base target 500 ns) |
+| Stuck rotor protection | **on**: the ESC has no short-circuit protection of its own |
 | Direction, seen from above | M1, M4 clockwise; M2, M3 counter-clockwise |
 | Poles | of the motor fitted |
 
@@ -46,13 +51,14 @@ Base target `AT32DEV_F421` (groups AT_B, AT_045): no pin differs. An own target 
 
 ## 4. Later
 
-Bidirectional DShot (hardware ready: timer capture, free DMA streams), moving notch filter 100–430 Hz, CRSF telemetry, pass-through, AUX and USART6.
+Less delay from gyro to motor (7.1 → 4.3 ms calculated: 1920 Hz, one frame per step, optional sensor filter off), after the raw record. Temperature of both IMUs in the log (`imu_temp_c` is that of the barometer) and compensation of the barometer. Bidirectional DShot (hardware ready: timer capture, free DMA streams), moving notch filter 100–430 Hz, CRSF telemetry, pass-through, AUX and USART6.
 
 ## 5. Tests on the bench
 
 1. Board flat, front up, right up: values in `ACwing_FC_HANDOVER_FW.md`, section 3.
 2. Compass: nose to magnetic north, then east, then 20° roll and pitch: the heading must stay.
-3. Current: compare with a clamp meter at 0, 5 and 20 A.
+3. Current: compare with a clamp meter at 0, 3, 10 and 20 A; pull the CUR wire: refused at rest.
 4. Kill switch with the app in control and the radio only connected.
 5. Signal strength of Bluetooth in the closed stack, all round, at 10 m.
-6. Motors turn only on a battery, never on a laboratory supply; propellers off until all signs are right.
+6. Full test plan with limits: `ACwing_production_review_2026-12-31.md`, section 6.
+7. Motors turn only on a battery, never on a laboratory supply; propellers off until all signs are right.
