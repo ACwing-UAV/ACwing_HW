@@ -62,8 +62,8 @@
 
 1. Stack on 30.5 × 30.5 mm: FC on grommets and 12 mm standoffs above the ACwing ESC (46 × 44 mm, holes 30.5 × 30.5 mm). Mech B1 has its posts on 45 × 45 mm: **an adapter or new posts are needed.**
 2. Cover: openings at the front, right and rear edges as in section 3, windows for LEDs and BOOT, no metal at the antenna.
-3. ESC cable: from J1 at the front edge to J1 of the ESC (left edge, v 4.5 … 11.5), **pin 1 to pin 1, single wires**. Laid flat it arrives reversed and puts the battery on M4: half a twist, meter check.
-   Plug and wires stand in the antenna zone: lead them down at the ESC plug, then forward **below** the ESC level. Fix them with a clip: the front left propeller passes at 8–9 mm. Length after a mock-up, about 60 mm.
+3. ESC cable: from J1 at the front edge to J1 of the ESC (right edge between the battery pads, v −4.7 … 2.3, since 2026-12-31), **pin 1 to pin 1, single wires**. Laid flat it arrives reversed and puts the battery on M4: half a twist, meter check.
+   Path round the front right corner, off the BAT+ lead, the wires of M2, the propeller, the card slot and the Qwiic plugs; clip needed. Length after a mock-up, about 80 mm. The antenna zone stays free.
 4. **At the ESC holes nylon only, at most Ø 6.8 mm** (battery and phase lands 3.40 mm from the axis). Our Ø 7.8 mm holds for the FC, not for the ESC.
 5. Free air between ESC and FC: the parts list of Mech B1 leaves about 7 mm instead of 12.
 6. Weigh the first board.

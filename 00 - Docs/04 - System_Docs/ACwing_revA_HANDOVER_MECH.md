@@ -23,8 +23,9 @@ Details of the FC: `ACwing_FC_HANDOVER_MECH.md`. MOSFETs, chips, coils and shunt
 | Item | Place |
 |---|---|
 | Motor pads, top and bottom | front edge v 16.4 … 19.8: M4 u −11.5 … −0.2, M2 u 0.2 … 11.5; rear edge the same: M3 left, M1 right |
-| BAT+ / BAT− , top | right edge u 18.7 … 22.2: v 2.9 … 9.1 / v −12.8 … −6.6 |
-| J1 to the FC, top | left edge, v 2.5 … 13.5, pin 1 in front (v 11.5), plug to the left |
+| BAT+ / BAT− , top | right edge u 18.7 … 22.2: v 4.9 … 11.1 / v −13.3 … −7.1 |
+| J1 to the FC, top | **right edge, between the battery pads**, v −6.7 … 4.3, pin 1 to the rear (v −4.7), plug to the right; 2.2 mm free between plug and battery wire |
+| TVS, top | left edge, v −11.2 … −4.2, 2.44 high |
 | Coils, bottom | left edge, v −6.7 … −2.5 and 8.4 … 12.6, 1.8 high |
 
 - **Metal at the holes can join battery and motor phase**: the MOSFET lands start 3.40 mm from the axis, battery on the top, a phase on the bottom. Use nylon and a bush 4.0 / 3.0.
@@ -48,14 +49,15 @@ Details of the FC: `ACwing_FC_HANDOVER_MECH.md`. MOSFETs, chips, coils and shunt
 
 ## 4. Cable FC – ESC
 
-- Eight single silicone wires, JST-SH 8 at both ends, **pin 1 to pin 1**, about 60 mm; length after a mock-up.
-- It leaves the FC at the front edge and enters the ESC at the left edge. **Laid flat it arrives reversed and puts the battery on M4, which destroys the FC.** Half a twist, then check all eight wires with a meter.
-- Path: down at the ESC plug, below the ESC level, round the front left corner, up to the FC. This also costs the least at the Bluetooth antenna (`99 - Tools/antenna_check`).
-- A clip is needed: the front left propeller passes at 8–9 mm.
+- Eight single silicone wires, JST-SH 8 at both ends, **pin 1 to pin 1**, about 80 mm; length after a mock-up. Solder the battery leads with the plug pulled out.
+- It leaves the FC at the front edge and enters the ESC at the right edge. **Laid flat it arrives reversed and puts the battery on M4, which destroys the FC.** Half a twist, then check all eight wires with a meter.
+- Path: from the right edge round the front right corner, up to the FC. It crosses the BAT+ lead and the wires of M2: fix it so that it touches neither. The left side with the Bluetooth antenna stays free (`99 - Tools/antenna_check`).
+- A clip is needed: the front right propeller passes close by (8–9 mm were measured at the left corner, check it here).
+- Keep the wires off the microSD slot and the Qwiic plugs at the right edge of the FC.
 
 ## 5. Keep free
 
-- Bluetooth antenna: left edge of the FC, no metal, carbon or battery in u −48 … −20.4, v −6.6 … 13.4. Only the cable of section 4 may pass.
+- Bluetooth antenna: left edge of the FC, no metal, carbon or battery in u −48 … −20.4, v −6.6 … 13.4. No cable either.
 - Compass of the FC at (−20.0, −20.4), of the GPS at (0, 21.75): no steel, no battery lead, no magnetic buzzer.
 - Barometer of the FC at (−19.25, −9.0): soft foam, no airflow.
 - ELRS receiver: its seat (v 18.8 … 31.8) collides with the ESC and the motor wires; move it forward past v 22 plus the wire bend.
