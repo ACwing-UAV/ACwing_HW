@@ -101,7 +101,7 @@ INA240A3PW (tube) stays the approved alternative for the amplifier: same chip an
 | ERC, netlist against the circuit source, AM32 pins | 0, 0, 0 |
 | Gerber audit | no finding |
 | Track angles | all 1 880 at 0, 45 or 90 degrees |
-| MOSFET metal to foreign copper (`metal_check.py`) | as drawn 0.18 mm; largest and smallest table values: no overlap, 0.005 mm at the phase vias on the top |
+| MOSFET metal to foreign copper (`metal_check.py`, rev. 2.5 drawing) | as drawn 0.18 mm; largest and smallest table values: no overlap, 0.005 mm at the phase vias on the top |
 | Copper loss at 4 × 12 A | 2.9 W; drop battery 16 mV, ground 17 mV, phases 8–14 mV; hottest via 3.2 A, phase vias 2.1 A |
 | Switching loop | about 2.1 nH in the copper, 2.9 nH with packages (rough formula, same geometry as before) |
 | Field at the FC magnetometer, 48 A, twisted leads | **9 µT at 25 mm, 17 µT at 9 mm**; proportional to the current |
@@ -141,7 +141,7 @@ Current per motor, all four together, 6S, 40 °C air (`thermal.py`, BSC016N06NS)
 2. JLCPCB must confirm: stack-up with 2 oz inside, 0.16 mm track and 0.20 mm gap there, 0.20 mm hole to copper, and the 17 places with less than 0.25 mm between copper of the same net.
 3. **Lands against the makers' data sheets (2026-12-31, tables read as text):** AT32F421 QFN28 (body 4.0, lead 0.20 × 0.40, pad 2.40 mm), DRV8300 RGE0024B (pads 0.25 × 0.60 on 3.8 mm, pad 2.45 mm), CSS2H-2512 (pads 1.80 × 3.40, gap 3.40 mm) and ANR4018 (terminals 1.1 × 3.3, gap 1.8 mm) **fit**. None of them has metal that sticks out of the body. For TVS, SOD-123F, SOT-23-6 and TSSOP-8 the KiCad lands are used; not compared with drawings.
    **BSC016N06NS: compared with the drawing and corrected.** Before, the drain bars of two phases were about 0.05 mm apart, battery vias lay below them, and phase vias reached below the source metal.
-   **Left over:** the bars of neighbouring low-side MOSFETs are 0.18 mm apart as drawn. If body (5.35 mm) and bars (0.23 mm per side) were both at their largest value, they would touch: 5.81 mm on 5.60 mm. More pitch is not possible between the holes; moving the middle MOSFET out by 0.4 mm needs room that ceramics and motor vias occupy. **Ask Infineon for the largest total width, and look at the gaps on the first boards.**
+   **Closed on 2026-12-31 with data sheet rev. 2.6 (2024, PG-TDSON-8-U04):** the total width across the bars is dimensioned there, D3 = 4.80–5.15 mm. On 5.60 mm pitch at least 0.45 mm stay between the bars of neighbouring phases; the largest body (5.35 mm) leaves 0.25 mm. The older drawing (rev. 2.5) shows 5.40 mm, 0.2 mm gap, also acceptable. Lands and stencil are the same in both. Look at the gaps on the first boards.
 4. The magnetometer needs a correction with the current, or the external one.
 5. Compact assembly: 0.20 mm between small parts at the drivers.
 6. Mechanics: with the full corners nothing of the frame on 45 × 45 mm holes may reach up to this board. FC cable about 60 mm, straight 1 to 1, over the front left corner; the ESC keeps its direction (turned by 90° the field at the FC compass would be 49 instead of 13 µT at 48 A and 13.5 mm). The board is 4 mm longer than before (46 × 44 mm). Adapter 45 × 45 to 30.5 × 30.5 mm; ELRS receiver at least 2.5 mm forward; the bottom parts at the left edge are 1.8 mm high.
