@@ -142,4 +142,4 @@ Current per motor, all four together, 6S, 40 °C air (`thermal.py`, BSC016N06NS)
 8. Amplifier, other candidates checked on 2026-12-31: INA240A2 (gain 50) is not easier to get; ST TSC240 has the same pins but only gain 20 or 200; INA281A3 and INA293A3 (gain 100, SOT-23-5) need a new layout, and the offset of the INA281A3 is up to 250 µV = 1.7 A.
 9. **Reverse polarity:** neither this board nor the FC is protected; a reversed battery can destroy both. Owner to decide: keyed connector and printed polarity only, or a protection for the branch that feeds the FC and the supplies.
 
-Rebuild: `generator/NOTES.md`. **`ACwing_ESC_production` still holds the files of the 8-layer board: do not order from it.** `ACwing_ESC_floorplan.png` shows the first draft.
+Rebuild: `generator/NOTES.md`. `ACwing_ESC_production` (2026-12-31, JLCPCB format, with artwork) is **for quotation**: order only after the open points above and the owner's release. `ACwing_ESC_floorplan.png` shows the first draft.

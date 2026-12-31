@@ -60,7 +60,7 @@
 
 ## 6. To design
 
-1. Stack on 30.5 × 30.5 mm: FC on grommets and 12 mm standoffs above the ACwing ESC (46 × 40 mm, holes 30.5 × 30.5 mm). Mech B1 has its posts on 45 × 45 mm: **an adapter or new posts are needed.**
+1. Stack on 30.5 × 30.5 mm: FC on grommets and 12 mm standoffs above the ACwing ESC (46 × 44 mm, holes 30.5 × 30.5 mm). Mech B1 has its posts on 45 × 45 mm: **an adapter or new posts are needed.**
 2. Cover: openings at the front, right and rear edges as in section 3, windows for LEDs and BOOT, no metal at the antenna.
 3. ESC cable: from J1 at the front edge to the ESC, straight 1 to 1, with a mark at pin 1. The ESC draft puts its link on the left at v +3 … +13, beside the antenna zone of this board: lead the cable to the front, or move the link while the ESC is in design.
 4. Weigh the first board.

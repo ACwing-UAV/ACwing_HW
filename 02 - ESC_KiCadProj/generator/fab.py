@@ -27,7 +27,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BOARD = os.path.join(HERE, '..', 'ACwing_ESC.kicad_pcb')
 NAME = 'ACwing_ESC'
 LAYERS = 'F.Cu,In1.Cu,In2.Cu,In3.Cu,In4.Cu,B.Cu,F.Paste,B.Paste,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts'
-HX, HY = 23, 22                                   # board half size: the centroid origin is the lower left corner
 MAKERS = [('GRM', 'Murata'), ('RC0|YC1', 'Yageo'), ('CSS2H', 'Bourns'), ('ANR', 'APV'), ('CR0', 'Ever Ohms'), ('0402WG', 'Uniroyal'), ('SM0', 'JST'), ('PMEG', 'Nexperia'), ('SMBJ', 'Littelfuse'), ('BSC', 'Infineon'), ('AT32', 'Artery'), ('DRV|LMR|INA', 'Texas Instruments')]
 KINDS = {'RA': 'Resistor array 4 x 0402, 1 %', 'C': 'Capacitor MLCC', 'R': 'Resistor 1 %', 'L': 'Power inductor', 'D': 'Diode', 'TVS': 'TVS diode', 'FET': 'Power MOSFET', 'BJT': 'Bipolar transistor', 'LED': 'LED', 'IC': 'Integrated circuit',
          'CONN': 'Connector'}
@@ -76,16 +75,16 @@ def bom(out, parts, place):
         p = parts[refs[0]]
         sides = {place[r][3] for r in refs}
         note = NOTES.get(refs[0], 'Equivalent allowed: same value, size, voltage and dielectric' if p['kind'] in ('C', 'R', 'RA') else '')
-        rows.append([i, len(refs), ', '.join(refs), mpn if p['kind'] == 'IC' else p['value'], mpn, maker(mpn), p['lcsc'], p['fp'], KINDS[p['kind']], 'SMD', '+'.join({'F': 'Top', 'B': 'Bottom'}[s] for s in sorted(sides, reverse=True)), note])
-    sheet(os.path.join(out, NAME + '_BoM.xlsx'), 'BoM', ['Item', 'Qty', 'Designator', 'Value', 'Manufacturer part number', 'Manufacturer', 'LCSC number', 'Package', 'Description', 'Type', 'Side', 'Notes'],
-          rows, [6, 6, 36, 20, 30, 24, 14, 34, 24, 8, 12, 46])
+        rows.append([mpn if p['kind'] == 'IC' else p['value'], ', '.join(refs), p['fp'], p['lcsc'], len(refs), mpn, maker(mpn), KINDS[p['kind']], '+'.join({'F': 'Top', 'B': 'Bottom'}[s] for s in sorted(sides, reverse=True)), note])
+    sheet(os.path.join(out, NAME + '_BoM.xlsx'), 'BoM', ['Comment', 'Designator', 'Footprint', 'JLCPCB Part #', 'Qty', 'Manufacturer part number', 'Manufacturer', 'Description', 'Side', 'Notes'],
+          rows, [20, 36, 34, 14, 6, 30, 24, 24, 12, 46])
     return len(rows)
 
 
 def centroid(out, parts, place):
-    for side, name in (('F', 'Top'), ('B', 'Bottom')):
-        rows = [[r, round(place[r][0] + HX, 3), round(place[r][1] + HY, 3), name, place[r][2] % 360, parts[r]['mpn'], parts[r]['lcsc']] for r in sorted(parts, key=natural) if place[r][3] == side]
-        sheet(os.path.join(out, '%s_CPL_%s.xlsx' % (NAME, name.lower())), name, ['Designator', 'Mid X (mm)', 'Mid Y (mm)', 'Layer', 'Rotation', 'Part number', 'LCSC number'], rows, [12, 12, 12, 10, 10, 32, 14])
+    """One file for both sides, in the coordinates of the Gerber files (KiCad page: board centre at 150, -100); rotation as KiCad exports it."""
+    rows = [[r, round(150 + place[r][0], 3), round(place[r][1] - 100, 3), {'F': 'Top', 'B': 'Bottom'}[place[r][3]], place[r][2] % 360] for r in sorted(parts, key=natural)]
+    sheet(os.path.join(out, NAME + '_CPL.xlsx'), 'CPL', ['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation'], rows, [12, 12, 12, 10, 10])
 
 
 def drawing(out, parts, place):
