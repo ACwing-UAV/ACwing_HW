@@ -7412,7 +7412,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "SMAJ26A-TR"
+		(property "Value" "SMAJ30A-TR"
 			(at 42.84 59.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7455,7 +7455,7 @@
 				)
 			)
 		)
-		(property "MPN" "SMAJ26A-TR"
+		(property "MPN" "SMAJ30A-TR"
 			(at 40.64 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -7466,7 +7466,7 @@
 				)
 			)
 		)
-		(property "Note" "Unidirectional 26 V, clamp 42.1 V"
+		(property "Note" "Unidirectional 30 V, clamp 48.4 V: above the SMBJ26A of the ESC, so that surges end there and fuse F1 stays whole"
 			(at 40.64 58.42 0)
 			(hide yes)
 			(show_name no)

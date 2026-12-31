@@ -2534,7 +2534,7 @@
 				)
 			)
 		)
-		(property "Value" "SMAJ26A-TR"
+		(property "Value" "SMAJ30A-TR"
 			(at 0 2.6 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2572,7 +2572,7 @@
 				)
 			)
 		)
-		(property "MPN" "SMAJ26A-TR"
+		(property "MPN" "SMAJ30A-TR"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2585,7 +2585,7 @@
 				)
 			)
 		)
-		(property "Note" "Unidirectional 26 V, clamp 42.1 V"
+		(property "Note" "Unidirectional 30 V, clamp 48.4 V: above the SMBJ26A of the ESC, so that surges end there and fuse F1 stays whole"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")

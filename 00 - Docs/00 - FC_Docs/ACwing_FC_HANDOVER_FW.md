@@ -14,7 +14,7 @@ Compared pin by pin in the two `design.py`: 100 pins of the STM32H743 and all pi
 | PE1, net LED_STAT | yellow status LED | same, "STAT", high = on |
 | no pin | green power LED | same, "PWR" |
 
-- **Remove the WS2812 driver for this board**, with its DMA stream. The old data stream would only make the red LED glow.
+- The H7 firmware has no WS2812 driver, so there is nothing to remove. **Drivers for the red LED and the buzzer (PE13) must be written**: without them there is no alarm except in the app.
 - Meaning of the red LED: fault / low battery. Colour codes and orientation lights of the four RGB LEDs no longer exist.
 - PWM for brightness: TIM4 channel 3. The other channels of TIM4 are not used by the board.
 - The current budget no longer needs an LED limit at 2S. Switching off unused Qwiic ports at low battery stays.
@@ -27,10 +27,17 @@ Not a pin change, but **the FC B axis matrices are wrong on this board**. Both I
 |---|---|---|---|---|---|
 | U5 LSM6DSV16X | bottom | −2.0, −8.5 | +Y | −X | +Z |
 | U6 LSM6DSV32X | bottom | 3.75, −13.25 | +X | +Y | +Z |
-| U8 IIS2MDC compass | top | −20.0, −20.4 | +Y | +X | −Z |
-| FC B, for comparison: both IMUs and compass | top | | +Y | +X | −Z |
+| U8 IIS2MDC compass | top | −20.0, −20.4 | **open, see below** | | |
+| FC B, for comparison: both IMUs | top | | +Y | +X | −Z |
 
 X, Y, Z are the axes of the chip, front = edge with the ESC connectors, u = right, v = front, origin = board centre.
+
+**Compass: every matrix in the firmware is wrong, on this board, on the GPS and on the bench.** The axes of the LIS2MDL are left-handed (confirmed by ST in its forum; ST's code for the X-NUCLEO-IKS4A1 gives the IMU "seu" and the compass "neu"). We take the same for the IIS2MDC. The matrix sensor to body then needs determinant −1; `BOARD_MAG_MAP`, `APP_GPS_MAG_MAP` and `MAG_AXIS_MAP` have +1.
+
+- `calibMagAxes.m` and `magcalib.py` try only determinant +1. A matrix and its negative fit equally well, so the tool returned the true bench matrix times −1: field reversed, heading 180° off.
+- Correction of the tool: try all 48 matrices, then choose the sign with the known dip of the place.
+- Bench: `MAG_AXIS_MAP` should become {−1,0,0, 0,1,0, 0,0,1}. FC and GPS: take the matrix from the corrected tool, not from a table. U8 has the same side and rotation as on FC B.
+- Test: nose to magnetic north, then east, then tilt by 20° in roll and pitch: the heading must stay.
 
 - Lever arms change for both IMUs: if the firmware uses them, take the positions above and add the place of the board in the frame.
 - The barometer is at (−19.25, −9.0), top.
@@ -46,5 +53,6 @@ Bench test: board flat, top up: both IMUs read −1 g on Z (chips upside down). 
 
 ## 5. To do
 
-1. Board definition "ACwing FC": pins of FC B, LED driver replaced, new sensor matrices.
+1. Board definition "ACwing FC" **with its own folder and its own letter, before the first board is programmed**: the number inside the bootloader comes from the folder name. As `fc_b` the board would accept images with the old matrices, and after a later change of name refuse all new ones.
+   Pins of FC B, drivers for red LED and buzzer, new IMU matrices, `BOARD_CUR_V_PER_A` 0.015 (the ESC gives 15 mV/A; now 0.016) plus an offset.
 2. Bench test of section 3, then compass calibration in the closed stack.

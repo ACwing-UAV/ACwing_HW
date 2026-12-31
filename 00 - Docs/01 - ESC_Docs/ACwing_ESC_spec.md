@@ -12,7 +12,7 @@
 | Current per motor, all four | calculated, section 4; 55 A only for 1–3 s |
 | Signal | DShot300 / 600, bidirectional; 1200 is a bench test |
 | Firmware | AM32, pins of target `AT32DEV_F421` (groups AT_B, AT_045): 0 differences |
-| Settings for AM32 | own target name, 15 mV/A, offset 0, voltage divider 110, dead time at least 215 ns (inside the driver) |
+| Settings for AM32 | own target; list in section 6 |
 | FC link J1 | JST-SH 8 to J1 of the board FC: 1 VBAT, 2 GND, 3 CUR, 4 TLM, 5–8 M1–M4 |
 | Motors | M1 rear right, M2 front right, M3 rear left, M4 front left, as Betaflight and our FC |
 | Motor pads | seen from the top, left to right: front M4 A-B-C, M2 A-B-C; rear M3 C-B-A, M1 C-B-A (rear = front turned by 180°). Printed as "A - M4 - C", B is the middle pad. The order of the wires is free: swapping any two, or the AM32 setting, reverses the motor |
@@ -56,7 +56,7 @@ At 3S the gate supply follows the battery: about 7.5 V at the gate at 9 V. Below
 | GRM21BC71H475KE11L, 4.7 µF 50 V | C162320 | 42 665 (6 Nov) |
 | GRM21BR61E226ME44L, 22 µF 25 V | C86816 | 238 220 (18 Dec) |
 | GRM21BR61A226ME44L, 22 µF 10 V | C441864 | 3 370 (28 Nov) |
-| GRM188R61E475KE11D, 4.7 µF 25 V | C90057 | 103 620 (14 Dec) |
+| GRM188R61E106MA73D, 10 µF 25 V 0603, driver supply | C91606 | 342 120 (31 Dec) |
 | GRM155R71E104KE14D, 100 nF | C77014 | 1 357 000 |
 | GRM155R71H103KA88D, 10 nF | C77019 | 70 000 |
 | GRM155R61A105KE15D, 1 µF | C76999 | 325 800 |
@@ -132,7 +132,7 @@ Current per motor, all four together, 6S, 40 °C air (`thermal.py`, BSC016N06NS)
 | MOSFETs | 8.7 s | 5.5 s | 4.5 s |
 
 - **How to compare with the 8-layer board:** its 2.7 s at 55 A came from a model without the heat capacity of the two shunts (0.13 g each, estimated). By that method this board gives 2.1 s. The new figures count the shunts, as the MOSFETs always were.
-- Mech B1 at 6.9 A: 71 °C, at 8.5 A: 80 °C (48 kHz, wash). In a closed stack at 48 kHz the 85 °C limit is at 6.2 A: **use 24 kHz or make sure of air flow.**
+- Mech B1 at 6.9 A: 71 °C, at 8.5 A: 80 °C (48 kHz, wash). "Closed stack" assumes slowly moving air (25 W/m²K). **In still air (10 W/m²K) only 3.2 A at 24 kHz and 1.1 A at 48 kHz: use 24 kHz and make sure of air flow, both.**
 - The figures are lower than those of the first draft, which used the copper resistance of another board.
 
 ## 5. Open points
@@ -148,5 +148,38 @@ Current per motor, all four together, 6S, 40 °C air (`thermal.py`, BSC016N06NS)
 7. Artwork: done (2026-12-31), to be judged by the owner.
 8. Amplifier, other candidates checked on 2026-12-31: INA240A2 (gain 50) is not easier to get; ST TSC240 has the same pins but only gain 20 or 200; INA281A3 and INA293A3 (gain 100, SOT-23-5) need a new layout, and the offset of the INA281A3 is up to 250 µV = 1.7 A.
 9. **Reverse polarity: not protected.** A reversed battery is shorted by the body diodes of the 24 MOSFETs and destroys the board; the FC should survive with fuse F1 blown (not tested). Calculated on 2026-12-31: four BSC016N06NS in parallel in the negative lead have 0.44 mΩ hot, 1.0 W at 48 A, 21 W at 220 A. There is no room for them on 46 × 44 mm, nor for a single 5 × 6 mm MOSFET on 46 × 46 mm (searched on 2026-12-31). Choices of the owner: keyed connector only, or a small separate board in the battery lead with the 470 µF capacitor behind it.
+
+## 6. Use: rules from the cross-check of 2026-12-31
+
+**AM32 settings, to be written and read back on all four controllers before the first flight**
+
+| Setting | Value | Why |
+|---|---|---|
+| Current scale | 15 mV/A, offset 0 | default of AM32 is 20 |
+| Current limit | **off** | every controller measures the current of the whole battery: a limit acts on the sum of the four motors |
+| Low-voltage cut-off | **off** | it stops the motors in flight; the FC handles the low battery |
+| Telemetry at intervals | **off** | four outputs share the line TLM; the FC asks one at a time |
+| 3D mode | off | |
+| PWM | 24 kHz | losses, gate voltage at 3S |
+| Dead time | at least 400 ns (target AT32DEV_F421: 500 ns) | covers gate resistors up to 10 Ω |
+| Voltage divider | 110 | |
+| Direction | M1, M4 clockwise; M2, M3 counter-clockwise, seen from above | |
+| Pole count | that of the motor fitted | |
+
+Program and test every ESC before stacking: SWDIO is on the bottom, SWCLK, 3.3 V and ground on the top.
+
+**Assembly**
+
+- **Holes: nylon hardware only, at most Ø 6.8 mm.** The MOSFET lands start 3.40 mm from the hole axis: battery on the top, a motor phase on the bottom. A metal standoff with metal washers can join them.
+- **Cable to the FC: single silicone wires, pin 1 to pin 1.** Laid flat round the front left corner, a ribbon arrives reversed and puts the battery on M4. Give it half a twist and check all eight wires with a meter before the first power-up. Never plug it live.
+- **470 µF capacitor at the pads BAT+ / BAT−**, leads at most 20 mm, not at the battery plug.
+- Mount the ESC rigidly, the FC on grommets.
+
+**Bench**
+
+- Laboratory supply with current limit: only for the first power-up, **motors standing still**. A braking propeller gives back more energy than the capacitors and the TVS can take.
+- Spinning motors: on a battery, with a fan if there is no propeller wash.
+
+**Mechanical files:** `ACwing_ESC.step` (origin = board centre; MOSFETs, chips, coils, diodes and shunts are plain boxes of the body size) and `ACwing_ESC_mech_outline.dxf`.
 
 Rebuild: `generator/NOTES.md`. `ACwing_ESC_production` (2026-12-31, JLCPCB format, with artwork) is **for quotation**: order only after the open points above and the owner's release. `ACwing_ESC_floorplan.png` shows the first draft.

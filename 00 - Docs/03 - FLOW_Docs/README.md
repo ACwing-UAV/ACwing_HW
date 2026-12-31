@@ -73,7 +73,7 @@ KiCad sources in [`04 - FLOW_KiCadProj/`](../../04%20-%20FLOW_KiCadProj/):
 
 - **SWD pads on the back**, named on the board. Seen from the back, front edge up, from the left: CLK, DIO, GND, RST, 3V3
   (TP1 to TP5), in one row at v = +5.65. Program the board before mounting it.
-- **Bus map.** GPS 0x42, GPS compass 0x1E, ToF 0x29, flow bridge 0x3B: no clash.
+- **Bus map.** GPS 0x3A, GPS compass 0x1E, ToF 0x29, flow bridge 0x3B: no clash.
 
 ## Mechanics
 - 21.0 × 25.0 × 1.0 mm, R1.5 corners, 2 layers. Two M2 holes (Ø2.2 PTH, 3.6 mm GND ring both sides) at (±8.0, +0.4), keep-out r 2.4 mm.

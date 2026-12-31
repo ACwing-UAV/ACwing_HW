@@ -49,7 +49,7 @@ def ic(ref, value, fp, table, **kw):
 sheet('Power')
 block('VBAT input from ESC link A (2S-6S, 6.0-25.2 V) and surge protection')
 part('F1', 'F', '2A 63V', 'Fuse_1206_3216Metric', {1: 'VBAT_IN', 2: 'VBAT_F'}, mpn='0437002.WR', note='Fast fuse: a shorted input part must not burn the ESC cable')
-part('D1', 'TVS', 'SMAJ26A-TR', 'D_SMA', {1: 'VBAT_F', 2: G}, mpn='SMAJ26A-TR', note='Unidirectional 26 V, clamp 42.1 V')
+part('D1', 'TVS', 'SMAJ30A-TR', 'D_SMA', {1: 'VBAT_F', 2: G}, mpn='SMAJ30A-TR', note='Unidirectional 30 V, clamp 48.4 V: above the SMBJ26A of the ESC, so that surges end there and fuse F1 stays whole')
 part('Q3', 'PMOS', 'STN3P6F6', 'SOT-223-3_TabPin2', {1: 'HS_GATE', 2: 'VBAT_SW', 3: 'VBAT_F'}, mpn='STN3P6F6', names={'1': 'G', '2': 'D', '3': 'S'}, note='Input ramp: L7987 allows 0.5 V/us at VIN and VCC')
 R('R61', '100k', 'HS_GATE', G, note='Ramp current: 0.05 V/us at 6S')
 C('C70', '100nF 50V', 'VBAT_F', 'HS_GATE', note='Holds the gate off at the plug-in step')

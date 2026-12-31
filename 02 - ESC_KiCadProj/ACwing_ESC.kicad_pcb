@@ -1497,7 +1497,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7uF 25V"
+		(property "Value" "10uF 25V"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1531,7 +1531,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61E475KE11D"
+		(property "MPN" "GRM188R61E106MA73D"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1544,7 +1544,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C90057"
+		(property "LCSC" "C91606"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8194,7 +8194,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7uF 25V"
+		(property "Value" "10uF 25V"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8228,7 +8228,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61E475KE11D"
+		(property "MPN" "GRM188R61E106MA73D"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8241,7 +8241,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C90057"
+		(property "LCSC" "C91606"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15258,7 +15258,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7uF 25V"
+		(property "Value" "10uF 25V"
 			(at 0 1.43 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -15292,7 +15292,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61E475KE11D"
+		(property "MPN" "GRM188R61E106MA73D"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15305,7 +15305,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C90057"
+		(property "LCSC" "C91606"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15826,7 +15826,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7uF 25V"
+		(property "Value" "10uF 25V"
 			(at 0 1.43 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -15860,7 +15860,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61E475KE11D"
+		(property "MPN" "GRM188R61E106MA73D"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15873,7 +15873,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C90057"
+		(property "LCSC" "C91606"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")

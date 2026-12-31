@@ -31,7 +31,7 @@ Other documents: [pin map](ACwing_FC_pinmap.md) · [handover firmware](ACwing_FC
 | IMU 1 / IMU 2 | U5 LSM6DSV16X on SPI1 / U6 LSM6DSV32X (±32 g) on SPI4, common trigger IMU_SYNC; **both on the bottom** |
 | Barometer, compass | U7 LPS22DF (0x5D), U8 IIS2MDC (0x1E) on I2C2, rear left, top |
 | Logging | J8 microSD, SDMMC1 4 bit, bottom |
-| Input | F1 fuse 2 A 63 V, D1 SMAJ26A, Q3 STN3P6F6 (voltage ramp), FB1 |
+| Input | F1 fuse 2 A 63 V, D1 SMAJ30A (clamps above the SMBJ26A of the ESC, so that a surge ends there and F1 stays whole), Q3 STN3P6F6 (voltage ramp), FB1 |
 | +5V | U1 L7987TR, 516 kHz, L1 XAL5050-103, D2 STPS2L60A |
 | 3V3_D | U2 DCP3601NMR, L2 SWPA4030S 10 µH |
 | 3V3_S (sensors) | U3 LDLN025M33R |
@@ -111,7 +111,7 @@ A magnetic buzzer contains a magnet: mount it away from the compass in the rear-
 | TP13 | TX | spare port USART6, PC6, out | −9.75, 0.0 |
 | TP14 | RX | spare port USART6, PC7, in | −7.0, −0.5 |
 
-The pads are **not on a common grid**: a programming fixture needs its own drilling, located by the four holes. First programming: fixture, supplied through TP9. Later: H7 through USB, BLE module through the H7 (ROM bootloader pins).
+The pads are **not on a common grid**: a programming fixture needs its own drilling, located by the four holes. First programming: fixture, supplied through TP9. **The radio stack of the BLE module goes in through TP6–TP8 only.** Later: H7 through USB; the application of the module through the H7 (ROM bootloader pins). Program the H7 first: until it runs, BOOT0 of the module (net WB_BOOT0) has no defined level.
 
 ## 4. Power
 

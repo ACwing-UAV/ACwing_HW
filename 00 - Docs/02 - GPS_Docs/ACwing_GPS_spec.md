@@ -88,7 +88,7 @@ All active parts are from ST again. The module has its own 4.7 kΩ I²C pull-ups
 1. Compare the antenna footprint once with the Taoglas drawing.
 2. Stock of the Teseo-LIV4F: irregular. On 2026-12-24 the ST store, Mouser and DigiKey showed none; RS showed 143 pieces (275-1388).
 3. First board: network analyser on L1 and L5, or signal strength in both bands against a known receiver.
-4. Firmware: a Teseo driver (I²C or NMEA) is needed; today there is only the u-blox one.
+4. Firmware: the Teseo driver exists (`App/drivers/teseo`), not yet run on the board. The compass matrix is wrong (left-handed axes, see the firmware handover of the FC, section 3).
 
 ## 7. Files
 

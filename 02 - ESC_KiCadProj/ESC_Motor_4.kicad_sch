@@ -7232,7 +7232,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4.7uF 25V"
+		(property "Value" "10uF 25V"
 			(at 22.52 184.28 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7275,7 +7275,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61E475KE11D"
+		(property "MPN" "GRM188R61E106MA73D"
 			(at 20.32 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -7286,7 +7286,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C90057"
+		(property "LCSC" "C91606"
 			(at 20.32 182.88 0)
 			(hide yes)
 			(show_name no)

@@ -102,7 +102,7 @@ def channel(k):
         1: ('INLA', n('LA')), 2: ('INLB', n('LB')), 3: ('INLC', n('LC')), 4: ('GVDD', VG), 5: ('MODE', G), 6: ('GND', G), 7: ('NC', G), 8: ('NC', G), 9: ('GLC', n(('G' if 'g' in VAR else 'D') + 'LC')), 10: ('GLB', n(('G' if 'g' in VAR else 'D') + 'LB')), 11: ('GLA', n(('G' if 'g' in VAR else 'D') + 'LA')), 12: ('SHC', ph[2]),
         13: ('GHC', n('DHC')), 14: ('BSTC', n('BSC')), 15: ('SHB', ph[1]), 16: ('GHB', n('DHB')), 17: ('BSTB', n('BSB')), 18: ('SHA', ph[0]), 19: ('GHA', n('DHA')), 20: ('BSTA', n('BSA')), 21: ('DT', G), 22: ('INHA', n('HA')), 23: ('INHB', n('HB')),
         24: ('INHC', n('HC')), 25: ('EP', G)}, mpn='DRV8300DRGER', lcsc='C3655801')
-    C('C%d4' % k, '4.7uF 25V', VG, fp=C06)
+    C('C%d4' % k, '10uF 25V', VG, fp=C06, note='TI asks for at least 10 uF at GVDD')
     for i, x in enumerate(HALF): C('C%d%d' % (k, 5 + i), '220nF 25V', n('BS' + x), ph[i], note='Bootstrap')
     for i, x in enumerate(HALF): R('R%d%d' % (k, 1 + i), '3.3R', n('DH' + x), n('GH' + x), note='Keeps the phase edge below 2 V/ns'); 'g' in VAR or R('R%d%d' % (k, 4 + i), '3.3R', n('DL' + x), n('GL' + x))
     block('Back-EMF dividers 11:1, virtual neutral, filters at the controller')
@@ -120,7 +120,7 @@ for k in range(1, 5): channel(k)
 
 # ============================================================================ ORDER CODES OF THE PASSIVES (equivalents allowed)
 MPN = {('100nF 25V', C04): 'GRM155R71E104KE14D', ('10nF', C04): 'GRM155R71H103KA88D', ('1uF 10V', C04): 'GRM155R61A105KE15D', ('220nF 25V', C04): 'GRM155R61E224KE01D', ('100pF 50V', C04): 'GRM1555C1H101JA01D', ('100pF 50V', 'C_0201_0603Metric'): 'GRM0335C1H101JA01D', ('100nF 25V', 'C_0201_0603Metric'): 'GRM033R61E104KE14D',
-       ('4.7uF 50V', C08): 'GRM21BC71H475KE11L', ('4.7uF 25V', C06): 'GRM188R61E475KE11D', ('22uF 10V', C08): 'GRM21BR61A226ME44L', ('22uF 25V', C08): 'GRM21BR61E226ME44L'}
+       ('4.7uF 50V', C08): 'GRM21BC71H475KE11L', ('10uF 25V', C06): 'GRM188R61E106MA73D', ('22uF 10V', C08): 'GRM21BR61A226ME44L', ('22uF 25V', C08): 'GRM21BR61E226ME44L'}
 
 
 def resistor(value):
@@ -130,7 +130,7 @@ def resistor(value):
 
 
 # LCSC numbers (JLCPCB assembles from this stock); looked up 31 Dec 2026, stock figures and dates in the specification
-LCSC = {'GRM155R71E104KE14D': 'C77014', 'GRM155R71H103KA88D': 'C77019', 'GRM155R61A105KE15D': 'C76999', 'GRM155R61E224KE01D': 'C162177', 'GRM1555C1H101JA01D': 'C77177', 'GRM21BC71H475KE11L': 'C162320', 'GRM188R61E475KE11D': 'C90057', 'GRM21BR61A226ME44L': 'C441864', 'GRM21BR61E226ME44L': 'C86816',
+LCSC = {'GRM155R71E104KE14D': 'C77014', 'GRM155R71H103KA88D': 'C77019', 'GRM155R61A105KE15D': 'C76999', 'GRM155R61E224KE01D': 'C162177', 'GRM1555C1H101JA01D': 'C77177', 'GRM21BC71H475KE11L': 'C162320', 'GRM188R61E106MA73D': 'C91606', 'GRM21BR61A226ME44L': 'C441864', 'GRM21BR61E226ME44L': 'C86816',
         'RC0402FR-0710KL': 'C60490', 'RC0402FR-07100KL': 'C60491', 'RC0402FR-07100RL': 'C106232', 'RC0402FR-07121KL': 'C112303', 'RC0402FR-072R2L': 'C327251', 'CR0402J3R30Q10Z': 'C2835759', '0402WGF3322TCE': 'C122548',
         'YC124-FR-0710KL': 'C136853', 'YC124-FR-072K2L': 'C728724', 'YC124-FR-0722KL': 'C728720', 'ANR4018T330M': 'C7427100'}
 OTHER = {'3.3R': 'CR0402J3R30Q10Z', '33.2k': '0402WGF3322TCE'}      # values not on stock at LCSC in the Yageo series: Ever Ohms 5 % (gate resistors), Uniroyal 1 %

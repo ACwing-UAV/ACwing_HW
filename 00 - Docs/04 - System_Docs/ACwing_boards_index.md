@@ -9,6 +9,8 @@
 | GPS and compass | 50 × 50 mm, 30.5 × 30.5 | 2 | layout and artwork finished, not built | `ACwing_GPS_spec.md` |
 | Optical flow | 21 × 25 mm | 2 | layout and artwork finished, not built | `03 - FLOW_Docs/README.md` |
 
+**Cross-check of electronics, mechanics and firmware:** [2026-12-31](ACwing_cross_check_2026-12-31.md): what to do before the first flight.
+
 **Production files:** ESC: current, for quotation only. Those of the Flow are older than the artwork: do not order from them. FC and GPS: none yet.
 
 ## Archived: do not order, do not design against them
