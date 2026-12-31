@@ -27,11 +27,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BOARD = os.path.join(HERE, '..', 'ACwing_ESC.kicad_pcb')
 NAME = 'ACwing_ESC'
 LAYERS = 'F.Cu,In1.Cu,In2.Cu,In3.Cu,In4.Cu,B.Cu,F.Paste,B.Paste,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts'
-MAKERS = [('GRM', 'Murata'), ('RC0|YC1', 'Yageo'), ('CSS2H', 'Bourns'), ('ANR', 'APV'), ('CR0', 'Ever Ohms'), ('0402WG', 'Uniroyal'), ('SM0', 'JST'), ('PMEG', 'Nexperia'), ('SMBJ', 'Littelfuse'), ('BSC', 'Infineon'), ('AT32', 'Artery'), ('DRV|LMR|INA', 'Texas Instruments')]
+MAKERS = [('GRM', 'Murata'), ('RC0|YC1', 'Yageo'), ('ASR', 'Milliohm'), ('FNR', 'cjiang (Changjiang)'), ('CR0', 'Ever Ohms'), ('0402WG', 'Uniroyal'), ('SM0', 'JST'), ('PMEG', 'Nexperia'), ('SMBJ', 'Littelfuse'), ('BSC', 'Infineon'), ('AT32', 'Artery'), ('DRV|LMR|INA', 'Texas Instruments')]
 KINDS = {'RA': 'Resistor array 4 x 0402, 1 %', 'C': 'Capacitor MLCC', 'R': 'Resistor 1 %', 'L': 'Power inductor', 'D': 'Diode', 'TVS': 'TVS diode', 'FET': 'Power MOSFET', 'BJT': 'Bipolar transistor', 'LED': 'LED', 'IC': 'Integrated circuit',
          'CONN': 'Connector'}
 POLAR = ('IC', 'D', 'TVS', 'FET', 'BJT', 'LED', 'CONN')      # pin 1 is marked on the drawing
-NOTES = {'R1': 'Current shunts, 6 W: no replacement', 'Q11': 'Thermal pad below the package: check the solder joints by X-ray', 'D2': 'Second sources: any 60 V 1 A Schottky in SOD-123F', 'L1': 'No replacement without approval', 'U1': 'Same chip in tubes allowed: INA240A3PW. No other gain (A1, A2, A4)',
+NOTES = {'R1': 'Current shunts, 6 W. Approved alternatives with the same lands: Bourns CSS2H-2512R-L300F (C1728652), Ever Ohms SR251260F0m30SZ (C5119468)', 'Q11': 'Thermal pad below the package: check the solder joints by X-ray', 'D2': 'Approved alternative: PMEG6010CEH,115 (C110797); any 60 V 1 A Schottky in SOD-123F or SOD-123W', 'L1': 'Approved alternative: APV ANR4018T330M (C7427100)', 'R8': 'Bleeder', 'U1': 'Same chip in tubes allowed: INA240A3PW. No other gain (A1, A2, A4)',
          'U11': 'Exposed pad on resin-filled, capped vias', 'U12': 'Exposed pad on resin-filled, capped vias', 'RN11': '1 %'}
 
 

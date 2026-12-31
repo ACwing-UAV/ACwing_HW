@@ -38,7 +38,7 @@ def buck(u, k, c0, l, lval, lfp, lmpn, out, rt, note):
     """LMR16006X, 700 kHz; SHDN open = on (pull-up inside); k = net suffix, c0 = first capacitor, l = 1 or 3"""
     n = lambda s: s + k
     ic(u, 'LMR16006XDDCR', 'SOT-23-6', {1: ('CB', n('CB_')), 2: ('GND', G), 3: ('FB', n('FB_')), 4: ('SHDN', None), 5: ('VIN', VB), 6: ('SW', n('SW_'))}, mpn='LMR16006XDDCR', lcsc='C87080', note=note)
-    part('L%s' % (1 if l == '1' else 2), 'L', lval, lfp, {1: n('SW_'), 2: out}, mpn=lmpn); part('D%d' % (2 if l == '1' else 3), 'D', '60V 1A', 'D_SOD-123F', {1: n('SW_'), 2: G}, mpn='PMEG6010CEH,115', lcsc='C110797', note='Schottky; second sources: any 60 V 1 A type in SOD-123F')
+    part('L%s' % (1 if l == '1' else 2), 'L', lval, lfp, {1: n('SW_'), 2: out}, mpn=lmpn); part('D%d' % (2 if l == '1' else 3), 'D', '60V 1A', 'D_SOD-123F', {1: n('SW_'), 2: G}, mpn='PMEG6010ER,115', lcsc='C456121', note='Schottky; second sources: any 60 V 1 A type in SOD-123F')
     C('C%d' % c0, '4.7uF 50V', VB, fp=C08, note='Input capacitor, directly at VIN and at the anode of the diode'); C('C%d' % (c0 + 1), '100nF 25V', n('CB_'), n('SW_'))
     C('C%d' % (c0 + 2), '22uF 25V' if out == VG else '22uF 10V', out, fp=C08)
     if out == VG: C('C%d' % (c0 + 3), '22uF 25V', out, fp=C08)
@@ -58,7 +58,7 @@ sheet('Power')
 block('Battery input 3S-6S (NOT protected against reversal), current shunts, surge protection')
 part('J2', 'PAD', 'BAT +', 'WirePad_3.3x6mm', {1: VI}, names={'1': 'BAT+'}, note='Solder the 470 uF 35 V low-ESR capacitor on the battery leads')
 part('J3', 'PAD', 'BAT -', 'WirePad_3.3x6mm', {1: G}, names={'1': 'BAT-'})
-for r in ('R1', 'R2'): part(r, 'R', '0.3mR 6W', 'R_Shunt_2512_CSS2H', {1: VI, 2: VB}, mpn='CSS2H-2512R-L300F', lcsc='C1728652', note='Two in parallel: 0.15 mOhm')
+for r in ('R1', 'R2'): part(r, 'R', '0.3mR 6W', 'R_Shunt_2512_CSS2H', {1: VI, 2: VB}, mpn='ASR-M-3-0.3F', lcsc='C495760', note='Two in parallel: 0.15 mOhm')
 part('D1', 'TVS', 'SMBJ26A', 'D_SMB', {1: VB, 2: G}, mpn='SMBJ26A', lcsc='C315992', note='Unidirectional 26 V, clamp 42.1 V at 14 A')
 for c in ('C1',): C(c, '4.7uF 50V', VB, fp=C08, note='At the battery input')
 block('Current sense, 15 mV/A: 0.15 mOhm x 100')
@@ -66,11 +66,13 @@ for r, a, b in (('R3', VI, 'SNS_P'), ('R4', VB, 'SNS_N'), ('R5', VI, 'SNS_P'), (
 ic('U1', 'INA240A3PWR', 'TSSOP-8_4.4x3mm_P0.65mm', {1: ('NC', None), 2: ('IN+', 'SNS_P'), 3: ('IN-', 'SNS_N'), 4: ('GND', G), 5: ('VS', V3), 6: ('REF2', G), 7: ('REF1', G), 8: ('OUT', 'CUR_AMP')}, mpn='INA240A3PWR', lcsc='C544538', note='Gain 100, one direction: 0 V at 0 A, 210 A full scale')
 C('C3', '100nF 25V', V3); R('R7', '100R', 'CUR_AMP', 'CUR'); C('C4', '10nF', 'CUR')
 block('10 V gate supply')
-buck('U2', 'G', 81, '1', '33uH', 'L_Bourns-SRN4018', 'ANR4018T330M', VG, '121k', '0.765 V x (1 + 121/10) = 10.0 V; at 3S it follows the battery')
+buck('U2', 'G', 81, '1', '33uH', 'L_Bourns-SRN4018', 'FNR4020S330MT', VG, '121k', '0.765 V x (1 + 121/10) = 10.0 V; at 3S it follows the battery')
 block('3.3 V for controllers and current amplifier')
-buck('U3', '3', 85, '3', '33uH', 'L_Bourns-SRN4018', 'ANR4018T330M', V3, '33.2k', '0.765 V x (1 + 33.2/10) = 3.30 V')
+buck('U3', '3', 85, '3', '33uH', 'L_Bourns-SRN4018', 'FNR4020S330MT', V3, '33.2k', '0.765 V x (1 + 33.2/10) = 3.30 V')
 block('Battery voltage 11:1 for the controllers')
 R('R91', '100k', VB, 'VSNS'); R('R92', '10k', 'VSNS'); C('C91', '100nF 25V', 'VSNS')
+block('Bleeder')
+R('R8', '15k', VB, G, fp='R_0603_1608Metric', mpn='RC0603FR-0715KL', lcsc='C114661', note='Empties the bus below 2 V within 20 s after unplugging: a plug-in onto a half-full bus would pass the soft start of the FC. 42 mW at 25.2 V')
 block('Link to the board FC, connector J1: 1 VBAT, 2 GND, 3 CUR, 4 TLM, 5-8 M1-M4')
 part('J1', 'CONN', 'FC link', 'JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal', {1: VB, 2: G, 3: 'CUR', 4: 'TLM', 5: 'M1', 6: 'M2', 7: 'M3', 8: 'M4', 'MP': G}, mpn='SM08B-SRSS-TB(LF)(SN)', lcsc='C160407',
      names={'1': 'VBAT', '2': 'GND', '3': 'CUR', '4': 'TLM', '5': 'M1', '6': 'M2', '7': 'M3', '8': 'M4', 'MP': 'SHIELD'})
@@ -105,7 +107,7 @@ def channel(k):
         24: ('INHC', n('HC')), 25: ('EP', G)}, mpn='DRV8300DRGER', lcsc='C3655801')
     C('C%d4' % k, '10uF 25V', VG, fp=C06, note='TI asks for at least 10 uF at GVDD')
     for i, x in enumerate(HALF): C('C%d%d' % (k, 5 + i), '220nF 25V', n('BS' + x), ph[i], note='Bootstrap')
-    for i, x in enumerate(HALF): R('R%d%d' % (k, 1 + i), '3.3R', n('DH' + x), n('GH' + x), note='Keeps the phase edge below 2 V/ns'); 'g' in VAR or R('R%d%d' % (k, 4 + i), '3.3R', n('DL' + x), n('GL' + x))
+    for i, x in enumerate(HALF): R('R%d%d' % (k, 1 + i), '10R', n('DH' + x), n('GH' + x), note='High side slower than low side: the simulated peak at the low-side MOSFET falls from 60 to 46 V at 30 A'); 'g' in VAR or R('R%d%d' % (k, 4 + i), '3.3R', n('DL' + x), n('GL' + x))
     block('Back-EMF dividers 11:1, virtual neutral, filters at the controller')
     for a, val in (('1', '22k'), ('2', '2.2k'), ('3', '10k')): part('RN%d%s' % (k, a), 'RA', '4x' + val, RA4, array(k, a, ORDER[a]), mpn={'22k': 'YC124-FR-0722KL', '2.2k': 'YC124-FR-072K2L', '10k': 'YC124-FR-0710KL'}[val], names={str(q): 'R%d.%d' % (min(q, 9 - q), 1 + (q > 4)) for q in range(1, 9)}, note='Array 4 x 0402, 1 %; one element spare')
     for i, x in enumerate(HALF): C('C%d%d' % (k, 21 + i), '100pF 50V', n('B' + x), fp=C02)
@@ -133,8 +135,8 @@ def resistor(value):
 # LCSC numbers (JLCPCB assembles from this stock); looked up 31 Dec 2026, stock figures and dates in the specification
 LCSC = {'GRM155R71E104KE14D': 'C77014', 'GRM155R71H103KA88D': 'C77019', 'GRM155R61A105KE15D': 'C76999', 'GRM155R61E224KE01D': 'C162177', 'GRM1555C1H101JA01D': 'C77177', 'GRM21BC71H475KE11L': 'C162320', 'GRM188R61E106MA73D': 'C91606', 'GRM21BR61A226ME44L': 'C441864', 'GRM21BR61E226ME44L': 'C86816',
         'RC0402FR-0710KL': 'C60490', 'RC0402FR-07100KL': 'C60491', 'RC0402FR-07100RL': 'C106232', 'RC0402FR-07121KL': 'C112303', 'RC0402FR-072R2L': 'C327251', 'CR0402J3R30Q10Z': 'C2835759', '0402WGF3322TCE': 'C122548',
-        'YC124-FR-0710KL': 'C136853', 'YC124-FR-072K2L': 'C728724', 'YC124-FR-0722KL': 'C728720', 'ANR4018T330M': 'C7427100'}
-OTHER = {'3.3R': 'CR0402J3R30Q10Z', '33.2k': '0402WGF3322TCE'}      # values not on stock at LCSC in the Yageo series: Ever Ohms 5 % (gate resistors), Uniroyal 1 %
+        'YC124-FR-0710KL': 'C136853', 'YC124-FR-072K2L': 'C728724', 'YC124-FR-0722KL': 'C728720', 'FNR4020S330MT': 'C167840', 'RC0402FR-0710RL': 'C138066', '0402WGF1213TCE': 'C11693'}
+OTHER = {'3.3R': 'CR0402J3R30Q10Z', '33.2k': '0402WGF3322TCE', '121k': '0402WGF1213TCE'}      # values not on stock at LCSC in the Yageo series: Ever Ohms 5 % (gate resistors), Uniroyal 1 %
 
 
 for _p in PARTS.values():

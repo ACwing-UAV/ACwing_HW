@@ -21,7 +21,7 @@
 | Stack | **6 layers**, 1.6 mm, 1 oz outside, 2 oz inside; prepreg 0.12 / core 0.20 / prepreg 0.59 / core 0.20 / prepreg 0.12 mm. **JLCPCB must confirm it** |
 | Vias | all resin-filled and capped, 0.45 / 0.20 mm and larger, no blind vias |
 | Mass | 14.9 g without leads and capacitor (calculated) |
-| Heights | top 2.95 mm (J1, right edge), 2.44 mm (TVS, left edge), MOSFETs 1.2 mm; bottom 1.8 mm (inductors at the left edge), shunts 1.3 mm, MOSFETs 1.2 mm |
+| Heights | top 2.95 mm (J1, right edge), 2.44 mm (TVS, left edge), MOSFETs 1.2 mm; bottom 2.0 mm (inductors at the left edge), shunts 1.3 mm, MOSFETs 1.2 mm |
 | Legend | white, letters ≥ 1.0 mm, crosses filled vias; gold rim on ground copper, section 3 |
 
 ## 2. Components
@@ -31,7 +31,8 @@
 | Controller, 4 × | AT32F421G8U7 | NRST open (pull-up inside, no copper on the pin) |
 | Gate driver, 4 × | TI DRV8300DRGER | MODE and DT to ground; inputs pulled down inside: gates stay off while the controller is in reset or without 3.3 V |
 | MOSFET, 24 × | Infineon BSC016N06NS, 60 V | same land for BSC010N04LS6 (40 V) |
-| Gate resistors, 24 × | 3.3 Ω, 5 % | the driver allows 2 V/ns at the phase; without resistor the turn-off is at about 1.9 V/ns, with it 1.2 V/ns |
+| Gate resistors | **high side 10 Ω**, low side 3.3 Ω (12 each) | simulated with ngspice at 25.2 V, 2026-12-31: voltage peak at the low-side MOSFET 46 V instead of 60 V at 30 A, 58 V instead of avalanche at 60 A; costs 0.2 W at 4 × 7 A. A trend, not a measurement |
+| Bleeder | R8 15 kΩ 0603 | empties the bus below 2 V within 20 s after unplugging; 42 mW at 25.2 V |
 | Bootstrap | 220 nF | ripple 0.5 V |
 | Back-EMF | arrays 22k / 2.2k / 10k, 100 pF at the divider | 11:1, 2.29 V at 25.2 V, 3.8 V during a 42 V clamp |
 | Supplies | 2 × TI LMR16006X, 33 µH | 10.0 V and 3.30 V; 82 mA gate current at 48 kHz, 218 mA at 128 kHz |
@@ -48,12 +49,12 @@ At 3S the gate supply follows the battery: about 7.5 V at the gate at 9 V. Below
 | AT32F421G8U7 | C2765098 | 6 430 (29 Dec) |
 | DRV8300DRGER | C3655801 | 64 223 (29 Dec) |
 | LMR16006XDDCR | C87080 | 55 773 (30 Dec) |
-| INA240A3PWR | C544538 | 2 131 (14 Dec) |
+| INA240A3PWR | C544538 | **23 at JLCPCB** (22 Dec), 2 131 at LCSC (14 Dec): one per board, order early |
 | SM08B-SRSS-TB | C160407 | 46 380 |
 | SMBJ26A, Littelfuse | C315992 | 8 705 (13 Nov) |
-| PMEG6010CEH,115 | C110797 | 29 280 (15 Dec) |
-| **CSS2H-2512R-L300F**, shunt | C1728652 | **not shown**; DigiKey 11 730 |
-| ANR4018T330M, 33 µH, APV | C7427100 | 5 960 (8 Oct) |
+| PMEG6010ER,115 (alternative PMEG6010CEH,115, C110797) | C456121 | 15 204 (22 Dec) |
+| ASR-M-3-0.3F, shunt, Milliohm (alternatives: Bourns CSS2H-2512R-L300F, C1728652; Ever Ohms SR251260F0m30SZ, C5119468) | C495760 | 42 972 (22 Dec) |
+| FNR4020S330MT, 33 µH, Changjiang (alternative APV ANR4018T330M, C7427100) | C167840 | 19 154 (22 Dec) |
 | GRM21BC71H475KE11L, 4.7 µF 50 V | C162320 | 42 665 (6 Nov) |
 | GRM21BR61E226ME44L, 22 µF 25 V | C86816 | 238 220 (18 Dec) |
 | GRM21BR61A226ME44L, 22 µF 10 V | C441864 | 3 370 (28 Nov) |
@@ -64,19 +65,22 @@ At 3S the gate supply follows the battery: about 7.5 V at the gate at 9 V. Below
 | GRM155R61E224KE01D, 220 nF | C162177 | 2 296 |
 | GRM1555C1H101JA01D, 100 pF | C77177 | 632 750 (28 Nov) |
 | RC0402FR-07 10k, 100k, 100R | C60490, C60491, C106232 | above 6 million each |
-| RC0402FR-07121KL | C112303 | 76 600 |
+| 0402WGF1213TCE, 121k | C11693 | 96 636 (22 Dec) |
+| RC0402FR-0710RL, 10 Ω | C138066 | 927 948 (22 Dec) |
+| RC0603FR-0715KL, bleeder | C114661 | in the catalogue (22 Dec) |
 | RC0402FR-072R2L | C327251 | 502 800 (10 Oct) |
 | CR0402J3R30Q10Z, 3.3 Ω 5 %, Ever Ohms | C2835759 | 9 800 |
-| **0402WGF3322TCE**, 33.2k, Uniroyal | C122548 | **not shown**; 33k C25779 (853 200) also fits: 3.29 V |
+| 0402WGF3322TCE, 33.2k, Uniroyal | C122548 | 296 544 (22 Dec) |
 | YC124-FR 10k, 2.2k | C136853, C728724 | 7 140 (21 Dec), 12 450 |
-| **YC124-FR-0722KL**, 4 × 22k | C728720 | **not shown**; the only other types found are 5 % |
+| YC124-FR-0722KL, 4 × 22k | C728720 | 25 920 (22 Dec) |
 
-Changed against the 8-layer board, because LCSC does not have the old type:
+Every line is in the assembly catalogue of JLCPCB (copy of 2026-12-22, github.com/yaqwsx/jlcparts). Changed against the 8-layer board, because LCSC does not have the old type:
 
 - Gate resistor RC0402FR-073R3L (0 on stock) → CR0402J3R30Q10Z. 5 % instead of 1 % does not matter at a gate.
 - 33.2k RC0402FR-0733K2L → 0402WGF3322TCE, same data.
 - 4.7 µF 50 V GRM21BC71H475KE11**K** → …KE11**L**, only the reel differs.
-- Inductor Bourns SRN4018-330M → APV ANR4018T330M, same size and value, 0.72 A; its terminals lie inside our lands.
+- Inductor Bourns SRN4018-330M → Changjiang FNR4020S330MT, 4 × 4 × 2.0 mm, 0.68 A thermal, 0.93 A saturation, against a peak of 0.34 A.
+- Shunt, diode and 121k changed on 2026-12-31 for the same reason. Shunt: ±175 ppm/°C, 1 % drift over 60 °C. Its own land drawing was not readable; two makers of the same type ask for 1.8 × 3.4 mm lands as ours.
 
 INA240A3PW (tube) stays the approved alternative for the amplifier: same chip and package; Mouser 8 919 (page without a date).
 
@@ -138,14 +142,14 @@ Current per motor, all four together, 6S, 40 °C air (`thermal.py`, BSC016N06NS)
 
 ## 5. Open points
 
-1. **Switching spikes are not proven.** The simple model gives 62–83 V at 25.2 V, but it does not react plausibly to the gate resistor, so it proves nothing. Measure on the first board; the gate resistors can go to 10 Ω. No snubbers are fitted.
+1. **Switching spikes are not proven.** The simple model gives 62–83 V at 25.2 V, but it does not react plausibly to the gate resistor, so it proves nothing. Measure on the first board: the low-side drain must stay below 54 V at 30 A and 6S. The high-side gate resistors are 10 Ω since 2026-12-31; keep the low side at 3.3 Ω. A second simulation (ngspice, diode recovery included) gives 46 V at 30 A, and a phase edge of 2–4 V/ns where TI recommends 2 V/ns for the driver: measure this too. No snubbers are fitted.
 2. JLCPCB must confirm: stack-up with 2 oz inside, 0.16 mm track and 0.20 mm gap there, 0.20 mm hole to copper, and the 8 places with less than 0.25 mm between copper of the same net.
 3. **Lands against the makers' data sheets (2026-12-31, tables read as text):** AT32F421 QFN28 (body 4.0, lead 0.20 × 0.40, pad 2.40 mm), DRV8300 RGE0024B (pads 0.25 × 0.60 on 3.8 mm, pad 2.45 mm), CSS2H-2512 (pads 1.80 × 3.40, gap 3.40 mm) and ANR4018 (terminals 1.1 × 3.3, gap 1.8 mm) **fit**. None of them has metal that sticks out of the body. For TVS, SOD-123F, SOT-23-6 and TSSOP-8 the KiCad lands are used; not compared with drawings.
    **BSC016N06NS: compared with the drawing and corrected.** Before, the drain bars of two phases were about 0.05 mm apart, battery vias lay below them, and phase vias reached below the source metal.
    **Closed on 2026-12-31 with data sheet rev. 2.6 (2024, PG-TDSON-8-U04):** the total width across the bars is dimensioned there, D3 = 4.80–5.15 mm. On 5.60 mm pitch at least 0.45 mm stay between the bars of neighbouring phases; the largest body (5.35 mm) leaves 0.25 mm. The older drawing (rev. 2.5) shows 5.40 mm, 0.2 mm gap, also acceptable. Lands and stencil are the same in both. Look at the gaps on the first boards.
-4. The magnetometer needs a correction with the current, or the external one.
+4. The magnetometer of the FC cannot be corrected with the total current: the field per ampere differs from motor to motor. Use the compass of the GPS board for the heading.
 5. Compact assembly: 0.20 mm between small parts at the drivers.
-6. Mechanics: with the full corners nothing of the frame on 45 × 45 mm holes may reach up to this board. FC cable about 80 mm (measure on the stack), pin 1 to pin 1, from the right edge round the front right corner to the FC plug at u −9.4…−2.4; on the way it crosses the BAT+ lead and the wires of M2: fix it so that it touches neither. The ESC keeps its direction (turned by 90° the field at the FC compass would be 45 instead of 14 µT at 48 A and 13.5 mm). The board is 4 mm longer than before (46 × 44 mm). Adapter 45 × 45 to 30.5 × 30.5 mm; ELRS receiver at least 2.5 mm forward; the bottom parts at the left edge are 1.8 mm high.
+6. Mechanics: with the full corners nothing of the frame on 45 × 45 mm holes may reach up to this board. FC cable about 80 mm (measure on the stack), pin 1 to pin 1, from the right edge round the front right corner to the FC plug at u −9.4…−2.4; on the way it crosses the BAT+ lead and the wires of M2: fix it so that it touches neither. The ESC keeps its direction (turned by 90° the field at the FC compass would be 45 instead of 14 µT at 48 A and 13.5 mm). The board is 4 mm longer than before (46 × 44 mm). Adapter 45 × 45 to 30.5 × 30.5 mm; ELRS receiver at least 2.5 mm forward; the bottom parts at the left edge are 2.0 mm high.
 7. Artwork: done (2026-12-31), to be judged by the owner.
 8. Amplifier, other candidates checked on 2026-12-31: INA240A2 (gain 50) is not easier to get; ST TSC240 has the same pins but only gain 20 or 200; INA281A3 and INA293A3 (gain 100, SOT-23-5) need a new layout, and the offset of the INA281A3 is up to 250 µV = 1.7 A.
 9. **Reverse polarity: not protected.** A reversed battery is shorted by the body diodes of the 24 MOSFETs and destroys the board; the FC should survive with fuse F1 blown (not tested). Calculated on 2026-12-31: four BSC016N06NS in parallel in the negative lead have 0.44 mΩ hot, 1.0 W at 48 A, 21 W at 220 A. There is no room for them on 46 × 44 mm, nor for a single 5 × 6 mm MOSFET on 46 × 46 mm (searched on 2026-12-31). Choices of the owner: keyed connector only, or a small separate board in the battery lead with the 470 µF capacitor behind it.
@@ -163,6 +167,7 @@ Current per motor, all four together, 6S, 40 °C air (`thermal.py`, BSC016N06NS)
 | 3D mode | off | |
 | PWM | 24 kHz | losses, gate voltage at 3S |
 | Dead time | at least 400 ns (target AT32DEV_F421: 500 ns) | covers gate resistors up to 10 Ω |
+| Stuck rotor protection | **on** | the board has no short-circuit protection of its own |
 | Voltage divider | 110 | |
 | Direction | M1, M4 clockwise; M2, M3 counter-clockwise, seen from above | |
 | Pole count | that of the motor fitted | |
@@ -181,7 +186,7 @@ Current per motor, all four together, 6S, 40 °C air (`thermal.py`, BSC016N06NS)
 | 3.3 V, printed 3V3 (TP4) | 21.45, −15.2 |
 | Ground, printed GND (TP5) | 21.6, 14.2 |
 
-- Distance D to C 1.65 mm: probes of the 1.27 mm class (P50, body 0.68 mm). Locate the board by the four holes. Highest part on this side 1.8 mm.
+- Distance D to C 1.65 mm: probes of the 1.27 mm class (P50, body 0.68 mm). Locate the board by the four holes. Highest part on this side 2.0 mm.
 - No reset pad: the controllers are reached over SWD without it.
 - Supply 3.3 V through TP4 **or** the battery input, never both. Without battery the gate drivers have no supply, so no motor can turn.
 - V10, GND and 3V3 on the top are for a meter at the first power-up, not for the fixture. V10 is the supply of the gate drivers (10 V, made on the board): measure only, never feed it.
@@ -192,7 +197,10 @@ Current per motor, all four together, 6S, 40 °C air (`thermal.py`, BSC016N06NS)
 
 - **Holes: nylon hardware only, at most Ø 6.8 mm.** The MOSFET lands start 3.40 mm from the hole axis: battery on the top, a motor phase on the bottom. A metal standoff with metal washers can join them.
 - **Cable to the FC: single silicone wires, pin 1 to pin 1.** From J1 at the right edge round the front right corner. Laid flat, a ribbon arrives **reversed**, as before from the left edge: pin 1 (battery) would meet pin 8 (M4) of the FC. Give it half a twist and check all eight wires with a meter before the first power-up. Never plug it live.
-- **470 µF capacitor at the pads BAT+ / BAT−**, leads at most 20 mm, not at the battery plug.
+- **470 µF capacitor at the pads BAT+ / BAT−**, leads at most 20 mm, not at the battery plug. At 4 × 12 A it carries 8 A of ripple: above 6 A per motor for more than some seconds fit two in parallel.
+- **Battery leads:** the plug of J1 stands between the pads. Lead BAT− under the plug, 5 mm below the pads, and twist it with BAT+ from there. Then the GPS compass sees 2.5 µT at 34 A instead of 10 µT with 40 mm of untwisted leads (6° instead of 25° of heading, calculated).
+- Secure the plug of J1 (clip or removable glue): a break of 0.3 ms resets the FC.
+- After unplugging wait 20 s before plugging in again.
 - Mount the ESC rigidly, the FC on grommets.
 
 **Bench**
