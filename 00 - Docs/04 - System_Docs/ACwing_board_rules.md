@@ -6,8 +6,8 @@ Valid for every ACwing board. Fab: PCBWay. Checked by `99 - Tools/board_audit/au
 
 | Rule | Limit | FC | GPS | Flow | ESC |
 |---|---|---|---|---|---|
-| Gap between nets | ≥ 0.11 mm | 0.111 | 0.155 | 0.120 | 0.119 |
-| Gap between separate pieces of the same net | ≥ 0.106 mm | 0.150 | 0.200 | 0.241 | 0.118 |
+| Gap between nets | ≥ 0.11 mm | 0.110 | 0.150 | 0.120 | 0.119 |
+| Gap between separate pieces of the same net | ≥ 0.106 mm | 0.250 | 0.200 | 0.250 | 0.118 |
 | Track width | ≥ 0.105 mm | 0.120 | 0.150 | 0.130 | 0.130 |
 | Drill | ≥ 0.2 mm | 0.2 | 0.2 | 0.2 | 0.2 |
 | Via at an SMD pad | ≥ 0.106 mm away | ok, exposed pad of U1 excepted | ok | ok | ok, exposed pads of drivers and controllers excepted |
@@ -15,11 +15,13 @@ Valid for every ACwing board. Fab: PCBWay. Checked by `99 - Tools/board_audit/au
 | Wall between holes | ≥ 0.28 mm | 0.350 | 0.450 | 0.383 | 0.280 |
 | Solder mask web (blue mask) | ≥ 0.114 mm | 0.116 | 0.140 | 0.125 | 0.140 |
 
-Measured on 2026-12-30 on the plots of the current boards (FC 46 × 46, GPS 50 × 50, Flow), all rev A; ESC 46 × 44 on 2026-12-31.
+Measured on 2026-12-31 on the production files of the current boards, all rev A.
 
 Exception: the LDK130 of the flow board has pads 0.12 mm apart; its mask opens over the pad row.
 
-**Open with PCBWay:** all vias are 0.45 / 0.2 mm, a ring of 0.125 mm. The standard table of PCBWay says 0.15 mm, the advanced table 3 mil (0.076 mm). Ask them to confirm it with the order.
+**Via pads, since 2026-12-31:** hole 0.2 mm; pad 0.50 mm on GPS and Flow (ring 0.15 mm, standard at PCBWay), 0.46 mm on the FC and where there is no room (ring 0.13 mm, advanced class: ask with the order), 0.45 mm on the ESC (JLCPCB). Tool: `99 - Tools/via_ring.py`.
+
+**Both makers:** FC, GPS and Flow keep the rules of PCBWay and JLCPCB. JLCPCB asks 0.25 mm between pieces of one net: only the GPS has one place with 0.200 mm. Letters of 0.8 mm are below the 1.0 mm of JLCPCB: possibly less sharp, no effect on the function.
 
 The ESC (46 × 44 mm since 2026-12-31) has 6 layers with 2 oz inside and is made by JLCPCB. On its inner layers the limits are wider: gap ≥ 0.20 mm (measured 0.200), track ≥ 0.15 mm (measured 0.160). Its outer layers (1 oz) follow the table.
 

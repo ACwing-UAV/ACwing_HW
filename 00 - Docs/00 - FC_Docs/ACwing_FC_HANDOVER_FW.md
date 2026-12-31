@@ -54,5 +54,5 @@ Bench test: board flat, top up: both IMUs read −1 g on Z (chips upside down). 
 ## 5. To do
 
 1. Board definition "ACwing FC" **with its own folder and its own letter, before the first board is programmed**: the number inside the bootloader comes from the folder name. As `fc_b` the board would accept images with the old matrices, and after a later change of name refuse all new ones.
-   Pins of FC B, drivers for red LED and buzzer, new IMU matrices, `BOARD_CUR_V_PER_A` 0.015 (the ESC gives 15 mV/A; now 0.016) plus an offset.
+   Pins of FC B, drivers for red LED and buzzer, new IMU matrices, `BOARD_CUR_V_PER_A` 0.0147 (now 0.016) and `CUR_ZERO_MAX_V` 0.120: R71 and R72 lift the zero to 35–65 mV.
 2. Bench test of section 3, then compass calibration in the closed stack.
