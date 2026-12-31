@@ -33,7 +33,14 @@ if STEP == 'plan':
 import rt
 LN = rt.LN
 if STEP == 'apply':
-    for n, rows in json.load(open(sys.argv[3])).items(): [via(q[1], q[2], n) if len(q) == 3 else seg(n, q[1:3], q[3:5], rt.width(n, q[0]), LN[q[0]]) for q in rows]
+    ROUTES = json.load(open(sys.argv[3])); INNER = [i for i, x in enumerate(LN) if x[:2] == 'In']; from shapely.strtree import STRtree
+    COP = {l: [(n, LineString([q[1:3], q[3:5]]).buffer(.1)) for n, z in ROUTES.items() for q in z if len(q) == 5 and q[0] == l] + [(n, Point(q[1:]).buffer(.225)) for n, z in ROUTES.items() for q in z if len(q) == 3] + [(n, Point(u, v).buffer(s / 2)) for n, u, v, s, dr in pl.VIAS] for l in INNER}; TREE = {l: STRtree([g for _, g in COP[l]]) for l in INNER}
+    def wide(n, q):
+        """Inner tracks: 0.20 mm where the room is there, else the 0.16 mm of the rules."""
+        w = rt.width(n, q[0])
+        if q[0] not in INNER or w >= .2: return w
+        g = LineString([q[1:3], q[3:5]]); return w if any(COP[q[0]][j][0] != n and g.distance(COP[q[0]][j][1]) < .3005 for j in TREE[q[0]].query(g.buffer(.31))) else .2
+    for n, rows in ROUTES.items(): [via(q[1], q[2], n) if len(q) == 3 else seg(n, q[1:3], q[3:5], wide(n, q), LN[q[0]]) for q in rows]
     save(); print('routed items', len(new)); sys.exit()
 def free_for(net, r=.225, gap=.21):
     """Everything a new via of this net must stay away from, as one shape for its centre."""
