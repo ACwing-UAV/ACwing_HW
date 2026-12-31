@@ -2,7 +2,7 @@
 
 **Project:** ACwing · **Author:** Andrea Cirillo · **Overview:** [repository README](../../Readme.md)
 
-![ACwing_Flow](ACwing_Flow_3D.png)
+![ACwing Flow](ACwing_Flow_3D.jpg)
 
 > **Revisions.** Rev A is the first released revision. It was never built, so it is still rev A after the new layout below.
 > Older layout notes are in the git history of this file.
@@ -37,15 +37,19 @@ connects to the FC expansion bus (Qwiic) with a standard JST SH 4-pin cable.
 ## Contents
 | File | What |
 |---|---|
-| `ACwing_Flow_top.png`, `ACwing_Flow_bottom.png` | renders of the assembled board |
+| `ACwing_Flow_3D.jpg`, `_3D_bottom`, `_top`, `_bottom` | pictures of the assembled board |
 | `ACwing_Flow_production/ACwing_Flow_order_notes.txt` | **start here for an order**: PCBWay or JLCPCB |
 | [`ACwing_Flow_schematic.pdf`](ACwing_Flow_schematic.pdf) | schematic |
 | `…_production/ACwing_Flow_BoM.xlsx`, `…_JLCPCB_BoM.xlsx` | parts for PCBWay and for JLCPCB: 29 on 16 lines |
 | `…_production/ACwing_Flow_CPL.xlsx`, `…_JLCPCB_CPL.xlsx`, `…_assembly.pdf` | positions (coordinates of the Gerber files, KiCad rotations) and assembly drawing |
 | `…_production/ACwing_Flow_gerber.zip` | Gerber (2 copper layers), Excellon drill files, IPC-D-356 netlist |
 | `ACwing_Flow_audit.txt` | rules of [ACwing_board_rules.md](../04%20-%20System_Docs/ACwing_board_rules.md) measured on the Gerber files |
-| `ACwing_Flow.step`, `ACwing_Flow_3D.png` | STEP of the assembled board; 3D renders (top, isometric, bottom) |
+| `ACwing_Flow.step` | STEP of the assembled board |
 | `ACwing_Flow_mech_outline.dxf` | mechanical outline for the frame design |
+
+| Top | Bottom |
+|---|---|
+| ![Top](ACwing_Flow_top.jpg) | ![Bottom](ACwing_Flow_bottom.jpg) |
 
 KiCad sources in [`04 - FLOW_KiCadProj/`](../../04%20-%20FLOW_KiCadProj/):
 
@@ -88,7 +92,7 @@ KiCad sources in [`04 - FLOW_KiCadProj/`](../../04%20-%20FLOW_KiCadProj/):
   all outside SMD pads and outside the artwork.
 - The back is ground in one piece.
 
-| Check (2026-12-24) | Result |
+| Check (2026-12-31) | Result |
 |---|---|
 | ERC, DRC (all severities), unconnected pads | 0, 0, 0 |
 | Netlist against `design.py`; pads against library and placement | 0 errors; 133 pads, 0 wrong |

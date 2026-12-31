@@ -1,5 +1,7 @@
 # ACwing Mech B1 rev B – electronics reply and plan to the first flight
 
+> **History.** Written for the 55 × 55 mm boards on 45 × 45 mm holes, which are archived. What this page says about the **frame** Mech B1 (motors, masses, thrust, limits) is still the source; for the **boards** the [handover of rev A](ACwing_revA_HANDOVER_MECH.md) replaces it.
+
 **Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-24, section 8 recalculated 2026-12-25 · **Answers:** `ACwing_Mech_B1_weight_study.md` and `ACwing_Mech_B1_review_A.md`
 
 Basis: the two documents, the 3D model of rev B, and a review by an electronics / UAV specialist. Nothing has been measured. **[C]** = calculated, **[E]** = estimate, **[O]** = waits for the owner.

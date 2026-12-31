@@ -9,8 +9,10 @@
 
 <p align="center">
   STM32H743 flight controller, 4-in-1 ESC, dual-band GNSS and optical-flow boards<br>
-  KiCad 10 · made for PCBWay · by Andrea Cirillo
+  KiCad 10 · production files for PCBWay and JLCPCB · by Andrea Cirillo
 </p>
+
+![GPS, FC, ESC and Flow, all revision A](00%20-%20Docs/04%20-%20System_Docs/ACwing_family.jpg)
 
 ---
 
@@ -29,13 +31,21 @@ sensor for position hold. FC, ESC and GPS share the same 30.5 × 30.5 mm mountin
 
 | Board | Rev | Size | Layers | What it does | State | Docs | KiCad |
 |---|---|---|---|---|---|---|---|
-| **ACwing FC** | A | 46 × 46 mm, holes 30.5 × 30.5 | 4, 1.0 mm | flight controller, 2S–6S, up to 8 motors, Bluetooth, microSD | layout finished, artwork in work | [specification](00%20-%20Docs/00%20-%20FC_Docs/ACwing_FC_spec.md), [pin map](00%20-%20Docs/00%20-%20FC_Docs/ACwing_FC_pinmap.md) | [project](01%20-%20FC_KiCadProj/) |
-| **ACwing ESC** | A | 46 × 44 mm, holes 30.5 × 30.5 | 6, 1.6 mm | 4-in-1 brushless ESC, 3S–6S, AM32 | layout finished, artwork missing | [specification](00%20-%20Docs/01%20-%20ESC_Docs/ACwing_ESC_spec.md) | [project](02%20-%20ESC_KiCadProj/) |
-| **ACwing GPS** | A | 50 × 50 mm, holes 30.5 × 30.5 | 2, 1.0 mm | GNSS (L1 + L5) and compass | layout finished, artwork in work | [specification](00%20-%20Docs/02%20-%20GPS_Docs/ACwing_GPS_spec.md) | [project](03%20-%20GPS_KiCadProj/) |
-| **ACwing Flow** | A | 21 × 25 mm, 2 × M2 | 2, 1.0 mm | optical flow and height, under the frame | layout finished | [Flow docs](00%20-%20Docs/03%20-%20FLOW_Docs/) | [project](04%20-%20FLOW_KiCadProj/) |
+| **ACwing FC** | A | 46 × 46 mm, holes 30.5 × 30.5 | 4, 1.0 mm | flight controller, 2S–6S, up to 8 motors, Bluetooth, microSD | ready for a prototype lot | [specification](00%20-%20Docs/00%20-%20FC_Docs/ACwing_FC_spec.md), [pin map](00%20-%20Docs/00%20-%20FC_Docs/ACwing_FC_pinmap.md) | [project](01%20-%20FC_KiCadProj/) |
+| **ACwing ESC** | A | 46 × 44 mm, holes 30.5 × 30.5 | 6, 1.6 mm | 4-in-1 brushless ESC, 3S–6S, AM32 | ready for a quotation | [specification](00%20-%20Docs/01%20-%20ESC_Docs/ACwing_ESC_spec.md) | [project](02%20-%20ESC_KiCadProj/) |
+| **ACwing GPS** | A | 50 × 50 mm, holes 30.5 × 30.5 | 2, 1.0 mm | GNSS (L1 + L5) and compass | ready for a prototype lot | [specification](00%20-%20Docs/02%20-%20GPS_Docs/ACwing_GPS_spec.md) | [project](03%20-%20GPS_KiCadProj/) |
+| **ACwing Flow** | A | 21 × 25 mm, 2 × M2 | 2, 1.0 mm | optical flow and height, under the frame | ready for a prototype lot | [Flow docs](00%20-%20Docs/03%20-%20FLOW_Docs/) | [project](04%20-%20FLOW_KiCadProj/) |
 
-**No board has been built yet**; all figures in the documents are calculated or taken from data sheets. The revision
-letter moves on with the first change after a board has been built and tested.
+| FC | ESC |
+|---|---|
+| ![FC](00%20-%20Docs/00%20-%20FC_Docs/ACwing_FC_3D.jpg) | ![ESC](00%20-%20Docs/01%20-%20ESC_Docs/ACwing_ESC_3D.jpg) |
+| **GPS** | **Flow** |
+| ![GPS](00%20-%20Docs/02%20-%20GPS_Docs/ACwing_GPS_3D.jpg) | ![Flow](00%20-%20Docs/03%20-%20FLOW_Docs/ACwing_Flow_3D.jpg) |
+
+**No board has been built yet.** The pictures are renders of the production files, and all figures in the documents are
+calculated, simulated or taken from data sheets. The revision letter moves on with the first change after a board has been
+built and tested. Limits that only a measurement can close, and the test plan for the first boards, are in the
+[production review](00%20-%20Docs/04%20-%20System_Docs/ACwing_production_review_2026-12-31.md).
 
 ## System
 
@@ -56,9 +66,14 @@ letter moves on with the first change after a board has been built and tested.
           └────────────────┘       └──────────────────────┘
 ```
 
+![ESC and FC as they are mounted](00%20-%20Docs/04%20-%20System_Docs/ACwing_stack.jpg)
+
 > **ESC cables:** pin order 1 VBAT, 2 GND, 3 CUR, 4 TLM, 5–8 motors (Betaflight order). The pin names are not printed on
 > the FC. A reversed cable puts the battery voltage on a motor output and destroys the MCU: check every cable with a
 > meter first.
+>
+> **Battery:** no board is protected against reversal. Use a keyed connector (XT30) and check the polarity at the pads of
+> the ESC with a meter before the first battery.
 
 ## Key features
 
@@ -69,7 +84,8 @@ letter moves on with the first change after a board has been built and tested.
 - 8 DShot outputs, current and telemetry input from each of the two ESCs.
 - Two switched Qwiic ports, two protected 5 V serial ports (ELRS, AUX), USB-C, buzzer, three status LEDs.
 
-**ACwing ESC** – 4 × AT32F421 with AM32, 60 V MOSFETs, current sensor, same link order as the FC.
+**ACwing ESC** – 4 × **AT32F421** with AM32, **DRV8300** drivers, 24 × 60 V MOSFETs, current sensor, same link order as the FC.
+6 layers with 2 oz inside. Calculated at 6S: 12.5 A per motor continuous in the propeller wash, 55 A for 2.4 s.
 
 **ACwing GPS** – ST **Teseo-LIV4F** with a passive L1 + L5 patch antenna on the board, **IIS2MDC** compass, two Qwiic
 connectors (in and through).
@@ -81,30 +97,40 @@ connectors.
 
 ```
 00 - Docs/
-├── 00 - FC_Docs/         specification, pin map, handovers, STEP, outline
-├── 01 - ESC_Docs/        specification, schematic, production files
-├── 02 - GPS_Docs/        specification, schematic, STEP, outline
-├── 03 - FLOW_Docs/       README, schematic, BoM, Gerber, STEP
-└── 04 - System_Docs/     board rules, frame handover, plans
+├── 00 - FC_Docs/         specification, pin map, handovers, schematic, pictures, STEP, outline
+│   └── ACwing_FC_production/      order notes, Gerber files, parts and positions; the same folder for every board
+├── 01 - ESC_Docs/        specification, schematic, copper layers, pictures, STEP, outline
+├── 02 - GPS_Docs/        specification, schematic, pictures, STEP, outline
+├── 03 - FLOW_Docs/       description, schematic, pictures, STEP, outline
+└── 04 - System_Docs/     production review, board rules, handovers to firmware and mechanics
 01 - FC_KiCadProj/        ACwing FC
 02 - ESC_KiCadProj/       ACwing ESC
 03 - GPS_KiCadProj/       ACwing GPS
 04 - FLOW_KiCadProj/      ACwing Flow
 90 - Archive/             earlier boards and their documents, not developed any more
-99 - Tools/               production files, audit, artwork, pictures
+99 - Tools/               production files, audit, artwork, pictures: see its README
 ```
 
 Every KiCad project holds its library, 3D models and the scripts that build and check the board. Logos and brand files
 are in [`brand/`](https://github.com/ACwing-UAV/ACwing/tree/main/brand) of the ACwing system repository.
 
-## Ordering (PCBWay)
+## Ordering
 
-- FR-4 **1.0 mm**, **blue** mask, white legend, ENIG; FC 4 layers, GPS and Flow 2 layers; ESC 8 layers, 1.6 mm, 2 oz inside. Vias 0.45 / 0.20 mm: ask
-  PCBWay to confirm the 0.125 mm ring.
-- Order only from production files that belong to the current board, with an `*_audit.txt` without findings beside them.
-  **None is published yet for FC and GPS; those of ESC and Flow still lack the present artwork.**
-- Common rules and limits: [ACwing_board_rules.md](00%20-%20Docs/04%20-%20System_Docs/ACwing_board_rules.md). Parts to
-  confirm for the FC: section 9 of its [specification](00%20-%20Docs/00%20-%20FC_Docs/ACwing_FC_spec.md).
+Start with the order notes in the folder `ACwing_…_production` of the board: they hold the data of the board, the rules for the
+assembly and the questions to the maker.
+
+| Board | Maker | Board data | Parts to watch |
+|---|---|---|---|
+| FC | **PCBWay advised**, JLCPCB possible | 4 layers, 1.0 mm | five are not in the JLCPCB catalogue |
+| ESC | **JLCPCB only** | 6 layers, 1.6 mm, 2 oz inside, filled and capped vias | INA240A3PWR: 23 on 2026-12-22, one per board |
+| GPS | **PCBWay advised**, JLCPCB possible | 2 layers, 1.0 mm | Teseo-LIV4F is scarce everywhere |
+| Flow | either | 2 layers, 1.0 mm | – |
+
+- All boards: **blue** mask, white legend, ENIG. Holes 0.20 mm; the via pads and other limits are in
+  [ACwing_board_rules.md](00%20-%20Docs/04%20-%20System_Docs/ACwing_board_rules.md).
+- **Prototype lot first.** A series only after the tests T1 to T12 of the production review.
+- Order only when the `*_audit.txt` beside the board has no findings, and check the rotation of every part in the preview of
+  the maker.
 
 ## Archived boards
 

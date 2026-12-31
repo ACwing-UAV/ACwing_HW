@@ -76,9 +76,8 @@ All active parts are from ST again. The module has its own 4.7 kΩ I²C pull-ups
 
 ## 5. Checks done
 
-- KiCad DRC and ERC: no findings. 74 pads compared with the circuit description: no difference. Run on 2026-12-30: 0 errors, 0 unconnected.
-- Common rules of all boards: [ACwing_board_rules.md](../04%20-%20System_Docs/ACwing_board_rules.md), measured on trial Gerber files of the 50 mm board: gap between nets ≥ 0.155 mm, inside a net ≥ 0.20 mm, tracks ≥ 0.15 mm, copper to edge 0.30 mm, no findings.
-- Final files, 2026-12-31: gap between nets ≥ 0.150 mm, inside a net ≥ 0.20 mm; vias 0.50 / 0.20 mm (8 of 361 have 0.46), so the ring reaches 0.15 mm, the standard of PCBWay. No via in a pad. Fits the rules of PCBWay and JLCPCB; questions to them in the order notes.
+- KiCad DRC and ERC: no findings. 74 pads compared with the circuit description: no difference. Run again on 2026-12-31 on the production files: 0 errors, 0 unconnected.
+- Common rules of all boards: [ACwing_board_rules.md](../04%20-%20System_Docs/ACwing_board_rules.md), measured on the production files: no findings. Gap between nets ≥ 0.150 mm, inside a net ≥ 0.20 mm, tracks ≥ 0.15 mm, copper to edge 0.30 mm; vias 0.50 / 0.20 mm (8 of 361 have 0.46), so the ring reaches 0.15 mm, the standard of PCBWay. No via in a pad. Fits the rules of PCBWay and JLCPCB; questions to them in the order notes.
 - Antenna pin: 2.5 mm from the centre, hole 1.0 mm. Two independent public footprints agree; one of them was checked by its author against the Taoglas DXF.
 - Compass: 0.3 A from J1 to J2 and 0.1 A to the module, currents computed in the real track network, return current ignored: 1.2 µT [C]. No track or via below the compass, on both layers.
 
@@ -92,7 +91,7 @@ All active parts are from ST again. The module has its own 4.7 kΩ I²C pull-ups
 
 ## 7. Files
 
-`ACwing_GPS_schematic.pdf`, `ACwing_GPS.step`, `ACwing_GPS_mech_outline.dxf`, `ACwing_GPS_top.png`, `ACwing_GPS_bottom.png`, `ACwing_GPS_3D.png`. Order: folder `ACwing_GPS_production` (order notes, Gerber files, parts and positions for both makers).
+`ACwing_GPS_schematic.pdf`, `ACwing_GPS.step`, `ACwing_GPS_mech_outline.dxf`, pictures `ACwing_GPS_3D.jpg`, `_3D_bottom`, `_top`, `_bottom`. Order: folder `ACwing_GPS_production` (order notes, Gerber files, parts and positions for both makers).
 
-![Top](ACwing_GPS_3D.png)
-![Bottom](ACwing_GPS_bottom.png)
+![Top](ACwing_GPS_3D.jpg)
+![Bottom](ACwing_GPS_3D_bottom.jpg)
