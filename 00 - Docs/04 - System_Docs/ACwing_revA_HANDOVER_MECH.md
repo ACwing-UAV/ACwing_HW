@@ -71,4 +71,4 @@ Details of the FC: `ACwing_FC_HANDOVER_MECH.md`. MOSFETs, chips, coils and shunt
 2. Parts list: 12 mm standoffs, nylon, grommets, boards.
 3. Mass: 244–255 g outdoors [E]; weigh before counting on less than 250 g.
 4. Tap test of the FC on its grommets.
-5. Keyed battery connector: a reversed battery destroys the ESC.
+5. **Battery connector [D]: keyed, XT30** as in the parts list (E8), because a reversed battery destroys the ESC. Never a plain plug or bare wires. The clamp must hold it so that pulling the plug does not load the ESC pads. Leads soldered the wrong way round are not caught by the plug: meter check before the first battery. Limit of the XT30: 15 A continuous, 30 A peak.

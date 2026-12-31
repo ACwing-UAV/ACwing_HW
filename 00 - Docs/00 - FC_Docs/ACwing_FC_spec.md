@@ -129,7 +129,7 @@ The pads are **not on a common grid**: a programming fixture needs its own drill
 | ELRS, AUX 5 V | STMPS2151 | 0.15 / 0.10 A |
 | VBUS | USB-C through D3; Q1 then disconnects the battery converter | bench only |
 
-- **No reverse-polarity protection, neither on the FC nor on the ACwing ESC.** A battery connected the wrong way round destroys the ESC: its MOSFETs short the battery through their body diodes. On the FC D1 then conducts forward and fuse F1 opens, so the FC should survive with a blown fuse (not tested). Open decision of the owner; until then use a keyed battery connector and check the polarity at the ESC pads before the first battery.
+- **No reverse-polarity protection, neither on the FC nor on the ACwing ESC.** A battery connected the wrong way round destroys the ESC: its MOSFETs short the battery through their body diodes. On the FC D1 then conducts forward and fuse F1 opens, so the FC should survive with a blown fuse (not tested). **Decided by the owner on 2026-12-31: keyed battery connector (XT30), no protection circuit.** Check the polarity at the ESC pads with a meter before the first battery.
 - Q3 ramps the input voltage at about 0.04 V/µs at 6S [C]; ST allows 0.5 V/µs at the L7987.
 - One JST-SH contact is rated 1 A: at 2S measure the current; the firmware should switch off unused Qwiic ports at low battery.
 - **Current reading (R71, R72) [C]:** ADC voltage = 0.979 × CUR + 69 mV. The ground of the FC lies above that of the ESC under load; without the bias a small current read below 0 V. The firmware must take the zero at rest (about 35–65 mV expected, not 0) and the scale 0.979; an open CUR wire reads about 3.2 V and must be refused.
