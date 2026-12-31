@@ -1,6 +1,6 @@
 """Planned copper of the ESC: power areas and vias, shared by copper.py and the checks. Board frame, mm (u right, v front).
 
-Stack, 6 layers, 1.6 mm: F.Cu parts, VBAT below the high-side drains | In1 GND | In2 VBAT as a ring (rows and edge strips), common lines in the centre | In3 VBAT below the MOSFETs, signals in the centre | In4 phases below the MOSFETs, signals and GND in the centre | B.Cu phases, parts.
+Stack, 6 layers, 1.6 mm: F.Cu parts, VBAT below the high-side drains | In1 GND | In2 VBAT, in the centre cut by the common lines | In3 VBAT below the MOSFETs, signals in the centre | In4 phases below the MOSFETs, signals and GND in the centre | B.Cu phases, parts.
 The MOSFET rows get the battery from the right strip (shunt R1 front, R2 rear), so the centre does not need the battery plane: this is what replaces the two layers of the 8-layer board.
 Outer layers 1 oz, inner 2 oz: 0.20 mm gap, 0.15 mm track (PCBWay capabilities: 2 oz inner 6/8 mil normal process; hole to copper 8 mil on 6 layers).
 Half-bridge: both MOSFETs have the source towards the centre. The 1.25 mm between source pads and tab holds the phase vias (high-side source above, low-side drain below).
@@ -42,8 +42,7 @@ for s in (1, -1):
     for u, v in [(0, 13.71), (0, 14.27), (0, 14.83)] + [(e * a, b) for e in (1, -1) for a, b in ((1.95, 13.71), (3.9, 13.71), (3.9, 14.27), (3.9, 14.83), (5.85, 13.71), (7.8, 14.27), (7.8, 14.83), (9.4, 13.71), (11.6, 13.71))]: via('GND', u, s * v)
 # planes
 ROW = [(13.85, 11.8), (11.7, 15.05), (-11.7, 15.05), (-13.85, 11.8)]
-area('VBAT', (I2,), 1, [(-22.6, -14.4), (-18.9, -14.4), (-18.9, -11.8), (-17.3, -11.8), (-17.3, 6.3), (17.1, 6.3), (17.1, -6.3), (-16.9, -6.3), (-16.9, -11.8), (-13.85, -11.8), (-11.7, -15.05), (11.7, -15.05), (13.85, -11.8), (18.8, -11.8), (18.8, -14.3), (22.65, -14.3),
-                        (22.65, 14.6), (18.8, 14.6), (18.8, 11.8), *ROW, (-18.9, 11.8), (-18.9, 14.4), (-22.6, 14.4)])
+area('VBAT', (I2,), 1, [(-22.6, -14.4), (-18.9, -14.4), (-18.9, -11.8), (-13.85, -11.8), (-11.7, -15.05), (11.7, -15.05), (13.85, -11.8), (18.8, -11.8), (18.8, -14.3), (22.65, -14.3), (22.65, 14.6), (18.8, 14.6), (18.8, 11.8), *ROW, (-18.9, 11.8), (-18.9, 14.4), (-22.6, 14.4)])      # in the centre it flows round the common lines: battery, not ground, so the ground vias need no ring here
 area('VBAT', (I3,), 1, [(-22.6, 6.3), (22.65, 6.3), (22.65, 14.6), (18.8, 14.6), (18.8, 11.8), *ROW, (-22.6, 11.8)])
 area('VBAT', (I3,), 1, [(-16.9, -6.3), (-16.9, -11.8), (-13.85, -11.8), (-11.7, -15.05), (11.7, -15.05), (13.85, -11.8), (19.1, -11.8), (19.1, -4.2), (17.15, -4.2), (17.15, -6.3)])
 from shapely.geometry import Polygon as _P
@@ -53,7 +52,6 @@ for l in (F, *INNER, B):                                                        
     g = _P(RIM)
     for n, ly, prio, poly in list(AREAS):
         if n == 'VBAT' and prio == 1 and l in ly: g = g.difference(_P(poly).buffer(.05, join_style=2))
-    if l == I2: g = g.difference(_P(box(-17.4, -6.4, 17.2, 6.4)))
     for q in getattr(g, 'geoms', [g]):
         if q.area > .5: area('GND', (l,), 0, list(q.exterior.coords)[:-1])
 # right strip: battery pads above, shunts below
@@ -67,6 +65,7 @@ for i in range(6): (via('VBAT', 18.9 + .7 * i, 11.4, .6, .3) if i < 3 else None)
 for u, v in ((18.22, 1.04), (18.22, .43), (22.42, 1.08), (22.42, .52), (22.42, -.04)): via('VBAT_IN', u, v, .5, .25)            # straight to the shunt R2
 for i in range(6): via('VBAT_IN', 22.42, 2.3 + .6 * i, .5, .25)                               # second row of vias, right of the wire pads
 for i in range(10): via('GND', 22.42, -6.95 - .6 * i, .5, .25)
+for i in range(5): via('GND', 22.42, -.92 - .6 * i, .5, .25)                                   # beside the shunt, not below it: keeps the ground copper of F, In3, In4 there
 for v in (-4.35, -4.95, -5.5): via('VBAT', 22.42, v, .5, .25)
 for i in range(4): [via('VBAT', 19.1 + .65 * j, 12.05 + .65 * i, .6, .3) for j in range(3)] if i < 3 else None
 for i in range(7): [via('GND', u, -6.95 - .92 * i, .5, .25) for u in (17.33, 17.86, 18.39) if i < 6 or u > 17.5]          # rows across, not a column: the battery current to the rear row passes between them on In2 and In3
