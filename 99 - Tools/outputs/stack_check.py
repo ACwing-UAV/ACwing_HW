@@ -14,8 +14,8 @@ TAG = sys.argv[2] if len(sys.argv) > 2 else ''
 Z = {'ESC': 0.0, 'FC': T_ESC + GAP, 'GPS': T_ESC + GAP + T_FC + STANDOFF}
 THK = {'ESC': T_ESC, 'FC': T_FC, 'GPS': T_GPS}
 R = '/work/acwing_hw/'
-BOARDS = {'ESC': R + '02 - ESC_1S_KiCadProj/ACwing_ESC1S_A.kicad_pcb', 'FC': R + '01 - FC_KiCadProj/ACwing_FC_A.kicad_pcb',
-          'GPS': R + '03 - GPS_KiCadProj/ACwing_GPS_A.kicad_pcb'}
+BOARDS = {'ESC': R + '90 - Archive/ESC_1S_KiCadProj/ACwing_ESC1S_A.kicad_pcb', 'FC': R + '90 - Archive/FC_A_KiCadProj/ACwing_FC_A.kicad_pcb',
+          'GPS': R + '90 - Archive/GPS_A_B_KiCadProj/ACwing_GPS_A.kicad_pcb'}
 OLDH = json.load(open('/work/stack/old_heights.json'))   # per-part heights of the previous check (datasheet values)
 H = {   # body height above the board surface (mm, max from datasheets)
  'JST_SH_SM08B': 2.9, 'JST_SH_SM04B': 2.9, 'USB_C_Receptacle_HRO': 3.26, 'L_Sunlord_SWPA5040S': 4.0, 'CP_EIA-7343-31': 3.1,

@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "ACwing_GPS")(type "KiCad")(uri "${KIPRJMOD}/ACwing_GPS.kicad_sym")(options "")(descr "ACwing project symbols"))
+)

@@ -1,0 +1,185 @@
+# ACwing ESC rev A – Specification (2026-12-31)
+
+4-in-1 brushless ESC for Mech B1, class of the Flywoo GOKU G55M. Status: **schematic, routed board and artwork complete on 6 layers for JLCPCB, checked by calculation only; nothing has been built or measured. Production files: for quotation only.** The 55 × 55 mm ESC 4-in-1 is archived: do not order it.
+
+![All copper layers](ACwing_ESC_layout.png)
+
+## 1. Data
+
+| Item | Value |
+|---|---|
+| Battery | 3–6S, 470 µF 35 V on the leads; **not protected against reversal** |
+| Current per motor, all four | calculated, section 4; 55 A only for 1–3 s |
+| Signal | DShot300 / 600, bidirectional; 1200 is a bench test |
+| Firmware | AM32, pins of target `AT32DEV_F421` (groups AT_B, AT_045): 0 differences |
+| Settings for AM32 | own target; list in section 6 |
+| FC link J1 | JST-SH 8 to J1 of the board FC: 1 VBAT, 2 GND, 3 CUR, 4 TLM, 5–8 M1–M4 |
+| Motors | M1 rear right, M2 front right, M3 rear left, M4 front left, as Betaflight and our FC |
+| Motor pads | seen from the top, left to right: front M4 A-B-C, M2 A-B-C; rear M3 C-B-A, M1 C-B-A (rear = front turned by 180°). Printed as "A - M4 - C", B is the middle pad. The order of the wires is free: swapping any two, or the AM32 setting, reverses the motor |
+| Size, holes | 46 × 44 mm, corner radius 3.5 mm as on the FC (since 2026-12-31); 30.5 × 30.5 mm, 4.0 mm for M3 grommets |
+| Stack | **6 layers**, 1.6 mm, 1 oz outside, 2 oz inside; prepreg 0.12 / core 0.20 / prepreg 0.59 / core 0.20 / prepreg 0.12 mm. **JLCPCB must confirm it** |
+| Vias | all resin-filled and capped, 0.45 / 0.20 mm and larger, no blind vias |
+| Mass | 14.9 g without leads and capacitor (calculated) |
+| Heights | top 2.95 mm (J1), 2.44 mm (TVS), MOSFETs 1.2 mm; bottom 1.8 mm (inductors at the left edge), shunts 1.3 mm, MOSFETs 1.2 mm |
+| Legend | white, letters ≥ 1.0 mm, crosses filled vias; gold rim on ground copper, section 3 |
+
+## 2. Components
+
+| Function | Part | Note |
+|---|---|---|
+| Controller, 4 × | AT32F421G8U7 | NRST open (pull-up inside, no copper on the pin) |
+| Gate driver, 4 × | TI DRV8300DRGER | MODE and DT to ground; inputs pulled down inside: gates stay off while the controller is in reset or without 3.3 V |
+| MOSFET, 24 × | Infineon BSC016N06NS, 60 V | same land for BSC010N04LS6 (40 V) |
+| Gate resistors, 24 × | 3.3 Ω, 5 % | the driver allows 2 V/ns at the phase; without resistor the turn-off is at about 1.9 V/ns, with it 1.2 V/ns |
+| Bootstrap | 220 nF | ripple 0.5 V |
+| Back-EMF | arrays 22k / 2.2k / 10k, 100 pF at the divider | 11:1, 2.29 V at 25.2 V, 3.8 V during a 42 V clamp |
+| Supplies | 2 × TI LMR16006X, 33 µH | 10.0 V and 3.30 V; 82 mA gate current at 48 kHz, 218 mA at 128 kHz |
+| Current | 2 × 0.3 mΩ, INA240A3 | 15 mV/A, 0 V at 0 A, range 210 A, offset 0.2 A |
+| Protection | SMBJ26A | clamps at 42 V: below the limits of MOSFET (60 V), regulator (60 V), driver (85 V), amplifier (80 V); **not** safe for the 40 V MOSFET |
+
+At 3S the gate supply follows the battery: about 7.5 V at the gate at 9 V. Below that do not fly.
+
+**Order codes for JLCPCB, web pages seen on 2026-12-31** (the date is that of the stored page; check again with the order)
+
+| Part | LCSC | Stock |
+|---|---|---|
+| BSC016N06NSATMA1 | C454269 | 9 974 (28 Dec) |
+| AT32F421G8U7 | C2765098 | 6 430 (29 Dec) |
+| DRV8300DRGER | C3655801 | 64 223 (29 Dec) |
+| LMR16006XDDCR | C87080 | 55 773 (30 Dec) |
+| INA240A3PWR | C544538 | 2 131 (14 Dec) |
+| SM08B-SRSS-TB | C160407 | 46 380 |
+| SMBJ26A, Littelfuse | C315992 | 8 705 (13 Nov) |
+| PMEG6010CEH,115 | C110797 | 29 280 (15 Dec) |
+| **CSS2H-2512R-L300F**, shunt | C1728652 | **not shown**; DigiKey 11 730 |
+| ANR4018T330M, 33 µH, APV | C7427100 | 5 960 (8 Oct) |
+| GRM21BC71H475KE11L, 4.7 µF 50 V | C162320 | 42 665 (6 Nov) |
+| GRM21BR61E226ME44L, 22 µF 25 V | C86816 | 238 220 (18 Dec) |
+| GRM21BR61A226ME44L, 22 µF 10 V | C441864 | 3 370 (28 Nov) |
+| GRM188R61E106MA73D, 10 µF 25 V 0603, driver supply | C91606 | 342 120 (31 Dec) |
+| GRM155R71E104KE14D, 100 nF | C77014 | 1 357 000 |
+| GRM155R71H103KA88D, 10 nF | C77019 | 70 000 |
+| GRM155R61A105KE15D, 1 µF | C76999 | 325 800 |
+| GRM155R61E224KE01D, 220 nF | C162177 | 2 296 |
+| GRM1555C1H101JA01D, 100 pF | C77177 | 632 750 (28 Nov) |
+| RC0402FR-07 10k, 100k, 100R | C60490, C60491, C106232 | above 6 million each |
+| RC0402FR-07121KL | C112303 | 76 600 |
+| RC0402FR-072R2L | C327251 | 502 800 (10 Oct) |
+| CR0402J3R30Q10Z, 3.3 Ω 5 %, Ever Ohms | C2835759 | 9 800 |
+| **0402WGF3322TCE**, 33.2k, Uniroyal | C122548 | **not shown**; 33k C25779 (853 200) also fits: 3.29 V |
+| YC124-FR 10k, 2.2k | C136853, C728724 | 7 140 (21 Dec), 12 450 |
+| **YC124-FR-0722KL**, 4 × 22k | C728720 | **not shown**; the only other types found are 5 % |
+
+Changed against the 8-layer board, because LCSC does not have the old type:
+
+- Gate resistor RC0402FR-073R3L (0 on stock) → CR0402J3R30Q10Z. 5 % instead of 1 % does not matter at a gate.
+- 33.2k RC0402FR-0733K2L → 0402WGF3322TCE, same data.
+- 4.7 µF 50 V GRM21BC71H475KE11**K** → …KE11**L**, only the reel differs.
+- Inductor Bourns SRN4018-330M → APV ANR4018T330M, same size and value, 0.72 A; its terminals lie inside our lands.
+
+INA240A3PW (tube) stays the approved alternative for the amplifier: same chip and package; Mouser 8 919 (page without a date).
+
+## 3. Layout
+
+- High side on top, low side right below, both with the source towards the centre. The phase vias (7 per phase, 0.50 / 0.25 mm) stand between source land and tab, so no via is in a pad.
+- Channel pattern of the controllers, drivers and small parts drawn once: the rear is turned by 180 degrees, the right half is moved by 17.1 mm.
+- **MOSFET columns 5.60 mm apart** (±2.8, ±8.4, ±14.0 mm), not in step with the pattern: the drain bars of the TDSON-8 FL stick out of the body. The last 3 mm of the gate and phase tracks differ between the channels by up to 0.3 mm.
+- **MOSFET lands and paste of the Infineon drawing** Z8B000193699 rev 03: one source land 3.2 mm wide. The lands end 0.1 mm earlier at both ends, for the grommets and the ceramics. As drawn they still cover all solderable metal except the drain bars.
+- On the bottom there is no foreign copper below the drain bars.
+- In1 ground. In2 battery, in the middle the common lines (3.3 V, 10 V, CUR, TLM, battery voltage, M1–M4). In3 battery strips and phases, signals in the middle. In4 phases, ground and signals.
+- **Why 6 layers work now:** the MOSFET rows get the battery from the right edge (shunt R1 front, R2 rear), so the middle of In2 is free for the common lines. The ground plane right below the switching loops stays whole.
+- BAT+ has three layers up to the shunts.
+- Inner tracks are 0.16 mm at narrow places and 0.20 mm elsewhere (about 60 % of the length).
+- **Vias in the MOSFET pads: calculated, no gain.** The drain tab of the upper MOSFET (battery) lies exactly over that of the lower one (phase), the source pads as well. A through via would short them; it needs blind vias.
+- **Legend:** on the top BAT+ / BAT−, logo 5.5 mm between the battery pads, FC with a triangle at pin 1, C at the SWCLK pads, V10; on the bottom "ESC 3-6S / REV A", the drone of the logo, D at the SWDIO pads; M1–M4 with the phases A and C and direction arrows on both sides at the front and rear edge; gold rim with white echo and one gold rotor arc per hole. Vias are filled and capped and may be crossed.
+
+## 4. Calculated results
+
+| Check | Result |
+|---|---|
+| DRC with schematic parity, all severities | 0 errors, 0 warnings, 0 open connections |
+| ERC, netlist against the circuit source, AM32 pins | 0, 0, 0 |
+| Gerber audit | no finding |
+| Track angles | all 1 880 at 0, 45 or 90 degrees |
+| MOSFET metal to foreign copper (`metal_check.py`, rev. 2.5 drawing) | as drawn 0.18 mm; largest and smallest table values: no overlap, 0.005 mm at the phase vias on the top |
+| Copper loss at 4 × 12 A | 2.9 W; drop battery 16 mV, ground 17 mV, phases 8–14 mV; hottest via 3.2 A, phase vias 2.1 A |
+| Switching loop | about 2.1 nH in the copper, 2.9 nH with packages (rough formula, same geometry as before) |
+| Field at the FC magnetometer, 48 A, twisted leads | **9 µT at 25 mm, 17 µT at 9 mm**; proportional to the current |
+
+| Smallest values against the JLCPCB list | Board | Limit |
+|---|---|---|
+| Inner track / gap, 2 oz | 0.160 / 0.200 mm | 0.16 / 0.20 |
+| Outer track / gap | 0.130 / 0.119 mm | 0.13 / 0.11 |
+| Via, ring | 0.45 / 0.20, 0.125 mm | 0.45 / 0.20 |
+| Wall between holes | 0.28 mm | 0.20 |
+| Hole to copper, inside / outside | 0.200 / 0.244 mm | 0.20 |
+| Copper to edge | 0.30 mm | 0.20 |
+| Pads of different nets, mask web | 0.20, 0.14 mm | 0.15, 0.10 |
+| **Copper of the same net, listed 0.25 mm** | **0.118 mm; 17 places between separate pieces**, all outside; 198 narrow notches at pads and pours, 5 of them on In4 | 0.25 |
+| Copper of mirrored layers | 5, 6 and 6 % apart | 30 % |
+| Parts over the edge | none | only J1 allowed |
+
+Current per motor, all four together, 6S, 40 °C air (`thermal.py`, BSC016N06NS):
+
+| Case | 24 kHz | 48 kHz |
+|---|---|---|
+| 85 °C, propeller wash / closed stack | 12.6 / 8.4 A | 10.4 / 6.2 A |
+| 105 °C, propeller wash / closed stack | 15.5 / 10.8 A | 13.4 / 8.6 A |
+
+| Full throttle from 40 to 110 °C | 45 A | 55 A | 60 A |
+|---|---|---|---|
+| hottest place (shunt R2, battery entry) | 4.3 s | 2.5 s | 2.0 s |
+| MOSFETs | 8.7 s | 5.5 s | 4.5 s |
+
+- **How to compare with the 8-layer board:** its 2.7 s at 55 A came from a model without the heat capacity of the two shunts (0.13 g each, estimated). By that method this board gives 2.1 s. The new figures count the shunts, as the MOSFETs always were.
+- Mech B1 at 6.9 A: 71 °C, at 8.5 A: 80 °C (48 kHz, wash). "Closed stack" assumes slowly moving air (25 W/m²K). **In still air (10 W/m²K) only 3.2 A at 24 kHz and 1.1 A at 48 kHz: use 24 kHz and make sure of air flow, both.**
+- The figures are lower than those of the first draft, which used the copper resistance of another board.
+
+## 5. Open points
+
+1. **Switching spikes are not proven.** The simple model gives 62–83 V at 25.2 V, but it does not react plausibly to the gate resistor, so it proves nothing. Measure on the first board; the gate resistors can go to 10 Ω. No snubbers are fitted.
+2. JLCPCB must confirm: stack-up with 2 oz inside, 0.16 mm track and 0.20 mm gap there, 0.20 mm hole to copper, and the 17 places with less than 0.25 mm between copper of the same net.
+3. **Lands against the makers' data sheets (2026-12-31, tables read as text):** AT32F421 QFN28 (body 4.0, lead 0.20 × 0.40, pad 2.40 mm), DRV8300 RGE0024B (pads 0.25 × 0.60 on 3.8 mm, pad 2.45 mm), CSS2H-2512 (pads 1.80 × 3.40, gap 3.40 mm) and ANR4018 (terminals 1.1 × 3.3, gap 1.8 mm) **fit**. None of them has metal that sticks out of the body. For TVS, SOD-123F, SOT-23-6 and TSSOP-8 the KiCad lands are used; not compared with drawings.
+   **BSC016N06NS: compared with the drawing and corrected.** Before, the drain bars of two phases were about 0.05 mm apart, battery vias lay below them, and phase vias reached below the source metal.
+   **Closed on 2026-12-31 with data sheet rev. 2.6 (2024, PG-TDSON-8-U04):** the total width across the bars is dimensioned there, D3 = 4.80–5.15 mm. On 5.60 mm pitch at least 0.45 mm stay between the bars of neighbouring phases; the largest body (5.35 mm) leaves 0.25 mm. The older drawing (rev. 2.5) shows 5.40 mm, 0.2 mm gap, also acceptable. Lands and stencil are the same in both. Look at the gaps on the first boards.
+4. The magnetometer needs a correction with the current, or the external one.
+5. Compact assembly: 0.20 mm between small parts at the drivers.
+6. Mechanics: with the full corners nothing of the frame on 45 × 45 mm holes may reach up to this board. FC cable about 60 mm, straight 1 to 1, over the front left corner; the ESC keeps its direction (turned by 90° the field at the FC compass would be 49 instead of 13 µT at 48 A and 13.5 mm). The board is 4 mm longer than before (46 × 44 mm). Adapter 45 × 45 to 30.5 × 30.5 mm; ELRS receiver at least 2.5 mm forward; the bottom parts at the left edge are 1.8 mm high.
+7. Artwork: done (2026-12-31), to be judged by the owner.
+8. Amplifier, other candidates checked on 2026-12-31: INA240A2 (gain 50) is not easier to get; ST TSC240 has the same pins but only gain 20 or 200; INA281A3 and INA293A3 (gain 100, SOT-23-5) need a new layout, and the offset of the INA281A3 is up to 250 µV = 1.7 A.
+9. **Reverse polarity: not protected.** A reversed battery is shorted by the body diodes of the 24 MOSFETs and destroys the board; the FC should survive with fuse F1 blown (not tested). Calculated on 2026-12-31: four BSC016N06NS in parallel in the negative lead have 0.44 mΩ hot, 1.0 W at 48 A, 21 W at 220 A. There is no room for them on 46 × 44 mm, nor for a single 5 × 6 mm MOSFET on 46 × 46 mm (searched on 2026-12-31). Choices of the owner: keyed connector only, or a small separate board in the battery lead with the 470 µF capacitor behind it.
+
+## 6. Use: rules from the cross-check of 2026-12-31
+
+**AM32 settings, to be written and read back on all four controllers before the first flight**
+
+| Setting | Value | Why |
+|---|---|---|
+| Current scale | 15 mV/A, offset 0 | default of AM32 is 20 |
+| Current limit | **off** | every controller measures the current of the whole battery: a limit acts on the sum of the four motors |
+| Low-voltage cut-off | **off** | it stops the motors in flight; the FC handles the low battery |
+| Telemetry at intervals | **off** | four outputs share the line TLM; the FC asks one at a time |
+| 3D mode | off | |
+| PWM | 24 kHz | losses, gate voltage at 3S |
+| Dead time | at least 400 ns (target AT32DEV_F421: 500 ns) | covers gate resistors up to 10 Ω |
+| Voltage divider | 110 | |
+| Direction | M1, M4 clockwise; M2, M3 counter-clockwise, seen from above | |
+| Pole count | that of the motor fitted | |
+
+Program and test every ESC before stacking: SWDIO is on the bottom, SWCLK, 3.3 V and ground on the top.
+
+**Assembly**
+
+- **Holes: nylon hardware only, at most Ø 6.8 mm.** The MOSFET lands start 3.40 mm from the hole axis: battery on the top, a motor phase on the bottom. A metal standoff with metal washers can join them.
+- **Cable to the FC: single silicone wires, pin 1 to pin 1.** Laid flat round the front left corner, a ribbon arrives reversed and puts the battery on M4. Give it half a twist and check all eight wires with a meter before the first power-up. Never plug it live.
+- **470 µF capacitor at the pads BAT+ / BAT−**, leads at most 20 mm, not at the battery plug.
+- Mount the ESC rigidly, the FC on grommets.
+
+**Bench**
+
+- Laboratory supply with current limit: only for the first power-up, **motors standing still**. A braking propeller gives back more energy than the capacitors and the TVS can take.
+- Spinning motors: on a battery, with a fan if there is no propeller wash.
+
+**Mechanical files:** `ACwing_ESC.step` (origin = board centre; MOSFETs, chips, coils, diodes and shunts are plain boxes of the body size) and `ACwing_ESC_mech_outline.dxf`.
+
+Rebuild: `generator/NOTES.md`. `ACwing_ESC_production` (2026-12-31, JLCPCB format, with artwork) is **for quotation**: order only after the open points above and the owner's release. `ACwing_ESC_floorplan.png` shows the first draft.

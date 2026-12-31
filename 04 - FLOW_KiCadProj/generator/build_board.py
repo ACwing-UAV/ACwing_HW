@@ -5,7 +5,7 @@ usage: cad run build_board.py <project dir> <GPS rev A/B project dir> <netlist>
 import json, os, re, sys
 from copy import deepcopy
 OUT, REVA, NET = sys.argv[1:4]
-B = os.path.join(OUT, 'ACwing_Flow_A.kicad_pcb')
+B = os.path.join(OUT, 'ACwing_Flow.kicad_pcb')
 t = open(os.path.join(REVA, 'template.kicad_pcb')).read()
 head = t[:t.index('\n\t(footprint ')]
 head = re.sub(r'aux_axis_origin [^)]*', 'aux_axis_origin 139.5 112.5', head); head = re.sub(r'grid_origin [^)]*', 'grid_origin 139.5 112.5', head)
@@ -20,7 +20,7 @@ edge = (line((l + r, T), (R_ - r, T)) + arc((R_ - r, T), (R_ - k, T + k), (R_, T
 open(B, 'w').write(head + edge + '\n)\n')
 
 pro = json.load(open(os.path.join(REVA, 'template.kicad_pro')))
-pro['meta']['filename'] = 'ACwing_Flow_A.kicad_pro'
+pro['meta']['filename'] = 'ACwing_Flow.kicad_pro'
 base = {c['name']: c for c in pro['net_settings']['classes']}
 def cls(name, prio, **kw):
     c = dict(base['Default'], name=name, priority=prio); c.update(kw); return c

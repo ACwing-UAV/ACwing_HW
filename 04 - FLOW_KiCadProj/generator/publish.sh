@@ -1,5 +1,5 @@
 # Checked board to production files, pictures and STEP. usage: publish.sh
-set -e; cd "$(dirname "$0")"; P="$(cd .. && pwd)"; N=ACwing_Flow_A; O="$P/../00 - Docs/03 - FLOW_Docs"; K="cad run kicad-cli"; W=/tmp/fl2
+set -e; cd "$(dirname "$0")"; P="$(cd .. && pwd)"; N=ACwing_Flow; O="$P/../00 - Docs/03 - FLOW_Docs"; K="cad run kicad-cli"; W=/tmp/fl2
 rm -rf $W/k10; mkdir -p $W/k10; $K project downgrade --target 10.0 -o $W/k10 "$P/$N.kicad_pro" > /dev/null 2>&1; F=$(find $W/k10 -name "$N.kicad_pcb"); cp "$F" "$P/"; cp "$(dirname "$F")/$N.kicad_sch" "$(dirname "$F")/$N.kicad_pro" "$P/"      # KiCad 10 format
 python3 fab.py "$O"; python3 mech_dxf.py "$O/${N}_mech_outline.dxf"
 $K pcb drc --severity-all --format report -o "$O/${N}_DRC.rpt" "$P/$N.kicad_pcb" > /dev/null; $K sch export pdf -o "$O/${N}_schematic.pdf" "$P/$N.kicad_sch" > /dev/null

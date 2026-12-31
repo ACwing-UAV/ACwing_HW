@@ -25,7 +25,7 @@ Basis: the two documents, the 3D model of rev B, and a review by an electronics 
 
 ## 3. Requests to the mechanics
 
-1. **FC corner radius 3.5 mm** (the handover said 5 mm): the farthest corner point is 37.4 mm from the centre, not 36.8 mm: 3.65 mm of clearance with the 85.5 mm motor radius and 3.5" propellers of rev B. Check the arches and the cover. GPS rev C has the same outline: use `ACwing_GPS_C.step`.
+1. **FC corner radius 3.5 mm** (the handover said 5 mm): the farthest corner point is 37.4 mm from the centre, not 36.8 mm: 3.65 mm of clearance with the 85.5 mm motor radius and 3.5" propellers of rev B. Check the arches and the cover. GPS rev C has the same outline: use `ACwing_GPS.step`.
 2. ESC adapter 45 × 45 → 20 × 20 mm for a commercial board of about 33 × 46 mm (owner: confirmed).
 3. ~~Name the propeller~~: closed on 2026-12-25. Rev B has 3.5" 3520-3 propellers and a motor radius of 85.5 mm. Our earlier figures assumed 3" and 78 mm.
 4. Holders for XT30, capacitor (Ø10 × 20 mm) and receiver: pulling the plug must not load the ESC pads.

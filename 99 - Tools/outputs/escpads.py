@@ -3,7 +3,7 @@ import pcbnew, math, sys
 PLUS = (-18.6, -11.9); MINUS = (-16.7, -19.0)
 from shapely.geometry import Polygon, Point, box
 from shapely.ops import unary_union
-P = '/work/acwing_hw/02 - ESC_1S_KiCadProj/ACwing_ESC1S_A.kicad_pcb'
+P = '/work/acwing_hw/90 - Archive/ESC_1S_KiCadProj/ACwing_ESC1S_A.kicad_pcb'
 b = pcbnew.LoadBoard(P)
 V = lambda u, v: pcbnew.VECTOR2I(int(round((150 + u) * 1e6)), int(round((100 - v) * 1e6)))
 U = lambda p: (p.x / 1e6 - 150, 100 - p.y / 1e6)

@@ -6,7 +6,7 @@ import json, os, sys, uuid
 import design as d
 from sexp import S, dump
 
-OUT, NAME, LIB = sys.argv[1], 'ACwing_Flow_A', 'ACwing_Flow'
+OUT, NAME, LIB = sys.argv[1], 'ACwing_Flow', 'ACwing_Flow'
 NS = uuid.UUID('9d2c7f0a-5c1e-4b7a-8f55-0a1b2c3d4e5f')
 P = 2.54
 uid = lambda *k: str(uuid.uuid5(NS, '/'.join(map(str, k))))

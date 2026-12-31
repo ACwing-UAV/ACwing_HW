@@ -2,7 +2,7 @@
 
 **Project:** ACwing · **Author:** Andrea Cirillo · **Overview:** [repository README](../../Readme.md)
 
-![ACwing_Flow_A](ACwing_Flow_A_pcb.png)
+![ACwing_Flow](ACwing_Flow_pcb.png)
 
 > **Revisions.** Rev A is the first released revision. It was never built, so it is still rev A after the new layout below.
 > Older layout notes are in the git history of this file.
@@ -37,21 +37,21 @@ connects to the FC expansion bus (Qwiic) with a standard JST SH 4-pin cable.
 ## Contents
 | File | What |
 |---|---|
-| `ACwing_Flow_A_pcb.png` | top and bottom renders of the assembled board |
-| [`ACwing_Flow_A_schematic.pdf`](ACwing_Flow_A_schematic.pdf) | schematic |
-| `ACwing_Flow_A_BoM.xlsx` | BoM, 29 parts on 16 lines, with LCSC numbers |
-| `ACwing_Flow_A_CPL.xlsx`, `ACwing_Flow_A_assembly.pdf` | positions (origin = lower left corner, KiCad rotations) and assembly drawing |
-| `ACwing_Flow_A_gerber.zip` | Gerber (2 copper layers), Excellon drill files, IPC-D-356 netlist, origin at the lower left corner |
-| `ACwing_Flow_A_audit.txt` | rules of [ACwing_board_rules.md](../04%20-%20System_Docs/ACwing_board_rules.md) measured on the Gerber files |
-| `ACwing_Flow_A_DRC.rpt` | KiCad DRC report (0 violations, 0 unconnected pads) |
-| `ACwing_Flow_A.step`, `ACwing_Flow_A_3D.png` | STEP of the assembled board; 3D renders (top, isometric, bottom) |
-| `ACwing_Flow_A_mech_outline.dxf` | mechanical outline for the frame design |
+| `ACwing_Flow_pcb.png` | top and bottom renders of the assembled board |
+| [`ACwing_Flow_schematic.pdf`](ACwing_Flow_schematic.pdf) | schematic |
+| `ACwing_Flow_BoM.xlsx` | BoM, 29 parts on 16 lines, with LCSC numbers |
+| `ACwing_Flow_CPL.xlsx`, `ACwing_Flow_assembly.pdf` | positions (origin = lower left corner, KiCad rotations) and assembly drawing |
+| `ACwing_Flow_gerber.zip` | Gerber (2 copper layers), Excellon drill files, IPC-D-356 netlist, origin at the lower left corner |
+| `ACwing_Flow_audit.txt` | rules of [ACwing_board_rules.md](../04%20-%20System_Docs/ACwing_board_rules.md) measured on the Gerber files |
+| `ACwing_Flow_DRC.rpt` | KiCad DRC report (0 violations, 0 unconnected pads) |
+| `ACwing_Flow.step`, `ACwing_Flow_3D.png` | STEP of the assembled board; 3D renders (top, isometric, bottom) |
+| `ACwing_Flow_mech_outline.dxf` | mechanical outline for the frame design |
 
 KiCad sources in [`04 - FLOW_KiCadProj/`](../../04%20-%20FLOW_KiCadProj/):
 
 | File | What |
 |---|---|
-| `ACwing_Flow_A.kicad_pro / .kicad_sch / .kicad_pcb` | KiCad 10 project, schematic, routed PCB |
+| `ACwing_Flow.kicad_pro / .kicad_sch / .kicad_pcb` | KiCad 10 project, schematic, routed PCB |
 | `ACwing_Flow.pretty/`, `3d/` | project library (symbols, footprints incl. the ACwing logos) and STEP models |
 | `generator/` | scripts that build and check the design (see Regeneration) |
 
@@ -73,7 +73,7 @@ KiCad sources in [`04 - FLOW_KiCadProj/`](../../04%20-%20FLOW_KiCadProj/):
 
 - **SWD pads on the back**, named on the board. Seen from the back, front edge up, from the left: CLK, DIO, GND, RST, 3V3
   (TP1 to TP5), in one row at v = +5.65. Program the board before mounting it.
-- **Bus map.** GPS 0x42, GPS compass 0x1E, ToF 0x29, flow bridge 0x3B: no clash.
+- **Bus map.** GPS 0x3A, GPS compass 0x1E, ToF 0x29, flow bridge 0x3B: no clash.
 
 ## Mechanics
 - 21.0 × 25.0 × 1.0 mm, R1.5 corners, 2 layers. Two M2 holes (Ø2.2 PTH, 3.6 mm GND ring both sides) at (±8.0, +0.4), keep-out r 2.4 mm.

@@ -32,7 +32,7 @@ Not in scope: vehicles with 6–8 motors (they use the same FC with two ESCs in 
 | `ACwing_FC_B_mech_outline.dxf` | outline, holes, hardware zones, tall parts with height, sensors, antenna zone, cable envelopes. Origin = board centre |
 | `ACwing_FC_B_3D_top.png`, `_3D_bottom.png` | pictures for orientation |
 | `ACwing_FC_B_spec.md`, `ACwing_ESC4in1_A_spec.md` | electrical specifications |
-| `ACwing_GPS_B.step`, `ACwing_Flow_A.step` | peripheral boards (repository ACwing_HW, `00 - Docs`) |
+| `ACwing_GPS_B.step`, `ACwing_Flow.step` | peripheral boards (repository ACwing_HW, `00 - Docs`) |
 
 **Axes in this document:** origin = centre of the board, **u** = right, **v** = front, seen from above; **z** = 0 at the bottom face of the FC, +1.0 at the top face.
 

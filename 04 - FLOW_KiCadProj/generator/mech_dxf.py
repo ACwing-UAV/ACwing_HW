@@ -34,5 +34,5 @@ for txt, (x, y) in (('SENSOR SIDE VIEW (faces the ground)', (-10.5, 23.5)), ('PM
                     ('VL53L1X 4.9x2.5x1.56, FOV 27 deg', (-10.5, -17.5)), ('J1', (-7.0, 13.0)), ('J2', (5.8, 13.0)), ('FRONT OF THE DRONE', (-5.8, 25.2)), ('LED D1 (0, 9.45)', (-4.6, 10.9))):
     msp.add_text(txt, height=0.8, dxfattribs={'layer': 'NOTES'}).set_placement((x, y))
 import sys
-doc.saveas(sys.argv[1] if len(sys.argv) > 1 else 'ACwing_Flow_A_mech_outline.dxf')
+doc.saveas(sys.argv[1] if len(sys.argv) > 1 else 'ACwing_Flow_mech_outline.dxf')
 print('ok')

@@ -18,7 +18,7 @@ def panel(W,H,items,title=None,top=0):
     return out
 R='/tmp/rend/'
 names={'ACwing_FC_A':('ACwing FC rev A','00 - FC_Docs'),'ACwing_ESC1S_A':('ACwing ESC 1S rev A','01 - ESC_1S_Docs'),
-       'ACwing_GPS_A':('ACwing GPS rev A','02 - GPS_Docs'),'ACwing_Flow_A':('ACwing Flow rev A','03 - FLOW_Docs')}
+       'ACwing_GPS_A':('ACwing GPS rev A','02 - GPS_Docs'),'ACwing_Flow':('ACwing Flow rev A','03 - FLOW_Docs')}
 for n,(t,d) in names.items():
     D='/home/claude/acwing_hw/00 - Docs/'+d+'/'
     panel(1900,1030,[(load(R+n+'_top.png',920),'Top'),(load(R+n+'_bot.png',920),'Bottom (seen from below)')],title=t,top=55).save(D+n+'_pcb.png',optimize=True)

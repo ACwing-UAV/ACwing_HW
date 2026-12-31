@@ -7,7 +7,7 @@ production files, Gerber, STEP and board views are in [`00 - Docs/03 - FLOW_Docs
 
 | File / folder | What |
 |---|---|
-| `ACwing_Flow_A.kicad_pro`, `.kicad_sch`, `.kicad_pcb` | project, schematic, routed PCB |
+| `ACwing_Flow.kicad_pro`, `.kicad_sch`, `.kicad_pcb` | project, schematic, routed PCB |
 | `*.kicad_sym`, `*.pretty/`, `fp-lib-table`, `sym-lib-table` | project library (symbols, footprints, ACwing logos) |
 | `3d/` | STEP models, referenced as `${KIPRJMOD}/3d/...` |
 | `generator/` | `make.sh` builds and checks schematic and board, `publish.sh` writes the production files |

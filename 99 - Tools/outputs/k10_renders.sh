@@ -1,6 +1,6 @@
 cd /work/acwing_hw
 mkdir -p /tmp/rend
-for p in ${BOARDS:-"01 - FC_KiCadProj/ACwing_FC_A" "02 - ESC_1S_KiCadProj/ACwing_ESC1S_A" "03 - GPS_KiCadProj/ACwing_GPS_A" "04 - FLOW_KiCadProj/ACwing_Flow_A"}; do
+for p in ${BOARDS:-"90 - Archive/FC_A_KiCadProj/ACwing_FC_A" "90 - Archive/ESC_1S_KiCadProj/ACwing_ESC1S_A" "90 - Archive/GPS_A_B_KiCadProj/ACwing_GPS_A" "04 - FLOW_KiCadProj/ACwing_Flow"}; do
  n=$(basename "$p")
  R="xvfb-run -a -s \"-screen 0 1920x1080x24\" kicad-cli pcb render --quality high --floor --use-board-stackup-colors"
  eval $R --side top -w 1000 -h 1000 --zoom 0.97 -o /tmp/rend/${n}_top.png \"$p.kicad_pcb\" >/dev/null 2>&1

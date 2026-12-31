@@ -6,6 +6,9 @@ Rules (PCBWay standard class, agreed 2026-12-21; owner's rule on vias): gap >= 0
 pieces that do not touch, track >= 0.105 mm, drill >= 0.2 mm, ring >= 0.1 mm, no via within 0.106 mm of an SMD pad (thermal pads listed),
 copper to edge >= 0.25 mm, wall between holes >= 0.28 mm, legend off the copper openings, strokes >= 0.15 mm, mask webs >= 0.114 mm (4.5 mil, coloured mask).
 House rule: no via drill under logo, text or any other artwork; what is left is listed as a note.
+
+--jlcpcb    for boards made by JLCPCB with all vias filled and capped (ESC): legend may cross vias, but keeps 0.15 mm from the mask openings and has letters >= 1.0 mm
+            (the letters are checked by silk.py, they cannot be told from other shapes here). Valid for all folders of the call.
 """
 import collections
 import glob
@@ -64,7 +67,7 @@ def layer(objects, origin):
     return gaps, shorts
 
 
-def audit(folder):
+def audit(folder, jlc=False):
     name, bad = folder.rstrip('/').split('/')[-1].replace('_gerber', ''), []
     edge = unary_union([LineString(a['points']) for g, a in gerber.read(one(folder, 'Edge_Cuts')) if a['kind'] == 'line'])
     outline = max(polygonize(edge), key=lambda p: p.area)
@@ -126,6 +129,9 @@ def audit(folder):
             continue
         opening = unary_union([g for g, _ in mask])
         over = unary_union([g for g, _ in silk]).intersection(opening.buffer(-.01))
+        if jlc:
+            gap = min(g.distance(opening) for g, _ in silk)
+            rule(s + ' legend to mask opening', gap, .15, [round(gap, 3)] if gap < .15 - EPS else [])
         rule(s + ' legend on open copper (mm2)', None, .02, [round(over.area, 3)] if over.area > .02 else [])
         w = [a['width'] for _, a in silk if a['kind'] == 'line']
         rule(s + ' legend stroke', min(w, default=None), STROKE, sorted({round(x, 3) for x in w if x < STROKE - EPS}))
@@ -134,7 +140,7 @@ def audit(folder):
         thin = [g for g in getattr(shapes.difference(shapes.buffer(-STROKE / 2 + .003).buffer(STROKE / 2 + .02)), 'geoms', []) if g.area > .05]                     # pointed tips of the artwork are smaller than this
         rule(s + ' legend thin artwork', None, STROKE, [(at(g.centroid.coords[0]), round(g.area, 3)) for g in thin])
         under = [at(v) for v in vias if ink.contains(Point(v))]                                          # centre of the drill on the ink
-        print('  %-4s %-34s %s' % ('ok' if not under else 'note', s + ' vias under the artwork', len(under)), under[:14] if under else '')
+        print('  %-4s %-34s %s' % ('ok' if jlc or not under else 'note', s + ' vias under the artwork', len(under)), 'filled and capped' if jlc else under[:14] if under else '')
         web = [g for g in getattr(opening, 'geoms', [opening])]
         tree = STRtree(web)
         webs = [(web[i].distance(web[j]), at(web[i].centroid.coords[0])) for i in range(len(web)) for j in tree.query(web[i].buffer(.2)) if j > i and web[i].distance(web[j]) < .2]
@@ -152,6 +158,6 @@ def shift(pth, vias):
 
 
 if __name__ == '__main__':
-    res = {f: audit(f) for f in sys.argv[1:]}
+    res = {f: audit(f, '--jlcpcb' in sys.argv) for f in sys.argv[1:] if f != '--jlcpcb'}
     print('\nboards with findings:', {k.split('/')[-1]: v for k, v in res.items() if v} or 'none')
     sys.exit(any(res.values()))
