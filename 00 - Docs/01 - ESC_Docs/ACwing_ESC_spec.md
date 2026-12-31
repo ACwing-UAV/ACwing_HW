@@ -81,8 +81,11 @@ INA240A3PW (tube) stays the approved alternative for the amplifier: same chip an
 
 ## 3. Layout
 
-- High side on top, low side right below, both with the source towards the centre. The phase vias stand between source pads and tab, so no via is in a pad.
-- Channel pattern drawn once: the rear is turned by 180 degrees, the right half is moved by 17.1 mm. All four channels have the same copper between controller, driver and MOSFETs.
+- High side on top, low side right below, both with the source towards the centre. The phase vias (7 per phase, 0.50 / 0.25 mm) stand between source land and tab, so no via is in a pad.
+- Channel pattern of the controllers, drivers and small parts drawn once: the rear is turned by 180 degrees, the right half is moved by 17.1 mm.
+- **MOSFET columns 5.60 mm apart** (±2.8, ±8.4, ±14.0 mm), not in step with the pattern: the drain bars of the TDSON-8 FL stick out of the body. The last 3 mm of the gate and phase tracks differ between the channels by up to 0.3 mm.
+- **MOSFET lands and paste of the Infineon drawing** Z8B000193699 rev 03: one source land 3.2 mm wide. The lands end 0.1 mm earlier at both ends, for the grommets and the ceramics. The metal covers them completely.
+- On the bottom there is no foreign copper below the drain bars.
 - In1 ground. In2 battery, in the middle the common lines (3.3 V, 10 V, CUR, TLM, battery voltage, M1–M4). In3 battery strips and phases, signals in the middle. In4 phases, ground and signals.
 - **Why 6 layers work now:** the MOSFET rows get the battery from the right edge (shunt R1 front, R2 rear), so the middle of In2 is free for the common lines. The ground plane right below the switching loops stays whole.
 - BAT+ has three layers up to the shunts.
@@ -97,10 +100,11 @@ INA240A3PW (tube) stays the approved alternative for the amplifier: same chip an
 | DRC with schematic parity, all severities | 0 errors, 0 warnings, 0 open connections |
 | ERC, netlist against the circuit source, AM32 pins | 0, 0, 0 |
 | Gerber audit | no finding |
-| Track angles | all 1 905 at 0, 45 or 90 degrees |
-| Copper loss at 4 × 12 A | 2.9 W; drop battery 16 mV, ground 17 mV, phases 8–15 mV; hottest via 3.2 A |
+| Track angles | all 1 880 at 0, 45 or 90 degrees |
+| MOSFET metal to foreign copper (`metal_check.py`) | as drawn 0.18 mm; largest and smallest table values: no overlap, 0.005 mm at the phase vias on the top |
+| Copper loss at 4 × 12 A | 2.9 W; drop battery 16 mV, ground 17 mV, phases 8–14 mV; hottest via 3.2 A, phase vias 2.1 A |
 | Switching loop | about 2.1 nH in the copper, 2.9 nH with packages (rough formula, same geometry as before) |
-| Field at the FC magnetometer, 48 A, twisted leads | **8 µT at 25 mm, 17 µT at 9 mm**; proportional to the current |
+| Field at the FC magnetometer, 48 A, twisted leads | **9 µT at 25 mm, 17 µT at 9 mm**; proportional to the current |
 
 | Smallest values against the JLCPCB list | Board | Limit |
 |---|---|---|
@@ -111,8 +115,8 @@ INA240A3PW (tube) stays the approved alternative for the amplifier: same chip an
 | Hole to copper, inside / outside | 0.200 / 0.244 mm | 0.20 |
 | Copper to edge | 0.30 mm | 0.20 |
 | Pads of different nets, mask web | 0.20, 0.14 mm | 0.15, 0.10 |
-| **Copper of the same net, listed 0.25 mm** | **0.118 mm; 21 places between separate pieces**, 193 narrow notches at pads and pours, all outside except 4 of 0.21 mm on In4 | 0.25 |
-| Copper of mirrored layers | 5, 7 and 8 % apart | 30 % |
+| **Copper of the same net, listed 0.25 mm** | **0.118 mm; 17 places between separate pieces**, all outside; 198 narrow notches at pads and pours, 5 of them on In4 | 0.25 |
+| Copper of mirrored layers | 5, 6 and 6 % apart | 30 % |
 | Parts over the edge | none | only J1 allowed |
 
 Current per motor, all four together, 6S, 40 °C air (`thermal.py`, BSC016N06NS):
@@ -124,18 +128,20 @@ Current per motor, all four together, 6S, 40 °C air (`thermal.py`, BSC016N06NS)
 
 | Full throttle from 40 to 110 °C | 45 A | 55 A | 60 A |
 |---|---|---|---|
-| hottest place (shunt R2, battery entry) | 4.4 s | 2.5 s | 2.0 s |
+| hottest place (shunt R2, battery entry) | 4.3 s | 2.5 s | 2.0 s |
 | MOSFETs | 8.7 s | 5.5 s | 4.5 s |
 
-- **How to compare with the 8-layer board:** its 2.7 s at 55 A came from a model without the heat capacity of the two shunts (0.13 g each, estimated). By that method this board gives 2.2 s. The new figures count the shunts, as the MOSFETs always were.
+- **How to compare with the 8-layer board:** its 2.7 s at 55 A came from a model without the heat capacity of the two shunts (0.13 g each, estimated). By that method this board gives 2.1 s. The new figures count the shunts, as the MOSFETs always were.
 - Mech B1 at 6.9 A: 71 °C, at 8.5 A: 80 °C (48 kHz, wash). In a closed stack at 48 kHz the 85 °C limit is at 6.2 A: **use 24 kHz or make sure of air flow.**
 - The figures are lower than those of the first draft, which used the copper resistance of another board.
 
 ## 5. Open points
 
 1. **Switching spikes are not proven.** The simple model gives 62–83 V at 25.2 V, but it does not react plausibly to the gate resistor, so it proves nothing. Measure on the first board; the gate resistors can go to 10 Ω. No snubbers are fitted.
-2. JLCPCB must confirm: stack-up with 2 oz inside, 0.16 mm track and 0.20 mm gap there, 0.20 mm hole to copper, and the 21 places with less than 0.25 mm between copper of the same net.
-3. **Lands against the makers' data sheets (2026-12-31, tables read as text):** AT32F421 QFN28 (body 4.0, lead 0.20 × 0.40, pad 2.40 mm), DRV8300 RGE0024B (pads 0.25 × 0.60 on 3.8 mm, pad 2.45 mm), CSS2H-2512 (pads 1.80 × 3.40, gap 3.40 mm) and ANR4018 (terminals 1.1 × 3.3, gap 1.8 mm) **fit**. **Still open: BSC016N06NS**, TDSON-8 FL with the enlarged source connection: pitch, lead width, tab and overall length fit by the numbers; the shape of the source metal must be compared with the drawing (figures 1 and 2), because phase vias stand close to it.
+2. JLCPCB must confirm: stack-up with 2 oz inside, 0.16 mm track and 0.20 mm gap there, 0.20 mm hole to copper, and the 17 places with less than 0.25 mm between copper of the same net.
+3. **Lands against the makers' data sheets (2026-12-31, tables read as text):** AT32F421 QFN28 (body 4.0, lead 0.20 × 0.40, pad 2.40 mm), DRV8300 RGE0024B (pads 0.25 × 0.60 on 3.8 mm, pad 2.45 mm), CSS2H-2512 (pads 1.80 × 3.40, gap 3.40 mm) and ANR4018 (terminals 1.1 × 3.3, gap 1.8 mm) **fit**. None of them has metal that sticks out of the body. For TVS, SOD-123F, SOT-23-6 and TSSOP-8 the KiCad lands are used; not compared with drawings.
+   **BSC016N06NS: compared with the drawing and corrected.** Before, the drain bars of two phases were about 0.05 mm apart, battery vias lay below them, and phase vias reached below the source metal.
+   **Left over:** the bars of neighbouring low-side MOSFETs are 0.18 mm apart as drawn. If body (5.35 mm) and bars (0.23 mm per side) were both at their largest value, they would touch: 5.81 mm on 5.60 mm. More pitch is not possible between the holes; moving the middle MOSFET out by 0.4 mm needs room that ceramics and motor vias occupy. **Ask Infineon for the largest total width, and look at the gaps on the first boards.**
 4. The magnetometer needs a correction with the current, or the external one.
 5. Compact assembly: 0.20 mm between small parts at the drivers.
 6. Mechanics: with the full corners nothing of the frame on 45 × 45 mm holes may reach up to this board. FC cable about 60 mm, straight 1 to 1, over the front left corner; the ESC keeps its direction (turned by 90° the field at the FC compass would be 49 instead of 13 µT at 48 A and 13.5 mm). The board is 4 mm longer than before (46 × 44 mm). Adapter 45 × 45 to 30.5 × 30.5 mm; ELRS receiver at least 2.5 mm forward; the bottom parts at the left edge are 1.8 mm high.

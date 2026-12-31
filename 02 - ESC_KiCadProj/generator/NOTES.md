@@ -1,6 +1,6 @@
 # ESC rev A (46 x 44 mm, 6 layers, JLCPCB) - generator
 
-**State (2026-12-31): board and artwork complete, all checks clean. No production files yet.** The 8-layer board (46 x 40 mm) is in the git history (branch claude/esc-mini-a).
+**State (2026-12-31): board, artwork and production files (for quotation) complete, all checks clean.** The 8-layer board (46 x 40 mm) is in the git history (branch claude/esc-mini-a).
 
 | Step | Command |
 |---|---|
@@ -8,11 +8,13 @@
 | library, schematic, netlist, placement | `bash make.sh` |
 | copper from the saved routes, pours, DRC, ERC | `bash full.sh` (finish.sh inside) |
 | calculations | `dc_check.py <board> 12`, then `thermal.py <board>`; `post_checks.py <board>`, `check_pins.py`, `calc.py` |
+| bare metal of the MOSFETs against copper and neighbours | `metal_check.py <board>` |
 | checks on the Gerber files | `99 - Tools/board_audit/audit.py <folder>`, `jlc_check.py <folder>` |
 | production files (adapted to 6 layers and LCSC numbers, not run for an order) | `99 - Tools/publish.sh` |
 
 - `design.py` circuit with the LCSC numbers, `plan.py` power copper, `routes.json` signal copper of the whole board, `state/` channel pattern and the start of the common lines.
-- Pattern: channel 4 is drawn once; 3 = turned 180 degrees round (-8.55, 0), 2 and 1 = moved by 17.1 mm.
+- Pattern: channel 4 is drawn once; 3 = turned 180 degrees round (-8.55, 0), 2 and 1 = moved by 17.1 mm. This holds for controllers, drivers and small parts only.
+- **MOSFET columns (2026-12-31):** 5.60 mm apart, not in step with the pattern (`plan.PH`, `plan.COL0` = columns of the pattern). The tracks beside the rows were moved by hand in `routes.json`; `state/best.routes` still ends at the old columns, so `assemble.py` and `commons.py` no longer give the finished board. `routes.json` is the only valid source. A free search for these tracks with the router did not close (404 conflict cells); shifting them by hand did.
 - Common lines: `commons.py <seconds> <seed> <tag> [start json]` searches, a few channel nets near a knot may move; result `<tag>.routes`. Then `spread.py <in> <out>`: shifts inner tracks by some hundredths, because the 0.05 mm grid cannot give 0.36 mm pitch (0.16 track + 0.20 gap) exactly. Without it the search does not close.
 - `copper.py apply` makes inner tracks 0.20 mm wide where there is room, 0.16 mm elsewhere.
 - Work files are in /tmp/escm6 (`ESC_WORK`). Stop a search with `touch <work>/<tag>.stop`, never by process name.
@@ -27,6 +29,7 @@
 **Tried and learned**
 - Room for vias on the outer layers is the limit, not the number of inner layers. Decisive: vias as movable two-sided parts, pin exits, and the high-side gate resistor as a bridge over the source-sense track.
 - The router must count fixed copper as conflict (a "0" of the evening was false because of this) and pin 25 of the controller is not an exposed pad.
+- Solder mask is no insulation: `plan.KEEP` holds the bottom copper free below the drain bars; the battery vias between the columns start at |v| = 8.35 mm.
 - KiCad loses ground pours when small ground areas of another priority lie on them: only vias are added there.
 
 **Artwork:** `silk.py` (module in `99 - Tools/artwork`), run it after `full.sh` and before the production files; it checks every name against nets and pads. JLCPCB options are set in it: vias filled and capped, letters >= 1.0 mm. Audit with `plot.sh <board> <folder> --jlcpcb`.

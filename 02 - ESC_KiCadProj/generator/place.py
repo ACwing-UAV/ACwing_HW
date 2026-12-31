@@ -1,12 +1,13 @@
 """Placement: power stages, chips and strips by hand (table), small parts of ONE channel by annealing, copied to the four channels.
 
 Channel 4 (front left) is the pattern. Channel 3 = pattern turned by 180 degrees round (-8.55, 0), channels 2 and 1 = channels 4 and 3 moved by 17.1 mm.
+The MOSFETs do not follow the pattern: their columns are 5.60 mm apart (+-2.8, +-8.4, +-14.0), because the drain bars stick out of the body (drawing of Infineon).
 usage: place.py [seconds] [seed]     keeps the result in small.json (warm start) and writes placement.json
 """
 import json, math, os, random, sys, time
 import design as d
 from geom import pads, tf, footprint
-HERE = os.path.dirname(os.path.abspath(__file__)); X0 = -8.55; DX = 17.1; COL = (-14.0, -8.55, -3.1); VF = 8.625; UD = -12.825
+HERE = os.path.dirname(os.path.abspath(__file__)); X0 = -8.55; DX = 17.1; COL = (-14.0, -8.4, -2.8); VF = 8.625; UD = -12.825
 def image(k, p):
     u, v, r, s = p
     if k in (3, 1): u, v, r = 2 * X0 - u, -v, (r + 180) % 360

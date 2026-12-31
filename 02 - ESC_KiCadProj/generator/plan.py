@@ -10,25 +10,29 @@ import json, math, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 N_LAYERS = 6; VE = 21.7                                                              # copper ends 0.3 mm before the front and rear edge
 F, I1, I2, I3, I4, I5, I6, B = 'F.Cu', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'B.Cu'; INNER = (I1, I2, I3, I4)
-PH = {(1, -14.0): 'M4A', (1, -8.55): 'M4B', (1, -3.1): 'M4C', (1, 3.1): 'M2A', (1, 8.55): 'M2B', (1, 14.0): 'M2C', (-1, -14.0): 'M3C', (-1, -8.55): 'M3B', (-1, -3.1): 'M3A', (-1, 3.1): 'M1C', (-1, 8.55): 'M1B', (-1, 14.0): 'M1A'}
+PH = {(1, -14.0): 'M4A', (1, -8.4): 'M4B', (1, -2.8): 'M4C', (1, 2.8): 'M2A', (1, 8.4): 'M2B', (1, 14.0): 'M2C', (-1, -14.0): 'M3C', (-1, -8.4): 'M3B', (-1, -2.8): 'M3A', (-1, 2.8): 'M1C', (-1, 8.4): 'M1B', (-1, 14.0): 'M1A'}
 box = lambda x0, y0, x1, y1: [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
 AREAS, VIAS, SEGS = [], [], []                                                  # (net, layers, priority, polygon), (net, u, v, size, drill), (net, layer, width, a, b)
 def area(net, layers, prio, poly): AREAS.append((net, layers, prio, [(round(x, 4), round(y, 4)) for x, y in poly]))
 def via(net, u, v, size=.45, drill=.2): VIAS.append((net, round(u, 3), round(v, 3), size, drill))
 OUTL = [(sx * (19.5 + 3.5 * math.cos(math.radians(a))), sy * (18.5 + 3.5 * math.sin(math.radians(a)))) for sx, sy, w in ((1, 1, 1), (-1, 1, -1), (-1, -1, 1), (1, -1, -1)) for a in range(0, 91, 2)[::w]]      # corner radius 3.5 mm as on the FC
-SHAPE = {3.1: [(.9, 6.35), (5.39, 6.35), (5.39, 12.21), (3.775, 13.825), (3.775, VE), (.15, VE), (.15, 12.65), (.9, 11.9)],
-         8.55: [(6.26, 6.35), (10.84, 6.35), (10.84, 12.135), (7.675, 15.3), (7.675, VE), (4.025, VE), (4.025, 13.825), (6.26, 11.59)],
+SHAPE = {2.8: [(.51, 6.35), (5.09, 6.35), (5.09, 12.51), (3.775, 13.825), (3.775, VE), (.15, VE), (.15, 12.65), (.51, 12.29)],
+         8.4: [(6.11, 6.35), (10.69, 6.35), (10.69, 12.285), (7.675, 15.3), (7.675, VE), (4.025, VE), (4.025, 13.825), (6.11, 11.74)],
          14.0: [(11.71, 6.35), (16.2, 6.35), (16.2, 11.85), (13.85, 11.85), (11.65, 14.05), (11.65, VE), (7.925, VE), (7.925, 15.435), (11.71, 11.65)]}      # phase below a low-side MOSFET and out to its motor pad
+GAPU = (-16.65, -11.2, -5.6, 0, 5.6, 11.2, 16.65)                                  # between the columns
+COL0 = {2.8: 3.1, 8.4: 8.55, 14.0: 14.0}                                          # columns before the pitch of 5.60 mm: the ground vias at the source stay with the small parts
 IN3PH = os.environ.get('IN3PH', 'all')
-PADU = {3.1: 1.95, 8.55: 5.85, 14.0: 9.75}
+PADU = {2.8: 1.95, 8.4: 5.85, 14.0: 9.75}
 for (s, c), n in PH.items():
     m = 1 if c > 0 else -1; q = lambda x, y: (m * x, s * y); a = abs(c); p = PADU[a]                     # mirrored outside
     t = lambda x, y: (c + s * x, s * y)                                                                  # turned round the column
-    area(n, (I4, B) + ((I3,) if IN3PH == 'all' or IN3PH == 'left' and c < 0 else ()), 4, [q(*z) for z in SHAPE[a]]); area(n, (F, I1, I2, I3), 5, [q(*z) for z in box(p - 1.65, 15.25, p + 1.65, VE)])
-    area(n, (F,), 5, [t(*z) for z in ((-2.2, 5.4), (1.42, 5.4), (1.42, 6.26), (2.2, 6.26), (2.2, 7.2), (-2.2, 7.2))])
-    area('GND', (B,), 5, [t(*z) for z in ((-1.42, 4.62), (2.2, 4.62), (2.2, 6.15), (-1.42, 6.15))])
-    for x in (-1.8, -.9, 0, .9, 1.8): via(n, *t(x, 6.775), .6, .3)
-    for x in (-1.28, -.74, -.2, .34) + ((2.4,) if abs(c + s * 2.4) > 1 else (2.2,)): via('GND', *t(x, 4.97))
+    area(n, (I4,) + ((I3,) if IN3PH == 'all' or IN3PH == 'left' and c < 0 else ()), 4, [q(*z) for z in SHAPE[a]]); area(n, (B,), 4, [q(x, max(y, 6.62)) for x, y in SHAPE[a]]); area(n, (F, I1, I2, I3), 5, [q(*z) for z in box(p - 1.65, 15.25, p + 1.65, VE)])
+    area(n, (F,), 5, [t(*z) for z in ((-2.315, 5.4), (1.42, 5.4), (1.42, 6.62), (2.2, 6.62), (2.2, 7.14), (-2.315, 7.14))])
+    dx = s * m * (COL0[a] - a); lo = -1.42 + dx; hi = max(lo, -1.42)                            # shift of the small parts against the column
+    area('GND', (B,), 5, [t(*z) for z in ((lo, 4.62), (2.315, 4.62), (2.315, 6.4), (hi, 6.4), (hi, 5.2), (lo, 5.2))])
+    for i in range(7): via(n, *t(-1.95 + .65 * i, 6.9), .5, .25)                                       # between source metal (ends at 6.34, at most 6.58) and drain metal (from 7.55, at least 7.15)
+    c0 = m * COL0[a]
+    for x in (-1.28, -.74, -.2, .34) + ((2.2,) if s * c0 > 0 and a < 3 else (2.25,) if s * c0 < 0 and a < 3 else (2.4,)): via('GND', c0 + s * x, s * 4.97)
     for x in (-1.2, -.6, 0, .6, 1.2): via(n, *q(p + x, 15.6), .5, .25)
     for x in (-.9, -.3, .3, .9): via(n, *q(p + x, 16.09), .5, .25)
 for s in (1, -1):
@@ -36,8 +40,8 @@ for s in (1, -1):
     area('VBAT', (F,), 4, y([(-16.9, 7.4), (16.9, 7.4), (16.9, 9.3), (22.65, 9.3), (22.65, 12.8), (20.7, 12.8), (20.7, 14.3), (18.8, 14.3), (18.8, 11.75), (13.85, 11.85), (12.5, 13.2), (-12.5, 13.2), (-13.85, 11.85), (-16.9, 11.85)] if s > 0 else
                             [(-16.9, 7.4), (16.9, 7.4), (16.9, 11.85), (13.85, 11.85), (12.5, 13.2), (-12.5, 13.2), (-13.85, 11.85), (-16.9, 11.85)]))
     area('GND', (F,), 4, y(box(-11.7, 13.4, 11.7, 15.05)))
-    for u in (-16.65, -11.275, -5.825, -.45, .45, 5.825, 11.275, 16.65):
-        for i in range(8): via('VBAT', u, s * (7.72 + .56 * i))
+    for u in GAPU:
+        for i in range(7): via('VBAT', u, s * (8.35 + .56 * i), *((.45, .2) if abs(u) > 16 else (.5, .25)))                     # none at 7.1-8.1: there the drain bars of the low side stand 0.1 mm over the board
     for u in (-7.8, -3.9, 0, 3.9, 7.8): via('VBAT', u, s * 12.65)
     for u, v in [(0, 13.71), (0, 14.27), (0, 14.83)] + [(e * a, b) for e in (1, -1) for a, b in ((1.95, 13.71), (3.9, 13.71), (3.9, 14.27), (3.9, 14.83), (5.85, 13.71), (7.8, 14.27), (7.8, 14.83), (9.4, 13.71), (11.6, 13.71))]: via('GND', u, s * v)
 # planes
@@ -57,7 +61,7 @@ for l in (F, *INNER, B):                                                        
 # right strip: battery pads above, shunts below
 area('VBAT_IN', (F,), 5, [(17.25, 1.35), (17.6, 1.35), (17.6, -.4), (22.65, -.4), (22.65, 9.05), (18.55, 9.05), (18.55, 6.3), (17.25, 6.3)]); area('VBAT_IN', (B,), 5, box(17.25, -.5, 22.65, 5.75)); area('VBAT_IN', (I2,), 5, box(17.35, -.5, 22.65, 5.85)); area('VBAT', (B,), 5, [(17.25, 9.15), (22.65, 9.15), (22.65, 12.8), (20.7, 12.8), (20.7, 14.3), (18.8, 14.3), (18.8, 11.75), (17.25, 11.75)])
 NOTCH = [(17.25, -6.45), (19.7, -6.45), (19.7, -5.8), (21.5, -5.8), (21.5, -6.45), (22.65, -6.45), (22.65, -4.0), (17.25, -4.0)]          # room for the sense pair of the amplifier
-area('VBAT', (F,), 5, [(17.4, -5.95), (17.15, -5.9), (16.42, -6.2), (16.42, -7.6), (16.9, -7.6), (16.9, -6.62), (17.05, -6.45), (17.4, -6.45)]);          # top layer joins the shunt with the rear row
+area('VBAT', (F,), 5, [(17.4, -5.95), (17.15, -5.9), (16.53, -6.15), (16.53, -7.6), (16.9, -7.6), (16.9, -6.62), (17.05, -6.45), (17.4, -6.45)]);          # top layer joins the shunt with the rear row
 area('VBAT', (B, F), 5, NOTCH); area('GND', (F,), 4, box(17.25, -14.2, 22.65, -6.65)) if False else None
 for i in range(7): via('VBAT_IN', 18.22, 1.65 + .61 * i, .6, .3); via('VBAT_IN', 17.63, 1.65 + .61 * i, .5, .25)
 for i in range(6): (via('VBAT_IN', 18.9 + .7 * i, 1.68, .6, .3) if i != 3 else None); (via('VBAT_IN', 18.9 + .7 * i, 2.3, .6, .3) if i not in (3, 5) else None)
@@ -75,10 +79,11 @@ CHIPS = (-12.825, -4.275, 4.275, 12.825)
 for u in CHIPS:
     via('GND', u, 0)
     for e in (.48, .96): [via('GND', u + e * x, e * y) for x, y in ((1, 0), (-1, 0), (0, 1), (0, -1))]
-SEGS += [('VBAT', B, .4, (u, s * 7.72), (u, s * 11.64)) for s in (1, -1) for u in (-16.65, -11.275, -5.825, -.45, .45, 5.825, 11.275, 16.65)]          # joins the rings of each via column on the bottom: no narrow gaps between them
+SEGS += [('VBAT', B, .4, (u, s * 8.35), (u, s * 11.71)) for s in (1, -1) for u in GAPU]          # joins the rings of each via column on the bottom: no narrow gaps between them
 SEGS += [('GND', B, .25, a, b) for a, b in (((21.575, -7.5), (21.575, -11.6)), ((21.575, -11.6), (20.925, -12.25)), ((20.925, -12.25), (20.925, -13.2)))]          # ground pin of the current amplifier, below its body
 # Kelvin taps from the middle of the inner edge of each shunt pad
 KEEP = [((B,), box(18.75, 5.85, 21.95, 9.05)), ((B,), box(18.75, -3.85, 21.95, -.65))]
+KEEP += [((B,), box(*sorted((math.copysign(16.3, u), math.copysign(17.2, u)))[:1], min(s * 6.62, s * 8.02), max(math.copysign(16.3, u), math.copysign(17.2, u)), max(s * 6.62, s * 8.02)) if abs(u) > 16 else box(u - .5, min(s * 6.62, s * 8.02), u + .5, max(s * 6.62, s * 8.02))) for s in (1, -1) for u in GAPU]          # no copper below the drain bars but that of their own phase
 SEGS += [('VBAT_IN', B, .2, a, b) for a, b in (((20.35, 5.6), (20.35, 6.09)), ((20.35, 6.09), (20.2, 6.24)), ((20.2, 6.24), (18.0, 6.24)))] + [('VBAT', B, .2, a, b) for a, b in (((20.35, 9.3), (20.35, 9.0)), ((20.35, 9.0), (20.19, 8.84)), ((20.19, 8.84), (18.32, 8.84)), ((18.32, 8.84), (18.0, 9.16)))]
 SEGS += [('VBAT_IN', B, .2, a, b) for a, b in (((20.35, -.4), (20.35, -.79)), ((20.35, -.79), (20.2, -.94)), ((20.2, -.94), (18.0, -.94)))] + [('VBAT', B, .2, a, b) for a, b in (((20.35, -4.1), (20.35, -3.85)), ((20.35, -3.85), (20.2, -3.7)), ((20.2, -3.7), (18.11, -3.7)), ((18.11, -3.7), (18.0, -3.81)))]
 # ground pins of driver and controller straight into the exposed pad
