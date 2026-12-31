@@ -14,7 +14,7 @@ def inside(name, g, layers=range(4)):
     for n, l, s, w in TK:
         if l in layers and s.buffer(w / 2).intersects(g): r['track ' + n + ' ' + LAY[l]] += round(s.intersection(g).length, 2)
     for p, n in VI:
-        if Point(uv(p)).buffer(.225).intersects(g): r['via ' + n] += 1
+        if Point(uv(p)).buffer(.23).intersects(g): r['via ' + n] += 1
     print(name, dict(r) or 'free')
 c = pos['U13'][1]; inside('antenna strip', box(-E, c - 5.2, -E + 2.6, c + 5.2)); inside('slot at the compass', box(-16.3 - X, -E, -15.9 - X, -17.1))
 q = box(-E, -E, -16.4 - X, -18.6).union(box(-E, -18.6, -19.2 - X, -13)); inside('compass corner, outer layers', q, (0, 3))

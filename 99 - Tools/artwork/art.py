@@ -34,7 +34,8 @@ CHEVRON = (1.5, .95, .42)       # half width, rise, thickness
 # net that a name may stand for (names of the motor lines are the nets themselves)
 NETS = {'phase A': r'M\dA$', 'phase C': r'M\dC$', 'GND': r'^/?GND$', '3V3': r'3V3', '5V': r'5V|VBUS', 'BAT': r'VBAT|BAT', 'NC': r'^unconnected', 'CUR': r'^CUR', 'TLM': r'^TLM', 'SDA': r'SDA', 'SCL': r'SCL', 'RX': r'RX', 'TX': r'TX',
         'DIO': r'^SWDIO$', 'CLK': r'^SWCLK$', 'RST': r'^(NRST|RESET_N)$', 'BLE DIO': r'^WB_SWDIO$', 'BLE CLK': r'^WB_SWCLK$', 'BLE RST': r'^WB_NRST$', 'PRG': r'^PRG$',
-        'BAT+': r'^VBAT_IN$', 'BAT-': r'^GND$', '+': r'^VBAT_IN$', '-': r'^GND$', 'V10': r'^V10$', 'SWCLK of one ESC': r'^SWCLK\d$', 'SWDIO of one ESC': r'^SWDIO\d$', 'FC': r'^VBAT$', 'BUZ+': r'^\+5V$', 'BUZ-': r'^BUZZ_N$', 'ERR': r'FAULT', 'STAT': r'STAT', 'PWR': r'PWR', 'FIX': r'^LED_A$'}
+        'BAT+': r'^VBAT_IN$', 'BAT-': r'^GND$', '+': r'^VBAT_IN$', '-': r'^GND$', 'V10': r'^V10$', 'SWCLK of one ESC': r'^SWCLK\d$', 'SWDIO of one ESC': r'^SWDIO\d$', 'FC': r'^VBAT$', 'BUZ+': r'^\+5V$', 'BUZ-': r'^BUZZ_N$', 'ERR': r'FAULT', 'STAT': r'STAT', 'PWR': r'PWR', 'FIX': r'^LED_A$',
+        '3V3 S': r'^3V3_S$', '3V3S': r'^3V3_S$', 'BUCK': r'^5V_BUCK$', 'VBAT': r'^VBAT$'}
 NETS.update({n % k: '^%s%d$' % (w, k) for k in (1, 2, 3, 4) for n, w in (('SWCLK%d', 'SWCLK'), ('SWDIO%d', 'SWDIO'))})
 
 GLYPH = {' ': '', '+': '03 43/25 21', '-': '03 33', '/': '00 36', '.': '00 00', '0': '10 01 05 16 36 45 41 30 10', '1': '15 26 20', '2': '05 16 36 45 44 00 40', '3': '05 16 36 45 44 33 42 41 30 10 01/13 33',
@@ -370,8 +371,8 @@ class Art:
             self.dropped.append((side, 'name %s (%s)' % (ref, names[0])))
         return None
 
-    def pad_row(self, names, side, prefer='SN', far=1.2, apart=.36):
-        """Names of a straight row of pads, all on one line."""
+    def pad_row(self, names, side, prefer='SN', far=1.2, apart=.36, more=0):
+        """Names of a straight row of pads, all on one line. more: extra distance from the pads."""
         pads = [(unary_union([q.area for q in self.b.parts[r].pads]).bounds, n, r) for r, n in names]
         mid = sum(q[0] + q[2] for q, *_ in pads) / len(pads)
         pads.sort(key=lambda x: abs(x[0][0] + x[0][2] - mid))      # from the middle outwards, so that the outer names can give way
@@ -382,7 +383,7 @@ class Art:
                     n = 1 if k == 'N' else -1
                     spot = []
                     for (q, *_), w in zip(pads, g):              # a name may slip sideways by 0.4 mm
-                        v = (q[3] if n > 0 else q[1]) + n * (self.pin / 2 + TO_PAD + .12 + i * .05)
+                        v = (q[3] if n > 0 else q[1]) + n * (self.pin / 2 + TO_PAD + .12 + more + i * .05)
                         for m in [k * .05 * f for k in range(9) for f in (1, -1)]:
                             z = self.put(box(*w.bounds), (q[0] + q[2]) / 2 + m, v, 0, side)
                             if self.clear(w, side, (q[0] + q[2]) / 2 + m, v, 0, .1, True) and all(z.distance(x[1]) >= apart for x in spot):

@@ -8,6 +8,7 @@ import sys
 
 import ezdxf
 
+import design
 import geom
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -45,7 +46,7 @@ def main():
     place = json.load(open(os.path.join(HERE, 'placement.json')))
     doc = ezdxf.new('R2010', setup=True)
     doc.units = ezdxf.units.MM
-    for name, colour in (('OUTLINE', 7), ('HOLES_D4', 1), ('HARDWARE_MAX_D7_8', 8), ('PARTS_TOP', 5), ('PARTS_BOTTOM', 4), ('SENSORS', 3), ('ANTENNA_KEEPOUT', 6), ('CABLE_ENVELOPES', 30), ('LEDS', 2)):
+    for name, colour in (('OUTLINE', 7), ('HOLES_D4', 1), ('HARDWARE_MAX_D7_8', 8), ('PARTS_TOP', 5), ('PARTS_BOTTOM', 4), ('SENSORS', 3), ('ANTENNA_KEEPOUT', 6), ('CABLE_ENVELOPES', 30), ('LEDS', 2), ('FIXTURE_PADS_BOTTOM', 1)):
         doc.layers.add(name, color=colour)
     page = doc.modelspace()
     outline(page)
@@ -57,6 +58,11 @@ def main():
         box(page, 'CABLE_ENVELOPES', *area, name)
     for i in range(5, 8):
         box(page, 'LEDS', *geom.court('LED%d' % i, place['LED%d' % i]))
+    for ref, part in design.PARTS.items():
+        if ref[:2] == 'TP' and place[ref][3] == 'B':
+            u, v = place[ref][:2]
+            page.add_circle((u, v), .75, dxfattribs={'layer': 'FIXTURE_PADS_BOTTOM'})
+            page.add_text(ref + ' ' + part['pins']['1'], height=.5, dxfattribs={'layer': 'FIXTURE_PADS_BOTTOM', 'insert': (u + .85, v - .25)})
     box(page, 'ANTENNA_KEEPOUT', -HALF - 25, _p['U13'][1] - 10, -HALF + 2.6, _p['U13'][1] + 10, 'NO METAL / CARBON')
     doc.saveas(sys.argv[1])
 

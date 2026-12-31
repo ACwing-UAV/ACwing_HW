@@ -19,3 +19,10 @@
 - Open: final production files, review by a person.
 - Ground stitching vias moved for the artwork with `99 - Tools/artwork/make_room.py` in the saved board (`copper_check`, `verify` and `emi_check` give the same figures as before): (-22.2, 17.8) -> (-21.875, 17.8); (-22.2, 20.2) -> (-21.825, 20.075); (-20.6, 22) -> (-20.45, 21.7); (-20, -4.8) -> (-19.975, -4.725); (-19.8, 19.6) -> (-19.65, 19.35); (-17.8, -3.8) -> (-17.45, -3.45); (-14.6, -9.8) -> (-14.475, -9.6); (-13, -8) removed; (15, 20.8) -> (14.525, 20.925); (17, 22.2) -> (16.85, 22.15); (18.6, 20.4) -> (18.75, 20.1); (19.6, -6.6) removed; (20.2, 22.2) -> (20.075, 21.825); (21, -16.8) -> (21, -16.725); (21.13, -21.7) -> (20.93, -21.425); (22, 20.4) -> (21.75, 20.325).
 - Open: final production files, spec document, review by a person.
+- **Production changes of 2026-12-31, by hand in the saved board (do not rebuild: the scripts of the router still draw 0.45 mm vias and do not know these places):**
+  - R71 (-8.2, 10.7) top and R72 (12.95, 20.3) bottom, 470 k from 3V3_D to CUR_A and CUR_B. No via, CUR stubs 2.4 and 2.0 mm long. The places of the review, (-10.64, 8.25) and (10.9, 21.24), lie below the bodies of D7 and D8.
+  - C80 on the former place of R42 (13.75, -6.5), next to pin 5 of U12; R42 now at (15.5, -0.65).
+  - Probe pads TP15 3V3_S (-12.1, -8.95), TP16 5V_BUCK (-18.4, 10.95), TP17 VBAT (-5.05, 21.45). For TP17 the ground via (-5.4, 20.8) went to (-6.3, 21.35).
+  - All 468 vias 0.46 mm. 13 vias moved by at most 0.016 mm to keep 0.11 mm; 12 supply vias (VBUS, VBAT_F, +5V, 3V3_D) by at most 0.12 mm apart, so that no two pieces of one net are closer than 0.25 mm; five ground gaps closed with 0.2 mm tracks at (-0.55, -13), (-18.4, -20.6), (9.9, 0.65), (-3.8, -17.2), (15.1, 6.28).
+  - Legend: `taller()` in `silk.py` sets pad names in 1.0 mm as the last step, only where nothing else moves; names of one kind keep one height. Cards QWIIC A and B 0.01 mm to the left (0.155 mm to the rim).
+- `fab.py`: positions in Gerber coordinates (150 + u, v - 100).

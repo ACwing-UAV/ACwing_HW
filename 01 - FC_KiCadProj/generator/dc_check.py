@@ -34,7 +34,7 @@ def solve(net, h):
     for k, (u, v, w, hh, ls) in pads_:
         for l in ls: cv2.rectangle(ink[l], px(150 + u - w / 2, 100 - v - hh / 2), px(150 + u + w / 2, 100 - v + hh / 2), 1, -1, shift=4)
     for x, y in vias:
-        for l in range(4): cv2.circle(ink[l], px(x, y), int(.225 * s * 16), 1, -1, shift=4)
+        for l in range(4): cv2.circle(ink[l], px(x, y), int(.23 * s * 16), 1, -1, shift=4)
     cov = ink.reshape(4, n, SS, n, SS).mean((2, 4)); on = cov > .1; idx = -np.ones(on.shape, int); idx[on] = np.arange(on.sum()); N = on.sum(); I, J, C, D = [], [], [], []
     for l in range(4):
         g = THK[l] / RHO

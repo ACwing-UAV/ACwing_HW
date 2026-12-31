@@ -36,8 +36,8 @@ Generated from `01 - FC_KiCadProj/generator/design.py` by `pinmap.py`; do not ed
 | 29 | PA5 | VBAT_SNS | ADC1_INP19 | battery voltage, divider 100 k / 10 k |
 | 30 | PA6 | M1_MCU | TIM3_CH1 | motor 1, J1 pin 5, 100 Ω, 220 kΩ to ground |
 | 31 | PA7 | M2_MCU | TIM3_CH2 | motor 2, J1 pin 6, 100 Ω, 220 kΩ to ground |
-| 32 | PC4 | CUR_A | ADC1_INP4 | ESC A current, 10 kΩ + 10 nF |
-| 33 | PC5 | CUR_B | ADC1_INP8 | ESC B current, 10 kΩ + 10 nF |
+| 32 | PC4 | CUR_A | ADC1_INP4 | ESC A current, 10 kΩ + 10 nF, 470 kΩ to 3V3_D |
+| 33 | PC5 | CUR_B | ADC1_INP8 | ESC B current, 10 kΩ + 10 nF, 470 kΩ to 3V3_D |
 | 34 | PB0 | M3_MCU | TIM3_CH3 | motor 3, J1 pin 7, 100 Ω, 220 kΩ to ground |
 | 35 | PB1 | M4_MCU | TIM3_CH4 | motor 4, J1 pin 8, 100 Ω, 220 kΩ to ground |
 | 43 | PE13 | BUZZER | TIM1_CH3 | buzzer, switches BUZ− to ground through Q2 (high = on) |
