@@ -1,0 +1,36 @@
+ACwing ESC rev A - order notes for PCBWay                          2026-12-31
+FOR QUOTATION. Do not start production before our written release.
+
+BOARD
+  Size                46 x 40 mm, single board, corners cut by 5 mm
+  Layers              8
+  Thickness           1.6 mm
+  Copper              outer 1 oz, inner 2 oz (all six inner layers)
+  Material            FR-4, TG 150 or higher
+  Finish              ENIG
+  Solder mask         blue, both sides
+  Legend              white, both sides
+  Smallest track/gap  outer 0.130 / 0.110 mm, inner 0.150 / 0.200 mm
+  Smallest hole       0.20 mm, via pad 0.45 mm (ring 0.125 mm)
+  Holes               802 vias, 4 non-plated holes 4.0 mm
+  Vias                covered with solder mask, except the thermal vias below U11, U21, U31, U41 and U12, U22, U32, U42:
+                      leave these open, no filling, no capping
+  Exposed copper      gold rim at two corners: wanted, no solder
+
+ASSEMBLY
+  Sides               both
+  Parts               161 per board (89 top, 72 bottom), 29 different, all SMD
+  Fine pitch, QFN     4 x QFN-28 (0.4 mm), 4 x VQFN-24 (0.5 mm), 1 x TSSOP-8
+  X-ray               Q11-Q46, U11-U41, U12-U42
+  Not fitted          J2, J3 (battery), motor pads, test pads: leave free of solder
+  Panel               by PCBWay, with rails; no tab at J1
+
+FILES
+  ACwing_ESC_gerber.zip, _BoM.xlsx, _CPL_top.xlsx, _CPL_bottom.xlsx, _assembly.pdf
+  Origin of the part positions: lower left corner of the board.
+
+QUESTIONS, please answer with the quotation
+  1. Your stack-up for 8 layers, 1.6 mm, inner 2 oz.
+  2. Are these possible without extra charge: via ring 0.125 mm, outer gap 0.11 mm, inner track 0.15 / gap 0.20 mm on 2 oz?
+  3. Open thermal vias in the exposed pads (0.20 mm holes, solder paste printed between them): accepted for assembly?
+  4. Stock and price of INA240A3PWR (or INA240A3PW), YC124-FR-0722KL, BSC016N06NSATMA1, DRV8300DRGER, AT32F421G8U7.
