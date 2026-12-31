@@ -19,11 +19,12 @@ OUTL = [(-16, -22), (16, -22), (23, -15), (23, 15), (16, 22), (-16, 22), (-23, 1
 SHAPE = {3.1: [(.9, 6.35), (5.39, 6.35), (5.39, 12.21), (3.775, 13.825), (3.775, VE), (.15, VE), (.15, 12.65), (.9, 11.9)],
          8.55: [(6.26, 6.35), (10.84, 6.35), (10.84, 12.135), (7.675, 15.3), (7.675, VE), (4.025, VE), (4.025, 13.825), (6.26, 11.59)],
          14.0: [(11.71, 6.35), (16.2, 6.35), (16.2, 11.85), (13.85, 11.85), (11.65, 14.05), (11.65, VE), (7.925, VE), (7.925, 15.435), (11.71, 11.65)]}      # phase below a low-side MOSFET and out to its motor pad
+IN3PH = os.environ.get('IN3PH', 'all')
 PADU = {3.1: 1.95, 8.55: 5.85, 14.0: 9.75}
 for (s, c), n in PH.items():
     m = 1 if c > 0 else -1; q = lambda x, y: (m * x, s * y); a = abs(c); p = PADU[a]                     # mirrored outside
     t = lambda x, y: (c + s * x, s * y)                                                                  # turned round the column
-    area(n, (I4, B), 4, [q(*z) for z in SHAPE[a]]); area(n, (F, I1, I2, I3), 5, [q(*z) for z in box(p - 1.65, 15.25, p + 1.65, VE)])
+    area(n, (I4, B) + ((I3,) if IN3PH == 'all' or IN3PH == 'left' and c < 0 else ()), 4, [q(*z) for z in SHAPE[a]]); area(n, (F, I1, I2, I3), 5, [q(*z) for z in box(p - 1.65, 15.25, p + 1.65, VE)])
     area(n, (F,), 5, [t(*z) for z in ((-2.2, 5.4), (1.42, 5.4), (1.42, 6.26), (2.2, 6.26), (2.2, 7.2), (-2.2, 7.2))])
     area('GND', (B,), 5, [t(*z) for z in ((-1.42, 4.62), (2.2, 4.62), (2.2, 6.15), (-1.42, 6.15))])
     for x in (-1.8, -.9, 0, .9, 1.8): via(n, *t(x, 6.775), .6, .3)
@@ -44,7 +45,7 @@ ROW = [(13.85, 11.8), (11.7, 15.05), (-11.7, 15.05), (-13.85, 11.8)]
 area('VBAT', (I2,), 1, [(-22.6, -14.4), (-18.9, -14.4), (-18.9, -11.8), (-17.3, -11.8), (-17.3, 6.3), (17.1, 6.3), (17.1, -6.3), (-16.9, -6.3), (-16.9, -11.8), (-13.85, -11.8), (-11.7, -15.05), (11.7, -15.05), (13.85, -11.8), (18.8, -11.8), (18.8, -14.3), (22.65, -14.3),
                         (22.65, 14.6), (18.8, 14.6), (18.8, 11.8), *ROW, (-18.9, 11.8), (-18.9, 14.4), (-22.6, 14.4)])
 area('VBAT', (I3,), 1, [(-22.6, 6.3), (22.65, 6.3), (22.65, 14.6), (18.8, 14.6), (18.8, 11.8), *ROW, (-22.6, 11.8)])
-area('VBAT', (I3,), 1, [(-16.9, -6.3), (-16.9, -11.8), (-13.85, -11.8), (-11.7, -15.05), (11.7, -15.05), (13.85, -11.8), (17.1, -11.8), (17.1, -6.3)])
+area('VBAT', (I3,), 1, [(-16.9, -6.3), (-16.9, -11.8), (-13.85, -11.8), (-11.7, -15.05), (11.7, -15.05), (13.85, -11.8), (19.1, -11.8), (19.1, -4.2), (17.15, -4.2), (17.15, -6.3)])
 from shapely.geometry import Polygon as _P
 RIM = list(_P(OUTL).buffer(-.3, join_style=2).exterior.coords)[:-1]
 NOPOUR = box(-17.2, -6.25, 17.0, 6.25)                                                   # In2 carries the common lines here: no ground pour, so the ground vias have no ring on it; In1 beside it is solid ground
@@ -56,18 +57,19 @@ for l in (F, *INNER, B):                                                        
     for q in getattr(g, 'geoms', [g]):
         if q.area > .5: area('GND', (l,), 0, list(q.exterior.coords)[:-1])
 # right strip: battery pads above, shunts below
-area('VBAT_IN', (F,), 5, [(17.25, 1.35), (22.65, 1.35), (22.65, 9.05), (18.55, 9.05), (18.55, 6.3), (17.25, 6.3)]); area('VBAT_IN', (B,), 5, box(17.25, -.5, 22.65, 5.75)); area('VBAT', (B,), 5, [(17.25, 9.15), (22.65, 9.15), (22.65, 12.8), (20.7, 12.8), (20.7, 14.3), (18.8, 14.3), (18.8, 11.75), (17.25, 11.75)])
+area('VBAT_IN', (F,), 5, [(17.25, 1.35), (17.6, 1.35), (17.6, -.4), (22.65, -.4), (22.65, 9.05), (18.55, 9.05), (18.55, 6.3), (17.25, 6.3)]); area('VBAT_IN', (B,), 5, box(17.25, -.5, 22.65, 5.75)); area('VBAT', (B,), 5, [(17.25, 9.15), (22.65, 9.15), (22.65, 12.8), (20.7, 12.8), (20.7, 14.3), (18.8, 14.3), (18.8, 11.75), (17.25, 11.75)])
 NOTCH = [(17.25, -6.45), (19.7, -6.45), (19.7, -5.8), (21.5, -5.8), (21.5, -6.45), (22.65, -6.45), (22.65, -4.0), (17.25, -4.0)]          # room for the sense pair of the amplifier
 area('VBAT', (B, F), 5, NOTCH); area('GND', (F,), 4, box(17.25, -14.2, 22.65, -6.65)) if False else None
 for i in range(7): via('VBAT_IN', 18.22, 1.65 + .61 * i, .6, .3); via('VBAT_IN', 17.63, 1.65 + .61 * i, .5, .25)
 for i in range(6): (via('VBAT_IN', 18.9 + .7 * i, 1.68, .6, .3) if i != 3 else None); via('VBAT_IN', 18.9 + .7 * i, 2.27, .6, .3) if False else None
 for i in range(4): [via('VBAT', u, 9.88 + .62 * i, .6, .3) for u in (17.6, 18.22) if i < 3]; [via('VBAT', u, -4.66 - .62 * i, .6, .3) for u in (17.6, 18.22) if i < 3]
 for i in range(6): (via('VBAT', 18.9 + .7 * i, 11.4, .6, .3) if i < 3 else None); (via('VBAT', (18.92, 0, 0, 0, 21.7, 22.4)[i], (-6.13, 0, 0, 0, -6.16, -6.16)[i], *((.5, .25) if i == 0 else (.6, .3))) if i in (0, 4, 5) else None)
+for u, v in ((18.22, 1.04), (18.22, .43), (22.42, 1.08), (22.42, .52), (22.42, -.04)): via('VBAT_IN', u, v, .5, .25)            # straight to the shunt R2
 for i in range(6): via('VBAT_IN', 22.42, 2.3 + .6 * i, .5, .25)                               # second row of vias, right of the wire pads
 for i in range(10): via('GND', 22.42, -6.95 - .6 * i, .5, .25)
 for v in (-4.35, -4.95, -5.5): via('VBAT', 22.42, v, .5, .25)
 for i in range(4): [via('VBAT', 19.1 + .65 * j, 12.05 + .65 * i, .6, .3) for j in range(3)] if i < 3 else None
-for v in (-6.95, -7.57, -8.19, -10.3, -10.92, -11.54, -12.16): [via('GND', u, v, .6, .3) for u in (17.65, 18.27)]          # the gap lets the lines of the current amplifier out
+for i in range(7): [via('GND', u, -6.95 - .92 * i, .5, .25) for u in (17.33, 17.86, 18.39) if i < 6 or u > 17.5]          # rows across, not a column: the battery current to the rear row passes between them on In2 and In3
 # exposed pads of driver and controller, one above the other: open vias on the cross between the paste openings
 CHIPS = (-12.825, -4.275, 4.275, 12.825)
 for u in CHIPS:
