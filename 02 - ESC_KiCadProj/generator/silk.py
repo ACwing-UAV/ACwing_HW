@@ -40,7 +40,7 @@ def terminals(a, n, first, side, v):
 
 def content(a):
     # battery: the names stand upright on the inner side of their pads, both the same size (pads on the top only); FC in the same column and direction
-    a.wires(['J2'], 'BAT+', [pole('+', 1.15, 1.6), pole('+', 1.1, 1.5)], (17.7, 8.55), 'F', .5, rot=90)
+    a.wires(['J2'], 'BAT+', [pole('+', 1.15, 1.6), pole('+', 1.1, 1.5)], (17.7, 8.0), 'F', .5, rot=90)
     a.wires(['J3'], 'BAT-', [pole('-', 1.15, 1.6), pole('-', 1.1, 1.5)], (17.7, -10.0), 'F', .5, rot=90)
     # motors: between pads and edge, in the middle of the three pads, at the same place on both sides
     for s, first in (('F', 1), ('B', 4)):
@@ -49,7 +49,8 @@ def content(a):
             terminals(a, n, first, s, sv * 20.85)
     # link to the FC: letters at the front end of the contacts, pin 1 is at the rear end
     a.pin_one(['J1'])
-    a.seek('name FC', [word('FC', 1.05, .18, .26), word('FC', 1, .18, .24), word('FC', 1, .18, .22, .85)], [(17.58, 4.0)], 'F', .6, .05, rots=(90,))
+    # its name on the card of the family, upright beside the contacts and in the middle of the connector: at its ends stand the names of the battery pads
+    a.seek('card FC', [tag_small('FC', 1, h, .18, hi, e, g) for h, hi, e, g in ((1.1, 1.4, .38, .27), (1, 1.35, .38, .27), (1, 1.25, .38, .27), (1, 1.2, .36, .22))], [(16.1, -1.2)], 'F', .9, .05, rots=(90,))
     logo_top(a)
     # programming pads, all on the bottom: C = SWCLK, D = SWDIO, with the number of the motor
     for n in (1, 2, 3, 4):

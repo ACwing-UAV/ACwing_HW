@@ -34,7 +34,7 @@
   ok   F legend on open copper (mm2)      
   ok   F legend stroke                    
   ok   F legend thin artwork              
-  ok   F vias under the artwork           16 filled and capped
+  ok   F vias under the artwork           15 filled and capped
   ok   F solder mask web                  min 0.150
   ok   F legend to edge 0.15              
   ok   B legend to mask opening           min 0.160
