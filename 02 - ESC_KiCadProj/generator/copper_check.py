@@ -1,4 +1,4 @@
-"""PCBWay copper rules the DRC does not cover: same-net gaps >= 0.106 mm (inner layers, 2 oz: 0.20 mm) between separate pieces, no via in an SMD pad.
+"""Copper rules the DRC does not cover: same-net gaps >= 0.106 mm (inner layers, 2 oz: 0.20 mm) between separate pieces, no via in an SMD pad.
 
 usage: copper_check.py <board> [fix]   fix: puts a small no-pour area on every sliver gap, exit code 1 when it changed the board
 """

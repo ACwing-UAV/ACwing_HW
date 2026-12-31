@@ -2,7 +2,7 @@
 
 Stack, 6 layers, 1.6 mm: F.Cu parts, VBAT below the high-side drains | In1 GND | In2 VBAT, in the centre cut by the common lines | In3 VBAT below the MOSFETs, signals in the centre | In4 phases below the MOSFETs, signals and GND in the centre | B.Cu phases, parts.
 The MOSFET rows get the battery from the right strip (shunt R1 front, R2 rear), so the centre does not need the battery plane: this is what replaces the two layers of the 8-layer board.
-Outer layers 1 oz, inner 2 oz: 0.20 mm gap, 0.15 mm track (PCBWay capabilities: 2 oz inner 6/8 mil normal process; hole to copper 8 mil on 6 layers).
+Outer layers 1 oz, inner 2 oz: 0.20 mm gap, 0.16 mm track (JLCPCB capabilities; via hole to copper 0.20 mm).
 Half-bridge: both MOSFETs have the source towards the centre. The 1.25 mm between source pads and tab holds the phase vias (high-side source above, low-side drain below).
 Loop: ceramics outside -> drain -> high side -> phase vias -> low side -> ground vias at the source -> In1 -> back to the ceramics.
 """
@@ -55,8 +55,9 @@ for l in (F, *INNER, B):                                                        
     for q in getattr(g, 'geoms', [g]):
         if q.area > .5: area('GND', (l,), 0, list(q.exterior.coords)[:-1])
 # right strip: battery pads above, shunts below
-area('VBAT_IN', (F,), 5, [(17.25, 1.35), (17.6, 1.35), (17.6, -.4), (22.65, -.4), (22.65, 9.05), (18.55, 9.05), (18.55, 6.3), (17.25, 6.3)]); area('VBAT_IN', (B,), 5, box(17.25, -.5, 22.65, 5.75)); area('VBAT', (B,), 5, [(17.25, 9.15), (22.65, 9.15), (22.65, 12.8), (20.7, 12.8), (20.7, 14.3), (18.8, 14.3), (18.8, 11.75), (17.25, 11.75)])
+area('VBAT_IN', (F,), 5, [(17.25, 1.35), (17.6, 1.35), (17.6, -.4), (22.65, -.4), (22.65, 9.05), (18.55, 9.05), (18.55, 6.3), (17.25, 6.3)]); area('VBAT_IN', (B,), 5, box(17.25, -.5, 22.65, 5.75)); area('VBAT_IN', (I2,), 5, box(17.35, -.5, 22.65, 5.85)); area('VBAT', (B,), 5, [(17.25, 9.15), (22.65, 9.15), (22.65, 12.8), (20.7, 12.8), (20.7, 14.3), (18.8, 14.3), (18.8, 11.75), (17.25, 11.75)])
 NOTCH = [(17.25, -6.45), (19.7, -6.45), (19.7, -5.8), (21.5, -5.8), (21.5, -6.45), (22.65, -6.45), (22.65, -4.0), (17.25, -4.0)]          # room for the sense pair of the amplifier
+area('VBAT', (F,), 5, [(17.4, -5.95), (17.15, -5.9), (16.42, -6.2), (16.42, -7.6), (16.9, -7.6), (16.9, -6.62), (17.05, -6.45), (17.4, -6.45)]);          # top layer joins the shunt with the rear row
 area('VBAT', (B, F), 5, NOTCH); area('GND', (F,), 4, box(17.25, -14.2, 22.65, -6.65)) if False else None
 for i in range(7): via('VBAT_IN', 18.22, 1.65 + .61 * i, .6, .3); via('VBAT_IN', 17.63, 1.65 + .61 * i, .5, .25)
 for i in range(6): (via('VBAT_IN', 18.9 + .7 * i, 1.68, .6, .3) if i != 3 else None); (via('VBAT_IN', 18.9 + .7 * i, 2.3, .6, .3) if i not in (3, 5) else None)

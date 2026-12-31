@@ -4165,7 +4165,18 @@
 				)
 			)
 		)
-		(property "MPN" "SRN4018-330M"
+		(property "MPN" "ANR4018T330M"
+			(at 20.32 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C7427100"
 			(at 20.32 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -4267,6 +4278,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C77014"
+			(at 243.84 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "31c5580d-f99e-5f96-8597-6cfa49d51dcc")
 		)
@@ -4348,6 +4370,17 @@
 			)
 		)
 		(property "MPN" "GRM155R71E104KE14D"
+			(at 81.28 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C77014"
 			(at 81.28 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -4449,6 +4482,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C77019"
+			(at 60.96 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "81843cc8-559f-546e-bdab-7083ac91250c")
 		)
@@ -4530,6 +4574,17 @@
 			)
 		)
 		(property "MPN" "RC0402FR-07121KL"
+			(at 60.96 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C112303"
 			(at 60.96 256.54 0)
 			(hide yes)
 			(show_name no)
@@ -4782,6 +4837,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C327251"
+			(at 81.28 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "Kelvin tap at the inner edge of the shunt pad; the pairs average the two shunts"
 			(at 81.28 124.46 0)
 			(hide yes)
@@ -4874,6 +4940,17 @@
 			)
 		)
 		(property "MPN" "GRM21BR61E226ME44L"
+			(at 20.32 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C86816"
 			(at 20.32 256.54 0)
 			(hide yes)
 			(show_name no)
@@ -5052,6 +5129,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C77014"
+			(at 81.28 322.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "90af7c62-8584-5e32-b37f-5c0ad9502a7c")
 		)
@@ -5133,6 +5221,17 @@
 			)
 		)
 		(property "MPN" "PMEG6010CEH,115"
+			(at 40.64 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C110797"
 			(at 40.64 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -5645,6 +5744,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C1728652"
+			(at 20.32 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "Two in parallel: 0.15 mOhm"
 			(at 20.32 55.88 0)
 			(hide yes)
@@ -6021,6 +6131,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C60490"
+			(at 60.96 355.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "9758df63-4158-5226-82e2-755c0c536371")
 		)
@@ -6101,7 +6222,18 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BC71H475KE11K"
+		(property "MPN" "GRM21BC71H475KE11L"
+			(at 81.28 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C162320"
 			(at 81.28 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -6203,7 +6335,18 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BC71H475KE11K"
+		(property "MPN" "GRM21BC71H475KE11L"
+			(at 60.96 322.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C162320"
 			(at 60.96 322.58 0)
 			(hide yes)
 			(show_name no)
@@ -6390,6 +6533,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C60490"
+			(at 81.28 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "79d850e4-1667-5131-9e7f-12c0d556e1ed")
 		)
@@ -6471,6 +6625,17 @@
 			)
 		)
 		(property "MPN" "PMEG6010CEH,115"
+			(at 40.64 322.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C110797"
 			(at 40.64 322.58 0)
 			(hide yes)
 			(show_name no)
@@ -6583,6 +6748,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C60491"
+			(at 203.2 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "646e0bdb-25d4-5bd9-971a-1e76df4ff982")
 		)
@@ -6664,6 +6840,17 @@
 			)
 		)
 		(property "MPN" "RC0402FR-072R2L"
+			(at 40.64 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C327251"
 			(at 40.64 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -6853,6 +7040,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C86816"
+			(at 40.64 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "85a7d2ee-6980-564e-a2ec-d5b759d4f401")
 		)
@@ -7021,6 +7219,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C327251"
+			(at 20.32 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "Kelvin tap at the inner edge of the shunt pad; the pairs average the two shunts"
 			(at 20.32 124.46 0)
 			(hide yes)
@@ -7113,6 +7322,17 @@
 			)
 		)
 		(property "MPN" "CSS2H-2512R-L300F"
+			(at 40.64 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1728652"
 			(at 40.64 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -7291,7 +7511,18 @@
 				)
 			)
 		)
-		(property "MPN" "SRN4018-330M"
+		(property "MPN" "ANR4018T330M"
+			(at 20.32 322.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C7427100"
 			(at 20.32 322.58 0)
 			(hide yes)
 			(show_name no)
@@ -7383,6 +7614,17 @@
 			)
 		)
 		(property "MPN" "GRM21BR61A226ME44L"
+			(at 20.32 355.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C441864"
 			(at 20.32 355.6 0)
 			(hide yes)
 			(show_name no)
@@ -7625,7 +7867,18 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BC71H475KE11K"
+		(property "MPN" "GRM21BC71H475KE11L"
+			(at 60.96 223.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C162320"
 			(at 60.96 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -7975,6 +8228,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C327251"
+			(at 60.96 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "Kelvin tap at the inner edge of the shunt pad; the pairs average the two shunts"
 			(at 60.96 124.46 0)
 			(hide yes)
@@ -8067,6 +8331,17 @@
 			)
 		)
 		(property "MPN" "RC0402FR-07100RL"
+			(at 40.64 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C106232"
 			(at 40.64 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -8308,7 +8583,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0733K2L"
+		(property "MPN" "0402WGF3322TCE"
+			(at 40.64 355.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C122548"
 			(at 40.64 355.6 0)
 			(hide yes)
 			(show_name no)
@@ -8400,6 +8686,17 @@
 			)
 		)
 		(property "MPN" "SMBJ26A"
+			(at 60.96 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C315992"
 			(at 60.96 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -8502,6 +8799,17 @@
 			)
 		)
 		(property "MPN" "RC0402FR-0710KL"
+			(at 223.52 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C60490"
 			(at 223.52 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -8667,6 +8975,17 @@
 			)
 		)
 		(property "MPN" "GRM155R71E104KE14D"
+			(at 20.32 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C77014"
 			(at 20.32 157.48 0)
 			(hide yes)
 			(show_name no)

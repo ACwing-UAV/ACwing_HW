@@ -1,4 +1,4 @@
-"""Production files for PCBWay: Gerber zip, BoM, centroid file and assembly drawing.
+"""Production files for JLCPCB: Gerber zip, BoM, centroid file and assembly drawing.
 
 Usage: python3 fab.py OUTPUT_DIR          (board and schematic must be checked before)
 """
@@ -21,18 +21,19 @@ from reportlab.pdfgen import canvas
 
 import design
 import geom
+import plan
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BOARD = os.path.join(HERE, '..', 'ACwing_ESC.kicad_pcb')
 NAME = 'ACwing_ESC'
-LAYERS = 'F.Cu,In1.Cu,In2.Cu,In3.Cu,In4.Cu,In5.Cu,In6.Cu,B.Cu,F.Paste,B.Paste,F.Mask,B.Mask,Edge.Cuts'          # no silkscreen on this revision
-HX, HY = 23, 20                                   # board half size: the centroid origin is the lower left corner
-MAKERS = [('GRM', 'Murata'), ('RC0|YC1', 'Yageo'), ('SRN|CSS2H', 'Bourns'), ('SM0', 'JST'), ('PMEG', 'Nexperia'), ('SMBJ', 'Littelfuse'), ('BSC', 'Infineon'), ('AT32', 'Artery'), ('DRV|LMR|INA', 'Texas Instruments')]
+LAYERS = 'F.Cu,In1.Cu,In2.Cu,In3.Cu,In4.Cu,B.Cu,F.Paste,B.Paste,F.Mask,B.Mask,Edge.Cuts'          # no silkscreen on this revision
+HX, HY = 23, 22                                   # board half size: the centroid origin is the lower left corner
+MAKERS = [('GRM', 'Murata'), ('RC0|YC1', 'Yageo'), ('CSS2H', 'Bourns'), ('ANR', 'APV'), ('CR0', 'Ever Ohms'), ('0402WG', 'Uniroyal'), ('SM0', 'JST'), ('PMEG', 'Nexperia'), ('SMBJ', 'Littelfuse'), ('BSC', 'Infineon'), ('AT32', 'Artery'), ('DRV|LMR|INA', 'Texas Instruments')]
 KINDS = {'RA': 'Resistor array 4 x 0402, 1 %', 'C': 'Capacitor MLCC', 'R': 'Resistor 1 %', 'L': 'Power inductor', 'D': 'Diode', 'TVS': 'TVS diode', 'FET': 'Power MOSFET', 'BJT': 'Bipolar transistor', 'LED': 'LED', 'IC': 'Integrated circuit',
          'CONN': 'Connector'}
 POLAR = ('IC', 'D', 'TVS', 'FET', 'BJT', 'LED', 'CONN')      # pin 1 is marked on the drawing
 NOTES = {'R1': 'Current shunts, 6 W: no replacement', 'Q11': 'Thermal pad below the package: check the solder joints by X-ray', 'D2': 'Second sources: any 60 V 1 A Schottky in SOD-123F', 'L1': 'No replacement without approval',
-         'U11': 'Exposed pad with open thermal vias between the paste areas: do not fill, do not cover', 'U12': 'Exposed pad with open thermal vias between the paste areas: do not fill, do not cover', 'RN11': '1 %'}
+         'U11': 'Exposed pad on resin-filled, capped vias', 'U12': 'Exposed pad on resin-filled, capped vias', 'RN11': '1 %'}
 
 
 def natural(ref):
@@ -75,16 +76,16 @@ def bom(out, parts, place):
         p = parts[refs[0]]
         sides = {place[r][3] for r in refs}
         note = NOTES.get(refs[0], 'Equivalent allowed: same value, size, voltage and dielectric' if p['kind'] in ('C', 'R', 'RA') else '')
-        rows.append([i, len(refs), ', '.join(refs), mpn if p['kind'] == 'IC' else p['value'], mpn, maker(mpn), p['fp'], KINDS[p['kind']], 'SMD', '+'.join({'F': 'Top', 'B': 'Bottom'}[s] for s in sorted(sides, reverse=True)), note])
-    sheet(os.path.join(out, NAME + '_BoM.xlsx'), 'BoM', ['Item', 'Qty', 'Designator', 'Value', 'Manufacturer part number', 'Manufacturer', 'Package', 'Description', 'Type', 'Side', 'Notes'],
-          rows, [6, 6, 36, 20, 30, 24, 34, 24, 8, 12, 46])
+        rows.append([i, len(refs), ', '.join(refs), mpn if p['kind'] == 'IC' else p['value'], mpn, maker(mpn), p['lcsc'], p['fp'], KINDS[p['kind']], 'SMD', '+'.join({'F': 'Top', 'B': 'Bottom'}[s] for s in sorted(sides, reverse=True)), note])
+    sheet(os.path.join(out, NAME + '_BoM.xlsx'), 'BoM', ['Item', 'Qty', 'Designator', 'Value', 'Manufacturer part number', 'Manufacturer', 'LCSC number', 'Package', 'Description', 'Type', 'Side', 'Notes'],
+          rows, [6, 6, 36, 20, 30, 24, 14, 34, 24, 8, 12, 46])
     return len(rows)
 
 
 def centroid(out, parts, place):
     for side, name in (('F', 'Top'), ('B', 'Bottom')):
-        rows = [[r, round(place[r][0] + HX, 3), round(place[r][1] + HY, 3), name, place[r][2] % 360, parts[r]['mpn']] for r in sorted(parts, key=natural) if place[r][3] == side]
-        sheet(os.path.join(out, '%s_CPL_%s.xlsx' % (NAME, name.lower())), name, ['Designator', 'Mid X (mm)', 'Mid Y (mm)', 'Layer', 'Rotation', 'Part number'], rows, [12, 12, 12, 10, 10, 32])
+        rows = [[r, round(place[r][0] + HX, 3), round(place[r][1] + HY, 3), name, place[r][2] % 360, parts[r]['mpn'], parts[r]['lcsc']] for r in sorted(parts, key=natural) if place[r][3] == side]
+        sheet(os.path.join(out, '%s_CPL_%s.xlsx' % (NAME, name.lower())), name, ['Designator', 'Mid X (mm)', 'Mid Y (mm)', 'Layer', 'Rotation', 'Part number', 'LCSC number'], rows, [12, 12, 12, 10, 10, 32, 14])
 
 
 def drawing(out, parts, place):
@@ -99,7 +100,7 @@ def drawing(out, parts, place):
         page.setFont('Helvetica', 8)
         page.drawString(12 * mm, A4[1] - 19 * mm, 'Filled pad = pin 1 (cathode of diodes and LED). Front edge (motors M4, M2) up. Scale 4 : 1. The board has no reference designators on purpose.')
         page.setLineWidth(1)
-        path = page.beginPath(); O = [(-18, -20), (18, -20), (23, -15), (23, 15), (18, 20), (-18, 20), (-23, 15), (-23, -15)]; path.moveTo(X(O[0][0]), Y(O[0][1])); [path.lineTo(X(a), Y(b)) for a, b in O[1:]]; path.close(); page.drawPath(path)
+        path = page.beginPath(); O = plan.OUTL; path.moveTo(X(O[0][0]), Y(O[0][1])); [path.lineTo(X(a), Y(b)) for a, b in O[1:]]; path.close(); page.drawPath(path)
         page.setLineWidth(.4)
         for u in (-15.25, 15.25):
             for v in (-15.25, 15.25):

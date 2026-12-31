@@ -85,7 +85,7 @@ def solve(pos, half=False, sym=False, start=None, it=60, work=(WORK + '/w'), fix
     for n, layers, prio, poly, sl, inner in _AR:                                       # power areas belong to their net
         if prio < 4 or not near(*poly.bounds): continue
         for l in layers: zone.setdefault(n, []).append((l, poly, inner)); [P('O', l, nid(n), 1, *map(float, q), 0.0, .2) for q in sl if near(*q)]
-    for l, bs in ((2, ((-23., 6.2, 23., 22.), (-17.0, -22., 17.2, -6.2), (17.2, -12., 19.15, -4.15))), (4, ((-23., 6.2, 23., 22.), (-23., -22., 23., -6.2), (-23., -6.3, -17.2, 6.3), (17.0, -6.3, 23., 6.3))), (3, ((17.1, -14., 23., -.9),))):      # battery areas of In3 and In2
+    for l, bs in ((2, ((-23., 6.2, 23., 22.), (-17.0, -22., 17.2, -6.2), (17.2, -12., 19.15, -4.15))), (4, ((-23., 6.2, 23., 22.), (-23., -22., 23., -6.2), (-23., -6.3, -17.2, 6.3), (17.0, -6.3, 23., 6.3))), (3, ((17.1, -14., 23., -.9),) if os.environ.get('GND4') else ())):      # battery areas of In3 and In2
         for b in bs: P('K', l, 0, 1, *b, 0.0)
     for s in (1, -1):
         P('K', 3, 0, 1, -17.0, float(min(s * 6.15, s * 22)), 17.0, float(max(s * 6.15, s * 22)), 0.0)

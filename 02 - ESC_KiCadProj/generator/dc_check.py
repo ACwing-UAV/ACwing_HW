@@ -1,7 +1,7 @@
 """DC check of the power path on the saved, filled board: voltage drop, loss, resistance, current density, hottest vias, field at the magnetometer of the flight controller. usage: dc_check.py <board> [A per motor]
 
 Resistive grid over all copper layers. Load: the same current in every motor, in at phase A and out at phase B; the battery carries the sum. Inner layers 70 um (2 oz), outer 35 um, copper at 50 C.
-Tabs, terminals and solder on large pads count as six times the foil. Wires are not counted. Writes /tmp/escm_build/dc.json for thermal.py.
+Tabs, terminals and solder on large pads count as six times the foil. Wires are not counted. Writes dc.json in the work folder for thermal.py.
 """
 from work import WORK
 import json, math, sys

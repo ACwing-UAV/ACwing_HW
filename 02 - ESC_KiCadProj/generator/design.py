@@ -1,4 +1,4 @@
-"""ACwing ESC rev A (46 x 40 mm) - circuit description (single source for schematic, BoM and checks).
+"""ACwing ESC rev A (46 x 44 mm) - circuit description (single source for schematic, BoM and checks).
 
 part(ref, kind, value, footprint, {pin: net}, mpn=..., note=...); a net of None is a no-connect pin.
 Channel k drives motor Mk: M1 rear right, M2 front right, M3 rear left, M4 front left (motor order of the flight controller).
@@ -38,7 +38,7 @@ def buck(u, k, c0, l, lval, lfp, lmpn, out, rt, note):
     """LMR16006X, 700 kHz; SHDN open = on (pull-up inside); k = net suffix, c0 = first capacitor, l = 1 or 3"""
     n = lambda s: s + k
     ic(u, 'LMR16006XDDCR', 'SOT-23-6', {1: ('CB', n('CB_')), 2: ('GND', G), 3: ('FB', n('FB_')), 4: ('SHDN', None), 5: ('VIN', VB), 6: ('SW', n('SW_'))}, mpn='LMR16006XDDCR', lcsc='C87080', note=note)
-    part('L%s' % (1 if l == '1' else 2), 'L', lval, lfp, {1: n('SW_'), 2: out}, mpn=lmpn); part('D%d' % (2 if l == '1' else 3), 'D', '60V 1A', 'D_SOD-123F', {1: n('SW_'), 2: G}, mpn='PMEG6010CEH,115', note='Schottky; second sources: any 60 V 1 A type in SOD-123F')
+    part('L%s' % (1 if l == '1' else 2), 'L', lval, lfp, {1: n('SW_'), 2: out}, mpn=lmpn); part('D%d' % (2 if l == '1' else 3), 'D', '60V 1A', 'D_SOD-123F', {1: n('SW_'), 2: G}, mpn='PMEG6010CEH,115', lcsc='C110797', note='Schottky; second sources: any 60 V 1 A type in SOD-123F')
     C('C%d' % c0, '4.7uF 50V', VB, fp=C08, note='Input capacitor, directly at VIN and at the anode of the diode'); C('C%d' % (c0 + 1), '100nF 25V', n('CB_'), n('SW_'))
     C('C%d' % (c0 + 2), '22uF 25V' if out == VG else '22uF 10V', out, fp=C08)
     if out == VG: C('C%d' % (c0 + 3), '22uF 25V', out, fp=C08)
@@ -58,17 +58,17 @@ sheet('Power')
 block('Battery input 3S-6S (NOT protected against reversal), current shunts, surge protection')
 part('J2', 'PAD', 'BAT +', 'WirePad_3.3x6mm', {1: VI}, names={'1': 'BAT+'}, note='Solder the 470 uF 35 V low-ESR capacitor on the battery leads')
 part('J3', 'PAD', 'BAT -', 'WirePad_3.3x6mm', {1: G}, names={'1': 'BAT-'})
-for r in ('R1', 'R2'): part(r, 'R', '0.3mR 6W', 'R_Shunt_2512_CSS2H', {1: VI, 2: VB}, mpn='CSS2H-2512R-L300F', note='Two in parallel: 0.15 mOhm')
-part('D1', 'TVS', 'SMBJ26A', 'D_SMB', {1: VB, 2: G}, mpn='SMBJ26A', note='Unidirectional 26 V, clamp 42.1 V at 14 A')
+for r in ('R1', 'R2'): part(r, 'R', '0.3mR 6W', 'R_Shunt_2512_CSS2H', {1: VI, 2: VB}, mpn='CSS2H-2512R-L300F', lcsc='C1728652', note='Two in parallel: 0.15 mOhm')
+part('D1', 'TVS', 'SMBJ26A', 'D_SMB', {1: VB, 2: G}, mpn='SMBJ26A', lcsc='C315992', note='Unidirectional 26 V, clamp 42.1 V at 14 A')
 for c in ('C1',): C(c, '4.7uF 50V', VB, fp=C08, note='At the battery input')
 block('Current sense, 15 mV/A: 0.15 mOhm x 100')
 for r, a, b in (('R3', VI, 'SNS_P'), ('R4', VB, 'SNS_N'), ('R5', VI, 'SNS_P'), ('R6', VB, 'SNS_N')): R(r, '2.2R', a, b, note='Kelvin tap at the inner edge of the shunt pad; the pairs average the two shunts')
 ic('U1', 'INA240A3PWR', 'TSSOP-8_4.4x3mm_P0.65mm', {1: ('NC', None), 2: ('IN+', 'SNS_P'), 3: ('IN-', 'SNS_N'), 4: ('GND', G), 5: ('VS', V3), 6: ('REF2', G), 7: ('REF1', G), 8: ('OUT', 'CUR_AMP')}, mpn='INA240A3PWR', lcsc='C544538', note='Gain 100, one direction: 0 V at 0 A, 210 A full scale')
 C('C3', '100nF 25V', V3); R('R7', '100R', 'CUR_AMP', 'CUR'); C('C4', '10nF', 'CUR')
 block('10 V gate supply')
-buck('U2', 'G', 81, '1', '33uH', 'L_Bourns-SRN4018', 'SRN4018-330M', VG, '121k', '0.765 V x (1 + 121/10) = 10.0 V; at 3S it follows the battery')
+buck('U2', 'G', 81, '1', '33uH', 'L_Bourns-SRN4018', 'ANR4018T330M', VG, '121k', '0.765 V x (1 + 121/10) = 10.0 V; at 3S it follows the battery')
 block('3.3 V for controllers and current amplifier')
-buck('U3', '3', 85, '3', '33uH', 'L_Bourns-SRN4018', 'SRN4018-330M', V3, '33.2k', '0.765 V x (1 + 33.2/10) = 3.30 V')
+buck('U3', '3', 85, '3', '33uH', 'L_Bourns-SRN4018', 'ANR4018T330M', V3, '33.2k', '0.765 V x (1 + 33.2/10) = 3.30 V')
 block('Battery voltage 11:1 for the controllers')
 R('R91', '100k', VB, 'VSNS'); R('R92', '10k', 'VSNS'); C('C91', '100nF 25V', 'VSNS')
 block('Link to the board FC, connector J1: 1 VBAT, 2 GND, 3 CUR, 4 TLM, 5-8 M1-M4')
@@ -120,7 +120,7 @@ for k in range(1, 5): channel(k)
 
 # ============================================================================ ORDER CODES OF THE PASSIVES (equivalents allowed)
 MPN = {('100nF 25V', C04): 'GRM155R71E104KE14D', ('10nF', C04): 'GRM155R71H103KA88D', ('1uF 10V', C04): 'GRM155R61A105KE15D', ('220nF 25V', C04): 'GRM155R61E224KE01D', ('100pF 50V', C04): 'GRM1555C1H101JA01D', ('100pF 50V', 'C_0201_0603Metric'): 'GRM0335C1H101JA01D', ('100nF 25V', 'C_0201_0603Metric'): 'GRM033R61E104KE14D',
-       ('4.7uF 50V', C08): 'GRM21BC71H475KE11K', ('4.7uF 25V', C06): 'GRM188R61E475KE11D', ('22uF 10V', C08): 'GRM21BR61A226ME44L', ('22uF 25V', C08): 'GRM21BR61E226ME44L'}
+       ('4.7uF 50V', C08): 'GRM21BC71H475KE11L', ('4.7uF 25V', C06): 'GRM188R61E475KE11D', ('22uF 10V', C08): 'GRM21BR61A226ME44L', ('22uF 25V', C08): 'GRM21BR61E226ME44L'}
 
 
 def resistor(value):
@@ -129,6 +129,14 @@ def resistor(value):
     return 'RC0402FR-07%sL' % (n.replace('.', u) if '.' in n else n + u)
 
 
+# LCSC numbers (JLCPCB assembles from this stock); looked up 31 Dec 2026, stock figures and dates in the specification
+LCSC = {'GRM155R71E104KE14D': 'C77014', 'GRM155R71H103KA88D': 'C77019', 'GRM155R61A105KE15D': 'C76999', 'GRM155R61E224KE01D': 'C162177', 'GRM1555C1H101JA01D': 'C77177', 'GRM21BC71H475KE11L': 'C162320', 'GRM188R61E475KE11D': 'C90057', 'GRM21BR61A226ME44L': 'C441864', 'GRM21BR61E226ME44L': 'C86816',
+        'RC0402FR-0710KL': 'C60490', 'RC0402FR-07100KL': 'C60491', 'RC0402FR-07100RL': 'C106232', 'RC0402FR-07121KL': 'C112303', 'RC0402FR-072R2L': 'C327251', 'CR0402J3R30Q10Z': 'C2835759', '0402WGF3322TCE': 'C122548',
+        'YC124-FR-0710KL': 'C136853', 'YC124-FR-072K2L': 'C728724', 'YC124-FR-0722KL': 'C728720', 'ANR4018T330M': 'C7427100'}
+OTHER = {'3.3R': 'CR0402J3R30Q10Z', '33.2k': '0402WGF3322TCE'}      # values not on stock at LCSC in the Yageo series: Ever Ohms 5 % (gate resistors), Uniroyal 1 %
+
+
 for _p in PARTS.values():
-    if not _p['mpn'] and _p['kind'] == 'R': _p['mpn'] = resistor(_p['value'])
+    if not _p['mpn'] and _p['kind'] == 'R': _p['mpn'] = OTHER.get(_p['value']) or resistor(_p['value'])
     if not _p['mpn'] and _p['kind'] == 'C': _p['mpn'] = MPN[_p['value'], _p['fp']]
+    _p['lcsc'] = _p['lcsc'] or LCSC.get(_p['mpn'], '')

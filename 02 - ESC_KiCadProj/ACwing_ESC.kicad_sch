@@ -9,7 +9,7 @@
 		(date "2026-12-30")
 		(rev "A")
 		(company "ACwing - Andrea Cirillo")
-		(comment 1 "46 x 40 mm, 8 layers, for Mech B1. FC link: J1 of the board FC")
+		(comment 1 "46 x 44 mm, 6 layers, JLCPCB. FC link: J1 of the board FC")
 		(comment 2 "Generated from generator/design.py")
 	)
 	(lib_symbols)
