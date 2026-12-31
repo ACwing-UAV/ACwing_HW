@@ -46,7 +46,7 @@ Details of the FC: `ACwing_FC_HANDOVER_MECH.md`. MOSFETs, chips, coils and shunt
 - **Adapter 45 → 30.5 mm**, assembled beforehand, about 3.6 g [E]. Posts inside the core do not fit: the hole axis is 1.16 mm from the wall of the bay.
 - The 45 mm screws stay, they hold the arms; their nuts lie partly under the ESC.
 - GPS: the arches (v 17 … 21.6) and the cover posts do not fit. Link strips 45 → 30.5 below the GPS, about 2 g [E]; new fixing for the cover.
-- Air: openings in the gap between ESC and FC, **none above the FC**: 5 % of the propeller wake at the barometer is 0.4 m of height [C]. In still air the ESC carries only 3.2 A per motor.
+- Air: openings in the gap between ESC and FC, **none above the FC**: 5 % of the propeller wake at the barometer is 0.4 m of height [C]. In still air the ESC carries only 3.1 A per motor.
 
 ## 4. Cable FC – ESC
 
