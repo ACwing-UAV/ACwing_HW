@@ -2,6 +2,8 @@
 
 **Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-30 · Only what changes against the former FC B. Pins: [pin map](ACwing_FC_pinmap.md), board: [specification](ACwing_FC_spec.md).
 
+> **State on 2026-12-31, evening:** firmware main `e104ebc` has its own board `fc_a` with the IMU and compass matrices of section 3, the corrected calibration tools, the red LED and the buzzer. What is still to do is in [ACwing_revA_HANDOVER_FW.md](../04%20-%20System_Docs/ACwing_revA_HANDOVER_FW.md); this page stays for pins, positions and axes.
+
 ## 1. Pins: no change
 
 Compared pin by pin in the two `design.py`: 100 pins of the STM32H743 and all pins of the STM32WB5MMG, **0 differences** in nets and peripherals. New since 2026-12-31: R70, 10 kΩ from WB_BOOT0 (PB14) to ground. For the ROM bootloader of the module drive PB14 high, push-pull. Sensors, bus addresses, dividers and ESC links are the same.
