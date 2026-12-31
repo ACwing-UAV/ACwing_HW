@@ -2,7 +2,7 @@
 
 **Project:** ACwing · **Author:** Andrea Cirillo · **Overview:** [repository README](../../Readme.md)
 
-![ACwing_Flow](ACwing_Flow_pcb.png)
+![ACwing_Flow](ACwing_Flow_3D.png)
 
 > **Revisions.** Rev A is the first released revision. It was never built, so it is still rev A after the new layout below.
 > Older layout notes are in the git history of this file.
@@ -37,13 +37,13 @@ connects to the FC expansion bus (Qwiic) with a standard JST SH 4-pin cable.
 ## Contents
 | File | What |
 |---|---|
-| `ACwing_Flow_pcb.png` | top and bottom renders of the assembled board |
+| `ACwing_Flow_top.png`, `ACwing_Flow_bottom.png` | renders of the assembled board |
+| `ACwing_Flow_production/ACwing_Flow_order_notes.txt` | **start here for an order**: PCBWay or JLCPCB |
 | [`ACwing_Flow_schematic.pdf`](ACwing_Flow_schematic.pdf) | schematic |
-| `ACwing_Flow_BoM.xlsx` | BoM, 29 parts on 16 lines, with LCSC numbers |
-| `ACwing_Flow_CPL.xlsx`, `ACwing_Flow_assembly.pdf` | positions (origin = lower left corner, KiCad rotations) and assembly drawing |
-| `ACwing_Flow_gerber.zip` | Gerber (2 copper layers), Excellon drill files, IPC-D-356 netlist, origin at the lower left corner |
+| `…_production/ACwing_Flow_BoM.xlsx`, `…_JLCPCB_BoM.xlsx` | parts for PCBWay and for JLCPCB: 29 on 16 lines |
+| `…_production/ACwing_Flow_CPL.xlsx`, `…_JLCPCB_CPL.xlsx`, `…_assembly.pdf` | positions (coordinates of the Gerber files, KiCad rotations) and assembly drawing |
+| `…_production/ACwing_Flow_gerber.zip` | Gerber (2 copper layers), Excellon drill files, IPC-D-356 netlist |
 | `ACwing_Flow_audit.txt` | rules of [ACwing_board_rules.md](../04%20-%20System_Docs/ACwing_board_rules.md) measured on the Gerber files |
-| `ACwing_Flow_DRC.rpt` | KiCad DRC report (0 violations, 0 unconnected pads) |
 | `ACwing_Flow.step`, `ACwing_Flow_3D.png` | STEP of the assembled board; 3D renders (top, isometric, bottom) |
 | `ACwing_Flow_mech_outline.dxf` | mechanical outline for the frame design |
 
@@ -84,7 +84,7 @@ KiCad sources in [`04 - FLOW_KiCadProj/`](../../04%20-%20FLOW_KiCadProj/):
 - Mount it parallel to the propeller plane, no window in front of the sensors.
 
 ## PCB
-- 2 layers, 1 oz, 1.0 mm, blue mask. Clearance ≥ 0.11 mm everywhere, also between copper of the same net; tracks ≥ 0.13 mm; vias 0.45 / 0.2 mm,
+- 2 layers, 1 oz, 1.0 mm, blue mask. Clearance ≥ 0.11 mm everywhere, also between copper of the same net; tracks ≥ 0.13 mm; vias 0.50 / 0.2 mm (0.46 where there is no room),
   all outside SMD pads and outside the artwork.
 - The back is ground in one piece.
 
@@ -96,13 +96,17 @@ KiCad sources in [`04 - FLOW_KiCadProj/`](../../04%20-%20FLOW_KiCadProj/):
 | Pin to capacitor | PMW3901 1.2 to 1.3 mm, ToF 1.5 / 2.4 mm, MCU 2.2 mm, regulator 0.8 / 1.8 mm |
 
 ## To check before ordering
-1. **PMW3901 land pattern and optical axis, against the PixArt package drawing of the part you buy.** The STEP model has the lens
-   0.45 mm off the package centre, while the frame uses the package centre; this could not be confirmed. If the drawing shows the offset,
-   only the opening in the frame has to move.
+1. **PMW3901 land pattern: checked** on 2026-12-31 against figures 3 and 6 of the PixArt data sheet and a second public footprint: no difference.
+   The lens axis is 0.25 / 0.38 mm off the package centre, so at (−0.25, −5.82) on the board. The tolerance of 0.5 mm of the frame opening covers it.
 2. **PMW3901 lens.** LN03-ZSZ is a separate item: check that it comes with the part. It is fitted by hand after reflow.
 3. Pin 1 and rotations of U1 to U4 and D1 in the assembler's preview. The CPL holds plain KiCad rotations: JLCPCB needs its own
    corrections (U2 +270°).
 
+## For the firmware (review of 2026-12-31, calculated or from data sheets)
+- The supply of the PMW3901 rises faster (0.1 ms) than its data sheet asks: hold NRESET low, release it 50 ms after power-up, then send the software reset.
+- PMW3901: 0–40 °C, at least 110 lux, from 80 mm. ToF: 0.8 m guaranteed over a dark floor, 0.7 m in the sun. Position hold needs both: first tests indoors, up to 0.8 m.
+- Option without a change of copper: VL53L4CX, same pins and size, more range indoors, another driver.
+
 ## Regeneration
 `generator/make.sh` builds schematic and board from `design.py` (circuit) and `place.py` (placement) and checks them;
-`generator/publish.sh` writes the files of this folder. Needs the text-to-cad CLI, gcc, shapely, ezdxf, reportlab and openpyxl.
+`99 - Tools/publish.sh` writes the files of this folder. Needs the text-to-cad CLI, gcc, shapely, ezdxf, reportlab and openpyxl.
