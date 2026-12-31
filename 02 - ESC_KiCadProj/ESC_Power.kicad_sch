@@ -1,5 +1,5 @@
 (kicad_sch
-	(version 20260306)
+	(version 20261025)
 	(generator "eeschema")
 	(generator_version "10.99")
 	(uuid "f35c8ccf-17b2-5dce-99b6-b00c0a1bf5b7")
@@ -7870,7 +7870,7 @@
 				)
 			)
 		)
-		(property "Footprint" "ACwing_ESC:WirePad_3.3x6mm"
+		(property "Footprint" "ACwing_ESC:WirePad_3.3x5mm"
 			(at 144.78 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -8286,7 +8286,7 @@
 				)
 			)
 		)
-		(property "Footprint" "ACwing_ESC:WirePad_3.3x6mm"
+		(property "Footprint" "ACwing_ESC:WirePad_3.3x5mm"
 			(at 58.42 35.56 0)
 			(hide yes)
 			(show_name no)

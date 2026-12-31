@@ -35,7 +35,7 @@ Folders `ACwing_…_production`: order notes with the questions to the maker, co
 
 ## 4. Wiring rules found by the review
 
-1. **BAT− under the plug of J1**, 5 mm below the pads, twisted with BAT+ from there. Field at the GPS compass at 34 A: 2.5 µT; 5.0 µT when the lead goes round the plug; 10.2 µT with 40 mm untwisted [C]. Never over the plug.
+1. **Battery leads: straight out and twisted from about 10 mm outside the board.** Replaced on 2026-12-31: J1 of the ESC now stands in front of both pads, so no lead has to pass under the plug. Field at the GPS compass at 34 A about 2.6 µT, 5–7 µT with 40 mm untwisted [C].
 2. **Lock both plugs of J1.** The FC lives 0.3 ms without them [C]; a reset in flight is a crash.
 3. Two capacitors of 470 µF in parallel above 6 A per motor for more than some seconds.
 4. After unplugging wait 20 s before plugging in again.

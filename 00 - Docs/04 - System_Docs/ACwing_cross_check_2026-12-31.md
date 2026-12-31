@@ -21,7 +21,7 @@ Checks repeated after all changes: ESC 0 findings in DRC, ERC and parity; FC the
 
 In the first layout J1 of the ESC, its plug and 52 mm² of ESC copper lay in the zone the FC keeps free for the antenna, 13.5 mm below the module. Bluetooth is the only control and kill link indoors.
 
-**Decision of the owner (2026-12-31): J1 moves to the right edge, between the battery pads. Done.** The zone of the antenna is free of plug and cable.
+**Decision of the owner (2026-12-31): J1 moves to the right edge, between the battery pads. Done.** The zone of the antenna is free of plug and cable. **The same evening he moved it to the front of both pads:** short pads side by side, no lead across the plug. The column on the right below is the state before that; the present figures are in the ESC specification, section 4.
 
 Effect on the antenna by a rough model (`99 - Tools/antenna_check`), against a stack without the link: mean −0.2 dB, weakest directions +0.5 dB; at the left edge it was −2 dB, at most −4 dB there. Only the differences count; measure the signal strength on the first stack and fly with the ELRS receiver as second kill link (firmware item 5).
 
@@ -59,7 +59,7 @@ Later: bidirectional DShot, CRSF telemetry, moving notch filter, pass-through fo
 | 5 | GPS: arches and cover do not fit the 50 mm board; link strips 45 → 30.5 mm, about 2 g, new fixing of the cover |
 | 6 | 470 µF at the ESC pads, not at the plug |
 | 7 | FC grommets at most 0.8 N/mm per corner (the lighter FC moves the resonance to 96 Hz); ESC rigid |
-| 8 | Cable clip at the front right corner (propeller, BAT+ lead, wires of M2); receiver seat forward past v = 22 mm |
+| 8 | Cable clip at the front right corner (propeller, wires of M2); receiver seat forward past v = 22 mm |
 | 9 | Air openings between ESC and FC; ASA or PC instead of PETG next to the ESC |
 | 10 | Mass outdoors 244–255 g: weigh before counting on less than 250 g |
 
