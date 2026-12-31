@@ -6932,6 +6932,17 @@
 				)
 			)
 		)
+		(property "Note" "TI asks for at least 10 uF at GVDD"
+			(at 20.32 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "0f7e6d48-cf95-52e0-a7a3-7bed880f9e76")
 		)

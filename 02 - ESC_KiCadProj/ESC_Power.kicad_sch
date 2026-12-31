@@ -1764,7 +1764,7 @@
 	)
 	(rectangle
 		(start 195.58 104.14)
-		(end 317.5 177.8)
+		(end 317.5 210.82)
 		(stroke
 			(width 0.15)
 			(type dash)
@@ -1811,8 +1811,8 @@
 		(uuid "5b16938b-f375-5f65-a192-063cb573d98f")
 	)
 	(rectangle
-		(start 195.58 182.88)
-		(end 317.5 256.54)
+		(start 195.58 215.9)
+		(end 317.5 289.56)
 		(stroke
 			(width 0.15)
 			(type dash)
@@ -1820,7 +1820,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "8db09050-dc0a-50bb-bb68-62e5e5fa410a")
+		(uuid "88be1cc5-e4d0-55aa-b1f3-4dc7c7f42c57")
 	)
 	(rectangle
 		(start 195.58 66.04)
@@ -1857,18 +1857,6 @@
 			(type none)
 		)
 		(uuid "fd671acf-74dd-55df-8756-c8ed97209135")
-	)
-	(text "Mounting holes and fiducials"
-		(exclude_from_sim no)
-		(at 196.78 186.08 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "06956e94-3565-57cd-8602-07f34359ef84")
 	)
 	(text "10 V gate supply"
 		(exclude_from_sim no)
@@ -1941,6 +1929,18 @@
 			(justify left bottom)
 		)
 		(uuid "9b7780c6-3f55-514e-9186-dd086eefbd66")
+	)
+	(text "Mounting holes and fiducials"
+		(exclude_from_sim no)
+		(at 196.78 219.1 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "bed9679f-a597-5cdf-a350-c5a37e952be1")
 	)
 	(text "3.3 V for controllers and current amplifier"
 		(exclude_from_sim no)
@@ -3266,6 +3266,28 @@
 	)
 	(global_label "GND"
 		(shape passive)
+		(at 203.2 185.42 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "972c67a0-042f-5652-a0c8-ad3345449231")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 203.2 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape passive)
 		(at 81.28 261.62 270)
 		(effects
 			(font
@@ -4034,6 +4056,28 @@
 			)
 		)
 	)
+	(global_label "3V3"
+		(shape passive)
+		(at 302.26 152.4 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "f0a8fb83-ce07-510e-8f03-28a8774aaaa8")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 302.26 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "GND"
 		(shape passive)
 		(at 60.96 228.6 270)
@@ -4689,7 +4733,7 @@
 	)
 	(symbol
 		(lib_id "ACwing_ESC:HOLE")
-		(at 264.16 203.2 0)
+		(at 264.16 236.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4699,7 +4743,7 @@
 		(dnp no)
 		(uuid "18f807e0-781c-589c-8c3e-a8aa408cebc9")
 		(property "Reference" "H4"
-			(at 266.36 202.6 0)
+			(at 266.36 235.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4710,7 +4754,7 @@
 			)
 		)
 		(property "Value" "M3 grommet"
-			(at 266.36 204.6 0)
+			(at 266.36 237.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4721,7 +4765,7 @@
 			)
 		)
 		(property "Footprint" "ACwing_ESC:MountingHole_4.0mm_M3_Grommet"
-			(at 264.16 203.2 0)
+			(at 264.16 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4732,7 +4776,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 264.16 203.2 0)
+			(at 264.16 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4743,7 +4787,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 264.16 203.2 0)
+			(at 264.16 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5270,7 +5314,7 @@
 	)
 	(symbol
 		(lib_id "ACwing_ESC:HOLE")
-		(at 243.84 203.2 0)
+		(at 243.84 236.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5280,7 +5324,7 @@
 		(dnp no)
 		(uuid "295f560b-92f5-53a6-b99a-83cd2d47ee1b")
 		(property "Reference" "H3"
-			(at 246.04 202.6 0)
+			(at 246.04 235.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5291,7 +5335,7 @@
 			)
 		)
 		(property "Value" "M3 grommet"
-			(at 246.04 204.6 0)
+			(at 246.04 237.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5302,7 +5346,7 @@
 			)
 		)
 		(property "Footprint" "ACwing_ESC:MountingHole_4.0mm_M3_Grommet"
-			(at 243.84 203.2 0)
+			(at 243.84 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5313,7 +5357,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 243.84 203.2 0)
+			(at 243.84 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5324,7 +5368,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 243.84 203.2 0)
+			(at 243.84 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5344,7 +5388,7 @@
 	)
 	(symbol
 		(lib_id "ACwing_ESC:HOLE")
-		(at 302.26 203.2 0)
+		(at 302.26 236.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5354,7 +5398,7 @@
 		(dnp no)
 		(uuid "2bf5b731-0dcb-5fd9-b61e-980f458914d2")
 		(property "Reference" "FID2"
-			(at 304.46 202.6 0)
+			(at 304.46 235.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5365,7 +5409,7 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 304.46 204.6 0)
+			(at 304.46 237.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5376,7 +5420,7 @@
 			)
 		)
 		(property "Footprint" "ACwing_ESC:Fiducial_1mm_Mask2mm"
-			(at 302.26 203.2 0)
+			(at 302.26 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5387,7 +5431,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 302.26 203.2 0)
+			(at 302.26 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5398,7 +5442,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 302.26 203.2 0)
+			(at 302.26 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5783,7 +5827,7 @@
 	)
 	(symbol
 		(lib_id "ACwing_ESC:HOLE")
-		(at 203.2 203.2 0)
+		(at 203.2 236.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5793,7 +5837,7 @@
 		(dnp no)
 		(uuid "334e3f56-f537-55be-be57-38b124ccdee2")
 		(property "Reference" "H1"
-			(at 205.4 202.6 0)
+			(at 205.4 235.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5804,7 +5848,7 @@
 			)
 		)
 		(property "Value" "M3 grommet"
-			(at 205.4 204.6 0)
+			(at 205.4 237.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5815,7 +5859,7 @@
 			)
 		)
 		(property "Footprint" "ACwing_ESC:MountingHole_4.0mm_M3_Grommet"
-			(at 203.2 203.2 0)
+			(at 203.2 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5826,7 +5870,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 203.2 203.2 0)
+			(at 203.2 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5837,7 +5881,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 203.2 203.2 0)
+			(at 203.2 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6385,7 +6429,7 @@
 	)
 	(symbol
 		(lib_id "ACwing_ESC:HOLE")
-		(at 284.48 203.2 0)
+		(at 284.48 236.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6395,7 +6439,7 @@
 		(dnp no)
 		(uuid "54a1c9d0-2209-5f02-be4d-04395df082fa")
 		(property "Reference" "FID1"
-			(at 286.68 202.6 0)
+			(at 286.68 235.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6406,7 +6450,7 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 286.68 204.6 0)
+			(at 286.68 237.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6417,7 +6461,7 @@
 			)
 		)
 		(property "Footprint" "ACwing_ESC:Fiducial_1mm_Mask2mm"
-			(at 284.48 203.2 0)
+			(at 284.48 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6428,7 +6472,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 284.48 203.2 0)
+			(at 284.48 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6439,7 +6483,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 284.48 203.2 0)
+			(at 284.48 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6667,6 +6711,83 @@
 			(project "ACwing_ESC"
 				(path "/9997a504-7c5d-5e49-a7ad-328de1b6c26e/a3691dc8-478a-511b-931c-263a5f471197"
 					(reference "D3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ACwing_ESC:TP")
+		(at 302.26 157.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7b496fad-8023-5ffe-b8fc-706b730164a2")
+		(property "Reference" "TP4"
+			(at 304.46 156.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "3V3"
+			(at 304.46 158.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "ACwing_ESC:TestPoint_Pad_D1.0mm"
+			(at 302.26 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 302.26 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 302.26 157.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "500e8168-80fe-5653-a259-f106d40efa53")
+		)
+		(instances
+			(project "ACwing_ESC"
+				(path "/9997a504-7c5d-5e49-a7ad-328de1b6c26e/a3691dc8-478a-511b-931c-263a5f471197"
+					(reference "TP4")
 					(unit 1)
 				)
 			)
@@ -7917,7 +8038,7 @@
 	)
 	(symbol
 		(lib_id "ACwing_ESC:HOLE")
-		(at 223.52 203.2 0)
+		(at 223.52 236.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7927,7 +8048,7 @@
 		(dnp no)
 		(uuid "b3b7fb76-10d1-5f43-8293-0c9dc2195c37")
 		(property "Reference" "H2"
-			(at 225.72 202.6 0)
+			(at 225.72 235.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7938,7 +8059,7 @@
 			)
 		)
 		(property "Value" "M3 grommet"
-			(at 225.72 204.6 0)
+			(at 225.72 237.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7949,7 +8070,7 @@
 			)
 		)
 		(property "Footprint" "ACwing_ESC:MountingHole_4.0mm_M3_Grommet"
-			(at 223.52 203.2 0)
+			(at 223.52 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7960,7 +8081,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 223.52 203.2 0)
+			(at 223.52 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7971,7 +8092,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 223.52 203.2 0)
+			(at 223.52 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8369,7 +8490,7 @@
 	)
 	(symbol
 		(lib_id "ACwing_ESC:HOLE")
-		(at 223.52 236.22 0)
+		(at 223.52 269.24 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8379,7 +8500,7 @@
 		(dnp no)
 		(uuid "c0afec9f-c7b2-5e7d-b291-4be4622e5348")
 		(property "Reference" "FID4"
-			(at 225.72 235.62 0)
+			(at 225.72 268.64 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8390,7 +8511,7 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 225.72 237.62 0)
+			(at 225.72 270.64 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8401,7 +8522,7 @@
 			)
 		)
 		(property "Footprint" "ACwing_ESC:Fiducial_1mm_Mask2mm"
-			(at 223.52 236.22 0)
+			(at 223.52 269.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8412,7 +8533,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 223.52 236.22 0)
+			(at 223.52 269.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8423,7 +8544,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 223.52 236.22 0)
+			(at 223.52 269.24 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8837,7 +8958,7 @@
 	)
 	(symbol
 		(lib_id "ACwing_ESC:HOLE")
-		(at 203.2 236.22 0)
+		(at 203.2 269.24 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8847,7 +8968,7 @@
 		(dnp no)
 		(uuid "daf98890-3732-5657-8442-db4705fc91e5")
 		(property "Reference" "FID3"
-			(at 205.4 235.62 0)
+			(at 205.4 268.64 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8858,7 +8979,7 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 205.4 237.62 0)
+			(at 205.4 270.64 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8869,7 +8990,7 @@
 			)
 		)
 		(property "Footprint" "ACwing_ESC:Fiducial_1mm_Mask2mm"
-			(at 203.2 236.22 0)
+			(at 203.2 269.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8880,7 +9001,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 203.2 236.22 0)
+			(at 203.2 269.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8891,7 +9012,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 203.2 236.22 0)
+			(at 203.2 269.24 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9006,6 +9127,83 @@
 			(project "ACwing_ESC"
 				(path "/9997a504-7c5d-5e49-a7ad-328de1b6c26e/a3691dc8-478a-511b-931c-263a5f471197"
 					(reference "C3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ACwing_ESC:TP")
+		(at 203.2 190.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e90a0bf8-b15f-5cde-a60f-25d8059a9039")
+		(property "Reference" "TP5"
+			(at 205.4 189.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 205.4 191.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "ACwing_ESC:TestPoint_Pad_D1.0mm"
+			(at 203.2 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 203.2 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 203.2 190.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "30c50d79-cf47-552f-96ea-01ae8f1459be")
+		)
+		(instances
+			(project "ACwing_ESC"
+				(path "/9997a504-7c5d-5e49-a7ad-328de1b6c26e/a3691dc8-478a-511b-931c-263a5f471197"
+					(reference "TP5")
 					(unit 1)
 				)
 			)

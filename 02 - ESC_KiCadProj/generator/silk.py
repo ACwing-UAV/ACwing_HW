@@ -39,29 +39,36 @@ def terminals(a, n, first, side, v):
 
 
 def content(a):
-    # battery: the name stands in front of its pad, both the same size (pads on the top only)
-    a.wires(['J2'], 'BAT+', [pole('+', 1.15, 2), pole('+', 1.1, 1.9)], (19.9, 10.4), 'F', .5)
-    a.wires(['J3'], 'BAT-', [pole('-', 1.15, 2), pole('-', 1.1, 1.9)], (19.9, -5.7), 'F', .5)
+    # battery: the names stand upright on the inner side of their pads, both the same size (pads on the top only); FC in the same column and direction
+    a.wires(['J2'], 'BAT+', [pole('+', 1.15, 1.6), pole('+', 1.1, 1.5)], (17.7, 8.0), 'F', .5, rot=90)
+    a.wires(['J3'], 'BAT-', [pole('-', 1.15, 1.6), pole('-', 1.1, 1.5)], (17.7, -10.0), 'F', .5, rot=90)
     # motors: between pads and edge, in the middle of the three pads, at the same place on both sides
     for s, first in (('F', 1), ('B', 4)):
         for n, su, sv in MOTORS:
             a.wires(['J%d%d' % (n, k + first) for k in range(3)], 'M%d' % n, [word('M%d' % n, 1.3, .22, .28)], (su * 5.85, sv * 20.85), s, .1)
             terminals(a, n, first, s, sv * 20.85)
-    # link to the FC: no room for the card between connector, fiducial and hole, so the letters alone at the front end
+    # link to the FC: letters at the front end of the contacts, pin 1 is at the rear end
     a.pin_one(['J1'])
-    a.seek('name FC', [word('FC', 1.05, .18, .26), word('FC', 1, .18, .24), word('FC', 1, .18, .22, .85)], [(-20.4, 14.2)], 'F', .6, .05)
+    # its name on the card of the family, upright beside the contacts and in the middle of the connector: at its ends stand the names of the battery pads
+    a.seek('card FC', [tag_small('FC', 1, h, .18, hi, e, g) for h, hi, e, g in ((1.1, 1.4, .38, .27), (1, 1.35, .38, .27), (1, 1.25, .38, .27), (1, 1.2, .36, .22))], [(16.1, -1.2)], 'F', .9, .05, rots=(90,))
     logo_top(a)
-    # programming pads: one letter, C = SWCLK (top), D = SWDIO (bottom)
+    # programming pads, all on the bottom: C = SWCLK, D = SWDIO, with the number of the motor
     for n in (1, 2, 3, 4):
-        a.pad_name('TP%d2' % n, 'C', net='SWCLK of one ESC', rots=(0, 90), wides=(1,), far=1)
-        a.pad_name('TP%d1' % n, 'D', net='SWDIO of one ESC', rots=(0, 90), wides=(1,), far=1)
+        for k, c, w in ((2, 'C', 'SWCLK'), (1, 'D', 'SWDIO')):
+            a.pad_name('TP%d%d' % (n, k), '%s%d' % (c, n), '%s|%d' % (c, n), net='%s%d' % (w, n), rots=(0, 90), wides=(1, .85), far=1, prefer=('N' if n in (2, 4) else 'S') if c == 'C' else 'SNEW')
     for r, n in (('TP3', 'V10'), ('TP2', 'GND'), ('TP1', '3V3')):
-        a.pad_name(r, n, rots=(0, 90), far=.6)
+        a.pad_name(r, n, rots=(0, 90), far=.6 if r in ('TP1', 'TP2', 'TP3') else 2.4)
+
+
+def fixture(a):
+    """Names of the supply pads of the fixture, last: they must not displace the arcs."""
+    a.pad_name('TP5', 'GND', 'G', rots=(0, 90), far=1.2, wides=(1, .85))
+    a.pad_name('TP4', '3V3', rots=(0, 90), far=1.2, wides=(1, .85))
 
 
 def logo_top(a):
-    """Largest logo between the battery pads, measured with its real shape; in the middle of the free height."""
-    places = sorted(((19.7 + i * .05, -1.15 + j * .05) for i in range(-6, 5) for j in range(-14, 15)), key=lambda q: abs(q[1] + 1.15) + abs(q[0] - 19.6))
+    """Logo on the free left strip, opposite the FC link."""
+    places = sorted(((-19.58 + i * .01, 2.9 + j * .02) for i in range(-4, 5) for j in range(-40, 20)), key=lambda q: abs(q[1] - 2.9) + abs(q[0] + 19.58))
     for h in (5.5, 5.4):
         for u, v in places:
             g = a.put(logo(h), u, v)
@@ -100,4 +107,4 @@ def decorate(a):
 
 
 if __name__ == '__main__':
-    sys.exit(run(lambda a: (content(a), brand(a), decorate(a)), sys.argv[1] if len(sys.argv) > 1 else HERE + '/../ACwing_ESC.kicad_pcb', **SETUP))
+    sys.exit(run(lambda a: (content(a), brand(a), decorate(a), fixture(a)), sys.argv[1] if len(sys.argv) > 1 else HERE + '/../ACwing_ESC.kicad_pcb', **SETUP))

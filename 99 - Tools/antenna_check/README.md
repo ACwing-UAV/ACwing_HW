@@ -6,10 +6,10 @@ Loss against the same stack without the link, dB (2026-12-31):
 
 | Place of J1 on the ESC | mean over all directions | weakest 10 % of the directions near the horizon |
 |---|---|---|
-| left edge, top (as built), wires at the same level | 0.1 gain | −2.1 (−3.8 in the worst variation) |
+| left edge, top (first layout), wires at the same level | 0.1 gain | −2.1 (−3.8 in the worst variation) |
 | left edge, top, wires led below the ESC | 0.1 gain | −1.5 |
 | left edge, bottom | −0.3 | −2.2 |
-| right edge, between the battery pads | −0.2 | +0.5 |
+| **right edge, between the battery pads (chosen)** | −0.2 | +0.5 |
 
 Cutting the ESC copper back in the antenna zone changes less than 0.3 dB.
 

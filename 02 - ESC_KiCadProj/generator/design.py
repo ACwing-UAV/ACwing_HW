@@ -78,6 +78,7 @@ block('Programming pads')
 for i in range(1, 5):
     part('TP%d1' % i, 'TP', 'DIO %d' % i, 'TestPoint_Pad_D1.0mm', {1: 'SWDIO%d' % i}); part('TP%d2' % i, 'TP', 'CLK %d' % i, 'TestPoint_Pad_D1.0mm', {1: 'SWCLK%d' % i})
 part('TP1', 'TP', '3V3', 'TestPoint_Pad_D1.0mm', {1: V3}); part('TP2', 'TP', 'GND', 'TestPoint_Pad_D1.0mm', {1: G}); part('TP3', 'TP', '10V', 'TestPoint_Pad_D1.0mm', {1: VG})
+part('TP4', 'TP', '3V3', 'TestPoint_Pad_D1.0mm', {1: V3}); part('TP5', 'TP', 'GND', 'TestPoint_Pad_D1.0mm', {1: G})          # on the bottom with all SWDIO and SWCLK pads: the fixture touches one side only
 block('Mounting holes and fiducials')
 for i in range(1, 5): part('H%d' % i, 'HOLE', 'M3 grommet', 'MountingHole_4.0mm_M3_Grommet', {})
 for i in range(1, 5): part('FID%d' % i, 'HOLE', 'Fiducial', 'Fiducial_1mm_Mask2mm', {})

@@ -1,4 +1,4 @@
-"""Exact spacing of the inner tracks: shifts tracks sideways (directions kept, vias stay) by the few hundredths the 0.05 mm grid cannot give. usage: spread.py <routes in> <routes out>
+"""Exact spacing of the inner tracks: shifts tracks sideways (directions kept, vias stay) by the few hundredths the 0.05 mm grid cannot give. usage: spread.py <routes in> <routes out> [push]   push: a via closer than that much below the gap still moves the track (default 0.02 mm)
 Linear programme, repeated: smallest movement so that all gaps on the inner layers reach 0.20 mm with 0.16 mm tracks."""
 import collections, json, math, sys
 import numpy as np
@@ -7,7 +7,7 @@ from scipy.sparse import coo_matrix
 from shapely.geometry import LineString, Point
 from shapely.strtree import STRtree
 import plan, rt
-R = json.load(open(sys.argv[1])); NEED, AIM = .2, .2015; key = lambda n, l, p: (n, l, round(p[0], 3), round(p[1], 3)); L = {i for i, x in enumerate(rt.LN) if x[:2] == 'In'}
+R = json.load(open(sys.argv[1])); NEED, AIM, PUSH = .2, .2015, float(sys.argv[3]) if len(sys.argv) > 3 else .02; key = lambda n, l, p: (n, l, round(p[0], 3), round(p[1], 3)); L = {i for i, x in enumerate(rt.LN) if x[:2] == 'In'}
 for n, rows in R.items():                                                       # split tracks where another end or a via of the net meets them
     out = []
     for q in rows:
@@ -30,7 +30,7 @@ FIX |= {k for k, c in end.items() if c == 1}                                    
 idx = {k: i for i, k in enumerate(k for k in P if k not in FIX)}; N = len(idx); W = .16
 ring = lambda n, l, u, v: l == 'In2.Cu' and n[:4] == 'VBAT' or l == 'In3.Cu' and (n == 'VBAT' and (u < 19.3 or v > 6) or n == 'GND' or n[0] == 'M') or l == 'In4.Cu' and n[0] in 'GM'          # vias keep their ring only where the layer carries their net
 def obstacles(l):
-    o = [(n, Point(p), .225 if l in rt.touched(rows, q) else .1) for n, p, _, _, rows, q in VIAS]
+    o = [(n, Point(p), .225 if l in rt.touched(rows, q) or n == 'GND' and rt.LN[l] != 'In2.Cu' else .1) for n, p, _, _, rows, q in VIAS]
     return o + [(n, Point(u, v), s / 2 if ring(n, rt.LN[l], u, v) else dr / 2) for n, u, v, s, dr in plan.VIAS]
 OB = {l: obstacles(l) for l in L}
 for rnd in range(8):
@@ -44,7 +44,7 @@ for rnd in range(8):
             at(S[i][2], 1 - t, w, row); at(S[i][3], t, w, row)
             if j is not None: c, d = P[S[j][2]], P[S[j][3]]; f = d - c; u = np.clip(np.dot(r - c, f) / max(f @ f, 1e-12), 0, 1); at(S[j][2], -(1 - u), w, row); at(S[j][3], -u, w, row)
             gap = g - W / 2 - rad; short.append((round(float(NEED - gap), 4), S[i][0], l, tuple(map(float, pt.round(2))))) if gap < NEED - .0005 else None
-            need = AIM if j is not None or gap >= NEED - .02 else gap
+            need = AIM if j is not None or gap >= NEED - PUSH else gap
             if row: A.append(({k: -v for k, v in row.items()}, gap - need))
         near = lambda g, p: np.array(g.interpolate(g.project(Point(p))).coords[0])
         for i, g in enumerate(G):

@@ -35,6 +35,7 @@ CHEVRON = (1.5, .95, .42)       # half width, rise, thickness
 NETS = {'phase A': r'M\dA$', 'phase C': r'M\dC$', 'GND': r'^/?GND$', '3V3': r'3V3', '5V': r'5V|VBUS', 'BAT': r'VBAT|BAT', 'NC': r'^unconnected', 'CUR': r'^CUR', 'TLM': r'^TLM', 'SDA': r'SDA', 'SCL': r'SCL', 'RX': r'RX', 'TX': r'TX',
         'DIO': r'^SWDIO$', 'CLK': r'^SWCLK$', 'RST': r'^(NRST|RESET_N)$', 'BLE DIO': r'^WB_SWDIO$', 'BLE CLK': r'^WB_SWCLK$', 'BLE RST': r'^WB_NRST$', 'PRG': r'^PRG$',
         'BAT+': r'^VBAT_IN$', 'BAT-': r'^GND$', '+': r'^VBAT_IN$', '-': r'^GND$', 'V10': r'^V10$', 'SWCLK of one ESC': r'^SWCLK\d$', 'SWDIO of one ESC': r'^SWDIO\d$', 'FC': r'^VBAT$', 'BUZ+': r'^\+5V$', 'BUZ-': r'^BUZZ_N$', 'ERR': r'FAULT', 'STAT': r'STAT', 'PWR': r'PWR', 'FIX': r'^LED_A$'}
+NETS.update({n % k: '^%s%d$' % (w, k) for k in (1, 2, 3, 4) for n, w in (('SWCLK%d', 'SWCLK'), ('SWDIO%d', 'SWDIO'))})
 
 GLYPH = {' ': '', '+': '03 43/25 21', '-': '03 33', '/': '00 36', '.': '00 00', '0': '10 01 05 16 36 45 41 30 10', '1': '15 26 20', '2': '05 16 36 45 44 00 40', '3': '05 16 36 45 44 33 42 41 30 10 01/13 33',
          '4': '16 02 42/30 34', '5': '46 06 04 34 43 41 30 10 01', '6': '45 36 16 05 01 10 30 41 42 33 03', '7': '06 46 10', '8': '10 01 02 13 04 05 16 36 45 44 33 42 41 30 10/13 33',

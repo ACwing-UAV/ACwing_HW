@@ -15,14 +15,16 @@
 - `design.py` circuit with the LCSC numbers, `plan.py` power copper, `routes.json` signal copper of the whole board, `state/` channel pattern and the start of the common lines.
 - Pattern: channel 4 is drawn once; 3 = turned 180 degrees round (-8.55, 0), 2 and 1 = moved by 17.1 mm. This holds for controllers, drivers and small parts only.
 - **MOSFET columns (2026-12-31):** 5.60 mm apart, not in step with the pattern (`plan.PH`, `plan.COL0` = columns of the pattern). The tracks beside the rows were moved by hand in `routes.json`; `state/best.routes` still ends at the old columns, so `assemble.py` and `commons.py` no longer give the finished board. `routes.json` is the only valid source. A free search for these tracks with the router did not close (404 conflict cells); shifting them by hand did.
-- Common lines: `commons.py <seconds> <seed> <tag> [start json]` searches, a few channel nets near a knot may move; result `<tag>.routes`. Then `spread.py <in> <out>`: shifts inner tracks by some hundredths, because the 0.05 mm grid cannot give 0.36 mm pitch (0.16 track + 0.20 gap) exactly. Without it the search does not close.
+- Common lines: `commons.py <seconds> <seed> <tag> [start json]` searches, a few channel nets near a knot may move; result `<tag>.routes`. Then `spread.py <in> <out>`: shifts inner tracks by up to 0.08 mm, because the 0.05 mm grid cannot give 0.36 mm pitch (0.16 track + 0.20 gap) exactly. Without it the search does not close.
+- `links.py <seconds> <seed> <tag> <start routes> <nets>` searches a set of nets while everything else stays; `polish.py` then lays them again one by one with a high price on the ground layers In3 and In4 (this lowered the compass field from 14.6 to 14.0 µT). Set `IGAP=.212 IWID=.15 GND4=1` and a router built with `-DEX=.02` (`ROUTER_EXE`), then `spread.py <in> <out> .09`.
 - `copper.py apply` makes inner tracks 0.20 mm wide where there is room, 0.16 mm elsewhere.
 - Work files are in /tmp/escm6 (`ESC_WORK`). Stop a search with `touch <work>/<tag>.stop`, never by process name.
 
 **Six layers: why it closes now**
 - The common lines (3V3, 10 V, CUR, TLM, battery voltage, M1-M4) run on In2 in the middle strip. The MOSFET rows get the battery from the right strip (shunt R1 front, R2 rear), so the middle does not need the battery plane. Without In2 for the lines four nets are unreachable; the earlier arrangement kept 172 conflict cells.
 - In2 in the middle is filled with battery copper, not ground: ground vias would get rings there and break the gaps.
-- BAT+ has three layers (F, In2, B) up to the shunts.
+- **FC link on the right edge (2026-12-31):** BAT+ pad further forward, both shunts 1.2 and 0.9 mm forward, below the connector ground on F and BAT+ on In2 and B. Pin escapes in `plan.LINK`, sense lines by hand in `routes.json`.
+- Test pads, divider R91/R92/C91 and the TVS moved so that the logo has the left strip.
 - Vias in the MOSFET pads: not possible without blind vias. The upper drain tab (VBAT) lies exactly over the lower drain tab (phase), the source pads likewise; every through via would short them. Gain: none.
 - TVS moved 0.25 mm inwards: with the largest body it stood over the edge.
 
@@ -34,7 +36,9 @@
 
 **Artwork:** `silk.py` (module in `99 - Tools/artwork`), run it after `full.sh` and before the production files; it checks every name against nets and pads. JLCPCB options are set in it: vias filled and capped, letters >= 1.0 mm. Audit with `plot.sh <board> <folder> --jlcpcb`.
 - **No copper was changed for it, no ground via moved.** The ground copper along the slanted edges starts 0.31 mm from the edge and the nearest via stands 0.88 mm from it, so the gold rim fits as it is.
-- On the board: BAT+ / BAT-, M1-M4 on both sides, FC with pin 1, C and D, V10, "ESC 3-6S / REV A", direction arrows, logo 5.5 mm on the top, the drone of the logo on the bottom, rim with echo at four corners, one arc per hole.
-- No room: names of TP1 (3V3) and TP2 (GND) with 1.0 mm letters, card of "FC", whole logo on the bottom, full rotors (fiducials, MOSFETs and capacitors stand in the other sectors).
+- On the board: BAT+ / BAT-, M1-M4 on both sides, FC with pin 1, C and D, V10, "ESC 3-6S / REV A", direction arrows, logo 5.5 mm on the left strip of the top, the drone of the logo on the bottom, rim with echo at four corners, one arc per hole.
+- No room: card of "FC", whole logo on the bottom, full rotors (fiducials, MOSFETs and capacitors stand in the other sectors).
 
 **Corners (2026-12-31):** radius 3.5 mm as on the FC instead of the 7 mm cut; `plan.OUTL`, `build_board.py`. Tracks and parts unchanged; only ground stitching vias, ground pour, fiducials (now in the corners) and artwork are new. The rim strip without vias is 1.12 mm wide (gold rim and echo), the ring 3.45-4.95 mm round the holes is kept free for the gold arcs. After `full.sh` and `silk.py` convert the project with `project downgrade --target 10.0`.
+
+**Programming pads (2026-12-31):** all on the bottom (TP11-TP42 with the number of the motor, supply TP4 and TP5); the SWCLK tracks end there, their vias and the top pads are gone. The whole board comes out of `make.sh` + `full.sh`, then `silk.py`. On the top there is no way for SWDIO between the drivers (searched).

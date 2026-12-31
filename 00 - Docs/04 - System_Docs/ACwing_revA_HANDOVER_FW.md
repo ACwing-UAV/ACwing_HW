@@ -8,7 +8,7 @@
 |---|---|---|
 | 1 | Own board folder and letter for the FC, pins copied from `fc_b` (no pin has changed) | `04 - FC_H7_FW/board/`, `boot/board_id.py`, `release_list.py:40`, `releases.ts:176`, `Makefile:13` |
 | 2 | IMU matrices: both IMUs are on the bottom | `ACwing_FC_HANDOVER_FW.md`, section 3 |
-| 3 | H7 first, then the Bluetooth module (its BOOT0 floats until the H7 runs). Radio stack only through TP6–TP8 | FC specification, section 3 |
+| 3 | H7 and Bluetooth module in any order (BOOT0 of the module is held low by R70). Radio stack only through TP6–TP8 | FC specification, section 3 |
 
 As `fc_b` the board accepts images with the old matrices, and refuses all new ones after a later change of name.
 
@@ -41,7 +41,7 @@ Base target `AT32DEV_F421` (groups AT_B, AT_045): no pin differs. An own target 
 | Poles | of the motor fitted |
 
 - M1 rear right, M2 front right, M3 rear left, M4 front left.
-- The FC has no pass-through for the AM32 tool: program, set and read back each controller over SWD before stacking (SWDIO on the bottom; SWCLK, 3.3 V, ground on the top).
+- The FC has no pass-through for the AM32 tool: program, set and read back each controller over SWD before stacking (all pads on the bottom, one-sided fixture; coordinates in the ESC specification, section 6).
 - Motor lines low at power-up, otherwise the AM32 bootloader does not start the motor firmware.
 
 ## 4. Later

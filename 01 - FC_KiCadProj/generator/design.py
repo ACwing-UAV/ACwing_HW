@@ -288,6 +288,7 @@ ic('U13', 'STM32WB5MMGH6TR', 'ST-SiP-LGA-86-11x7.3mm', dict(sorted(WB.items())),
 C('C59', '4.7uF 10V', V3, fp=C06)
 C('C60', '100nF', V3)
 C('C61', '100nF', 'WB_NRST')
+R('R70', '10k', 'WB_BOOT0', G, note='Defined level while the H7 is not programmed or in reset: the module starts from its flash')
 block('USB-C (data, DFU, bench supply)')
 part('J7', 'IC', 'USB-C', 'USB_C_Receptacle_HRO_TYPE-C-31-M-12',
      {'A1': G, 'A4': 'VBUS', 'A5': 'USB_CC1', 'A6': 'USB_C_DP', 'A7': 'USB_C_DM', 'A8': None, 'A9': 'VBUS', 'A12': G,
