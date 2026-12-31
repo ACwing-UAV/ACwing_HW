@@ -12,7 +12,7 @@ from boardfile import *
 uv = lambda p: (p[0] - 150, 100 - p[1]); S = defaultdict(list)
 for n, l, p in FILL: S[l, n].append(Polygon([uv(q) for q in p]).buffer(0))
 for a, c, w, l, n in TR: S[l, n].append(LineString([uv(a), uv(c)]).buffer(w / 2, 16))
-for p, n in VI: [S[l, n].append(Point(uv(p)).buffer(.225, 16)) for l in range(4)]
+for p, n in VI: [S[l, n].append(Point(uv(p)).buffer(.25, 16)) for l in range(4)]
 P = []
 for (r, k), qs in PAD.items():
     n = d.PARTS[r]['pins'].get(k) or '%s-%s' % (r, k)

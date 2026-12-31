@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BOARD = os.path.join(HERE, '..', 'ACwing_Flow.kicad_pcb')
 NAME = 'ACwing_Flow'
 LAYERS = 'F.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts'
-HALF_U, HALF_V = 10.5, 12.5                   # board half size: the centroid origin is the lower left corner
+HALF_U, HALF_V = 10.5, 12.5                   # board half size
 MAKERS = [('CL[0-9]', 'Samsung Electro-Mechanics'), ('0402W', 'UNI-ROYAL'), ('SM0', 'JST'), ('XL-', 'Xinglight'), ('PMW', 'PixArt')]
 KINDS = {'CONN': 'Connector', 'C': 'Capacitor MLCC', 'R': 'Resistor 1 %', 'LED': 'LED', 'IC': 'Integrated circuit'}
 POLAR = ('IC', 'CONN', 'LED')                # pin 1 is marked on the drawing
@@ -81,7 +81,7 @@ def bom(out, parts, place):
 
 def centroid(out, parts, place):
     for side, name in (('T', 'Top'),):
-        rows = [[r, round(place[r][0] + HALF_U, 3), round(place[r][1] + HALF_V, 3), name, place[r][2] % 360, parts[r]['mpn']] for r in sorted(parts, key=natural) if place[r][3] == side]
+        rows = [[r, round(150 + place[r][0], 3), round(place[r][1] - 100, 3), name, place[r][2] % 360, parts[r]['mpn']] for r in sorted(parts, key=natural) if place[r][3] == side]
         sheet(os.path.join(out, NAME + '_CPL.xlsx'), name, ['Designator', 'Mid X (mm)', 'Mid Y (mm)', 'Layer', 'Rotation', 'Part number'], rows, [12, 12, 12, 10, 10, 32])
 
 

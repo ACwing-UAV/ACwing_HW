@@ -22,7 +22,7 @@ def rect(cx, cy, w, h, lay):
     msp.add_lwpolyline([(cx - w / 2, cy - h / 2), (cx + w / 2, cy - h / 2), (cx + w / 2, cy + h / 2), (cx - w / 2, cy + h / 2)], close=True, dxfattribs={'layer': lay})
 def cross(cx, cy, lay, s=1.0):
     msp.add_line((cx - s, cy), (cx + s, cy), dxfattribs={'layer': lay}); msp.add_line((cx, cy - s), (cx, cy + s), dxfattribs={'layer': lay})
-rect(0.0, -6.2, 6.0, 6.0, 'PMW3901_LENS_6x6'); cross(0.0, -6.2, 'PMW3901_OPTICAL_AXIS')
+rect(0.0, -6.2, 6.0, 6.0, 'PMW3901_LENS_6x6'); cross(-0.25, -5.818, 'PMW3901_OPTICAL_AXIS')      # PixArt drawing: 0.25 / 0.382 mm off the package centre
 rect(0.0, 0.8, 4.9, 2.5, 'VL53L1X_PACKAGE'); cross(0.0, 0.8, 'VL53L1X_AXIS')
 msp.add_circle((0.0, 9.45), 0.6, dxfattribs={'layer': 'LED_D1'}); cross(0.0, 9.45, 'LED_D1', .5)
 # Qwiic plug zones (2026-11-02): J1 / J2 on the top edge at u = -/+6.3, mouth +v: plug body + wire bend above the edge

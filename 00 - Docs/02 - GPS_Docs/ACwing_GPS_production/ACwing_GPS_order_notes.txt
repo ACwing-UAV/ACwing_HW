@@ -1,0 +1,32 @@
+ACwing GPS rev A - order notes for PCBWay or JLCPCB                2026-12-31
+FOR QUOTATION. Do not start production before our written release.
+
+BOARD (the same for both makers)
+  Size                50 x 50 mm, corner radius 3.5 mm
+  Layers, thickness   2, 1.0 mm, 1 oz
+  Finish              ENIG
+  Solder mask         blue      Legend: white, both sides
+  Vias                0.20 mm hole, 0.50 mm pad (8 vias 0.46 mm), tented on both sides
+  Smallest track/gap  0.150 / 0.150 mm
+  Holes               4 x 3.2 mm not plated, 1 x 1.0 mm plated (antenna pin, ring 0.20 mm on the top, 0.60 mm on the bottom)
+  Order number        remove the mark from the board
+  Exposed copper      gold rim and gold arcs: wanted
+
+ASSEMBLY
+  Machine             bottom side only, 13 parts
+  By hand             D1 and the antenna ANT1 on the top, after reflow and after the electrical test of the module:
+                      antenna glued on the top, pin soldered on the bottom
+  Panel               at least 70 x 70 mm with rails, break-off tabs, no V-cut. No tab at J1 and J2. Fiducials on the board
+  Confirm placement   yes: we want to check the part positions before assembly
+  U1                  moisture level 3: bake when the bag was open
+
+FILES
+  ACwing_GPS_gerber.zip, ACwing_GPS_assembly.pdf (pin 1 of every part)
+  PCBWay    ACwing_GPS_BoM.xlsx, ACwing_GPS_CPL_bottom.xlsx (coordinates of the Gerber files)
+  JLCPCB    ACwing_GPS_JLCPCB_BoM.xlsx, ACwing_GPS_JLCPCB_CPL.xlsx (coordinates of the Gerber files)
+            Not in the catalogue: TESEO-LIV4FTR, antenna GVLB258.A
+
+QUESTIONS
+  PCBWay    Ring of 0.20 mm at the antenna pin (drawing of the antenna maker) and 0.13 mm at 8 vias: accepted?
+  JLCPCB    One place with 0.20 mm between copper of the same net. A closed gap there does no harm. Accepted?
+            Smallest letters 0.8 mm high: accepted as they are.
