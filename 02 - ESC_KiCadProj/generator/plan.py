@@ -59,37 +59,52 @@ for l in (F, *INNER, B):                                                        
     for q in getattr(g, 'geoms', [g]):
         if q.area > .5: area('GND', (l,), 0, list(q.exterior.coords)[:-1])
 # right strip: battery pads above, shunts below
-area('VBAT_IN', (F,), 5, [(17.25, 1.35), (17.6, 1.35), (17.6, -.4), (22.65, -.4), (22.65, 9.05), (18.55, 9.05), (18.55, 6.3), (17.25, 6.3)]); area('VBAT_IN', (B,), 5, box(17.25, -.5, 22.65, 5.75)); area('VBAT_IN', (I2,), 5, box(17.35, -.5, 22.65, 5.85)); area('VBAT', (B,), 5, [(17.25, 9.15), (22.65, 9.15), (22.65, 12.8), (20.7, 12.8), (20.7, 14.3), (18.8, 14.3), (18.8, 11.75), (17.25, 11.75)])
-NOTCH = [(17.25, -6.45), (19.7, -6.45), (19.7, -5.8), (21.5, -5.8), (21.5, -6.45), (22.65, -6.45), (22.65, -4.0), (17.25, -4.0)]          # room for the sense pair of the amplifier
-area('VBAT', (F,), 5, [(17.4, -5.95), (17.15, -5.9), (16.53, -6.15), (16.53, -7.6), (16.9, -7.6), (16.9, -6.62), (17.05, -6.45), (17.4, -6.45)]);          # top layer joins the shunt with the rear row
-area('VBAT', (B, F), 5, NOTCH); area('GND', (F,), 4, box(17.25, -14.2, 22.65, -6.65)) if False else None
-for i in range(7): via('VBAT_IN', 18.22, 1.65 + .61 * i, .6, .3); via('VBAT_IN', 17.63, 1.65 + .61 * i, .5, .25)
-for i in range(6): (via('VBAT_IN', 18.9 + .7 * i, 1.68, .6, .3) if i != 3 else None); (via('VBAT_IN', 18.9 + .7 * i, 2.3, .6, .3) if i not in (3, 5) else None)
-for i in range(4): [via('VBAT', u, 9.88 + .62 * i, .6, .3) for u in (17.6, 18.22) if i < 3]; [via('VBAT', u, -4.66 - .62 * i, .6, .3) for u in (17.6, 18.22) if i < 3]
-for i in range(6): (via('VBAT', 18.9 + .7 * i, 11.4, .6, .3) if i < 3 else None); (via('VBAT', (18.92, 0, 0, 0, 21.7, 22.4)[i], (-6.13, 0, 0, 0, -6.16, -6.16)[i], *((.5, .25) if i == 0 else (.6, .3))) if i in (0, 4, 5) else None)
-for u, v in ((18.22, 1.04), (18.22, .43), (22.42, 1.08), (22.42, .52), (22.42, -.04)): via('VBAT_IN', u, v, .5, .25)            # straight to the shunt R2
-for i in range(6): via('VBAT_IN', 22.42, 2.3 + .6 * i, .5, .25)                               # second row of vias, right of the wire pads
-for i in range(10): via('GND', 22.42, -6.95 - .6 * i, .5, .25)
-for i in range(5): via('GND', 22.42, -.92 - .6 * i, .5, .25)                                   # beside the shunt, not below it: keeps the ground copper of F, In3, In4 there
-for v in (-4.35, -4.95, -5.5): via('VBAT', 22.42, v, .5, .25)
-for i in range(4): [via('VBAT', 19.1 + .65 * j, 12.05 + .65 * i, .6, .3) for j in range(3)] if i < 3 else None
-for i in range(7): [via('GND', u, -6.95 - .92 * i, .5, .25) for u in (17.33, 17.86, 18.39) if i < 6 or u > 17.5]          # rows across, not a column: the battery current to the rear row passes between them on In2 and In3
+# Top, v: BAT+ 11.0 - 5.0 | FC link J1 4.3 - -6.7 | BAT- -7.0 - -13.0. Bottom: R1 12.25 - 5.05, R2 2.25 - -4.95, amplifier -6.5 - -14.2
+# BAT+ reaches R2 on In2 and B, below the connector. F below the connector is ground: a solder bridge at its tabs meets only ground
+area('VBAT_IN', (F,), 5, [(17.25, 2.8), (20.5, 2.8), (20.5, 4.6), (22.65, 4.6), (22.65, 11.1), (18.65, 11.1), (18.65, 8.45), (17.92, 8.45), (17.92, 7.0), (17.25, 7.0)])
+area('VBAT_IN', (B,), 5, box(17.25, .3, 22.65, 6.95)); area('VBAT_IN', (B,), 5, box(17.92, 6.0, 18.6, 8.4)); area('VBAT_IN', (B,), 5, box(22.2, 6.0, 22.68, 10.2))
+area('VBAT_IN', (I2,), 5, [(17.35, .3), (22.65, .3), (22.65, 10.2), (18.7, 10.2), (18.7, 8.4), (17.35, 8.4)])
+area('VBAT', (F,), 5, [(16.9, 9.3), (17.9, 9.3), (18.45, 9.85), (18.45, 11.3), (22.65, 11.3), (22.65, 14.3), (18.8, 14.3), (18.8, 12.95), (18.35, 12.5), (17.35, 12.5), (17.2, 11.85), (16.9, 11.85)])
+area('VBAT', (B,), 5, [(17.95, 10.35), (22.1, 10.35), (22.65, 10.9), (22.65, 12.8), (20.7, 12.8), (20.7, 14.3), (18.8, 14.3), (18.8, 12.95), (18.35, 12.5), (17.35, 12.5), (17.25, 11.95), (17.25, 11.0), (17.95, 11.0)]); area('VBAT', (I2, I3), 5, box(17.35, 11.5, 19.0, 12.5))
+NOTCH = [(17.25, -7.0), (19.2, -7.0), (19.2, -6.45), (19.7, -6.45), (19.7, -5.8), (21.5, -5.8), (21.5, -6.45), (22.65, -6.45), (22.65, -2.0), (22.2, -2.0), (22.2, -3.1), (17.25, -3.1)]          # room for the sense pair of the amplifier
+area('VBAT', (F,), 5, [(17.4, -5.95), (17.15, -5.9), (16.53, -6.15), (16.53, -7.6), (16.9, -7.6), (16.9, -7.0), (17.4, -7.0)])          # top layer joins the shunt with the rear row
+area('VBAT', (B,), 5, NOTCH); area('VBAT', (F,), 5, [(17.05, -4.35), (18.9, -4.35), (18.9, -4.8), (19.9, -4.8), (19.9, -6.1), (19.2, -6.3), (19.2, -7.0), (17.25, -7.0), (17.25, -5.2), (17.05, -5.2)])
+for i in range(7): via('VBAT_IN', 17.63, 3.05 + .6 * i, .5, .25)
+for i in range(9): via('VBAT_IN', 18.22, 3.05 + .6 * i, *((.6, .3) if 0 < i < 7 else (.5, .25)))
+for i in range(9): via('VBAT_IN', 22.44, 4.86 + .56 * i, .5, .25)                             # beside the wire pad
+for u in (18.88, 19.52, 20.16): [via('VBAT_IN', u, v, *((.6, .3) if v < 4.5 else (.5, .25))) for v in (2.85, 3.46, 4.07, 4.64) if (v < 4.6 or u < 20) and (v > 3 or u > 19)]
+for u in (21.5, 22.1): via('VBAT_IN', u, 2.53, .5, .25)                                 # In2 to B before R2
+for i in range(3): via('VBAT_IN', 22.42, .6 + .56 * i, .5, .25)
+for u, v in ((18.22, 10.9), (17.62, 11.52), (18.22, 11.52), (17.6, 12.14), (18.22, 12.14)): via('VBAT', u, v, .6, .3)
+for u, v in [(u, 12.57 + .62 * i) for u in (19.1, 19.75) for i in range(3)] + [(20.4 + .6 * i, 12.54) for i in range(4)]: via('VBAT', u, v, *((.6, .3) if u < 20 else (.5, .25)))
+for u, z in ((17.6, (.6, .3)), (18.22, (.6, .3)), (18.8, (.5, .25))):
+    for i in range(2): via('VBAT', u, -5.45 - .64 * i, *z)
+for i in range(4): via('VBAT', 22.42, -3.02 - .56 * i, .5, .25)
+for i in range(10): via('GND', 22.42, -7.55 - .6 * i, .5, .25)
+for i in range(4): via('GND', 22.42, -.06 - .56 * i, .5, .25)                                    # ground of the connector; keeps the ground copper of F, In3, In4 beside the shunt
+# FC link: pin, track, via (all vias between the pads of R2, below its body and below the connector)
+LINK = {'GND': (.4, (18.4, -3.7), (20.65, -3.7), (21.9, -2.45)), 'CUR': (.13, (18.5, -2.7), (20.8, -2.7), (21.0, -2.5)), 'M1': (.13, (18.5, -.7), (18.6, -.7), (19.05, -1.15)),
+        'M2': (.13, (18.5, .05), (19.05, -.5)), 'M3': (.13, (18.5, 1.3), (19.1, 1.3), (19.7, .7), (19.7, -.5)), 'M4': (.13, (18.5, 2.3), (19.35, 2.3), (20.35, 1.3), (20.35, -.5))}
+SEGS += [('VBAT_IN', F, .4, (22.42, .6), (22.42, 1.72)), ('VBAT_IN', F, .4, (21.5, 2.53), (22.1, 2.53)), ('VBAT', F, .4, (22.42, -3.02), (22.42, -4.7))]      # joins the rings
+SEGS += [('GND', F, .2, a, b) for a, b in (((21.0, 3.2), (21.0, -1.55)), ((21.0, -1.55), (21.9, -2.45)))]               # front tab
+for n, (w, *z) in LINK.items(): SEGS += [(n, F, w, a, b) for a, b in zip(z, z[1:])]; via(n, *z[-1])
+for i in range(6): [via('GND', u, -7.55 - .92 * i, .5, .25) for u in (17.33, 17.86, 18.39) if i < 5 or u > 17.5]          # rows across, not a column: the battery current to the rear row passes between them on In2 and In3
 # exposed pads of driver and controller, one above the other: open vias on the cross between the paste openings
 CHIPS = (-12.825, -4.275, 4.275, 12.825)
 for u in CHIPS:
     via('GND', u, 0)
     for e in (.48, .96): [via('GND', u + e * x, e * y) for x, y in ((1, 0), (-1, 0), (0, 1), (0, -1))]
 SEGS += [('VBAT', B, .4, (u, s * 8.35), (u, s * 11.71)) for s in (1, -1) for u in GAPU]          # joins the rings of each via column on the bottom: no narrow gaps between them
-SEGS += [('GND', B, .25, a, b) for a, b in (((21.575, -7.5), (21.575, -11.6)), ((21.575, -11.6), (20.925, -12.25)), ((20.925, -12.25), (20.925, -13.2)))]          # ground pin of the current amplifier, below its body
+SEGS += [('GND', B, .25, (21.575, -7.5), (21.575, -9.6))]          # ground pin of the current amplifier, below its body; its 3.3 V crosses there
 # Kelvin taps from the middle of the inner edge of each shunt pad
-KEEP = [((B,), box(18.75, 5.85, 21.95, 9.05)), ((B,), box(18.75, -3.85, 21.95, -.65))]
+KEEP = [((B,), box(18.75, 7.05, 21.95, 10.25)), ((B,), box(18.75, -2.95, 21.95, .25))]
 KEEP += [((B,), box(*sorted((math.copysign(16.3, u), math.copysign(17.2, u)))[:1], min(s * 6.62, s * 8.02), max(math.copysign(16.3, u), math.copysign(17.2, u)), max(s * 6.62, s * 8.02)) if abs(u) > 16 else box(u - .5, min(s * 6.62, s * 8.02), u + .5, max(s * 6.62, s * 8.02))) for s in (1, -1) for u in GAPU]          # no copper below the drain bars but that of their own phase
-SEGS += [('VBAT_IN', B, .2, a, b) for a, b in (((20.35, 5.6), (20.35, 6.09)), ((20.35, 6.09), (20.2, 6.24)), ((20.2, 6.24), (18.0, 6.24)))] + [('VBAT', B, .2, a, b) for a, b in (((20.35, 9.3), (20.35, 9.0)), ((20.35, 9.0), (20.19, 8.84)), ((20.19, 8.84), (18.32, 8.84)), ((18.32, 8.84), (18.0, 9.16)))]
-SEGS += [('VBAT_IN', B, .2, a, b) for a, b in (((20.35, -.4), (20.35, -.79)), ((20.35, -.79), (20.2, -.94)), ((20.2, -.94), (18.0, -.94)))] + [('VBAT', B, .2, a, b) for a, b in (((20.35, -4.1), (20.35, -3.85)), ((20.35, -3.85), (20.2, -3.7)), ((20.2, -3.7), (18.11, -3.7)), ((18.11, -3.7), (18.0, -3.81)))]
+SEGS += [('VBAT_IN', B, .2, a, b) for a, b in (((20.35, 6.8), (20.35, 7.29)), ((20.35, 7.29), (20.2, 7.44)), ((20.2, 7.44), (17.5, 7.44)))] + [('VBAT', B, .2, a, b) for a, b in (((20.35, 10.5), (20.35, 10.2)), ((20.35, 10.2), (20.19, 10.04)), ((20.19, 10.04), (17.8, 10.04)), ((17.8, 10.04), (17.48, 10.36)))]
+SEGS += [('VBAT_IN', B, .2, a, b) for a, b in (((20.35, .5), (20.35, .11)), ((20.35, .11), (20.2, -.04)), ((20.2, -.04), (18.0, -.04)))] + [('VBAT', B, .2, a, b) for a, b in (((20.35, -3.2), (20.35, -2.95)), ((20.35, -2.95), (20.2, -2.8)), ((20.2, -2.8), (18.11, -2.8)), ((18.11, -2.8), (18.0, -2.91)))]
 # ground pins of driver and controller straight into the exposed pad
 import geom, design as _d
 STUBS = {'U42': ('5', '6', '7', '8', '21'), 'U41': ('1', '16')}
-READY = {('U1', '4')}
+READY = {('U1', '4')} | {('J1', str(i)) for i in range(2, 9) if i != 4}
 for _i, _u in enumerate(CHIPS):
     _rot = 180 * (_i % 2)
     for _r, _pins in STUBS.items():
@@ -100,7 +115,8 @@ for _i, _u in enumerate(CHIPS):
                 if max(abs(_b[0]), abs(_b[1])) - 1.1 > .01: _b = _b
                 SEGS.append(('GND', F if _r == 'U42' else B, .2, (round(_q[1], 4), round(_q[2], 4)), (round(_u + _b[0], 4), round(_b[1], 4))))
 # pads that need more than one via: a solid area round the pad, copper.py boost fills it with vias where all layers are free
-BOOST = [('D1', '1', 1.7, 10), ('D1', '2', 2.2, 10), ('C81', '1', .75, 3), ('C81', '2', .75, 3), ('C85', '1', .75, 3), ('C85', '2', .75, 3), ('D2', '2', .7, 3), ('D3', '2', .7, 3), ('C1', '2', .7, 3), ('J1', '1', .7, 2), ('J1', '2', .7, 2), ('C83', '2', .6, 2), ('C87', '2', .6, 2)]
+for u in (-20.3, -19.72): [via('VBAT', u, v, .5, .25) for v in (-3.37, -3.93)]; SEGS += [('VBAT', B, .4, (u, -3.37), (u, -3.93)), *[('VBAT', F, .3, a, b) for a, b in (((-20.1, -1.69), (-20.5, -1.69)), ((-20.5, -1.69), (-20.65, -1.84)), ((-20.65, -1.84), (-20.65, -3.02)), ((-20.65, -3.02), (-20.3, -3.37)))], ('VBAT', B, .4, (-20.3, -3.65), (-19.72, -3.65))]                  # surge diode, between the pads of L2
+BOOST = [('D1', '1', 1.7, 0), ('D1', '2', 2.2, 10), ('C81', '1', .75, 3), ('C81', '2', .75, 3), ('C85', '1', .75, 3), ('C85', '2', .75, 3), ('D2', '2', .7, 3), ('D3', '2', .7, 3), ('C1', '2', .7, 3), ('C4', '2', .6, 1), ('C83', '2', .6, 2), ('C87', '2', .6, 2)]
 BAREA = {}
 _pos = json.load(open(HERE + '/placement.json'))
 for _r, _k, _e, _n in BOOST:

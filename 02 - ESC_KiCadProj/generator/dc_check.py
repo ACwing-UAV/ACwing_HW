@@ -11,7 +11,7 @@ from scipy.sparse.csgraph import connected_components
 import design as d
 from boardfile import *
 NL = len(LAY); THK = [.035] + [.07] * (NL - 2) + [.035]; Z = [0, -.1725, -.3925, -.6475, -.8675, -1.1225, -1.3425, -1.515] if NL == 8 else [0, -.18, -.45, -1.09, -1.36, -1.54]; RHO = 1.95e-5; SS = 4; I_M = float(sys.argv[2]) if len(sys.argv) > 2 else 12.0
-MAG, GAP_FC = (-20.0, -20.4), np.array([25.0, 9.0])                             # sensor of the flight controller (branch claude/fc-mini-46), mm over this board: 25 mm as in the brief, 9 mm as the closest stack
+MAG, GAP_FC = (-20.0, -20.4), np.array([25.0, 13.5, 9.0])                             # sensor of the flight controller (branch claude/fc-mini-46), mm over this board: 25 mm as in the brief, 9 mm as the closest stack
 src = lambda q, i: {(q, k): i / 3 for k in '123'}
 LOAD = {'VBAT_IN': {('J2', '1'): -4 * I_M, ('R1', '1'): 2 * I_M, ('R2', '1'): 2 * I_M}, 'VBAT': {('R1', '2'): -2 * I_M, ('R2', '2'): -2 * I_M, **{('Q%d1' % k, '5'): I_M for k in range(1, 5)}},
         'GND': {**{a: b for k in range(1, 5) for a, b in src('Q%d4' % k, -I_M).items()}, ('J3', '1'): 4 * I_M}}

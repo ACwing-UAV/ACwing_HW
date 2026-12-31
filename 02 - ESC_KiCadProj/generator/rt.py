@@ -24,6 +24,7 @@ XL, XR = -17.1, 0.0
 BUS = {'3V3': .4, 'V10': 1.1, 'CUR': 1.7, 'VSNS': 2.2, 'TLM': 2.7, 'MX4': 3.3, 'M4': 3.9}                              # the same for the one-channel pattern; the image runs at -v. MX = line that only passes (M1, M2)
 def slabs(poly, st=.1):
     """Polygon as horizontal boxes (exact where the sides are upright)."""
+    if getattr(poly, 'geom_type', '') == 'MultiPolygon': return [b for g in poly.geoms for b in slabs(g, st)]
     P = poly if hasattr(poly, 'bounds') else Polygon(poly); ys = sorted({round(y, 4) for _, y in P.exterior.coords}); out = []
     for a, b in zip(ys, ys[1:]):
         mid = P.intersection(box(-99, a, 99, b)); up = mid.geom_type == 'Polygon' and abs(mid.area - mid.envelope.area) < 1e-6; m = 1 if up else max(1, math.ceil((b - a) / st))
@@ -75,7 +76,7 @@ def solve(pos, half=False, sym=False, start=None, it=60, work=(WORK + '/w'), fix
         for l, p in pl.KEEP: [P('K', LI[x], 2, 1, *map(float, q), 0.0) for x in l for q in slabs(p)]
     for n, rows in fixed.items():
         for q in rows:
-            if len(q) == 3: fl = touched(rows, q); [P('O', l, nid(n), 0, *map(float, (q[1], q[2], q[1], q[2])), .225 if l < 2 or l in fl else .1, IGAP if l >= 2 else clr(n)) for l in ALL]
+            if len(q) == 3: fl = touched(rows, q); [P('O', l, nid(n), 0, *map(float, (q[1], q[2], q[1], q[2])), .225 if l < 2 or l in fl or n == 'GND' and l != 4 else .1, IGAP if l >= 2 else clr(n)) for l in ALL]
             else: P('O', q[0], nid(n), 0, *map(float, q[1:]), width(n, q[0]) / 2, IGAP if q[0] >= 2 else clr(n))
     for n, rows in pre.items():                                                             # copper of the common lines inside the channels
         for q in rows:
@@ -85,7 +86,7 @@ def solve(pos, half=False, sym=False, start=None, it=60, work=(WORK + '/w'), fix
     for n, layers, prio, poly, sl, inner in _AR:                                       # power areas belong to their net
         if prio < 4 or not near(*poly.bounds): continue
         for l in layers: zone.setdefault(n, []).append((l, poly, inner)); [P('O', l, nid(n), 1, *map(float, q), 0.0, .2) for q in sl if near(*q)]
-    for l, bs in ((2, ((-23., 6.2, 23., 22.), (-17.0, -22., 17.2, -6.2), (17.2, -12., 19.15, -4.15))), (4, ((-23., 6.2, 23., 22.), (-23., -22., 23., -6.2), (-23., -6.3, -17.2, 6.3), (17.0, -6.3, 23., 6.3))), (3, ((17.1, -14., 23., -.9),) if os.environ.get('GND4') else ())):      # battery areas of In3 and In2
+    for l, bs in ((2, ((-23., 6.2, 23., 22.), (-17.0, -22., 17.2, -6.2), (17.2, -12., 19.15, -4.15))), (4, ((-23., 6.2, 23., 22.), (-23., -22., 23., -6.2), (-23., -6.3, -17.2, 6.3), (17.0, .1, 23., 6.3), (17.0, -6.3, 23., -3.85))), (3, ((17.1, -14., 23., -.9),) if os.environ.get('GND4') else ())):      # battery areas of In3 and In2
         for b in bs: P('K', l, 0, 1, *b, 0.0)
     for s in (1, -1):
         P('K', 3, 0, 1, -17.0, float(min(s * 6.15, s * 22)), 17.0, float(max(s * 6.15, s * 22)), 0.0)
@@ -118,7 +119,7 @@ def solve(pos, half=False, sym=False, start=None, it=60, work=(WORK + '/w'), fix
         if len(groups) < 2: continue
         if sym: I3 = float(os.environ.get('IN3', 1.1)); lc4 = (1, 1, 99, 99) if n in PLANEQ else (1.2, 1.2, 1.0, 1.0) if n in buses else (1, 1, I3, 1.1) if not re.match(r'G[HL]|D[HL]|BS', n) else (1, 1.05, I3, 1.3)
         lc5 = () if len(LN) == 4 else (99,) if n in PLANE or n[:3] in ('SW_', 'CB_') else (9,) if sym else (float(os.environ.get('IN2', .9)),)           # In2 is kept for the common lines
-        lc = {'VBAT': (1, 1, 99, 99), 'GND': (1, 1, 99, 99), 'SW_G': (9, 1, 99, 99), 'SW_3': (9, 1, 99, 99), 'CB_G': (9, 1, 99, 99), 'CB_3': (9, 1, 99, 99)}.get(n, (1, 1, 1.0, 1.3) if not re.match(r'G[HL]|D[HL]|BS', n) else (1, 1.05, 1.1, 1.5)); used += 1
+        lc = {'VBAT': (1, 1, 99, 99), 'GND': (1, 1, 99, 99), 'SW_G': (9, 1, 99, 99), 'SW_3': (9, 1, 99, 99), 'CB_G': (9, 1, 99, 99), 'CB_3': (9, 1, 99, 99)}.get(n, (1, 1, float(os.environ.get('IN3C', 1.0)), float(os.environ.get('IN4C', 1.3))) if not re.match(r'G[HL]|D[HL]|BS', n) else (1, 1.05, 1.1, 1.5)); used += 1
         q = ['NET %d %s %d %d %g %g %s %g %d %d %d %d %d' % (ids[n], n, cls(w / 2, clr(n), 0), cls(.225, clr(n), 1), w, clr(n), ' '.join('%g' % x for x in (*(lc4 if sym else lc), *lc5)), .6 if n in PLANEQ else .8, 99, 0, int(sym and n in buses and n[0] != 'M'), int(n in PLANEQ), len(groups))]
         for g in groups:
             q.append(str(len(g)))
