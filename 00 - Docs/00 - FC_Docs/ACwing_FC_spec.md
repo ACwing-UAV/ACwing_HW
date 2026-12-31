@@ -1,6 +1,6 @@
 # ACwing FC rev A – Specification
 
-**Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-30 · **State:** schematic, layout and artwork finished, never built, nothing measured · **Project:** `01 - FC_KiCadProj`
+**Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-31 · **State:** ready to order as a prototype, never built, nothing measured · **Project:** `01 - FC_KiCadProj`
 
 History: circuit of the former FC B (55 × 55 mm, archived) on a smaller board, with single-colour LEDs instead of the RGB ones.
 
@@ -17,7 +17,7 @@ Other documents: [pin map](ACwing_FC_pinmap.md) · [handover firmware](ACwing_FC
 | Holes | 4 × Ø4.0 mm, isolated, on **30.5 × 30.5 mm**, for M3 grommets |
 | Front | edge with the two ESC connectors |
 | Layers | 4: F.Cu signals / In1 solid ground / In2 ground with +5V and 3V3_D areas / B.Cu signals |
-| Parts | 188 fitted, 76 BoM lines; 91 on the top, 97 on the bottom; 6 fiducials |
+| Parts | 191 fitted, 77 BoM lines; 93 on the top, 98 on the bottom; 6 fiducials |
 | Mass | about 11 g [E] |
 | Silicon | ST wherever ST offers the function |
 | Firmware | ACwing firmware (IEKF) first; ArduPilot is a compatibility goal |
@@ -38,7 +38,8 @@ Other documents: [pin map](ACwing_FC_pinmap.md) · [handover firmware](ACwing_FC
 | Qwiic 3.3 V | U9 (A), U11 (B) LD39050PU33R, 500 mA each, switched by the MCU |
 | 5 V ports | U15 (ELRS), U16 (AUX) STMPS2151STR, current limited, always on |
 | USB or battery | Q1 STR2P3LLH6, D3 BAT60J |
-| ESD | U10, U12 (Qwiic), U14 (USB) USBLC6-2SC6 |
+| ESD | U10, U12 (Qwiic), U14 (USB) USBLC6-2SC6; C80 100 nF 1.8 mm from pin 5 of U12 (since 2026-12-31, C56 is 17 mm away) |
+| ESC current inputs | 10 kΩ + 10 nF, clamp D7 / D8, **bias R71 / R72 470 kΩ to 3V3_D** (since 2026-12-31) |
 | Buzzer | Q2 STR2N2VH5, D5 BAT60J |
 
 ## 3. Connectors
@@ -110,8 +111,11 @@ A magnetic buzzer contains a magnet: mount it away from the compass in the rear-
 | TP9 | 5V | VBUS, supply for the fixture | 10.0, −12.75 |
 | TP13 | TX | spare port USART6, PC6, out | −9.75, 0.0 |
 | TP14 | RX | spare port USART6, PC7, in | −7.0, −0.5 |
+| TP15 | 3V3 S | 3V3_S, sensor supply | −12.1, −8.95 |
+| TP16 | BUCK | 5V_BUCK, 5 V of the L7987 before Q1 | −18.4, 10.95 |
+| TP17 | VBAT | battery voltage behind Q3 and FB1, **up to 25.2 V** | −5.05, 21.45 |
 
-The pads are **not on a common grid**: a programming fixture needs its own drilling, located by the four holes. First programming: fixture, supplied through TP9. **The radio stack of the BLE module goes in through TP6–TP8 only.** Later: H7 through USB; the application of the module through the H7 (ROM bootloader pins). Any order of programming: R70 (10 kΩ to ground, since 2026-12-31) keeps BOOT0 of the module low until the H7 drives it.
+The pads are **not on a common grid**: a programming fixture needs its own drilling, located by the four holes. The positions are also in the DXF, layer `FIXTURE_PADS_BOTTOM`. First programming: fixture, supplied through TP9. This does not test the battery path: second step through J1 with TP15–TP17. **The radio stack of the BLE module goes in through TP6–TP8 only.** Later: H7 through USB; the application of the module through the H7 (ROM bootloader pins). Any order of programming: R70 (10 kΩ to ground, since 2026-12-31) keeps BOOT0 of the module low until the H7 drives it.
 
 ## 4. Power
 
@@ -125,9 +129,10 @@ The pads are **not on a common grid**: a programming fixture needs its own drill
 | ELRS, AUX 5 V | STMPS2151 | 0.15 / 0.10 A |
 | VBUS | USB-C through D3; Q1 then disconnects the battery converter | bench only |
 
-- **No reverse-polarity protection, neither on the FC nor on the ACwing ESC.** A battery connected the wrong way round destroys the ESC: its MOSFETs short the battery through their body diodes. On the FC D1 then conducts forward and fuse F1 opens, so the FC should survive with a blown fuse (not tested). Open decision of the owner; until then use a keyed battery connector and check the polarity at the ESC pads before the first battery.
+- **No reverse-polarity protection, neither on the FC nor on the ACwing ESC.** A battery connected the wrong way round destroys the ESC: its MOSFETs short the battery through their body diodes. On the FC D1 then conducts forward and fuse F1 opens, so the FC should survive with a blown fuse (not tested). **Decided by the owner on 2026-12-31: keyed battery connector (XT30), no protection circuit.** Check the polarity at the ESC pads with a meter before the first battery.
 - Q3 ramps the input voltage at about 0.04 V/µs at 6S [C]; ST allows 0.5 V/µs at the L7987.
 - One JST-SH contact is rated 1 A: at 2S measure the current; the firmware should switch off unused Qwiic ports at low battery.
+- **Current reading (R71, R72) [C]:** ADC voltage = 0.979 × CUR + 69 mV. The ground of the FC lies above that of the ESC under load; without the bias a small current read below 0 V. The firmware must take the zero at rest (about 35–65 mV expected, not 0) and the scale 0.979; an open CUR wire reads about 3.2 V and must be refused.
 - CUR inputs: at most 3.3 V. ESC motor inputs must have no 5 V pull-ups: PA7 (M2) and PB1 (M4) are not 5 V tolerant.
 - Never replace C76–C78 (100 pF) with 0 Ω: they close the plane slot round the compass at 2.4 GHz only.
 - Power-good of U9 and U11 is valid only while their enable is high.
@@ -145,18 +150,19 @@ The pads are **not on a common grid**: a programming fixture needs its own drill
 
 Details: [handover mechanics](ACwing_FC_HANDOVER_MECH.md).
 
-## 6. Layout rules and checks (2026-12-30)
+## 6. Layout rules and checks (2026-12-31)
 
 | Check | Result |
 |---|---|
 | MCU pins against the ST pin data | 0 errors |
 | ERC, unconnected, schematic against board | 0 / 0 / 0 |
 | DRC | 3 courtyard notes, 2 library notices, see below |
-| Gap between nets | ≥ 0.111 mm (limit 0.11) |
-| Gap inside a net | ≥ 0.150 mm (limit 0.106) |
+| Gap between nets | ≥ 0.110 mm (limit 0.11), no exception |
+| Gap inside a net | ≥ 0.25 mm (JLCPCB asks 0.25; limit of the family 0.106) |
 | Tracks | ≥ 0.12 mm, all at 0 / 45 / 90° |
-| Vias | 468, all 0.45 / 0.20 mm, none at an SMD pad except the 10 in the exposed pad of U1 |
+| Vias | 468, all **0.46 / 0.20 mm** (ring 0.130), none at an SMD pad except the 10 in the exposed pad of U1 |
 | Copper to edge, wall between holes, mask web | 0.299 / 0.35 / 0.116 mm |
+| Legend | strokes ≥ 0.15 mm, ≥ 0.155 mm from mask openings; letters 0.8 mm, six pad names 1.0 mm (DIO, CLK, 5V, 3V3 S, BUCK, VBAT) |
 | Voltage drop, 1.24 A on +5V (above today's load) [C] | +5V ≤ 22 mV, 3V3_D 7 mV, ground 2 mV |
 | Field at the compass, same load [C] | 1.5 µT, without inductors, ESC cables and motors |
 | USB pair | 24.3 / 23.4 mm, no via |
@@ -182,19 +188,21 @@ Details: [handover mechanics](ACwing_FC_HANDOVER_MECH.md).
 - Nothing has been built or measured: temperatures (Q1, Q3, U1, L1), current limit, 2S current, noise, radio range, mass.
 - ST's layout figure for the Bluetooth module (pad 86) could not be opened; the pin table was used.
 - Sensor axes are derived from the footprints: check them on the bench.
-- The layout has not been reviewed by a second person. Production files (Gerber, BoM, positions) are **not published yet**: they follow after the owner has approved the artwork.
+- The layout has not been reviewed by a second person. Production files: folder `ACwing_FC_production`, start with the order notes.
 - The board file is in the KiCad 10 format (20260206).
 
-## 9. Ordering notes (PCBWay)
+## 9. Ordering notes
+
+One layout for PCBWay and JLCPCB; **PCBWay is advised for the first lot**, because five parts are not in the JLCPCB catalogue. Full text for both: `ACwing_FC_production/ACwing_FC_order_notes.txt`.
 
 | Item | Value |
 |---|---|
 | Board | 46 × 46 mm, 4 layers, **1.0 mm**, 35 µm outside, 15 µm inside |
 | Surface | **ENIG**, **blue** mask, white legend |
-| Class | gap ≥ 0.11 mm, track ≥ 0.12 mm, vias **0.45 / 0.20 mm** (ring 0.125 mm) |
+| Class | gap ≥ 0.11 mm, track ≥ 0.12 mm, vias **0.46 / 0.20 mm** (ring 0.130 mm) |
 | Assembly | both sides; X-ray of U1, U5–U8, U13 |
 
-Ask PCBWay to confirm: the 0.125 mm ring; the panel (rails, routed, no V-score, no tab at U13, J1–J8 or the gold rim); the side order, with L1, L2 and J6 on the bottom.
+Ask PCBWay to confirm: the 0.130 mm ring (advanced class, 5 mil = 0.127 mm) and the 0.110 mm gaps; the panel (rails, routed, no V-score, no tab at U13, J1–J8 or the gold rim); the side order, with L1, L2 and J6 on the bottom.
 
 Confirm before ordering, no substitutes without asking:
 - **STM32H743VIT6**, **STM32WB5MMGH6TR**, LPS22DFTR: stock.

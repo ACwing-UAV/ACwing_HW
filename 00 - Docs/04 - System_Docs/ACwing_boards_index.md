@@ -1,4 +1,4 @@
-# ACwing boards – what is current, what is archived (2026-12-30)
+# ACwing boards – what is current, what is archived (2026-12-31)
 
 ## Current family, all rev A
 
@@ -11,7 +11,9 @@
 
 **Cross-check of electronics, mechanics and firmware:** [2026-12-31](ACwing_cross_check_2026-12-31.md): what to do before the first flight.
 
-**Production files:** ESC: current, for quotation only. Those of the Flow are older than the artwork: do not order from them. FC and GPS: none yet.
+**Production review:** [2026-12-31](ACwing_production_review_2026-12-31.md): changes, choice of the maker, test plan.
+
+**Production files:** folders `ACwing_…_production`, start with the order notes. ESC for JLCPCB; FC, GPS and Flow for PCBWay and JLCPCB. For quotation and a prototype lot; no production without a written release.
 
 ## Archived: do not order, do not design against them
 

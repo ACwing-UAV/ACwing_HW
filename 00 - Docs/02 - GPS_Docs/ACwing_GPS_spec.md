@@ -1,6 +1,6 @@
 # ACwing GPS rev A (new numbering, formerly rev C) – GNSS and compass board, 50 × 50 mm
 
-**Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-30 · **State:** layout and artwork finished, never built · **Project:** `03 - GPS_KiCadProj`
+**Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-31 · **State:** ready to order for PCBWay and JLCPCB, never built · **Project:** `03 - GPS_KiCadProj`
 
 **[C]** = calculated, **[E]** = estimate. Nothing has been measured.
 
@@ -12,7 +12,7 @@
 - Antenna turned by 90°: the pin is now 2.5 mm left of the centre. This makes room for the module and J1.
 - **Fault of the 55 mm layout corrected:** the supply from J1 to J2 ran past the compass. With 0.3 A to the next device it would have made about 109 µT there [C], twice the field of the earth. The former check left out exactly these tracks. The supply now runs along the rear edge, the compass has its own branch: 1.2 µT [C].
 - Artwork of the board family, drawn by `silk.py`.
-- Production files: none yet for this size. Those of the 55 mm board are in the archive; do not order from them.
+- Production files: `ACwing_GPS_production`. Those of the 55 mm board are in the archive; do not order from them.
 
 ## 1. What changes from the archived 40 × 40 mm board (old rev B)
 
@@ -78,21 +78,21 @@ All active parts are from ST again. The module has its own 4.7 kΩ I²C pull-ups
 
 - KiCad DRC and ERC: no findings. 74 pads compared with the circuit description: no difference. Run on 2026-12-30: 0 errors, 0 unconnected.
 - Common rules of all boards: [ACwing_board_rules.md](../04%20-%20System_Docs/ACwing_board_rules.md), measured on trial Gerber files of the 50 mm board: gap between nets ≥ 0.155 mm, inside a net ≥ 0.20 mm, tracks ≥ 0.15 mm, copper to edge 0.30 mm, no findings.
-- PCBWay rules: gaps ≥ 0.106 mm also inside one net, holes 0.2 mm, no via in a pad.
+- Final files, 2026-12-31: gap between nets ≥ 0.150 mm, inside a net ≥ 0.20 mm; vias 0.50 / 0.20 mm (8 of 361 have 0.46), so the ring reaches 0.15 mm, the standard of PCBWay. No via in a pad. Fits the rules of PCBWay and JLCPCB; questions to them in the order notes.
 - Antenna pin: 2.5 mm from the centre, hole 1.0 mm. Two independent public footprints agree; one of them was checked by its author against the Taoglas DXF.
 - Compass: 0.3 A from J1 to J2 and 0.1 A to the module, currents computed in the real track network, return current ignored: 1.2 µT [C]. No track or via below the compass, on both layers.
 
 ## 6. Open points before the order
 
-0. New production files and audit (`99 - Tools/publish.sh`) after the owner has approved the artwork.
-1. Compare the antenna footprint once with the Taoglas drawing.
+1. Compare the antenna footprint once with the Taoglas drawing. D1 and the antenna are the only parts on the top: solder both by hand, test the module before the antenna covers the board.
 2. Stock of the Teseo-LIV4F: irregular. On 2026-12-24 the ST store, Mouser and DigiKey showed none; RS showed 143 pieces (275-1388).
 3. First board: network analyser on L1 and L5, or signal strength in both bands against a known receiver.
-4. Firmware: the Teseo driver exists (`App/drivers/teseo`), not yet run on the board. The compass matrix is wrong (left-handed axes, see the firmware handover of the FC, section 3).
+4. The Teseo has no backup supply (VBAT on 3V3): every start is a cold start. Next revision.
+5. Firmware: the Teseo driver exists (`App/drivers/teseo`), not yet run on the board. The compass matrix is wrong (left-handed axes, see the firmware handover of the FC, section 3).
 
 ## 7. Files
 
-`ACwing_GPS_schematic.pdf`, `ACwing_GPS.step`, `ACwing_GPS_mech_outline.dxf`, `ACwing_GPS_top.png`, `ACwing_GPS_bottom.png`, `ACwing_GPS_3D.png`.
+`ACwing_GPS_schematic.pdf`, `ACwing_GPS.step`, `ACwing_GPS_mech_outline.dxf`, `ACwing_GPS_top.png`, `ACwing_GPS_bottom.png`, `ACwing_GPS_3D.png`. Order: folder `ACwing_GPS_production` (order notes, Gerber files, parts and positions for both makers).
 
 ![Top](ACwing_GPS_3D.png)
 ![Bottom](ACwing_GPS_bottom.png)

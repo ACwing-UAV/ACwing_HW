@@ -1,13 +1,13 @@
 # ACwing boards – layout and artwork rules
 
-Valid for every ACwing board. Fab: PCBWay. Checked by `99 - Tools/board_audit/audit.py` on the Gerber files that are ordered; the result is beside each board as `*_audit.txt`.
+Valid for every ACwing board. Makers: PCBWay or JLCPCB for FC, GPS and Flow, JLCPCB for the ESC. Checked by `99 - Tools/board_audit/audit.py` on the Gerber files that are ordered; the result is beside each board as `*_audit.txt`.
 
 ## 1. Copper and drills
 
 | Rule | Limit | FC | GPS | Flow | ESC |
 |---|---|---|---|---|---|
-| Gap between nets | ≥ 0.11 mm | 0.111 | 0.155 | 0.120 | 0.119 |
-| Gap between separate pieces of the same net | ≥ 0.106 mm | 0.150 | 0.200 | 0.241 | 0.118 |
+| Gap between nets | ≥ 0.11 mm | 0.110 | 0.150 | 0.120 | 0.119 |
+| Gap between separate pieces of the same net | ≥ 0.106 mm | 0.250 | 0.200 | 0.250 | 0.118 |
 | Track width | ≥ 0.105 mm | 0.120 | 0.150 | 0.130 | 0.130 |
 | Drill | ≥ 0.2 mm | 0.2 | 0.2 | 0.2 | 0.2 |
 | Via at an SMD pad | ≥ 0.106 mm away | ok, exposed pad of U1 excepted | ok | ok | ok, exposed pads of drivers and controllers excepted |
@@ -15,11 +15,13 @@ Valid for every ACwing board. Fab: PCBWay. Checked by `99 - Tools/board_audit/au
 | Wall between holes | ≥ 0.28 mm | 0.350 | 0.450 | 0.383 | 0.280 |
 | Solder mask web (blue mask) | ≥ 0.114 mm | 0.116 | 0.140 | 0.125 | 0.140 |
 
-Measured on 2026-12-30 on the plots of the current boards (FC 46 × 46, GPS 50 × 50, Flow), all rev A; ESC 46 × 44 on 2026-12-31.
+Measured on 2026-12-31 on the production files of the current boards, all rev A.
 
 Exception: the LDK130 of the flow board has pads 0.12 mm apart; its mask opens over the pad row.
 
-**Open with PCBWay:** all vias are 0.45 / 0.2 mm, a ring of 0.125 mm. The standard table of PCBWay says 0.15 mm, the advanced table 3 mil (0.076 mm). Ask them to confirm it with the order.
+**Via pads, since 2026-12-31:** hole 0.2 mm; pad 0.50 mm on GPS and Flow (ring 0.15 mm, standard at PCBWay), 0.46 mm on the FC and where there is no room (ring 0.13 mm, advanced class: ask with the order), 0.45 mm on the ESC (JLCPCB). Tool: `99 - Tools/via_ring.py`.
+
+**Both makers:** FC, GPS and Flow keep the rules of PCBWay and JLCPCB. JLCPCB asks 0.25 mm between pieces of one net: only the GPS has one place with 0.200 mm. Letters of 0.8 mm are below the 1.0 mm of JLCPCB: possibly less sharp, no effect on the function.
 
 The ESC (46 × 44 mm since 2026-12-31) has 6 layers with 2 oz inside and is made by JLCPCB. On its inner layers the limits are wider: gap ≥ 0.20 mm (measured 0.200), track ≥ 0.15 mm (measured 0.160). Its outer layers (1 oz) follow the table.
 
@@ -35,7 +37,7 @@ The ESC (46 × 44 mm since 2026-12-31) has 6 layers with 2 oz inside and is made
 - **Connector name, one rule:** a horizontal card (white letters between two cut plate ends), the same size for all connectors of a board, stands 0.5 mm beside the outer short end of its connector - the end that faces away from the neighbouring connector, the front end when there is none - on the axis of the connector body as far as the board edge allows; mirrored pairs are exact mirror images. Exceptions: FC, QWIIC A 2.05 mm away (C55 and C56 stand in between) and USB 1.05 mm towards the front (LED names); Flow, one common card between its two connectors (1.2 mm to the edge outside).
 - **Pin 1 of a connector, one standard:** triangle at the end of the pin row beside pin 1, pointing along the row at the pad, 0.6 mm from it, same size on all boards. Exception: ESC, see below.
 - **Dense boards (FC, choice of the owner):** names of connectors, LEDs, test and solder pads, pin 1 of the connectors, board name with revision, logos, flight direction, rotors and edge; no pin lists, no marks at ICs, no polarity bars.
-- **Power board (ESC, 46 × 44 mm):** first the polarity, "BAT+" and "BAT-" with large signs in front of their pads, then the motors M1-M4 between pads and edge at the same place on both sides, as "A - M4 - C" with every phase letter in front of its own pad (B = middle pad), then the rest. Programming pads with one letter: C = SWCLK, D = SWDIO. Exposed gold only on ground, at least 0.5 mm from battery and phase copper and 0.33 mm from the centre of a via. Rim and echo as on the FC, at all four corners, the same figure on both sides. One gold arc at every hole, towards the corner (radius 4.3 mm, 94 degrees). On the bottom the drone of the logo stands without the wordmark, because the strip is 4 mm high. Exceptions: "FC" stands without its card, the triangle at pin 1 of J1 is smaller (0.85) and nearer (0.2 mm), because fiducial and hole stand close by.
+- **Power board (ESC, 46 × 44 mm):** first the polarity, "BAT+" and "BAT-" with large signs in front of their pads, then the motors M1-M4 between pads and edge at the same place on both sides, as "A - M4 - C" with every phase letter in front of its own pad (B = middle pad), then the rest. Programming pads with one letter: C = SWCLK, D = SWDIO. Exposed gold only on ground, at least 0.5 mm from battery and phase copper and 0.33 mm from the centre of a via. Rim and echo as on the FC, at all four corners, the same figure on both sides. One gold arc at every hole, towards the corner (radius 4.3 mm, 94 degrees). On the bottom the drone of the logo stands without the wordmark, because the strip is 4 mm high. Exceptions: the card "FC" stands beside the contacts of J1, the triangle at pin 1 of J1 is smaller (0.85) and nearer (0.2 mm), because fiducial and hole stand close by.
 - **Exceptions for JLCPCB, only the ESC (made there; all its vias are filled with resin and capped):** ink may cross vias where no other place is free, gold never; letters >= 1.0 mm instead of 0.8 mm; ink >= 0.15 mm from mask openings as everywhere. Set per board: `SETUP = {'capped': True, 'letter': 1.0}` in `silk.py`, `--jlcpcb` for the audit. The PCBWay boards keep the rules above.
 - **Front of the drone:** two white chevrons on the axis; small ones where the axis is narrow, else one pair in both front corners.
 - **Rotors:** arcs round the mounting holes, gold on the outside, white on the inside, in equal pairs, no other element between them. Without room (FC): one blade outside and two inside, 0.38 mm wide at 3.74 mm radius, just beyond the grommet and the same at every hole; the outer blade is white on a side where one of the holes has no ground copper for gold.

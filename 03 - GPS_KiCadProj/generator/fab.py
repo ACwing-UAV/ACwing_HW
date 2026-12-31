@@ -26,13 +26,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BOARD = os.path.join(HERE, '..', 'ACwing_GPS.kicad_pcb')
 NAME = 'ACwing_GPS'
 LAYERS = 'F.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts'
-HALF = design.HALF                                   # board half size: the centroid origin is the lower left corner
+HALF = design.HALF                                   # board half size
 MAKERS = [('GVLB', 'Taoglas'), ('GRM|BLM', 'Murata'), ('CL[0-9]', 'Samsung Electro-Mechanics'), ('CGA', 'TDK'), ('RC0', 'Yageo'), ('0437', 'Littelfuse'), ('XAL', 'Coilcraft'), ('SWPA', 'Sunlord'),
           ('NX2', 'NDK'), ('B3U', 'Omron'), ('SM0', 'JST'), ('TYPE-C', 'HRO (Korean Hroparts)'), ('DM3', 'Hirose'), ('XL-', 'Xinglight'), ('LTST', 'Lite-On'), ('BZT', 'Diodes Inc.')]
 KINDS = {'ANT': 'GNSS patch antenna', 'CONN': 'Connector', 'C': 'Capacitor MLCC', 'R': 'Resistor 1 %', 'FB': 'Ferrite bead', 'L': 'RF inductor', 'F': 'Fuse', 'D': 'Diode', 'DD': 'Dual diode', 'TVS': 'TVS diode', 'PMOS': 'P-channel MOSFET',
          'NMOS': 'N-channel MOSFET', 'XTAL': 'Crystal', 'SW': 'Tact switch', 'LED': 'LED', 'IC': 'Integrated circuit / connector'}
 POLAR = ('IC', 'ANT', 'CONN', 'D', 'DD', 'TVS', 'PMOS', 'NMOS', 'LED')      # pin 1 is marked on the drawing
-NOTES = {'ANT1': 'By hand after reflow: glue on the top, solder the pin on the bottom. Not in the position files', 'U1': 'MSL 3: bake if the bag was open. Pins 7, 13, 15 stay open', 'U3': 'Magnetometer: no magnetic tools', 'C10': 'C0G only, RF'}
+NOTES = {'ANT1': 'By hand after reflow: glue on the top, solder the pin on the bottom. Not in the position files', 'U1': 'MSL 3: bake if the bag was open. Pins 7, 13, 15 stay open', 'U3': 'Magnetometer: no magnetic tools', 'C10': 'C0G only, RF', 'D1': 'By hand together with ANT1: the only other part on the top. Not in the position files'}
 
 
 def natural(ref):
@@ -83,8 +83,9 @@ def bom(out, parts, place):
 
 def centroid(out, parts, place):
     for side, name in (('T', 'Top'), ('B', 'Bottom')):
-        rows = [[r, round(place[r][0] + HALF, 3), round(place[r][1] + HALF, 3), name, place[r][2] % 360, parts[r]['mpn']] for r in sorted(parts, key=natural) if place[r][3] == side and parts[r]['kind'] != 'ANT']
-        sheet(os.path.join(out, '%s_CPL_%s.xlsx' % (NAME, name.lower())), name, ['Designator', 'Mid X (mm)', 'Mid Y (mm)', 'Layer', 'Rotation', 'Part number'], rows, [12, 12, 12, 10, 10, 32])
+        rows = [[r, round(150 + place[r][0], 3), round(place[r][1] - 100, 3), name, place[r][2] % 360, parts[r]['mpn']] for r in sorted(parts, key=natural) if place[r][3] == side and parts[r]['kind'] != 'ANT' and r != 'D1']
+        if rows:
+            sheet(os.path.join(out, '%s_CPL_%s.xlsx' % (NAME, name.lower())), name, ['Designator', 'Mid X (mm)', 'Mid Y (mm)', 'Layer', 'Rotation', 'Part number'], rows, [12, 12, 12, 10, 10, 32])
 
 
 def drawing(out, parts, place):

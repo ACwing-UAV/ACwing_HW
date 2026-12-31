@@ -7119,7 +7119,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "3.3R"
+		(property "Value" "10R"
 			(at 22.52 250.32 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7162,7 +7162,7 @@
 				)
 			)
 		)
-		(property "MPN" "CR0402J3R30Q10Z"
+		(property "MPN" "RC0402FR-0710RL"
 			(at 20.32 248.92 0)
 			(hide yes)
 			(show_name no)
@@ -7173,7 +7173,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2835759"
+		(property "LCSC" "C138066"
 			(at 20.32 248.92 0)
 			(hide yes)
 			(show_name no)
@@ -7184,7 +7184,7 @@
 				)
 			)
 		)
-		(property "Note" "Keeps the phase edge below 2 V/ns"
+		(property "Note" "High side slower than low side: the simulated peak at the low-side MOSFET falls from 60 to 46 V at 30 A"
 			(at 20.32 248.92 0)
 			(hide yes)
 			(show_name no)
@@ -8463,7 +8463,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "3.3R"
+		(property "Value" "10R"
 			(at 63.16 217.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8506,7 +8506,7 @@
 				)
 			)
 		)
-		(property "MPN" "CR0402J3R30Q10Z"
+		(property "MPN" "RC0402FR-0710RL"
 			(at 60.96 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -8517,7 +8517,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2835759"
+		(property "LCSC" "C138066"
 			(at 60.96 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -8528,7 +8528,7 @@
 				)
 			)
 		)
-		(property "Note" "Keeps the phase edge below 2 V/ns"
+		(property "Note" "High side slower than low side: the simulated peak at the low-side MOSFET falls from 60 to 46 V at 30 A"
 			(at 60.96 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -10314,7 +10314,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "3.3R"
+		(property "Value" "10R"
 			(at 22.52 217.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10357,7 +10357,7 @@
 				)
 			)
 		)
-		(property "MPN" "CR0402J3R30Q10Z"
+		(property "MPN" "RC0402FR-0710RL"
 			(at 20.32 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -10368,7 +10368,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2835759"
+		(property "LCSC" "C138066"
 			(at 20.32 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -10379,7 +10379,7 @@
 				)
 			)
 		)
-		(property "Note" "Keeps the phase edge below 2 V/ns"
+		(property "Note" "High side slower than low side: the simulated peak at the low-side MOSFET falls from 60 to 46 V at 30 A"
 			(at 20.32 215.9 0)
 			(hide yes)
 			(show_name no)

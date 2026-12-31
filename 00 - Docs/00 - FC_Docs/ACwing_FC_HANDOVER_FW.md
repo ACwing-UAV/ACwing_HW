@@ -2,6 +2,8 @@
 
 **Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-30 · Only what changes against the former FC B. Pins: [pin map](ACwing_FC_pinmap.md), board: [specification](ACwing_FC_spec.md).
 
+> **State on 2026-12-31, evening:** firmware main `e104ebc` has its own board `fc_a` with the IMU and compass matrices of section 3, the corrected calibration tools, the red LED and the buzzer. What is still to do is in [ACwing_revA_HANDOVER_FW.md](../04%20-%20System_Docs/ACwing_revA_HANDOVER_FW.md); this page stays for pins, positions and axes.
+
 ## 1. Pins: no change
 
 Compared pin by pin in the two `design.py`: 100 pins of the STM32H743 and all pins of the STM32WB5MMG, **0 differences** in nets and peripherals. New since 2026-12-31: R70, 10 kΩ from WB_BOOT0 (PB14) to ground. For the ROM bootloader of the module drive PB14 high, push-pull. Sensors, bus addresses, dividers and ESC links are the same.
@@ -54,5 +56,5 @@ Bench test: board flat, top up: both IMUs read −1 g on Z (chips upside down). 
 ## 5. To do
 
 1. Board definition "ACwing FC" **with its own folder and its own letter, before the first board is programmed**: the number inside the bootloader comes from the folder name. As `fc_b` the board would accept images with the old matrices, and after a later change of name refuse all new ones.
-   Pins of FC B, drivers for red LED and buzzer, new IMU matrices, `BOARD_CUR_V_PER_A` 0.015 (the ESC gives 15 mV/A; now 0.016) plus an offset.
+   Pins of FC B, drivers for red LED and buzzer, new IMU matrices, `BOARD_CUR_V_PER_A` 0.0147 (now 0.016) and `CUR_ZERO_MAX_V` 0.120: R71 and R72 lift the zero to 35–65 mV.
 2. Bench test of section 3, then compass calibration in the closed stack.

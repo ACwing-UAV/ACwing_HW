@@ -2779,7 +2779,7 @@
 	)
 	(rectangle
 		(start 144.78 99.06)
-		(end 269.24 172.72)
+		(end 269.24 205.74)
 		(stroke
 			(width 0.15)
 			(type dash)
@@ -4465,6 +4465,28 @@
 			)
 		)
 	)
+	(global_label "VBAT"
+		(shape passive)
+		(at 152.4 180.34 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "6c0fca7d-6773-5971-9e31-f8f2e0014a3d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 152.4 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "QWA_SCL"
 		(shape passive)
 		(at 73.66 48.26 0)
@@ -5961,6 +5983,28 @@
 			)
 		)
 	)
+	(global_label "5V_BUCK"
+		(shape passive)
+		(at 254 147.32 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "e7c819eb-cfc8-5286-9062-d69e244ee3b2")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 254 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "QWB_SCL"
 		(shape passive)
 		(at 73.66 55.88 0)
@@ -6017,6 +6061,28 @@
 		(uuid "e9cb5ffc-a71c-5d6d-b517-71388c28fd77")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 43.18 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "3V3_S"
+		(shape passive)
+		(at 233.68 147.32 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "ea6df80d-6ca4-5a79-8547-292909147dce")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 233.68 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7740,6 +7806,83 @@
 		)
 	)
 	(symbol
+		(lib_id "ACwing:TP")
+		(at 152.4 185.42 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5e939fd6-3606-51dc-b0d9-f8bb98bc1855")
+		(property "Reference" "TP17"
+			(at 154.6 184.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "VBAT"
+			(at 154.6 186.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "ACwing:TestPoint_Pad_D1.5mm"
+			(at 152.4 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 152.4 185.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0a4c7615-f626-51ea-8c3a-a68b4b28f5f1")
+		)
+		(instances
+			(project "ACwing_FC"
+				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/09cd6487-e946-5dc6-93b4-3611394277a8"
+					(reference "TP17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "ACwing:C")
 		(at 60.96 335.28 0)
 		(unit 1)
@@ -7927,6 +8070,83 @@
 			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/09cd6487-e946-5dc6-93b4-3611394277a8"
 					(reference "C29")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ACwing:TP")
+		(at 254 152.4 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "72e49b12-6dbc-5891-a37d-e9e10934c0c6")
+		(property "Reference" "TP16"
+			(at 256.2 151.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "5V buck"
+			(at 256.2 153.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "ACwing:TestPoint_Pad_D1.5mm"
+			(at 254 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 254 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 254 152.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d322f2fe-e097-51a8-bae7-c8eea8a0b0be")
+		)
+		(instances
+			(project "ACwing_FC"
+				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/09cd6487-e946-5dc6-93b4-3611394277a8"
+					(reference "TP16")
 					(unit 1)
 				)
 			)
@@ -9368,6 +9588,83 @@
 			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/09cd6487-e946-5dc6-93b4-3611394277a8"
 					(reference "C27")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ACwing:TP")
+		(at 233.68 152.4 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "bb41a07f-2e90-591b-bb7e-2178e71e9618")
+		(property "Reference" "TP15"
+			(at 235.88 151.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "3V3 sensors"
+			(at 235.88 153.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "ACwing:TestPoint_Pad_D1.5mm"
+			(at 233.68 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 233.68 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 233.68 152.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "462c512d-425b-54dd-836b-33b630c4b55b")
+		)
+		(instances
+			(project "ACwing_FC"
+				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/09cd6487-e946-5dc6-93b4-3611394277a8"
+					(reference "TP15")
 					(unit 1)
 				)
 			)

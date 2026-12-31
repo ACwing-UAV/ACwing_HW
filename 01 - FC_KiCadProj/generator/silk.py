@@ -1,4 +1,5 @@
 """Artwork of the FC. usage: silk.py [board.kicad_pcb] - run it again after every change of the layout."""
+import math
 import os
 import sys
 
@@ -14,12 +15,48 @@ PADS = [('TP1', 'DIO'), ('TP2', 'CLK'), ('TP6', 'BLE|DIO', 'BLE DIO'), ('TP7', '
         ('TP13', 'TX'), ('TP14', 'RX')]
 
 
+NEW = [('TP15', '3V3 S', '3V3S'), ('TP16', 'BUCK'), ('TP17', 'VBAT')]      # last, so that everything else keeps its place
+
+
+SAME = [('TP5', 'TP10'), ('TP6', 'TP7', 'TP8'), ('TP11', 'TP12'), ('TP13', 'TP14'), ('LED5', 'LED6', 'LED7')]      # names of one kind keep one height
+
+
+def taller(a, h=1.0, reach=.45, skip=()):
+    """Last step: the names of pads get letters of 1.0 mm (JLCPCB) where this moves nothing else."""
+    done, small, first = [], [], a.pin
+    for i, (kind, side, refs, items, arrow) in enumerate(list(a.names)):
+        if kind != 'pad' or refs[0] in skip:
+            continue
+        n, (u, v) = items[0][1], items[0][2]
+        k = min(range(len(a.ink[side])), key=lambda j: math.hypot(a.ink[side][j].envelope.centroid.x - u, a.ink[side][j].envelope.centroid.y - v))
+        old = a.ink[side].pop(k)
+        a._taken()
+        two = old.bounds[3] - old.bounds[1] > 1.3
+        own = a.b.parts[refs[0]].pads[-1].area
+        others = unary_union([q.area for r, p in a.b.parts.items() if r != refs[0] and r[:2] == refs[0][:2] for q in p.pads if side in q.copper])
+        at = sorted(((u + x * .05, v + y * .05) for x in range(-9, 10) for y in range(-9, 10) if math.hypot(x, y) * .05 <= reach), key=lambda q: math.dist(q, (u, v)))
+        for wide in (1, .92, .85, .78, .72):
+            g = lines([word(x, h, PIN_PEN, .2, wide) for x in (n.split(' ') if two else [n])], .25)
+            box_ = [q for q in at if (lambda z: z.distance(own) + .15 < z.distance(others))(a.put(box(*g.bounds), *q, 0, side))]
+            j = a.spots(g, side, [(*q, 0) for q in box_], .2) if box_ else None
+            if j is not None:
+                a.add(a.put(g, *box_[j], 0, side), side)
+                a.names[i] = (kind, side, refs, [(items[0][0], n, box_[j])], arrow)
+                done.append(refs[0])
+                break
+        else:
+            a.add(old, side)
+            small.append(refs[0])
+    print('  letters of %.1f mm: %s; no room: %s' % (h, ', '.join(done), ', '.join(small) or 'none'))
+    return small
+
+
 def content(a):
     corners = unary_union([box(min(s * 14, s * 24), 14, max(s * 14, s * 24), 24) for s in (1, -1)])
     # pin 1 and connector names first: they follow the rules of the family
     a.pin_one(('J1', 'J2', 'J3', 'J4', 'J5', 'J6'))
-    a.pad_row((('LED7', 'ERR'), ('LED6', 'STAT'), ('LED5', 'PWR')), 'F', 'N', apart=.3)
-    a.name_cards({'J1': ('ESC A', 'left'), 'J2': ('ESC B', 'right'), 'J3': ('QWIIC A', 'front'), 'J4': ('QWIIC B', 'rear'), 'J5': ('ELRS', 'left'), 'J7': ('USB', 'right'), 'J6': ('AUX', 'left')}, SIZES, pairs=[('J1', 'J2')])
+    a.pad_row((('LED7', 'ERR'), ('LED6', 'STAT'), ('LED5', 'PWR')), 'F', 'N', apart=.3, more=.01)
+    a.name_cards({'J1': ('ESC A', 'left'), 'J2': ('ESC B', 'right'), 'J3': ('QWIIC A', 'front'), 'J4': ('QWIIC B', 'rear'), 'J5': ('ELRS', 'left'), 'J7': ('USB', 'right'), 'J6': ('AUX', 'left')}, SIZES, side_edge=.67, pairs=[('J1', 'J2')])
     a.keep_edge(1.1, corners)                           # room for the echo
     a.keep_edge(.75, unary_union([box(-24, -24, 24, -10.5), box(-24, 10, 24, 24)]))     # room for the rim
     a.keep_holes()
@@ -31,6 +68,8 @@ def content(a):
     a.seek('logo', [logo(h) for h in (5.8, 5.7, 5.6)], [(-17, -5.96)], 'B', .1, .02)       # middle of the field; needs shift_vias.py
     a.pad_name('TP11', 'BUZ+', prefer='N', wides=(.85,))
     a.pad_name('TP12', 'BUZ-', prefer='N', wides=(.85,))
+    for r, *n in NEW:
+        a.pad_name(r, *n, space=.2, far=1.2)
 
 
 def brand(a):
@@ -41,6 +80,11 @@ def decorate(a):
     a.rim()
     a.echo(16)
     a.blades()
+    old = {s: list(g) for s, g in a.ink.items()}, list(a.names)
+    small = taller(a)
+    a.ink, a.names = old                                # second run without the names whose partners found no room
+    a._taken()
+    taller(a, skip=[r for g in SAME if set(g) & set(small) for r in g])
 
 
 if __name__ == '__main__':

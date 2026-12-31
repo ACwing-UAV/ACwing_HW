@@ -2391,6 +2391,28 @@
 			)
 		)
 	)
+	(global_label "CUR_A"
+		(shape passive)
+		(at 162.56 71.12 270)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right)
+		)
+		(uuid "0aec3793-330f-5022-a15c-c3c88397ff7a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 162.56 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "AUX_TX"
 		(shape passive)
 		(at 340.36 104.14 0)
@@ -2457,28 +2479,6 @@
 			)
 		)
 	)
-	(global_label "M1"
-		(shape passive)
-		(at 162.56 60.96 90)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "154abcf0-6344-5d63-b6d0-94449a8d1497")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 162.56 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
 	(global_label "VBAT_IN"
 		(shape passive)
 		(at 43.18 35.56 180)
@@ -2513,28 +2513,6 @@
 		(uuid "1692aa84-6f09-5e28-8eb2-3b26def4d5f9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 396.24 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "M8"
-		(shape passive)
-		(at 60.96 198.12 90)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "17a90286-0372-581c-8e5a-bdaac69b2362")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 60.96 198.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2611,28 +2589,6 @@
 			)
 		)
 	)
-	(global_label "M2"
-		(shape passive)
-		(at 20.32 93.98 90)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "1b398bc8-d86b-558c-af19-dba09ee53f63")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 20.32 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
 	(global_label "GND"
 		(shape passive)
 		(at 289.56 132.08 270)
@@ -2645,28 +2601,6 @@
 		(uuid "1c963b02-13c8-5413-a93e-b17c89ffe8aa")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 289.56 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "M4"
-		(shape passive)
-		(at 60.96 93.98 90)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "20d8a11d-726a-585b-98d2-e83835fa5224")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 60.96 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2755,6 +2689,28 @@
 		(uuid "25fc9994-4daa-507c-8b56-e379cc986157")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 43.18 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "CUR_B"
+		(shape passive)
+		(at 162.56 175.26 270)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right)
+		)
+		(uuid "2641ce81-4d38-568b-872e-4905845c103a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 162.56 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3029,6 +2985,28 @@
 			)
 		)
 	)
+	(global_label "GND"
+		(shape passive)
+		(at 121.92 345.44 270)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right)
+		)
+		(uuid "34ec4715-cc3a-55f8-b02e-00c9dfefa924")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 121.92 345.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "AUX_TX_MCU"
 		(shape passive)
 		(at 330.2 121.92 90)
@@ -3063,28 +3041,6 @@
 		(uuid "36047742-14dc-56ba-8964-0faac10d3f73")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 309.88 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape passive)
-		(at 162.56 175.26 270)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right)
-		)
-		(uuid "367faee2-0cd1-5ef3-9017-0c2a6536d551")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 162.56 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3227,6 +3183,28 @@
 			)
 		)
 	)
+	(global_label "M3"
+		(shape passive)
+		(at 60.96 93.98 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "45c049f1-7b9f-53eb-9e15-8a39b678e2c5")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 60.96 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "QWB_3V3"
 		(shape passive)
 		(at 40.64 335.28 90)
@@ -3283,6 +3261,28 @@
 		(uuid "47aecad0-64ba-5b90-a136-c89ba103c857")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 215.9 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "M6"
+		(shape passive)
+		(at 40.64 198.12 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "487dacf2-43c1-5b97-bc27-763823f6512a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 40.64 198.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3557,6 +3557,28 @@
 			)
 		)
 	)
+	(global_label "3V3_D"
+		(shape passive)
+		(at 162.56 60.96 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "5bbaeaa3-5ae4-58c5-baa5-b1da2d0050dc")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 162.56 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "GND"
 		(shape passive)
 		(at 215.9 314.96 180)
@@ -3569,28 +3591,6 @@
 		(uuid "5cddcf89-bb4f-5536-a17e-4939cffa49fc")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 215.9 314.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "M5"
-		(shape passive)
-		(at 162.56 165.1 90)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "5e7e59d5-1a0e-5917-b69e-9e8313a33edb")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 162.56 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3635,6 +3635,50 @@
 		(uuid "5f6d61e5-a8a4-5a72-9cb9-18debbf9caa5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 40.64 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "M2"
+		(shape passive)
+		(at 40.64 93.98 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "63a283d1-c2c3-5d87-9584-95924171779f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 40.64 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "M7"
+		(shape passive)
+		(at 60.96 198.12 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "66c1c09f-905c-5d3e-87ee-d49092abd3a6")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 60.96 198.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3777,6 +3821,28 @@
 			)
 		)
 	)
+	(global_label "GND"
+		(shape passive)
+		(at 81.28 208.28 270)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right)
+		)
+		(uuid "727f54ef-3fec-542c-af25-f3139cdaff89")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 81.28 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "QWA_EN"
 		(shape passive)
 		(at 129.54 243.84 180)
@@ -3909,6 +3975,28 @@
 			)
 		)
 	)
+	(global_label "3V3_D"
+		(shape passive)
+		(at 162.56 165.1 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "77f4c9b5-f2d8-5123-aa8f-b0c8261919bb")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 162.56 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "RC_TX"
 		(shape passive)
 		(at 330.2 66.04 270)
@@ -4019,6 +4107,28 @@
 			)
 		)
 	)
+	(global_label "+5V"
+		(shape passive)
+		(at 121.92 93.98 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "7bf4df1b-222c-5a63-8a2e-6308d90049a2")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 121.92 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "M6_MCU"
 		(shape passive)
 		(at 40.64 165.1 90)
@@ -4075,6 +4185,28 @@
 		(uuid "7f5d217c-fe0e-5f63-a34c-8085e3c8c31c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 129.54 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "M8"
+		(shape passive)
+		(at 81.28 198.12 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "8073a9a3-0286-5cfb-8cc3-839ce2c15d78")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 81.28 198.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4877,28 +5009,6 @@
 			)
 		)
 	)
-	(global_label "M3"
-		(shape passive)
-		(at 40.64 93.98 90)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "c1686ad6-5721-55df-b7ca-f4450e6af43a")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 40.64 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
 	(global_label "QWB_EN"
 		(shape passive)
 		(at 60.96 335.28 90)
@@ -4921,18 +5031,18 @@
 			)
 		)
 	)
-	(global_label "GND"
+	(global_label "M1"
 		(shape passive)
-		(at 162.56 71.12 270)
+		(at 20.32 93.98 90)
 		(effects
 			(font
 				(size 1 1)
 			)
-			(justify right)
+			(justify left)
 		)
-		(uuid "c5855cbd-9288-544a-934c-c241cdb59e2a")
+		(uuid "c32d1646-cfe8-59f2-ae7b-b7b9273c41fe")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 162.56 71.12 0)
+			(at 20.32 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4955,28 +5065,6 @@
 		(uuid "c6130d35-4ddb-5fe9-9411-4c8731515444")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 129.54 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "M6"
-		(shape passive)
-		(at 20.32 198.12 90)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "c7a29cbd-c22a-5997-a5c4-881e7fd3dcf7")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 20.32 198.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5119,6 +5207,28 @@
 			)
 		)
 	)
+	(global_label "QWB_3V3"
+		(shape passive)
+		(at 121.92 335.28 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "d067b4ce-9116-5539-9184-c4c63952cc97")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 121.92 335.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "M8_MCU"
 		(shape passive)
 		(at 81.28 165.1 90)
@@ -5207,29 +5317,7 @@
 			)
 		)
 	)
-	(global_label "AUX_5V"
-		(shape passive)
-		(at 350.52 121.92 90)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "d97f8c1c-a529-5a8b-abb2-67a2b968a205")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 350.52 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "+5V"
+	(global_label "M4"
 		(shape passive)
 		(at 81.28 93.98 90)
 		(effects
@@ -5238,7 +5326,7 @@
 			)
 			(justify left)
 		)
-		(uuid "d9fea8be-8398-550f-aa6c-dfdd9bbe9ef7")
+		(uuid "d8f053ec-df73-5a0a-97c3-f7969c787b27")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 81.28 93.98 0)
 			(hide yes)
@@ -5251,18 +5339,18 @@
 			)
 		)
 	)
-	(global_label "M7"
+	(global_label "AUX_5V"
 		(shape passive)
-		(at 40.64 198.12 90)
+		(at 350.52 121.92 90)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify left)
 		)
-		(uuid "da74ad9d-7a80-5a64-8606-858ea34437e7")
+		(uuid "d97f8c1c-a529-5a8b-abb2-67a2b968a205")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 40.64 198.12 0)
+			(at 350.52 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5383,6 +5471,28 @@
 			)
 		)
 	)
+	(global_label "M5"
+		(shape passive)
+		(at 20.32 198.12 90)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "e37b7a04-0356-59e2-98fd-1ffff1135f98")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 20.32 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "GND"
 		(shape passive)
 		(at 40.64 104.14 270)
@@ -5483,6 +5593,28 @@
 		(uuid "e91d3772-c45d-5cf6-91f7-ef77c27b793a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 396.24 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 121.92 104.14 270)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right)
+		)
+		(uuid "e9900b4a-86c0-59e0-9d96-011f40dc3e5e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 121.92 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5905,7 +6037,7 @@
 	)
 	(symbol
 		(lib_id "ACwing:R")
-		(at 20.32 99.06 0)
+		(at 40.64 99.06 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5915,6 +6047,108 @@
 		(dnp no)
 		(uuid "08d39eba-eb09-57d2-bbce-33677fade07f")
 		(property "Reference" "R63"
+			(at 42.84 98.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "220k"
+			(at 42.84 100.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "ACwing:R_0402_1005Metric"
+			(at 40.64 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 40.64 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 40.64 99.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-07220KL"
+			(at 40.64 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "Motor line low during reset"
+			(at 40.64 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "547a4dc6-3104-5f6b-8d50-3649f97dd36c")
+		)
+		(pin "2"
+			(uuid "33af101c-06e2-58c4-8dfa-f13b900b78fc")
+		)
+		(instances
+			(project "ACwing_FC"
+				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/397d293e-9974-5530-b92b-799c8f61baa5"
+					(reference "R63")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ACwing:R")
+		(at 20.32 99.06 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "092ca96b-5b53-53ac-ad13-201282022ebe")
+		(property "Reference" "R62"
 			(at 22.52 98.46 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5981,108 +6215,6 @@
 		)
 		(property "Note" "Motor line low during reset"
 			(at 20.32 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "547a4dc6-3104-5f6b-8d50-3649f97dd36c")
-		)
-		(pin "2"
-			(uuid "33af101c-06e2-58c4-8dfa-f13b900b78fc")
-		)
-		(instances
-			(project "ACwing_FC"
-				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/397d293e-9974-5530-b92b-799c8f61baa5"
-					(reference "R63")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "ACwing:R")
-		(at 162.56 66.04 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "092ca96b-5b53-53ac-ad13-201282022ebe")
-		(property "Reference" "R62"
-			(at 164.76 65.44 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "220k"
-			(at 164.76 67.44 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "ACwing:R_0402_1005Metric"
-			(at 162.56 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 162.56 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 162.56 66.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "RC0402FR-07220KL"
-			(at 162.56 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Note" "Motor line low during reset"
-			(at 162.56 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6303,7 +6435,7 @@
 	)
 	(symbol
 		(lib_id "ACwing:R")
-		(at 60.96 203.2 0)
+		(at 81.28 203.2 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6313,7 +6445,7 @@
 		(dnp no)
 		(uuid "16d78e36-0660-545b-b423-039b6b69bc5e")
 		(property "Reference" "R69"
-			(at 63.16 202.6 0)
+			(at 83.48 202.6 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6324,7 +6456,7 @@
 			)
 		)
 		(property "Value" "220k"
-			(at 63.16 204.6 0)
+			(at 83.48 204.6 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6335,7 +6467,7 @@
 			)
 		)
 		(property "Footprint" "ACwing:R_0402_1005Metric"
-			(at 60.96 203.2 0)
+			(at 81.28 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6346,7 +6478,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 60.96 203.2 0)
+			(at 81.28 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6357,7 +6489,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 60.96 203.2 0)
+			(at 81.28 203.2 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6367,7 +6499,7 @@
 			)
 		)
 		(property "MPN" "RC0402FR-07220KL"
-			(at 60.96 203.2 0)
+			(at 81.28 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6378,7 +6510,7 @@
 			)
 		)
 		(property "Note" "Motor line low during reset"
-			(at 60.96 203.2 0)
+			(at 81.28 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6934,6 +7066,108 @@
 	)
 	(symbol
 		(lib_id "ACwing:C")
+		(at 121.92 340.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2ded8306-8351-5dc3-bd52-762b83274e60")
+		(property "Reference" "C80"
+			(at 124.12 339.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 124.12 341.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "ACwing:C_0402_1005Metric"
+			(at 121.92 340.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 121.92 340.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 121.92 340.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71C104KA88D"
+			(at 121.92 340.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "At pin 5 of U12, C56 is 17 mm away"
+			(at 121.92 340.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5f9adebc-b0e8-53b8-9b9c-095b04a41144")
+		)
+		(pin "2"
+			(uuid "faaa274f-24b8-5e0f-ba77-3adf8489f50a")
+		)
+		(instances
+			(project "ACwing_FC"
+				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/397d293e-9974-5530-b92b-799c8f61baa5"
+					(reference "C80")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ACwing:C")
 		(at 350.52 60.96 0)
 		(unit 1)
 		(body_style 1)
@@ -7339,8 +7573,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "4882b53c-1faf-5713-90f6-7b9b108d1944")
-		(property "Reference" "R66"
+		(uuid "3b416120-d048-5cac-af1b-b65a6e853afd")
+		(property "Reference" "R72"
 			(at 164.76 169.58 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7351,7 +7585,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "220k"
+		(property "Value" "470k"
 			(at 164.76 171.58 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7394,7 +7628,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-07220KL"
+		(property "MPN" "RC0402FR-07470KL"
 			(at 162.56 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -7405,8 +7639,110 @@
 				)
 			)
 		)
-		(property "Note" "Motor line low during reset"
+		(property "Note" "Bias of +69 mV with the 10 k: the ground offset of the FC cannot push the reading below 0 V, an open wire reads 3.2 V"
 			(at 162.56 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4d88e1a9-d04b-5211-bbe0-a55110bf9688")
+		)
+		(pin "2"
+			(uuid "2eba8e01-d8b3-5985-87de-e65d2068e6b9")
+		)
+		(instances
+			(project "ACwing_FC"
+				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/397d293e-9974-5530-b92b-799c8f61baa5"
+					(reference "R72")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ACwing:R")
+		(at 20.32 203.2 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4882b53c-1faf-5713-90f6-7b9b108d1944")
+		(property "Reference" "R66"
+			(at 22.52 202.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "220k"
+			(at 22.52 204.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "ACwing:R_0402_1005Metric"
+			(at 20.32 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 20.32 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 20.32 203.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-07220KL"
+			(at 20.32 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "Motor line low during reset"
+			(at 20.32 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8322,7 +8658,7 @@
 	)
 	(symbol
 		(lib_id "ACwing:C")
-		(at 101.6 99.06 0)
+		(at 121.92 99.06 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8332,6 +8668,108 @@
 		(dnp no)
 		(uuid "76866602-4d8a-5f8f-ab46-90d9b7afb91e")
 		(property "Reference" "C75"
+			(at 124.12 98.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 124.12 100.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "ACwing:C_0402_1005Metric"
+			(at 121.92 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 121.92 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 121.92 99.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71C104KA88D"
+			(at 121.92 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "As C74"
+			(at 121.92 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3ea1476c-85ba-5bc6-8ee6-b7c2ba8c95b0")
+		)
+		(pin "2"
+			(uuid "4dba186a-580f-5dd2-844d-5a7a25d4f001")
+		)
+		(instances
+			(project "ACwing_FC"
+				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/397d293e-9974-5530-b92b-799c8f61baa5"
+					(reference "C75")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ACwing:C")
+		(at 101.6 99.06 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7d1255df-fabd-5479-9325-3f0b91ef638b")
+		(property "Reference" "C74"
 			(at 103.8 98.46 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8396,110 +8834,8 @@
 				)
 			)
 		)
-		(property "Note" "As C74"
-			(at 101.6 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3ea1476c-85ba-5bc6-8ee6-b7c2ba8c95b0")
-		)
-		(pin "2"
-			(uuid "4dba186a-580f-5dd2-844d-5a7a25d4f001")
-		)
-		(instances
-			(project "ACwing_FC"
-				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/397d293e-9974-5530-b92b-799c8f61baa5"
-					(reference "C75")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "ACwing:C")
-		(at 81.28 99.06 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7d1255df-fabd-5479-9325-3f0b91ef638b")
-		(property "Reference" "C74"
-			(at 83.48 98.46 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100nF"
-			(at 83.48 100.46 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "ACwing:C_0402_1005Metric"
-			(at 81.28 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 81.28 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 81.28 99.06 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "GRM155R71C104KA88D"
-			(at 81.28 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Note" "Return path for the motor lines across the edge of the 5 V island"
-			(at 81.28 99.06 0)
+			(at 101.6 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8617,7 +8953,7 @@
 	)
 	(symbol
 		(lib_id "ACwing:R")
-		(at 20.32 203.2 0)
+		(at 40.64 203.2 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8627,108 +8963,6 @@
 		(dnp no)
 		(uuid "84bfdfdf-f1df-510c-b306-705a84a036bb")
 		(property "Reference" "R67"
-			(at 22.52 202.6 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "220k"
-			(at 22.52 204.6 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "ACwing:R_0402_1005Metric"
-			(at 20.32 203.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 20.32 203.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 20.32 203.2 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "RC0402FR-07220KL"
-			(at 20.32 203.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Note" "Motor line low during reset"
-			(at 20.32 203.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7cc8c6fb-5519-562e-8764-2f5f08df4c9c")
-		)
-		(pin "2"
-			(uuid "26d70a65-0e48-5984-a11d-ea85f953aa55")
-		)
-		(instances
-			(project "ACwing_FC"
-				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/397d293e-9974-5530-b92b-799c8f61baa5"
-					(reference "R67")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "ACwing:R")
-		(at 40.64 203.2 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "882b9af0-6623-5ec1-b05d-a79354c67126")
-		(property "Reference" "R68"
 			(at 42.84 202.6 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8795,6 +9029,108 @@
 		)
 		(property "Note" "Motor line low during reset"
 			(at 40.64 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7cc8c6fb-5519-562e-8764-2f5f08df4c9c")
+		)
+		(pin "2"
+			(uuid "26d70a65-0e48-5984-a11d-ea85f953aa55")
+		)
+		(instances
+			(project "ACwing_FC"
+				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/397d293e-9974-5530-b92b-799c8f61baa5"
+					(reference "R67")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ACwing:R")
+		(at 60.96 203.2 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "882b9af0-6623-5ec1-b05d-a79354c67126")
+		(property "Reference" "R68"
+			(at 63.16 202.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "220k"
+			(at 63.16 204.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "ACwing:R_0402_1005Metric"
+			(at 60.96 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 60.96 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 60.96 203.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-07220KL"
+			(at 60.96 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "Motor line low during reset"
+			(at 60.96 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8935,6 +9271,108 @@
 			(project "ACwing_FC"
 				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/397d293e-9974-5530-b92b-799c8f61baa5"
 					(reference "J2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "ACwing:R")
+		(at 162.56 66.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9070736f-cef8-5322-a8ee-30907b36e5e2")
+		(property "Reference" "R71"
+			(at 164.76 65.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "470k"
+			(at 164.76 67.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "ACwing:R_0402_1005Metric"
+			(at 162.56 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 162.56 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 162.56 66.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-07470KL"
+			(at 162.56 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "Bias of +69 mV with the 10 k: the ground offset of the FC cannot push the reading below 0 V, an open wire reads 3.2 V"
+			(at 162.56 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "034a7aa8-3b61-5ffe-b2ea-e30ee0176462")
+		)
+		(pin "2"
+			(uuid "a3f5563d-ec11-5cb5-aa77-953528511286")
+		)
+		(instances
+			(project "ACwing_FC"
+				(path "/d259a907-6bd1-50a4-a7a5-75b1b4ec819a/397d293e-9974-5530-b92b-799c8f61baa5"
+					(reference "R71")
 					(unit 1)
 				)
 			)
@@ -10604,7 +11042,7 @@
 	)
 	(symbol
 		(lib_id "ACwing:R")
-		(at 60.96 99.06 0)
+		(at 81.28 99.06 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10614,7 +11052,7 @@
 		(dnp no)
 		(uuid "dfadc1b3-0cfd-5aaa-98df-9481053a10f6")
 		(property "Reference" "R65"
-			(at 63.16 98.46 0)
+			(at 83.48 98.46 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10625,7 +11063,7 @@
 			)
 		)
 		(property "Value" "220k"
-			(at 63.16 100.46 0)
+			(at 83.48 100.46 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10636,7 +11074,7 @@
 			)
 		)
 		(property "Footprint" "ACwing:R_0402_1005Metric"
-			(at 60.96 99.06 0)
+			(at 81.28 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10647,7 +11085,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 60.96 99.06 0)
+			(at 81.28 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10658,7 +11096,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 60.96 99.06 0)
+			(at 81.28 99.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10668,7 +11106,7 @@
 			)
 		)
 		(property "MPN" "RC0402FR-07220KL"
-			(at 60.96 99.06 0)
+			(at 81.28 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10679,7 +11117,7 @@
 			)
 		)
 		(property "Note" "Motor line low during reset"
-			(at 60.96 99.06 0)
+			(at 81.28 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11104,7 +11542,7 @@
 	)
 	(symbol
 		(lib_id "ACwing:R")
-		(at 40.64 99.06 0)
+		(at 60.96 99.06 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11114,7 +11552,7 @@
 		(dnp no)
 		(uuid "f3c1a949-1bd7-5909-a62e-99f04608ebbc")
 		(property "Reference" "R64"
-			(at 42.84 98.46 0)
+			(at 63.16 98.46 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11125,7 +11563,7 @@
 			)
 		)
 		(property "Value" "220k"
-			(at 42.84 100.46 0)
+			(at 63.16 100.46 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11136,7 +11574,7 @@
 			)
 		)
 		(property "Footprint" "ACwing:R_0402_1005Metric"
-			(at 40.64 99.06 0)
+			(at 60.96 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11147,7 +11585,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 40.64 99.06 0)
+			(at 60.96 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11158,7 +11596,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 40.64 99.06 0)
+			(at 60.96 99.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11168,7 +11606,7 @@
 			)
 		)
 		(property "MPN" "RC0402FR-07220KL"
-			(at 40.64 99.06 0)
+			(at 60.96 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11179,7 +11617,7 @@
 			)
 		)
 		(property "Note" "Motor line low during reset"
-			(at 40.64 99.06 0)
+			(at 60.96 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

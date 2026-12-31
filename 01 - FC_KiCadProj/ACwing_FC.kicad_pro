@@ -168,7 +168,7 @@
         "min_text_thickness": 0.08,
         "min_through_hole_diameter": 0.2,
         "min_track_width": 0.105,
-        "min_via_annular_width": 0.1,
+        "min_via_annular_width": 0.13,
         "min_via_diameter": 0.4,
         "solder_mask_to_copper_clearance": 0.0,
         "use_height_for_length_calcs": true
@@ -319,7 +319,7 @@
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.12,
         "tuning_profile": "",
-        "via_diameter": 0.45,
+        "via_diameter": 0.46,
         "via_drill": 0.2,
         "wire_width": 6
       },
@@ -338,7 +338,7 @@
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.4,
         "tuning_profile": "",
-        "via_diameter": 0.45,
+        "via_diameter": 0.46,
         "via_drill": 0.2,
         "wire_width": 6
       },
@@ -357,7 +357,7 @@
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.3,
         "tuning_profile": "",
-        "via_diameter": 0.45,
+        "via_diameter": 0.46,
         "via_drill": 0.2,
         "wire_width": 6
       },
@@ -376,7 +376,7 @@
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.12,
         "tuning_profile": "",
-        "via_diameter": 0.45,
+        "via_diameter": 0.46,
         "via_drill": 0.2,
         "wire_width": 6
       },
@@ -395,7 +395,7 @@
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.2,
         "tuning_profile": "",
-        "via_diameter": 0.45,
+        "via_diameter": 0.46,
         "via_drill": 0.2,
         "wire_width": 6
       }

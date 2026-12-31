@@ -14,5 +14,5 @@ for l in range(4):
     for (r, m), qs in PAD.items():
         for u, v, w, h, ls in qs:
             if l in ls: a.add_patch(plt.Rectangle((u - w / 2, v - h / 2), w, h, fc='#b03030', alpha=.75))
-    a.add_collection(EllipseCollection([.45] * len(VI), [.45] * len(VI), [0] * len(VI), units='x', offsets=[uv(p) for p, n in VI], transOffset=a.transData, facecolors=['#6c7a88' if n == 'GND' else '#1d7a3a' for p, n in VI]))
+    a.add_collection(EllipseCollection([.46] * len(VI), [.46] * len(VI), [0] * len(VI), units='x', offsets=[uv(p) for p, n in VI], transOffset=a.transData, facecolors=['#6c7a88' if n == 'GND' else '#1d7a3a' for p, n in VI]))
     plt.tight_layout(); plt.savefig('%s/copper_%s.png' % (sys.argv[2], NAME[l]), dpi=90); plt.close()

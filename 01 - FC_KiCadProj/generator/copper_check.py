@@ -12,7 +12,7 @@ from boardfile import *
 uv = lambda p: (p[0] - 150, 100 - p[1]); S = defaultdict(list)
 for n, l, p in FILL: S[l, n].append(Polygon([uv(q) for q in p]).buffer(0))
 for a, c, w, l, n in TR: S[l, n].append(LineString([uv(a), uv(c)]).buffer(w / 2, 16))
-for p, n in VI: [S[l, n].append(Point(uv(p)).buffer(.225, 16)) for l in range(4)]
+for p, n in VI: [S[l, n].append(Point(uv(p)).buffer(.23, 16)) for l in range(4)]
 P = []
 for (r, k), qs in PAD.items():
     n = d.PARTS[r]['pins'].get(k) or '%s-%s' % (r, k)
@@ -26,7 +26,7 @@ for (l, n), g in sorted(S.items()):
         for j in t.query(a.buffer(.106)):
             if j > i and a.distance(g[j]) < .1055:
                 x, y = nearest_points(a, g[j]); c = Point((x.x + y.x) / 2, (x.y + y.y) / 2); bad.append((l, c.x, c.y)); print('gap %.3f' % a.distance(g[j]), LAY[l], n, (round(c.x, 2), round(c.y, 2)))
-t = STRtree([x[2] for x in P]); vip = [(P[i][0], P[i][1]) for p, n in VI for i in t.query(Point(uv(p)).buffer(.225), 'intersects') if (P[i][0], P[i][1]) != ('U1', '17') and P[i][0] != 'U1']
+t = STRtree([x[2] for x in P]); vip = [(P[i][0], P[i][1]) for p, n in VI for i in t.query(Point(uv(p)).buffer(.23), 'intersects') if (P[i][0], P[i][1]) != ('U1', '17') and P[i][0] != 'U1']
 print('same-net gaps below 0.106 mm:', len(bad), '| vias touching SMD pads:', vip)
 if bad and sys.argv[2:] == ['fix']:
     z = ''
