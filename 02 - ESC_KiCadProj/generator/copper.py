@@ -26,7 +26,6 @@ if STEP == 'plan':
                 n, l, uid(), n, l.split('.')[0], prio, 'yes ' if solid else '', .2 if solid or l[:2] == 'In' else .15, 0, xy(poly)))
     for i, (u, v) in enumerate(HOLES): keepout('GROMMET_%d' % i, ['F.Cu', 'B.Cu'], [(u + 3.42 * math.cos(math.radians(a)), v + 3.42 * math.sin(math.radians(a))) for a in range(0, 360, 10)], 'not_allowed')
     for i, (layers, p) in enumerate(pl.KEEP): keepout('KELVIN_%d' % i, layers, p)
-    if pl.N_LAYERS == 8: keepout('LINES', ['In5.Cu'], pl.NOPOUR)
     for n, u, v, s, dr in pl.VIAS: via(u, v, n, s, dr)
     for n, l, w, a, b in pl.SEGS: seg(n, a, b, w, l)
     save(); print('planned items', len(new)); sys.exit()
@@ -66,7 +65,7 @@ gnd = [unary_union([region([uv(q) for q in p]) for n, k, p in FILL if n == 'GND'
 obs.append(Polygon(pl.OUTL).buffer(5).difference(Polygon(pl.OUTL).buffer(-.8, join_style=2)))                     # rim strip without vias
 free = gnd[0].buffer(-.24).union(gnd[1].buffer(-.24)).difference(unary_union(obs)); have = [uv(p) for p, n in VI if n == 'GND']; step = .25
 for i in range(-92, 93):
-    for j in range(-80, 81):
+    for j in range(-88, 89):
         q = (i * step, j * step)
         if min((math.dist(q, h) for h in have), default=9) > 1.5 and free.contains(Point(q)): via(*q); have.append(q)
 save(); print('stitching vias', len(new))

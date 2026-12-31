@@ -20,7 +20,7 @@ FIX = {'J2': (20.4, 5.6, 0, 'F'), 'J3': (20.4, -9.7, 0, 'F'), 'R1': (20.35, 7.45
 PADU = (1.95, 5.85, 9.75)
 for k, s, cols in ((4, 1, (-9.75, -5.85, -1.95)), (3, -1, (-1.95, -5.85, -9.75)), (2, 1, (1.95, 5.85, 9.75)), (1, -1, (9.75, 5.85, 1.95))):
     for i, u in enumerate(cols):
-        FIX['J%d%d' % (k, 1 + i)] = (u, s * 18.05, 0, 'F'); FIX['J%d%d' % (k, 4 + i)] = (u, s * 18.05, 0, 'B')
+        FIX['J%d%d' % (k, 1 + i)] = (u, s * 19.9, 0, 'F'); FIX['J%d%d' % (k, 4 + i)] = (u, s * 19.9, 0, 'B')
         for j in (0, 1): FIX['C%d%d' % (k, 11 + 2 * i + j)] = (round(u + (j - .5) * 1.75, 3), s * 13.6, 90 if s > 0 else 270, 'F')       # pad 1 = VBAT towards the MOSFETs
 SMALL = ['C4%d' % i for i in (1, 2, 4, 5, 6, 7, 21, 22, 23)] + ['R4%d' % i for i in range(1, 4 if 'g' in d.VAR else 7)] + ['RN41', 'RN42', 'RN43'] + ([] if 't' in d.VAR else ['TP41', 'TP42'])
 TOP = {'C44', 'C45', 'C46', 'C47', 'R41', 'R42', 'R43'}; BOT = {'C41', 'C42', 'C421', 'C422', 'C423'}

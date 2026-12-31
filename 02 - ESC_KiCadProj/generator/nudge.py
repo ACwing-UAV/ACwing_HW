@@ -10,7 +10,7 @@ for ref, p in pos.items():
     if -19 < p[0] < 2 and abs(p[1]) < 10 and ref[0] != 'H':
         for z in pads(ref, p): FIXED[1 if p[3] == 'B' else 0].append((d.PARTS[ref]['pins'].get(z[0]) or ref + z[0], 'pad', box(z[1] - z[3] / 2, z[2] - z[4] / 2, z[1] + z[3] / 2, z[2] + z[4] / 2)))
 for n, u, v, s, dr in plan.VIAS:
-    if -19 < u < 2 and abs(v) < 8: [FIXED[l].append((n, 'via', Point(u, v).buffer(s / 2 if l < 2 or n == 'GND' or n[0] == 'M' and l >= 3 else dr / 2, 16))) for l in rt.ALL]
+    if -19 < u < 2 and abs(v) < 8: [FIXED[l].append((n, 'via', Point(u, v).buffer(s / 2 if l < 2 or n == 'GND' or n[0] == 'M' and l == 3 else dr / 2, 16))) for l in rt.ALL]
 def shapes(n, rows, k):
     out = []
     for i, q in enumerate(rows):

@@ -1,28 +1,29 @@
 """Planned copper of the ESC: power areas and vias, shared by copper.py and the checks. Board frame, mm (u right, v front).
 
-Stack, 8 layers, 1.6 mm: F.Cu parts, VBAT below the high-side drains | In1 GND | In2 VBAT | In3 VBAT below the MOSFETs, signals in the centre | In4, In5 phases below the MOSFETs, signals and GND in the centre | In6 phases below the MOSFETs, GND | B.Cu phases, parts.
-Outer layers 1 oz, inner 2 oz: 0.20 mm gap, 0.15 mm track (PCBWay capabilities: 2 oz inner 6/8 mil normal process; hole to copper 9 mil on 8 layers).
+Stack, 6 layers, 1.6 mm: F.Cu parts, VBAT below the high-side drains | In1 GND | In2 VBAT as a ring (rows and edge strips), common lines in the centre | In3 VBAT below the MOSFETs, signals in the centre | In4 phases below the MOSFETs, signals and GND in the centre | B.Cu phases, parts.
+The MOSFET rows get the battery from the right strip (shunt R1 front, R2 rear), so the centre does not need the battery plane: this is what replaces the two layers of the 8-layer board.
+Outer layers 1 oz, inner 2 oz: 0.20 mm gap, 0.15 mm track (PCBWay capabilities: 2 oz inner 6/8 mil normal process; hole to copper 8 mil on 6 layers).
 Half-bridge: both MOSFETs have the source towards the centre. The 1.25 mm between source pads and tab holds the phase vias (high-side source above, low-side drain below).
 Loop: ceramics outside -> drain -> high side -> phase vias -> low side -> ground vias at the source -> In1 -> back to the ceramics.
 """
 import json, math, os
 HERE = os.path.dirname(os.path.abspath(__file__))
-N_LAYERS = int(os.environ.get('N_LAYERS', 8))
-F, I1, I2, I3, I4, I5, I6, B = 'F.Cu', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'B.Cu'; MORE = (I5, I6) if N_LAYERS == 8 else (); INNER = (I1, I2, I3, I4) + MORE
+N_LAYERS = 6; VE = 21.7                                                              # copper ends 0.3 mm before the front and rear edge
+F, I1, I2, I3, I4, I5, I6, B = 'F.Cu', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'B.Cu'; INNER = (I1, I2, I3, I4)
 PH = {(1, -14.0): 'M4A', (1, -8.55): 'M4B', (1, -3.1): 'M4C', (1, 3.1): 'M2A', (1, 8.55): 'M2B', (1, 14.0): 'M2C', (-1, -14.0): 'M3C', (-1, -8.55): 'M3B', (-1, -3.1): 'M3A', (-1, 3.1): 'M1C', (-1, 8.55): 'M1B', (-1, 14.0): 'M1A'}
 box = lambda x0, y0, x1, y1: [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
 AREAS, VIAS, SEGS = [], [], []                                                  # (net, layers, priority, polygon), (net, u, v, size, drill), (net, layer, width, a, b)
 def area(net, layers, prio, poly): AREAS.append((net, layers, prio, [(round(x, 4), round(y, 4)) for x, y in poly]))
 def via(net, u, v, size=.45, drill=.2): VIAS.append((net, round(u, 3), round(v, 3), size, drill))
-OUTL = [(-18, -20), (18, -20), (23, -15), (23, 15), (18, 20), (-18, 20), (-23, 15), (-23, -15)]
-SHAPE = {3.1: [(.9, 6.35), (5.39, 6.35), (5.39, 12.21), (3.775, 13.825), (3.775, 19.7), (.15, 19.7), (.15, 12.65), (.9, 11.9)],
-         8.55: [(6.26, 6.35), (10.84, 6.35), (10.84, 12.135), (7.675, 15.3), (7.675, 19.7), (4.025, 19.7), (4.025, 13.825), (6.26, 11.59)],
-         14.0: [(11.71, 6.35), (16.2, 6.35), (16.2, 11.85), (13.85, 11.85), (11.65, 14.05), (11.65, 19.7), (7.925, 19.7), (7.925, 15.435), (11.71, 11.65)]}      # phase below a low-side MOSFET and out to its motor pad
+OUTL = [(-16, -22), (16, -22), (23, -15), (23, 15), (16, 22), (-16, 22), (-23, 15), (-23, -15)]                  # corners on the same line as on the 40 mm board: clear of the stack standoffs
+SHAPE = {3.1: [(.9, 6.35), (5.39, 6.35), (5.39, 12.21), (3.775, 13.825), (3.775, VE), (.15, VE), (.15, 12.65), (.9, 11.9)],
+         8.55: [(6.26, 6.35), (10.84, 6.35), (10.84, 12.135), (7.675, 15.3), (7.675, VE), (4.025, VE), (4.025, 13.825), (6.26, 11.59)],
+         14.0: [(11.71, 6.35), (16.2, 6.35), (16.2, 11.85), (13.85, 11.85), (11.65, 14.05), (11.65, VE), (7.925, VE), (7.925, 15.435), (11.71, 11.65)]}      # phase below a low-side MOSFET and out to its motor pad
 PADU = {3.1: 1.95, 8.55: 5.85, 14.0: 9.75}
 for (s, c), n in PH.items():
     m = 1 if c > 0 else -1; q = lambda x, y: (m * x, s * y); a = abs(c); p = PADU[a]                     # mirrored outside
     t = lambda x, y: (c + s * x, s * y)                                                                  # turned round the column
-    area(n, (I4, *MORE, B), 4, [q(*z) for z in SHAPE[a]]); area(n, (F, I1, I2, I3), 5, [q(*z) for z in box(p - 1.65, 15.25, p + 1.65, 19.7)])
+    area(n, (I4, B), 4, [q(*z) for z in SHAPE[a]]); area(n, (F, I1, I2, I3), 5, [q(*z) for z in box(p - 1.65, 15.25, p + 1.65, VE)])
     area(n, (F,), 5, [t(*z) for z in ((-2.2, 5.4), (1.42, 5.4), (1.42, 6.26), (2.2, 6.26), (2.2, 7.2), (-2.2, 7.2))])
     area('GND', (B,), 5, [t(*z) for z in ((-1.42, 4.62), (2.2, 4.62), (2.2, 6.15), (-1.42, 6.15))])
     for x in (-1.8, -.9, 0, .9, 1.8): via(n, *t(x, 6.775), .6, .3)
@@ -39,17 +40,20 @@ for s in (1, -1):
     for u in (-7.8, -3.9, 0, 3.9, 7.8): via('VBAT', u, s * 12.65)
     for u, v in [(0, 13.71), (0, 14.27), (0, 14.83)] + [(e * a, b) for e in (1, -1) for a, b in ((1.95, 13.71), (3.9, 13.71), (3.9, 14.27), (3.9, 14.83), (5.85, 13.71), (7.8, 14.27), (7.8, 14.83), (9.4, 13.71), (11.6, 13.71))]: via('GND', u, s * v)
 # planes
-area('VBAT', (I2,), 1, [(-22.6, -14.4), (-18.9, -14.4), (-18.9, -11.8), (-13.85, -11.8), (-11.7, -15.05), (11.7, -15.05), (13.85, -11.8), (17.1, -11.8), (17.1, -6.45), (22.65, -6.45), (22.65, 14.6), (18.8, 14.6), (18.8, 11.8), (13.85, 11.8), (11.7, 15.05), (-11.7, 15.05), (-13.85, 11.8), (-18.9, 11.8), (-18.9, 14.4), (-22.6, 14.4)])
-area('VBAT', (I3,), 1, [(-22.6, 6.3), (16.6, 6.3), (16.6, -6.3), (-17.1, -6.3), (-17.1, -11.8), (-13.85, -11.8), (-11.7, -15.05), (11.7, -15.05), (13.85, -11.8), (17.1, -11.8), (17.1, -6.45), (22.65, -6.45), (22.65, 14.6), (18.8, 14.6), (18.8, 11.8), (13.85, 11.8), (11.7, 15.05), (-11.7, 15.05), (-13.85, 11.8), (-22.6, 11.8)])
+ROW = [(13.85, 11.8), (11.7, 15.05), (-11.7, 15.05), (-13.85, 11.8)]
+area('VBAT', (I2,), 1, [(-22.6, -14.4), (-18.9, -14.4), (-18.9, -11.8), (-17.3, -11.8), (-17.3, 6.3), (17.1, 6.3), (17.1, -6.3), (-16.9, -6.3), (-16.9, -11.8), (-13.85, -11.8), (-11.7, -15.05), (11.7, -15.05), (13.85, -11.8), (18.8, -11.8), (18.8, -14.3), (22.65, -14.3),
+                        (22.65, 14.6), (18.8, 14.6), (18.8, 11.8), *ROW, (-18.9, 11.8), (-18.9, 14.4), (-22.6, 14.4)])
+area('VBAT', (I3,), 1, [(-22.6, 6.3), (22.65, 6.3), (22.65, 14.6), (18.8, 14.6), (18.8, 11.8), *ROW, (-22.6, 11.8)])
+area('VBAT', (I3,), 1, [(-16.9, -6.3), (-16.9, -11.8), (-13.85, -11.8), (-11.7, -15.05), (11.7, -15.05), (13.85, -11.8), (17.1, -11.8), (17.1, -6.3)])
 from shapely.geometry import Polygon as _P
-RIM = [(x * (1 - .3 / 20), y * (1 - .3 / 20)) for x, y in OUTL]
+RIM = list(_P(OUTL).buffer(-.3, join_style=2).exterior.coords)[:-1]
+NOPOUR = box(-17.2, -6.25, 17.0, 6.25)                                                   # In2 carries the common lines here: no ground pour, so the ground vias have no ring on it; In1 beside it is solid ground
 for l in (F, *INNER, B):                                                                 # on the supply layers the ground stays outside the supply area: no ground crumbs in its via holes
     g = _P(RIM)
     for n, ly, prio, poly in list(AREAS):
         if n == 'VBAT' and prio == 1 and l in ly: g = g.difference(_P(poly).buffer(.05, join_style=2))
     for q in getattr(g, 'geoms', [g]):
-        if q.area > .5: area('GND', (l,), 0, list(q.exterior.coords)[:-1])
-NOPOUR = box(-22.8, -6.3, 17.3, 6.3)                                                      # In5 carries the common lines here: no ground pour, so the ground vias have no ring on it; In6 is the solid ground beside it
+        if q.area > .5 and not (l == I2 and _P(NOPOUR).buffer(.5).contains(q)): area('GND', (l,), 0, list(q.exterior.coords)[:-1])
 # right strip: battery pads above, shunts below
 area('VBAT_IN', (F,), 5, [(17.25, 1.35), (22.65, 1.35), (22.65, 9.05), (18.55, 9.05), (18.55, 6.3), (17.25, 6.3)]); area('VBAT_IN', (B,), 5, box(17.25, -.5, 22.65, 5.75)); area('VBAT', (B,), 5, [(17.25, 9.15), (22.65, 9.15), (22.65, 12.8), (20.7, 12.8), (20.7, 14.3), (18.8, 14.3), (18.8, 11.75), (17.25, 11.75)])
 NOTCH = [(17.25, -6.45), (19.7, -6.45), (19.7, -5.8), (21.5, -5.8), (21.5, -6.45), (22.65, -6.45), (22.65, -4.0), (17.25, -4.0)]          # room for the sense pair of the amplifier

@@ -9,7 +9,8 @@ from shapely.geometry import LineString, Polygon, box
 import design as d
 import plan as pl
 from geom import pads
-LN = ('F.Cu', 'B.Cu', 'In3.Cu', 'In4.Cu') + (('In5.Cu', 'In6.Cu') if pl.N_LAYERS == 8 else ()); LI = {l: i for i, l in enumerate(LN)}; ALL = range(len(LN)); PLANE = ('GND', 'VBAT'); H = .05
+LN = ('F.Cu', 'B.Cu', 'In3.Cu', 'In4.Cu') + ('In2.Cu',)                       # In2 last: only the common lines, only in the centre
+LI = {l: i for i, l in enumerate(LN)}; ALL = range(len(LN)); PLANE = ('GND', 'VBAT'); H = .05
 WIDTH = {'GND': .25, 'VBAT': .3, 'V10': .2, '3V3': .15, 'SNS_P': .15, 'SNS_N': .15}
 for _n in {n for p in d.PARTS.values() for n in p['pins'].values() if n}:
     if re.match(r'(G[HL]|D[HL]|BS)[ABC]\d|M\d[ABC]$', _n): WIDTH[_n] = .2
@@ -38,10 +39,10 @@ def touched(rows, q):
     """Inner layers on which copper of the net meets the via q: only there it keeps its ring."""
     return {z[0] for z in rows if len(z) == 5 and z[0] >= 2 and min(math.dist(z[1:3], q[1:]), math.dist(z[3:5], q[1:])) < .03}
 def solve(pos, half=False, sym=False, start=None, it=60, work=(WORK + '/w'), fixed=None, exe=(WORK + '/router%d') % len(LN), env=None, dry=False, extra_vias=(), pre=None, ready=()):
-    half = half or sym; PLANEQ = PLANE + (tuple(BUS) if sym and len(LN) == 6 else ()); buses = {} if len(LN) == 6 else BUS                # 8 layers: the common lines end in a via, In5 carries them
+    half = half or sym; PLANEQ = PLANE + (tuple(BUS) if sym else ()); buses = {}                                 # in the pattern the common lines end in a via, In2 carries them afterwards
     PV = list(pl.VIAS) + [(n, u, v, .45, .2) for n, u, v in extra_vias]
     os.makedirs(work, exist_ok=True); start, fixed, pre = start or {}, fixed or {}, pre or {}
-    ox, oy, W, HH = (-17.55, -7.55, 361, 303) if half else (-23.05, -20.05, 923, 803); x1, y1 = ox + (W - 1) * H, oy + (HH - 1) * H
+    ox, oy, W, HH = (-17.55, -7.55, 361, 303) if half else (-23.05, -22.05, 923, 883); x1, y1 = ox + (W - 1) * H, oy + (HH - 1) * H
     near = lambda a, b, c, e, m=.7: not half or (c > ox - m and a < x1 + m and e > oy - m and b < y1 + m)
     PAD = {}
     for r, p in pos.items():
@@ -63,11 +64,11 @@ def solve(pos, half=False, sym=False, start=None, it=60, work=(WORK + '/w'), fix
             if r[:3] == 'FID': P('K', l, 2, 0, u, v, u, v, 1.05); continue
             b = (u - w / 2, v - h / 2, u + w / 2, v + h / 2); P('O', l, nid(n), 1, *b, 0.0, clr(n)); P('K', l, 1, 1, *b, .11)
     for n, u, v, s, dr in PV:
-        if near(u, v, u, v): [P('O', l, nid(n), 0, float(u), float(v), float(u), float(v), s / 2 + (.01 if l >= 2 and n == 'GND' else 0) if l < 2 or n in ('GND', '3V3', 'V10') and not (n == 'GND' and l == 4 and u < 17.3) or s < .5 and n not in ('VBAT',) or (n[0] == 'M' and l >= 3) else dr / 2, IGAP if l >= 2 else clr(n)) for l in ALL]
+        if near(u, v, u, v): [P('O', l, nid(n), 0, float(u), float(v), float(u), float(v), s / 2 + (.01 if l >= 2 and n == 'GND' else 0) if l < 2 or n in ('GND', '3V3', 'V10') and not (n == 'GND' and l == 4) or s < .5 and n not in ('VBAT',) or (n[0] == 'M' and l == 3) else dr / 2, IGAP if l >= 2 else clr(n)) for l in ALL]
     if sym:
         for n, u, v, s, dr in PV:
             for o in (17.1, -17.1):
-                if (u + o < XL or u + o > XR) and near(u + o, v, u + o, v): m = n if n in PLANE else n + '*'; [P('O', l, nid(m), 0, float(u + o), float(v), float(u + o), float(v), s / 2 if l < 2 or n == 'GND' or (n[0] == 'M' and l >= 3) else dr / 2, IGAP if l >= 2 else clr(n)) for l in ALL]
+                if (u + o < XL or u + o > XR) and near(u + o, v, u + o, v): m = n if n in PLANE else n + '*'; [P('O', l, nid(m), 0, float(u + o), float(v), float(u + o), float(v), s / 2 if l < 2 or n == 'GND' or (n[0] == 'M' and l == 3) else dr / 2, IGAP if l >= 2 else clr(n)) for l in ALL]
     for n, l, w, a, b in pl.SEGS:
         if near(min(a[0], b[0]), min(a[1], b[1]), max(a[0], b[0]), max(a[1], b[1])): P('O', LI[l], nid(n), 0, *map(float, a), *map(float, b), w / 2, .13)
     if not half:
@@ -84,10 +85,11 @@ def solve(pos, half=False, sym=False, start=None, it=60, work=(WORK + '/w'), fix
     for n, layers, prio, poly, sl, inner in _AR:                                       # power areas belong to their net
         if prio < 4 or not near(*poly.bounds): continue
         for l in layers: zone.setdefault(n, []).append((l, poly, inner)); [P('O', l, nid(n), 1, *map(float, q), 0.0, .2) for q in sl if near(*q)]
+    for l, bs in ((2, ((-23., 6.2, 23., 22.), (-17.0, -22., 17.2, -6.2))), (4, ((-23., 6.2, 23., 22.), (-23., -22., 23., -6.2), (-23., -6.3, -17.2, 6.3), (17.0, -6.3, 23., 6.3)))):      # battery areas of In3 and In2
+        for b in bs: P('K', l, 0, 1, *b, 0.0)
     for s in (1, -1):
-        for b in ((-23., 6.2, 16.7, 20.), (-17.0, 6.2, 23., 20.), (17., -6.6, 23., 6.6)): y = sorted((s * b[1], s * b[3])); P('K', 2, 0, 1, float(b[0]), float(y[0]), float(b[2]), float(y[1]), 0.0)          # In3: VBAT outside the centre
-        [P('K', l, 0, 1, -17.0, float(min(s * 6.15, s * 20)), 17.0, float(max(s * 6.15, s * 20)), 0.0) for l in ALL[3:]]
-        for l in (0, 1): P('K', l, 2, 1, -17.0, float(min(s * 11.9, s * 20)), 17.0, float(max(s * 11.9, s * 20)), 0.0)
+        P('K', 3, 0, 1, -17.0, float(min(s * 6.15, s * 22)), 17.0, float(max(s * 6.15, s * 22)), 0.0)
+        for l in (0, 1): P('K', l, 2, 1, -17.0, float(min(s * 11.9, s * 22)), 17.0, float(max(s * 11.9, s * 22)), 0.0)
     for a, c in zip(pl.OUTL, pl.OUTL[1:] + pl.OUTL[:1]): [P('K', l, 2, 0, *map(float, a), *map(float, c), .32) for l in ALL if not half]
     if half and not sym: [P('K', l, 2, 1, x0, -9.0, x2, 9.0, .065) for l in ALL for x0, x2 in ((-30., XL), (XR, 30.))]                      # borders of the pattern; the common lines end 0.2 mm before them
     used = 0
@@ -115,7 +117,7 @@ def solve(pos, half=False, sym=False, start=None, it=60, work=(WORK + '/w'), fix
         elif vias or have: groups.insert(0, vias + [('b', l, b) for l, b in have])
         if len(groups) < 2: continue
         if sym: I3 = float(os.environ.get('IN3', 1.1)); lc4 = (1, 1, 99, 99) if n in PLANEQ else (1.2, 1.2, 1.0, 1.0) if n in buses else (1, 1, I3, 1.1) if not re.match(r'G[HL]|D[HL]|BS', n) else (1, 1.05, I3, 1.3)
-        lc5 = () if len(LN) == 4 else (99, 99) if n in PLANE or n[:3] in ('SW_', 'CB_') else (9, 99) if sym else (.9, 4 if n in PORT else 99)           # In5 is kept for the common lines
+        lc5 = () if len(LN) == 4 else (99,) if n in PLANE or n[:3] in ('SW_', 'CB_') else (9,) if sym else (.9,)           # In2 is kept for the common lines
         lc = {'VBAT': (1, 1, 99, 99), 'GND': (1, 1, 99, 99), 'SW_G': (9, 1, 99, 99), 'SW_3': (9, 1, 99, 99), 'CB_G': (9, 1, 99, 99), 'CB_3': (9, 1, 99, 99)}.get(n, (1, 1, 1.0, 1.3) if not re.match(r'G[HL]|D[HL]|BS', n) else (1, 1.05, 1.1, 1.5)); used += 1
         q = ['NET %d %s %d %d %g %g %s %g %d %d %d %d %d' % (ids[n], n, cls(w / 2, clr(n), 0), cls(.225, clr(n), 1), w, clr(n), ' '.join('%g' % x for x in (*(lc4 if sym else lc), *lc5)), .6 if n in PLANEQ else .8, 99, 0, int(sym and n in buses and n[0] != 'M'), int(n in PLANEQ), len(groups))]
         for g in groups:
