@@ -61,7 +61,7 @@ area('VBAT_IN', (F,), 5, [(17.25, 1.35), (17.6, 1.35), (17.6, -.4), (22.65, -.4)
 NOTCH = [(17.25, -6.45), (19.7, -6.45), (19.7, -5.8), (21.5, -5.8), (21.5, -6.45), (22.65, -6.45), (22.65, -4.0), (17.25, -4.0)]          # room for the sense pair of the amplifier
 area('VBAT', (B, F), 5, NOTCH); area('GND', (F,), 4, box(17.25, -14.2, 22.65, -6.65)) if False else None
 for i in range(7): via('VBAT_IN', 18.22, 1.65 + .61 * i, .6, .3); via('VBAT_IN', 17.63, 1.65 + .61 * i, .5, .25)
-for i in range(6): (via('VBAT_IN', 18.9 + .7 * i, 1.68, .6, .3) if i != 3 else None); via('VBAT_IN', 18.9 + .7 * i, 2.27, .6, .3) if False else None
+for i in range(6): (via('VBAT_IN', 18.9 + .7 * i, 1.68, .6, .3) if i != 3 else None); (via('VBAT_IN', 18.9 + .7 * i, 2.3, .6, .3) if i not in (3, 5) else None)
 for i in range(4): [via('VBAT', u, 9.88 + .62 * i, .6, .3) for u in (17.6, 18.22) if i < 3]; [via('VBAT', u, -4.66 - .62 * i, .6, .3) for u in (17.6, 18.22) if i < 3]
 for i in range(6): (via('VBAT', 18.9 + .7 * i, 11.4, .6, .3) if i < 3 else None); (via('VBAT', (18.92, 0, 0, 0, 21.7, 22.4)[i], (-6.13, 0, 0, 0, -6.16, -6.16)[i], *((.5, .25) if i == 0 else (.6, .3))) if i in (0, 4, 5) else None)
 for u, v in ((18.22, 1.04), (18.22, .43), (22.42, 1.08), (22.42, .52), (22.42, -.04)): via('VBAT_IN', u, v, .5, .25)            # straight to the shunt R2

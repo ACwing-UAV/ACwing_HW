@@ -19,6 +19,7 @@ for k in range(1, 5):
     LOAD['M%dA' % k] = {**src('Q%d1' % k, -I_M), ('J%d1' % k, '1'): I_M}; LOAD['M%dB' % k] = {('J%d2' % k, '1'): -I_M, ('Q%d4' % k, '5'): I_M}; LOAD['M%dC' % k] = {**src('Q%d5' % k, -I_M), ('J%d3' % k, '1'): I_M}
 
 
+PRB = {}
 def solve(net, h):
     n = int(56 / h); s = SS / h; o = 122.0; ink = np.zeros((NL, n * SS, n * SS), np.uint8)
     px = lambda x, y: (int(round((x - o) * s * 16)), int(round((y - 72.0) * s * 16)))
@@ -56,6 +57,7 @@ def solve(net, h):
     A = coo_matrix((np.r_[c, c, -c, -c], (np.r_[i, j, i, j], np.r_[i, j, j, i])), (m, m)).tocsr() + coo_matrix(([1e3], ([0], [0])), (m, m)).tocsr()
     b = rhs[keep]; b -= b.sum() / m; x = pyamg.smoothed_aggregation_solver(A).solve(b, tol=1e-9, accel='cg'); V = np.zeros(N); V[keep] = x
     cur = C * (V[I] - V[J]); cur[~e] = 0
+    if os.environ.get('PROBE') == net: PRB.update(V=V, idx=idx, h=h, e=e, pw=C * (V[I] - V[J]) ** 2 * keep[I], I=I, J=J, D=D)
     where_v = {k: V[ii].mean() for k, ii in where.items()}; src = min(LOAD[net], key=LOAD[net].get); drop = {k: round(1e3 * (where_v[src] - v), 1) for k, v in where_v.items()}
     # field at the magnetometer
     yy, xx = np.meshgrid(np.arange(n) * h + 72 + h / 2, np.arange(n) * h + 122 + h / 2, indexing='ij'); P = np.zeros((N, 3)); lz = np.zeros(N)
