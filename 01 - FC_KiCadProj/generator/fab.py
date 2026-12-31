@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BOARD = os.path.join(HERE, '..', 'ACwing_FC.kicad_pcb')
 NAME = 'ACwing_FC'
 LAYERS = 'F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts'
-from size import E as HALF                                   # board half size: the centroid origin is the lower left corner
+from size import E as HALF                                   # board half size
 MAKERS = [('GRM|BLM', 'Murata'), ('CL[0-9]', 'Samsung Electro-Mechanics'), ('CGA', 'TDK'), ('RC0', 'Yageo'), ('0437', 'Littelfuse'), ('XAL', 'Coilcraft'), ('SWPA', 'Sunlord'),
           ('NX2', 'NDK'), ('B3U', 'Omron'), ('SM0', 'JST'), ('TYPE-C', 'HRO (Korean Hroparts)'), ('DM3', 'Hirose'), ('LTST', 'Lite-On'), ('BZT', 'Diodes Inc.')]
 KINDS = {'C': 'Capacitor MLCC', 'R': 'Resistor 1 %', 'FB': 'Ferrite bead', 'L': 'Power inductor', 'F': 'Fuse', 'D': 'Diode', 'DD': 'Dual diode', 'TVS': 'TVS diode', 'PMOS': 'P-channel MOSFET',
@@ -84,8 +84,9 @@ def bom(out, parts, place):
 
 
 def centroid(out, parts, place):
+    """Coordinates of the Gerber files: X = 150 + u, Y = v - 100."""
     for side, name in (('T', 'Top'), ('B', 'Bottom')):
-        rows = [[r, round(place[r][0] + HALF, 3), round(place[r][1] + HALF, 3), name, place[r][2] % 360, parts[r]['mpn']] for r in sorted(parts, key=natural) if place[r][3] == side]
+        rows = [[r, round(150 + place[r][0], 3), round(place[r][1] - 100, 3), name, place[r][2] % 360, parts[r]['mpn']] for r in sorted(parts, key=natural) if place[r][3] == side]
         sheet(os.path.join(out, '%s_CPL_%s.xlsx' % (NAME, name.lower())), name, ['Designator', 'Mid X (mm)', 'Mid Y (mm)', 'Layer', 'Rotation', 'Part number'], rows, [12, 12, 12, 10, 10, 32])
 
 

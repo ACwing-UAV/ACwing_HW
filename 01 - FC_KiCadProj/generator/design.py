@@ -180,6 +180,8 @@ block('Fixture pads on the bottom: first programming of both cores, board suppli
 for i, (n, net) in enumerate((('SWDIO', 'SWDIO'), ('SWCLK', 'SWCLK'), ('NRST', 'NRST'), ('3V3', V3), ('GND', G),
                               ('BLE SWDIO', 'WB_SWDIO'), ('BLE SWCLK', 'WB_SWCLK'), ('BLE NRST', 'WB_NRST'), ('VBUS', 'VBUS'), ('GND', G)), 1):
     part('TP%d' % i, 'TP', n, 'TestPoint_Pad_D1.5mm', {1: net})
+for i, (n, net) in enumerate((('3V3 sensors', VS), ('5V buck', '5V_BUCK'), ('VBAT', VB)), 15):      # second step of the fixture, board supplied through J1
+    part('TP%d' % i, 'TP', n, 'TestPoint_Pad_D1.5mm', {1: net})
 
 # ============================================================================ 3. SENSORS
 sheet('Sensors')
@@ -228,6 +230,7 @@ def esc(ref, name, vbat, s, first, r0, c0):
     R('R%d' % (r0 + 5), '10k', 'CUR_%s_IN' % s, 'CUR_%s' % s, note='Limits the clamp current if CUR touches VBAT')
     C(c0, '10nF', 'CUR_%s' % s, note='At the MCU ADC pin')
     part({'A': 'D7', 'B': 'D8'}[s], 'DD', 'BAT54SFILM', SOT3, {1: G, 2: V3, 3: 'CUR_%s' % s}, mpn='BAT54SFILM', note='ADC pin limit is 4 V')
+    R({'A': 'R71', 'B': 'R72'}[s], '470k', V3, 'CUR_%s' % s, note='Bias of +69 mV with the 10 k: the ground offset of the FC cannot push the reading below 0 V, an open wire reads 3.2 V')
     for i in range(4):
         R('R%d' % (62 + first - 1 + i), '220k', m[i], G, note='Motor line low during reset')
 block('ESC link A: supplies the FC, motors 1-4')
@@ -253,6 +256,7 @@ block('Expansion chain A (I2C1)')
 qwiic('J3', 'A', 'U9', 'U10', 38, 53)
 block('Expansion chain B (I2C4)')
 qwiic('J4', 'B', 'U11', 'U12', 41, 55)
+C('C80', '100nF', 'QWB_3V3', note='At pin 5 of U12, C56 is 17 mm away')
 def uart(ref, name, n, r0, c, u, ci):
     v = n + '_5V'
     ic(ref, name, GH4, {1: ('GND', G), 2: ('5V', v), 3: ('RX', n + '_RX'), 4: ('TX', n + '_TX'), 'MP': ('MP', G)}, mpn='SM04B-GHS-TB(LF)(SN)',

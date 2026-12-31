@@ -5,7 +5,7 @@ import design as d
 
 USE = {'IMU_SYNC': 'common sampling trigger, to INT2 of both IMUs through 1 kΩ', 'IMU1_CS': 'chip select IMU 1', 'IMU2_CS': 'chip select IMU 2', 'IMU1_INT1': 'data ready IMU 1', 'IMU2_INT1': 'data ready IMU 2',
        'QWA_EN': 'Qwiic A supply on (high)', 'QWB_EN': 'Qwiic B supply on (high)', 'QWA_FLT': 'Qwiic A power good, valid only while EN is high; needs the internal pull-up', 'QWB_FLT': 'Qwiic B power good, as Qwiic A',
-       'VBUS_SNS': 'USB voltage, divider 47 k / 47 k', '5V_SNS': '5 V rail, divider 47 k / 47 k', 'VBAT_SNS': 'battery voltage, divider 100 k / 10 k', 'CUR_A': 'ESC A current, 10 kΩ + 10 nF', 'CUR_B': 'ESC B current, 10 kΩ + 10 nF',
+       'VBUS_SNS': 'USB voltage, divider 47 k / 47 k', '5V_SNS': '5 V rail, divider 47 k / 47 k', 'VBAT_SNS': 'battery voltage, divider 100 k / 10 k', 'CUR_A': 'ESC A current, 10 kΩ + 10 nF, 470 kΩ to 3V3_D', 'CUR_B': 'ESC B current, 10 kΩ + 10 nF, 470 kΩ to 3V3_D',
        'BUZZER': 'buzzer, switches BUZ− to ground through Q2 (high = on)', 'SENS_SCL': 'barometer and compass', 'SENS_SDA': 'barometer and compass', 'TLM_A': 'telemetry of ESC A (receive)', 'TLM_B': 'telemetry of ESC B (receive)',
        'WB_BOOT0': 'BOOT0 of the BLE module, 10 kΩ to ground', 'WB_NRST': 'reset of the BLE module', 'BLE_TX': 'to the BLE module (its PA10)', 'BLE_RX': 'from the BLE module (its PA9)', 'BLE_CTS': 'flow control (module PA12)', 'BLE_RTS': 'flow control (module PA11)',
        'BARO_INT': 'data ready barometer', 'MAG_DRDY': 'data ready compass', 'LED_DIN': '**red LED7 (ERR)**, high = on, plain output or PWM', 'LED_STAT': '**yellow LED6 (STAT)**, high = on', 'UART6_TX': 'spare port, pad TX (TP13)', 'UART6_RX': 'spare port, pad RX (TP14)',
