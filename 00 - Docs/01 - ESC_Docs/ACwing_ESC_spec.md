@@ -84,7 +84,7 @@ INA240A3PW (tube) stays the approved alternative for the amplifier: same chip an
 - High side on top, low side right below, both with the source towards the centre. The phase vias (7 per phase, 0.50 / 0.25 mm) stand between source land and tab, so no via is in a pad.
 - Channel pattern of the controllers, drivers and small parts drawn once: the rear is turned by 180 degrees, the right half is moved by 17.1 mm.
 - **MOSFET columns 5.60 mm apart** (±2.8, ±8.4, ±14.0 mm), not in step with the pattern: the drain bars of the TDSON-8 FL stick out of the body. The last 3 mm of the gate and phase tracks differ between the channels by up to 0.3 mm.
-- **MOSFET lands and paste of the Infineon drawing** Z8B000193699 rev 03: one source land 3.2 mm wide. The lands end 0.1 mm earlier at both ends, for the grommets and the ceramics. The metal covers them completely.
+- **MOSFET lands and paste of the Infineon drawing** Z8B000193699 rev 03: one source land 3.2 mm wide. The lands end 0.1 mm earlier at both ends, for the grommets and the ceramics. As drawn they still cover all solderable metal except the drain bars.
 - On the bottom there is no foreign copper below the drain bars.
 - In1 ground. In2 battery, in the middle the common lines (3.3 V, 10 V, CUR, TLM, battery voltage, M1–M4). In3 battery strips and phases, signals in the middle. In4 phases, ground and signals.
 - **Why 6 layers work now:** the MOSFET rows get the battery from the right edge (shunt R1 front, R2 rear), so the middle of In2 is free for the common lines. The ground plane right below the switching loops stays whole.
