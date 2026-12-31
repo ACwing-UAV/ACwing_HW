@@ -140,6 +140,6 @@ Current per motor, all four together, 6S, 40 °C air (`thermal.py`, BSC016N06NS)
 6. Mechanics: the board is 4 mm longer than before (46 × 44 mm). Adapter 45 × 45 to 30.5 × 30.5 mm; ELRS receiver at least 2.5 mm forward; the bottom parts at the left edge are 1.8 mm high.
 7. Artwork: done (2026-12-31), to be judged by the owner.
 8. Amplifier, other candidates checked on 2026-12-31: INA240A2 (gain 50) is not easier to get; ST TSC240 has the same pins but only gain 20 or 200; INA281A3 and INA293A3 (gain 100, SOT-23-5) need a new layout, and the offset of the INA281A3 is up to 250 µV = 1.7 A.
-9. **Reverse polarity:** neither this board nor the FC is protected; a reversed battery can destroy both. Owner to decide: keyed connector and printed polarity only, or a protection for the branch that feeds the FC and the supplies.
+9. **Reverse polarity: not protected.** A reversed battery is shorted by the body diodes of the 24 MOSFETs and destroys the board; the FC should survive with fuse F1 blown (not tested). Calculated on 2026-12-31: four BSC016N06NS in parallel in the negative lead have 0.44 mΩ hot, 1.0 W at 48 A, 21 W at 220 A. There is no room for them on 46 × 44 mm. Choices of the owner: keyed connector only, or a small separate board in the battery lead with the 470 µF capacitor behind it.
 
 Rebuild: `generator/NOTES.md`. `ACwing_ESC_production` (2026-12-31, JLCPCB format, with artwork) is **for quotation**: order only after the open points above and the owner's release. `ACwing_ESC_floorplan.png` shows the first draft.
