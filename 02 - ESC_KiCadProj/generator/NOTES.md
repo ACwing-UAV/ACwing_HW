@@ -1,22 +1,32 @@
-# ESC rev A (46 x 40 mm) - generator
+# ESC rev A (46 x 44 mm, 6 layers, JLCPCB) - generator
 
-**State (2026-12-30): board complete, all checks clean, production files written.**
+**State (2026-12-31): board complete, all checks clean. No artwork and no production files yet.** The 8-layer board (46 x 40 mm) is in the git history (branch claude/esc-mini-a).
 
 | Step | Command |
 |---|---|
+| routers | `gcc -O3 -march=native -DNL=5 -o /tmp/escm6/router5 router.c -lm` (pattern of one channel: `-DNL=4`, router4) |
 | library, schematic, netlist, placement | `bash make.sh` |
 | copper from the saved routes, pours, DRC, ERC | `bash full.sh` (finish.sh inside) |
-| production files, Gerber audit, pictures | `bash publish.sh` |
-| calculations | `dc_check.py <board> 12`, then `thermal.py <board>`; `post_checks.py`, `check_pins.py`, `calc.py` |
+| calculations | `dc_check.py <board> 12`, then `thermal.py <board>`; `post_checks.py <board>`, `check_pins.py`, `calc.py` |
+| checks on the Gerber files | `99 - Tools/board_audit/audit.py <folder>`, `jlc_check.py <folder>` |
+| production files (adapted to 6 layers and LCSC numbers, not run for an order) | `99 - Tools/publish.sh` |
 
-- `design.py` circuit, `plan.py` power copper, `routes.json` signal copper of the whole board, `state/` channel pattern (placement, order of the array elements, routes).
-- Pattern: channel 4 is drawn once; 3 = turned 180 degrees round (-8.55, 0), 2 and 1 = moved by 17.1 mm. `place3.py` + `anneal.c` place the small parts, `local.py` moves and routes together, `seeds.py` and `nudge.py` close the last gaps, `assemble.py` lays the common lines and the edge strips. Router: `router.c`, built with -DNL=4 or 6 as /tmp/escm_build/router4, router6.
-- Work files are in /tmp/escm_build. Stop `local.py` with `touch <work>/stop`, never by process name: other agents run a `local.py` too.
+- `design.py` circuit with the LCSC numbers, `plan.py` power copper, `routes.json` signal copper of the whole board, `state/` channel pattern and the start of the common lines.
+- Pattern: channel 4 is drawn once; 3 = turned 180 degrees round (-8.55, 0), 2 and 1 = moved by 17.1 mm.
+- Common lines: `commons.py <seconds> <seed> <tag> [start json]` searches, a few channel nets near a knot may move; result `<tag>.routes`. Then `spread.py <in> <out>`: shifts inner tracks by some hundredths, because the 0.05 mm grid cannot give 0.36 mm pitch (0.16 track + 0.20 gap) exactly. Without it the search does not close.
+- `copper.py apply` makes inner tracks 0.20 mm wide where there is room, 0.16 mm elsewhere.
+- Work files are in /tmp/escm6 (`ESC_WORK`). Stop a search with `touch <work>/<tag>.stop`, never by process name.
+
+**Six layers: why it closes now**
+- The common lines (3V3, 10 V, CUR, TLM, battery voltage, M1-M4) run on In2 in the middle strip. The MOSFET rows get the battery from the right strip (shunt R1 front, R2 rear), so the middle does not need the battery plane. Without In2 for the lines four nets are unreachable; the earlier arrangement kept 172 conflict cells.
+- In2 in the middle is filled with battery copper, not ground: ground vias would get rings there and break the gaps.
+- BAT+ has three layers (F, In2, B) up to the shunts.
+- Vias in the MOSFET pads: not possible without blind vias. The upper drain tab (VBAT) lies exactly over the lower drain tab (phase), the source pads likewise; every through via would short them. Gain: none.
+- TVS moved 0.25 mm inwards: with the largest body it stood over the edge.
 
 **Tried and learned**
-- 6 layers: the channel closes, the common lines do not (172 conflict cells). 8 layers: closed.
 - Room for vias on the outer layers is the limit, not the number of inner layers. Decisive: vias as movable two-sided parts, pin exits, and the high-side gate resistor as a bridge over the source-sense track.
 - The router must count fixed copper as conflict (a "0" of the evening was false because of this) and pin 25 of the controller is not an exposed pad.
 - KiCad loses ground pours when small ground areas of another priority lie on them: only vias are added there.
 
-**Artwork:** `silk.py` (module in `99 - Tools/artwork`), run it after `full.sh` and before the production files; it checks every name against nets and pads. Battery "BAT+" / "BAT-" on the top (the pads are only there), motors M1-M4 on both sides, programming pads C = SWCLK (top) and D = SWDIO (bottom). No room for the logo, the rotors, the card of "FC" and the name of TP2 (GND). 9 ground stitching vias were moved in the saved board with `make_room.py` (a new stitching run undoes it): (-19.5, -17.25) -> (-19.45, -17.175) 0.09 mm; (-19.5, 17.25) -> (-19.45, 17.175) 0.09 mm; (-18, -18.75) -> (-17.95, -18.675) 0.09 mm; (-18, 18.75) -> (-17.95, 18.675) 0.09 mm; (-13, -19) -> (-13.2, -19) 0.20 mm; (-13, 19) -> (-13.025, 18.925) 0.08 mm; (12.25, -19) -> (12.075, -19.175) 0.25 mm; (12.25, 18.75) -> (12.075, 18.925) 0.25 mm; (20.75, -16) -> (20.675, -15.95) 0.09 mm.
+**Artwork (not started on this size):** `silk.py` is that of the 46 x 40 mm board and must be adapted. Vias are filled and capped, so the legend may cross them. Free fields: see the specification, section 3.

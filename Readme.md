@@ -30,7 +30,7 @@ sensor for position hold. FC, ESC and GPS share the same 30.5 × 30.5 mm mountin
 | Board | Rev | Size | Layers | What it does | State | Docs | KiCad |
 |---|---|---|---|---|---|---|---|
 | **ACwing FC** | A | 46 × 46 mm, holes 30.5 × 30.5 | 4, 1.0 mm | flight controller, 2S–6S, up to 8 motors, Bluetooth, microSD | layout finished, artwork in work | [specification](00%20-%20Docs/00%20-%20FC_Docs/ACwing_FC_spec.md), [pin map](00%20-%20Docs/00%20-%20FC_Docs/ACwing_FC_pinmap.md) | [project](01%20-%20FC_KiCadProj/) |
-| **ACwing ESC** | A | 46 × 40 mm, holes 30.5 × 30.5 | 8, 1.6 mm | 4-in-1 brushless ESC, 3S–6S, AM32 | layout finished, artwork missing | [specification](00%20-%20Docs/01%20-%20ESC_Docs/ACwing_ESC_spec.md) | [project](02%20-%20ESC_KiCadProj/) |
+| **ACwing ESC** | A | 46 × 44 mm, holes 30.5 × 30.5 | 6, 1.6 mm | 4-in-1 brushless ESC, 3S–6S, AM32 | layout finished, artwork missing | [specification](00%20-%20Docs/01%20-%20ESC_Docs/ACwing_ESC_spec.md) | [project](02%20-%20ESC_KiCadProj/) |
 | **ACwing GPS** | A | 50 × 50 mm, holes 30.5 × 30.5 | 2, 1.0 mm | GNSS (L1 + L5) and compass | layout finished, artwork in work | [specification](00%20-%20Docs/02%20-%20GPS_Docs/ACwing_GPS_spec.md) | [project](03%20-%20GPS_KiCadProj/) |
 | **ACwing Flow** | A | 21 × 25 mm, 2 × M2 | 2, 1.0 mm | optical flow and height, under the frame | layout finished | [Flow docs](00%20-%20Docs/03%20-%20FLOW_Docs/) | [project](04%20-%20FLOW_KiCadProj/) |
 
