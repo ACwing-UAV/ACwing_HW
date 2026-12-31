@@ -51,10 +51,10 @@ def content(a):
     a.pin_one(['J1'])
     a.seek('name FC', [word('FC', 1.05, .18, .26), word('FC', 1, .18, .24), word('FC', 1, .18, .22, .85)], [(17.58, 4.0)], 'F', .6, .05, rots=(90,))
     logo_top(a)
-    # programming pads, all on the bottom: one letter, C = SWCLK, D = SWDIO; supply for the fixture beside them
+    # programming pads, all on the bottom: C = SWCLK, D = SWDIO, with the number of the motor
     for n in (1, 2, 3, 4):
-        a.pad_name('TP%d2' % n, 'C', net='SWCLK of one ESC', rots=(0, 90), wides=(1,), far=1)
-        a.pad_name('TP%d1' % n, 'D', net='SWDIO of one ESC', rots=(0, 90), wides=(1,), far=1)
+        for k, c, w in ((2, 'C', 'SWCLK'), (1, 'D', 'SWDIO')):
+            a.pad_name('TP%d%d' % (n, k), '%s%d' % (c, n), '%s|%d' % (c, n), net='%s%d' % (w, n), rots=(0, 90), wides=(1, .85), far=1, prefer=('N' if n in (2, 4) else 'S') if c == 'C' else 'SNEW')
     for r, n in (('TP3', 'V10'), ('TP2', 'GND'), ('TP1', '3V3')):
         a.pad_name(r, n, rots=(0, 90), far=.6 if r in ('TP1', 'TP2', 'TP3') else 2.4)
 
@@ -62,7 +62,7 @@ def content(a):
 def fixture(a):
     """Names of the supply pads of the fixture, last: they must not displace the arcs."""
     a.pad_name('TP5', 'GND', 'G', rots=(0, 90), far=1.2, wides=(1, .85))
-    a.pad_name('TP4', '3V3', rots=(0, 90), far=2.4, quiet=True)
+    a.pad_name('TP4', '3V3', rots=(0, 90), far=1.2, wides=(1, .85))
 
 
 def logo_top(a):

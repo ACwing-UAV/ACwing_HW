@@ -41,7 +41,7 @@
   ok   B legend on open copper (mm2)      
   ok   B legend stroke                    
   ok   B legend thin artwork              
-  ok   B vias under the artwork           15 filled and capped
+  ok   B vias under the artwork           22 filled and capped
   ok   B solder mask web                  min 0.140
   ok   B legend to edge 0.15              
   vias 824, holes {0.2: 462, 0.25: 333, 0.3: 29, 4.0: 4}

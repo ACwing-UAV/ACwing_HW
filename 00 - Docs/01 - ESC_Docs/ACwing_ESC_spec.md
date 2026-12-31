@@ -92,7 +92,7 @@ INA240A3PW (tube) stays the approved alternative for the amplifier: same chip an
 - **Below the FC link** the top layer is ground: a solder bridge at the two tabs meets ground only. BAT+ copper starts 0.4 mm from the front tab (under solder mask), the pad BAT+ 0.8 mm. BAT+ reaches shunt R2 on In2 and the bottom.
 - Inner tracks are 0.16 mm at narrow places and 0.20 mm elsewhere (about 60 % of the length).
 - **Vias in the MOSFET pads: calculated, no gain.** The drain tab of the upper MOSFET (battery) lies exactly over that of the lower one (phase), the source pads as well. A through via would short them; it needs blind vias.
-- **Legend:** on the top BAT+ / BAT−, logo 5.5 mm on the left strip, FC with a triangle at pin 1, V10, GND and 3V3 at the test pads; on the bottom "ESC 3-6S / REV A", the drone of the logo, C and D at the SWCLK and SWDIO pads, GND (no room for the name of the 3V3 pad); M1–M4 with the phases A and C and direction arrows on both sides at the front and rear edge; gold rim with white echo and one gold rotor arc per hole. Vias are filled and capped and may be crossed.
+- **Legend:** on the top BAT+ / BAT−, logo 5.5 mm on the left strip, FC with a triangle at pin 1, V10, GND and 3V3 at the test pads; on the bottom "ESC 3-6S / REV A", the drone of the logo, C1–C4 at the SWCLK and D1–D4 at the SWDIO pads with the number of the motor, GND and 3V3; M1–M4 with the phases A and C and direction arrows on both sides at the front and rear edge; gold rim with white echo and one gold rotor arc per hole. Vias are filled and capped and may be crossed.
 
 ## 4. Calculated results
 
@@ -169,7 +169,7 @@ Current per motor, all four together, 6S, 40 °C air (`thermal.py`, BSC016N06NS)
 
 **Programming pads: all on the bottom since 2026-12-31**, so that a fixture touches one side only. Ø 1.0 mm, bare gold. Board centre = origin, u right, v front, **seen from the top** (seen from the bottom u is mirrored).
 
-| Controller | SWDIO "D": u, v | SWCLK "C": u, v |
+| Controller | SWDIO, printed D1–D4: u, v | SWCLK, printed C1–C4: u, v |
 |---|---|---|
 | M1 rear right | 15.65, −1.45 (TP11) | 16.6, −2.8 (TP12) |
 | M2 front right | 1.45, 1.45 (TP21) | 0.5, 2.8 (TP22) |
@@ -178,12 +178,13 @@ Current per motor, all four together, 6S, 40 °C air (`thermal.py`, BSC016N06NS)
 
 | Supply | u, v |
 |---|---|
-| 3.3 V (TP4, no name printed) | −19.9, −1.7 |
-| Ground (TP5) | 21.6, 14.2 |
+| 3.3 V, printed 3V3 (TP4) | 21.45, −15.2 |
+| Ground, printed GND (TP5) | 21.6, 14.2 |
 
 - Distance D to C 1.65 mm: probes of the 1.27 mm class (P50, body 0.68 mm). Locate the board by the four holes. Highest part on this side 1.8 mm.
 - No reset pad: the controllers are reached over SWD without it.
 - Supply 3.3 V through TP4 **or** the battery input, never both. Without battery the gate drivers have no supply, so no motor can turn.
+- V10, GND and 3V3 on the top are for a meter at the first power-up, not for the fixture. V10 is the supply of the gate drivers (10 V, made on the board): measure only, never feed it.
 - Drawing for the fixture: layer `FIXTURE_PADS_BOTTOM` in `ACwing_ESC_mech_outline.dxf`.
 - The pads face the frame plate: program before stacking.
 
