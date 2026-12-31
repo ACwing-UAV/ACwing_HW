@@ -39,17 +39,17 @@ def terminals(a, n, first, side, v):
 
 
 def content(a):
-    # battery: the name stands in front of its pad, both the same size (pads on the top only)
-    a.wires(['J2'], 'BAT+', [pole('+', 1.15, 2), pole('+', 1.1, 1.9)], (19.9, 10.4), 'F', .5)
-    a.wires(['J3'], 'BAT-', [pole('-', 1.15, 2), pole('-', 1.1, 1.9)], (19.9, -5.7), 'F', .5)
+    # battery: the names stand upright on the inner side of their pads, both the same size (pads on the top only); FC in the same column and direction
+    a.wires(['J2'], 'BAT+', [pole('+', 1.15, 2), pole('+', 1.1, 1.9)], (17.75, 8.0), 'F', .5, rot=90)
+    a.wires(['J3'], 'BAT-', [pole('-', 1.15, 2), pole('-', 1.1, 1.9)], (17.75, -10.0), 'F', .5, rot=90)
     # motors: between pads and edge, in the middle of the three pads, at the same place on both sides
     for s, first in (('F', 1), ('B', 4)):
         for n, su, sv in MOTORS:
             a.wires(['J%d%d' % (n, k + first) for k in range(3)], 'M%d' % n, [word('M%d' % n, 1.3, .22, .28)], (su * 5.85, sv * 20.85), s, .1)
             terminals(a, n, first, s, sv * 20.85)
-    # link to the FC: no room for the card between connector, fiducial and hole, so the letters alone at the front end
+    # link to the FC: letters at the front end of the contacts, pin 1 is at the rear end
     a.pin_one(['J1'])
-    a.seek('name FC', [word('FC', 1.05, .18, .26), word('FC', 1, .18, .24), word('FC', 1, .18, .22, .85)], [(-20.4, 14.2)], 'F', .6, .05)
+    a.seek('name FC', [word('FC', 1.05, .18, .26), word('FC', 1, .18, .24), word('FC', 1, .18, .22, .85)], [(17.75, 3.85)], 'F', .6, .05, rots=(90,))
     logo_top(a)
     # programming pads: one letter, C = SWCLK (top), D = SWDIO (bottom)
     for n in (1, 2, 3, 4):
@@ -60,8 +60,8 @@ def content(a):
 
 
 def logo_top(a):
-    """Largest logo between the battery pads, measured with its real shape; in the middle of the free height."""
-    places = sorted(((19.7 + i * .05, -1.15 + j * .05) for i in range(-6, 5) for j in range(-14, 15)), key=lambda q: abs(q[1] + 1.15) + abs(q[0] - 19.6))
+    """Logo on the free left strip, opposite the pad BAT+."""
+    places = sorted(((-19.7 + i * .05, 8 + j * .05) for i in range(-6, 7) for j in range(-14, 15)), key=lambda q: abs(q[1] - 8) + abs(q[0] + 19.7))
     for h in (5.5, 5.4):
         for u, v in places:
             g = a.put(logo(h), u, v)

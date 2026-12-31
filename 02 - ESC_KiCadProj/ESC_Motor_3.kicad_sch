@@ -1,5 +1,5 @@
 (kicad_sch
-	(version 20260306)
+	(version 20261025)
 	(generator "eeschema")
 	(generator_version "10.99")
 	(uuid "dbf9d815-5660-5257-b485-a75f373cd934")
@@ -8493,6 +8493,17 @@
 			)
 		)
 		(property "LCSC" "C91606"
+			(at 20.32 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "TI asks for at least 10 uF at GVDD"
 			(at 20.32 182.88 0)
 			(hide yes)
 			(show_name no)

@@ -50,9 +50,11 @@ def main():
         elif part['kind'] == 'PAD' and place[ref][3] == 'F':
             net = list(part['pins'].values())[0]
             box(page, 'WIRE_PADS', *geom.court(ref, place[ref]), PADS.get(ref, net))
-    x, y = place['J1'][:2]
-    box(page, 'CABLE_ENVELOPES', -HX - 10, y - 5.5, -HX, y + 5.5, 'PLUG FC')
-    box(page, 'CABLE_ENVELOPES', HX, -12.7, HX + 15, 9, 'BATTERY LEADS')
+    y = place['J1'][1]                                  # everything leaves at the right edge: battery leads (AWG14, 3.5 mm outside) in front of and behind the plug
+    box(page, 'CABLE_ENVELOPES', HX, y - 5, HX + 10, y + 5, 'PLUG FC')
+    for ref, name in PADS.items():
+        v = place[ref][1]
+        box(page, 'CABLE_ENVELOPES', HX, v - 1.75, HX + 15, v + 1.75, name + ' LEAD')
     doc.saveas(sys.argv[1])
 
 
