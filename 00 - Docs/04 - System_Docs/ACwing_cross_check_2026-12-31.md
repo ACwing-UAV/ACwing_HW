@@ -39,7 +39,7 @@ Effect on the antenna by a rough model (`99 - Tools/antenna_check`), against a s
 |---|---|---|
 | 1 | **Compass matrices wrong on every board** (left-handed sensor, determinant must be −1); calibration tool cannot find it. Heading 180° off on the bench board, wrong when tilted on FC and GPS (which axis: open) | ST forum and code; reproduced with `magcalib.py` on synthetic data. FC firmware handover, section 3 |
 | 2 | Own board folder and letter for the FC before the first board is programmed | `boot/board_id.py`, `release_list.py:40` |
-| 3 | `BOARD_CUR_V_PER_A` 0.016 → 0.015, plus offset; also `battery.md`, `test_batt.c` | ESC 15 mV/A |
+| 3 | `BOARD_CUR_V_PER_A` 0.016 → 0.0147 and `CUR_ZERO_MAX_V` 0.120, since the FC has R71 and R72; also `battery.md`, `test_batt.c` | ESC 15 mV/A |
 | 4 | New IMU matrices, both IMUs are on the bottom | FC firmware handover |
 | 5 | Kill switch of the radio must act whenever its link is valid, not only when the radio has control | `rc_switches.c`, `arm_edge()` |
 | 6 | Drivers for buzzer and red LED; without them no low-battery warning without the app | only in the pin table |

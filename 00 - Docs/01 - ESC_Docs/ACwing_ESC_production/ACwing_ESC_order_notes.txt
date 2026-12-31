@@ -16,7 +16,7 @@ BOARD
 
 ASSEMBLY
   Service             Standard PCBA, both sides
-  Parts               161 per board (89 top, 72 bottom), 29 different, all SMD
+  Parts               162 per board (90 top, 72 bottom), 31 different, all SMD
   Not fitted          J2, J3 (battery), motor pads, test pads: leave free of solder
   Panel               by JLCPCB, with rails, at least 70 x 70 mm.
                       Copper reaches up to 0.30 mm from the edge: routed outline with break-off tabs, no V-cut.
