@@ -2,7 +2,7 @@
 
 **Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-31 · Only what changes against the former FC B. Pins: [pin map](ACwing_FC_pinmap.md), board: [specification](ACwing_FC_spec.md).
 
-> **State on 2026-12-31:** firmware main `e104ebc` has the board `fc_a` with the matrices of section 3, the drivers of the red LED and the buzzer and the corrected calibration tools. What is still to do, first of all the current input, is in [ACwing_revA_HANDOVER_FW.md](../04%20-%20System_Docs/ACwing_revA_HANDOVER_FW.md). This page stays for pins, places and axes.
+> **State on 2026-12-31, 22:30:** firmware main `3d70042` has everything this page asks for: the board `fc_a` with the matrices of section 3, red LED, buzzer, current input with R71 and R72. What is left are the tests on the first boards and the settings: [ACwing_revA_HANDOVER_FW.md](../04%20-%20System_Docs/ACwing_revA_HANDOVER_FW.md). This page stays for pins, places and axes.
 
 ## 1. Pins: no change
 
@@ -53,5 +53,5 @@ Bench test: board flat, top up: both IMUs read −1 g on Z (chips upside down). 
 
 ## 5. To do
 
-1. Current input with R71 and R72, raw record of the IMUs, kill switch and the rest: [common handover](../04%20-%20System_Docs/ACwing_revA_HANDOVER_FW.md), section 3.
+1. Acceptance tests and settings: [common handover](../04%20-%20System_Docs/ACwing_revA_HANDOVER_FW.md), sections 3 and 4.
 2. Bench test of section 3 on the first board, then the compass calibration in the closed stack.

@@ -35,6 +35,8 @@ Effect on the antenna by a rough model (`99 - Tools/antenna_check`), against a s
 
 ## 3. Firmware, before the first flight
 
+**All eight points are in firmware main since 2026-12-31**; to be accepted on the first boards: [handover](ACwing_revA_HANDOVER_FW.md), sections 3 and 4. The list is kept as the record of the check.
+
 | # | Item | Evidence |
 |---|---|---|
 | 1 | **Compass matrices wrong on every board** (left-handed sensor, determinant must be −1); calibration tool cannot find it. Heading 180° off on the bench board, wrong when tilted on FC and GPS (which axis: open) | ST forum and code; reproduced with `magcalib.py` on synthetic data. FC firmware handover, section 3 |
