@@ -4,7 +4,7 @@
 
 ## 1. Result
 
-- No fault found that forbids building the first boards. Known firmware points still block the first **flight** (`ACwing_revA_HANDOVER_FW.md`).
+- No fault found that forbids building the first boards. The firmware points that blocked the first **flight** are in firmware main since the evening of 2026-12-31; their acceptance on hardware is open (`ACwing_revA_HANDOVER_FW.md`).
 - The files are ready for a **prototype lot**. A series only after tests T1 to T12 below: some limits can only be measured.
 
 ## 2. Changed before the order
@@ -43,6 +43,8 @@ Folders `ACwing_…_production`: order notes with the questions to the maker, co
 6. No long bench runs with the cover on and without a fan.
 
 ## 5. Firmware points found by the review
+
+State of the review. Done since then, except the time from gyro to motor command: `ACwing_revA_HANDOVER_FW.md`, sections 2 and 5.
 
 | Point | Value |
 |---|---|

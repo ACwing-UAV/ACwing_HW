@@ -1,25 +1,24 @@
 # ACwing rev A boards – handover to the firmware
 
-**Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-31, evening · Compared with ACwing_FW main `e104ebc` by reading the code. Hardware: pull request ACwing_HW #39. Nothing has been built or measured: values are calculated unless marked.
+**Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-31, 22:30 · Compared with ACwing_FW main `3d70042` by reading the code. Nothing has been built or measured: values are calculated unless marked.
 
-This page replaces the firmware lists of the cross-check and of the production review of the same day: they were written against `b023be8`, and most of their points are done since then.
-
-**In short:** one correction must come before the first flight board is used, item 1. Its patch is ready and tested on the PC. The rest is settings, one new log record and documents.
+**In short:** every code change asked for in the first version of this page is in firmware main. **What is left needs hardware:** the acceptance tests of section 3 and the settings of section 4.
 
 ## 1. What changed in the hardware
 
 | Board | Change | Effect on the firmware |
 |---|---|---|
-| FC | **R71, R72: 470 kΩ from 3V3_D to CUR_A and CUR_B**, behind the 10 kΩ | the pin reads 0.979 × sensor + 69 mV: **item 1** |
+| FC | R71, R72: 470 kΩ from 3V3_D to CUR_A and CUR_B, behind the 10 kΩ | the pin reads 0.979 × sensor + 69 mV: done, #246 |
 | FC | R70: 10 kΩ to ground at BOOT0 of the Bluetooth module (PB14) | H7 and module can be programmed in any order. For the ROM bootloader drive PB14 high, push-pull |
 | FC | Probe pads TP15 3V3_S, TP16 5V_BUCK, TP17 VBAT; C80 | none |
 | ESC | High-side gate resistors 10 Ω, bleeder on the battery bus | dead time stays at 400 ns or more |
-| ESC | **All programming pads on the bottom**: D1–D4 SWDIO, C1–C4 SWCLK, 3V3, GND | text of `dshot.md`: item 5 |
+| ESC | All programming pads on the bottom: D1–D4 SWDIO, C1–C4 SWCLK, 3V3, GND | none. **C1 and 3V3 moved by 0.2 mm on the evening of 2026-12-31:** take the coordinates for the fixture from the ESC specification, section 6 |
+| ESC | J1 in front of the battery pads (#41) | none: same connector, same pin order |
 | Flow | lens axis at (−0.25, −5.82) mm, not on the package centre | none: 0.46 mm is nothing against the lever arms |
 
-No pin has changed on any board.
+No pin has changed on any board. The pin map in the firmware (`board/fc_a/ACwing_FC_pinmap.md`) is identical to ours: SHA-256 `97121cb9286540e07aa7b50d2aa836bdc3ed82e5a334d75f60349defd0ee6f40`.
 
-## 2. Already done in main, checked in the code
+## 2. Done in main
 
 Do not do these again.
 
@@ -31,125 +30,67 @@ Do not do these again.
 | KILL switch of the radio, whoever flies | `rc_switches.c`, `kill_edge()` | #231 |
 | Red LED and buzzer | `BOARD_BUZZER`, alarms | #232 |
 | Mech B1: land when the link is lost, 3.5 inch model, AM32 table | `frame.c`, `dshot.md` | #233 |
+| Warning before flight: receiver fitted, `rcKillSw` 0 | CHECKS item 6 | #245 |
+| **Current input with R71 and R72:** 14.7 mV/A, zero up to 120 mV; from 2.0 V (130 A) unknown, for a wire that opens in flight. New pin map, texts on pads, programming and stuck rotor protection | `cur_sum.c`, `board_pins.h`, `battery.md`, `dshot.md`, `h7.md` | #246 |
+| IMUs of the flight board at 1920 Hz, loops at 960 and 240 Hz, sensor filters chosen again | `IMU_ODR`, README of the H7 | #247 |
+| Raw record of both IMUs in `ACWING.RAW`, spectra on the PC | `rawLog` (122), `acwing-tools raw` | #248 |
+| Temperature of both IMUs in the log; barometer drift measured for each board | `LR_TEMP`, `baroTempCo` (123), `acwing-tools baro-temp` | #249 |
+| AM32: own target with 15 mV/A, settings, repeatable build, comparison of what is read back | `06 - ESC_FW` | #250 |
+| Revision of the board read from PE7, PE8, PE9: all open = rev A. Firmware for another revision does not start the motors. **Rule for the hardware:** a later revision that changes a pin has to tie its code to ground, or the firmware of rev A takes it for its own board | `bsp/board_rev.c`, `h7.md` | #251 |
 | PMW3901: reset low, 50 ms, software reset | `pmw_init()`. It meets the data sheet as it is | – |
 | Heading from the GPS compass | `compassPrimary`, default 1 | – |
 
-## 3. To do
+Run again on 2026-12-31 on `3d70042`, on the PC: `batt_test` 171 checks, 0 failed; `check_pins.py` 0 errors.
 
-| # | Priority | Item |
-|---|---|---|
-| 1 | **before the first FC is used** | Current input with the new resistors |
-| 2 | **before the first flight** | Raw record of both IMUs |
-| 3 | before the first flight | Kill switch: the parameter is off from the factory |
-| 4 | before the first flight | IMU at 1920 Hz, with the sensor filter chosen again |
-| 5 | with item 1 | Documents and copy of the pin map |
-| 6 | before programming the ESC | AM32: own target, one setting more |
-| 7 | after the first flights | Temperatures, open wire in flight, delay |
+## 3. To accept on the first boards
 
-### Item 1 – Current input
-
-**Today the new board would have no current at all.** The zero at rest is 35–65 mV (13–88 mV with the largest offset of the amplifier), and `CUR_ZERO_MAX_V` refuses everything above 40 mV. Shown with `batt_test`: with the voltages of R71 the ESC current is unknown at 3.1 A and at 20 A, at three values of the ground offset. The charge then comes from the voltage only.
-
-Patch, for main `e104ebc`: `ACwing_FW_current_bias.patch`, beside this page (`git apply`). It also applies on #242.
-
-| Change | Value |
+| Function | Accept when |
 |---|---|
-| `BOARD_CUR_V_PER_A`, `fc_a` | 0.015 → **0.0147** (15 mV/A × 470 / 480). Another ESC: its own value × 0.979 |
-| Limit of the zero, now a value of the board | `BOARD_CUR_ZERO_MAX_V`: **0.120** on `fc_a`, 0.040 on the NUCLEO, which has no bias |
-| `BOARD_CUR_HIDDEN_A` and `hidden_v` | removed: the zero is never 0 V any more, so the estimate of 1.6 A is not needed |
-| `battery.md` | text |
-| `test_batt.c` | `test_hidden()` replaced by `test_bias()`: rest, 3.1 A, 20 A at 0 / 10 / 37 mV of ground offset, open wire |
+| Current input | `zero_a_uv` on the console between 13 000 and 88 000 at rest; error at most 0.3 A or 5 % against a clamp meter at 0, 3, 10 and 20 A; with the CUR wire pulled at rest the current is unknown |
+| Raw record | 30 minutes with all sensors and the log: 0 lost IMU samples, 0 lost records, loop jitter at most 100 µs |
+| 1920 Hz | no line in 0–90 Hz of the raw record moves with the motor speed; processor load at most 60 % |
+| Kill switch | app in control, radio only connected: one movement stops the motors in at most 2.1 ms from the frame |
+| AM32 | the settings read back from each of the four controllers are the same as those written |
 
-Result on the PC: `batt_test` 170 checks, 0 failed. Not compiled for the STM32, not run on hardware.
+The zero of the current moves with the supply current of the FC, about 0.2 A for 50 mA: learn it with a warm board.
 
-Accept when: `zero_a_uv` on the console between 13 000 and 88 000 at rest; error at most 0.3 A or 5 % against a clamp meter at 0, 3, 10 and 20 A; with the CUR wire pulled at rest the current is unknown. Learn the zero with a warm board: it moves with the supply current of the FC, about 0.2 A for 50 mA.
-
-### Item 2 – Raw record of both IMUs
-
-`LR_ATT` has 50 Hz. The motors turn at about 188 Hz in hover and the blades pass at 564 Hz, so the log cannot show vibration, and point 3 of "Tuning" in `control.md` ("set `gyroNotch` to the peak of the flight log") cannot be done.
-
-| Requirement | Value |
-|---|---|
-| Content | gyro and accelerometer of both IMUs as raw counts, sequence number, time of each FIFO read, scale, real sample rate |
-| Rate of data | about 27 kB/s at 960 Hz, 54 kB/s at 1920 Hz |
-| Memory | a stop of the card of 250 ms needs about 14 kB at 1920 Hz |
-| File | its own, not in `ACWING.LOG`: 16 MB would last only 5 minutes. Made once in one piece, like the log |
-| Switch | a parameter, off from the factory, changed only when disarmed |
-| Never | delay the flight loop: a full queue drops records and counts them |
-
-Accept when: 30 minutes with all sensors and the log, 0 lost IMU samples, 0 lost records, loop jitter at most 100 µs. PC tool: spectrum of each axis, with the motor speeds of `LR_MOTOR` beside it.
-
-### Item 3 – Kill switch
-
-The code is there, but `rcKillSw` (121) is **0 = off** from the factory. Without it the arm switch acts only when the radio has control. Set 1 (AUX3) or 2 (AUX4) on every drone with a receiver. Proposed: a warning in the checks before flight when a receiver is present and `rcKillSw` is 0.
-
-Accept when: app in control, radio only connected: one movement stops the motors in at most 2.1 ms from the frame.
-
-### Item 4 – IMU at 1920 Hz
-
-At 960 Hz everything between 870 and 1050 Hz is folded into 0–90 Hz, the band of the rate loop. The three blades are there at 17 400–21 000 rpm, 52–67 % throttle. The filter of the sensor (`APP_GY_LPF1_BW` = `GY_LIGHT`, about 149 Hz) takes away only 15–31 dB there [assumed order].
-
-- Build with `IMU_ODR=1920` for the flight board. The folded band of the blades then begins above 36 000 rpm, out of reach (maximum 26 700).
-- **First choose `APP_GY_LPF1_BW` again:** its cut-off depends on the sample rate (README of the H7). Keep the delay at or below today's.
-- The loops stay at 960 and 240 Hz.
-
-Accept when: no line in 0–90 Hz of the raw record moves with the motor speed; processor load at most 60 %.
-
-### Item 5 – Documents and pin map
-
-- `board/fc_a/ACwing_FC_pinmap.md`: new copy after the merge of ACwing_HW #39. Only three texts differ (PC4, PC5, PB14), no pin. New SHA-256 for `check_pins.py`: `97121cb9286540e07aa7b50d2aa836bdc3ed82e5a334d75f60349defd0ee6f40`; commit in the README of the H7.
-- `dshot.md`, AM32 settings: "SWDIO on the bottom, SWCLK, 3.3 V and ground on the top" → all on the bottom. Add the row of item 6.
-- `h7.md`, first programming: the order no longer matters, BOOT0 of the module has R70.
-- `control.md`, point 3 of "Tuning": the peak comes from the raw record of item 2, not from the log.
-
-### Item 6 – AM32 on the ESC
-
-Base target `AT32DEV_F421` (groups AT_B, AT_045): no pin differs. An own target is needed for the current scale. The table in `dshot.md` is right; **one row is missing:**
+## 4. To set on every drone
 
 | Setting | Value | Why |
 |---|---|---|
-| **Stuck rotor protection** | **on** | the ESC has no short-circuit protection of its own, and the current limit is off |
+| `rcKillSw` (121) | 1 (AUX3) or 2 (AUX4) with a receiver | off from the factory. Without it the arm switch acts only when the radio has control |
+| `rawLog` (122) | 1 for the first flights | off from the factory. The flight log has 50 Hz and cannot show vibration: the motors turn at about 188 Hz in hover |
+| `gyroNotch` | from the raw record, after the first flight | not from the flight log |
+| `baroTempCo` (123) | measured for each board | the sign of the drift belongs to the single part, up to 0.45 Pa/K [data sheet] |
+| AM32 | image and check of `06 - ESC_FW`, before the boards are stacked | the FC has no pass-through |
 
-Program, set and **read back** each of the four before stacking: the FC has no pass-through. Coordinates of the pads: ESC specification, section 6.
-
-### Item 7 – Later
+## 5. Open, not needed for the first flight
 
 | Point | Detail |
 |---|---|
-| CUR wire that opens in flight | the pin rises to 3.2 V and the current becomes unknown, right. On a hot board the leakage of the clamp diode can hold it near 2.4 V: that reads as about 160 A. Proposed: above 2.0 V (about 130 A) unknown for Mech B1 |
-| Temperature of the IMUs | `imu_temp_c` is that of the barometer (`flight_loop.c:423`), on the other side of the board. Read and log both IMUs; gyro 0.006 °/s per K [data sheet] is about 7° per minute after 20 K, indoors, where no compass is used |
-| Barometer | 0.45 Pa/K [data sheet]: about 1 m during warm-up without the ToF. Compensate with its own temperature |
-| Gyro to motor command | 7.1 ms today, 4.3 ms possible: 1920 Hz, one frame per step, optional sensor filter off. Only after the raw record |
+| Gyro to motor command | 7.1 ms with the IMU at 960 Hz [C], not calculated again for 1920 Hz. 4.3 ms were possible with one frame per step and without the optional sensor filter. Decide with the raw record |
 | Compass of the FC | not to be corrected with the total current: the field per ampere differs from motor to motor. As spare only. At high throttle the comparison (12°) can fail and the spare is then refused: right |
+| Gyro drift indoors | 0.006 °/s per K [data sheet], about 7° per minute after 20 K, where no compass is used. The temperature is now recorded, the drift is not corrected |
 | Bidirectional DShot, moving notch filter, pass-through for the AM32 tool | hardware ready: timer capture and free DMA streams |
-| Board revision | PE7, PE8, PE9 are open: read 7 with pull-ups = rev A. Later boards can tie them |
 
-## 4. Limits of the sensors, for parameters and texts
+## 6. Limits of the sensors, for parameters and texts
 
 | Sensor | Limit |
 |---|---|
 | ToF VL53L1X | 0.8 m guaranteed over a dark floor, 0.7 m in the sun. First flights at 0.5–0.8 m |
 | Flow PMW3901 | from 80 mm, at least 110 lux, 0–40 °C |
-| CUR | 0 to about 210 A |
+| CUR | sensor 0 to about 210 A; the firmware uses it up to 130 A |
 
-## 5. Tests with the first boards
+## 7. Tests with the first boards
 
 Propellers off until T8. Full plan T1–T14 with limits: `ACwing_production_review_2026-12-31.md`, section 6.
 
 1. Axes of the IMUs: flat, front up, right up; values in `ACwing_FC_HANDOVER_FW.md`, section 3. The matrices come from the layout, not from a measurement.
 2. Compass: nose north, then east, then 20° of roll and pitch: the heading must stay within 5°.
-3. Current: item 1. Kill switch: item 3.
+3. Current, kill switch, raw record: section 3.
 4. Battery path: the fixture feeds the USB side only. Second step through J1 at 9.0 and 25.2 V, limit 1 A, with TP15 to TP17.
 5. Motors turn only on a battery, never on a laboratory supply.
 
-## 6. Order of work
+## 8. Not checked
 
-1. Item 1 and the documents of item 5, one request, after the merge of ACwing_HW #39.
-2. Item 2, then item 4: the record shows whether item 4 works.
-3. Items 3 and 6 with the first boards.
-
-Open requests of the firmware on this day: #242, #243, #244. #242 also changes `batt_board.c` and `battery.md`; the patch was checked against it.
-
-## 7. Not checked
-
-Behaviour of the AM32 source (settings read in its documents only), order of the sensor filter above 480 Hz, leakage of the clamp diodes on a real board, anything on hardware.
+Behaviour of the AM32 source on our board, order of the sensor filter above 480 Hz, leakage of the clamp diodes on a real board, anything on hardware.
