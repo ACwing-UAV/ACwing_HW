@@ -65,14 +65,14 @@ Propellers off until T8. Limits marked * are a choice, to be corrected after the
 | **T1 FC, first power** | rails to ground with a meter; 5 V at TP9, limit 0.5 A; 12 V at J1, limit 0.3 A; steps to 25.2 V | no rail below 50 Ω*; 5.0 V ± 3 %, 3.30 V ± 2 %; ripple ≤ 30 mV pp*; at 12 V ≤ 0.25 A* |
 | **T2 ESC, first power** | no motors; 12 V, limit 0.2 A; then 9 and 25.2 V | 10.0 V ± 3 % (from 12 V up), 3.30 V ± 3 %; ≤ 0.1 A*; no MOSFET above +10 K* |
 | **T3 sensors at rest** | 60 s raw log; six positions; nose north, east, tilt 20° | gyro ≤ 0.10 °/s, accelerometer ≤ 1.5 mg, compass ≤ 0.6 µT, barometer ≤ 2 Pa, all rms*; signs as in the FC handover; heading within 5°, ≤ 5° change when tilted; matrix determinant −1 |
-| **T4 current** | clamp meter at 0 / 3 / 10 / 20 A, FC at 25 and 60 °C; pull CUR | zero 30–70 mV (with H1); error ≤ 0.3 A or 5 %; open wire refused at rest |
+| **T4 current** | clamp meter at 0 / 3 / 10 / 20 A, FC at 25 and 60 °C; pull CUR | zero 30–70 mV (R71, R72); error ≤ 0.3 A or 5 %; open wire refused at rest |
 | **T5 signals** | oscilloscope: DShot, phases at 9 / 16.8 / 25.2 V; reset of the H7 under throttle | bit time ± 1 %; phase ≤ 48 V (80 % of 60 V) at 25.2 V; motor off ≤ 0.5 s after the last frame; KILL to stop frame ≤ 2.1 ms; settings of all four ESCs read back |
 | **T6 load** | 30 min, all sensors, log, link | processor ≤ 60 %*, jitter ≤ 100 µs*, 0 lost IMU samples, 0 resets, 0 lost log records |
 | **T7 ToF and flow** | white, grey, dark floor; 50 / 110 / 500 lux; slide 1 m; tilt ± 15° | ToF valid ≥ 95 % at the ceiling to be set; distance ± 5 %*; tilt error ≤ 0.1 m* |
 | **T8 tied down, propellers on** | on a battery; steps 20–80 % for 20 s; each motor ± 20 %; shake the cables | no reset; GPS compass changes ≤ 30 % of the field at full current (limit of ArduPilot [D]) and heading ≤ 10°*; barometer ≤ 0.5 m*; ESC ≤ 85 °C, IMU ≤ 70 °C* |
 | **T9 vibration** | raw log at 1920 Hz during T8 | no clipping; accelerometer ≤ 3 g rms*; gyro after the filters ≤ 2 °/s rms*; no line in 0–90 Hz that moves with the speed |
 | **T10 radio** | closed stack, all round, 10 m; ELRS if fitted | gaps ≤ 0.25 s in 10 min; kill works with the other link in control |
-| **T11 faults, no propellers** | stop IMU 1; pull GPS, Flow, TLM, CUR; phone off; battery at 3.6 / 3.5 / 3.3 V per cell | every event as in section 6; landing starts at 1 s ± 0.1 s |
+| **T11 faults, no propellers** | stop IMU 1; pull GPS, Flow, TLM, CUR; phone off; battery at 3.6 / 3.5 / 3.3 V per cell | IMU 2 takes over in 10 ms; GPS cable seen in 0.5 s, Flow cable in 0.2 s; open CUR wire refused at rest; TLM: flight unchanged; landing starts at 1 s ± 0.1 s |
 | **T12 first hover** | indoors, net or tether, 80 % motor limit, 10 × 60 s at 0.5–1 m | hover throttle 0.17 ± 0.04; 2.8–3.7 A; tilt error ≤ 3°*; height ± 0.15 m*; ESC ≤ 80 °C |
 | **T13 position hold** | 0.8 m, then 1.5 m, three floors | within 0.3 m for 60 s*; lands by itself without ToF |
 | **T14 outdoors** | wind ≤ 3 m/s, link lost = land; hover, 5 m/s, climb, GPS hold; return at ≤ 10 m last | satellites in L1 and L5; hold ± 2 m*; GPS compass and motion agree within 10° (`heading_err`); no failsafe without a cause |

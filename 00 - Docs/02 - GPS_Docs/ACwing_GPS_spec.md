@@ -12,7 +12,7 @@
 - Antenna turned by 90°: the pin is now 2.5 mm left of the centre. This makes room for the module and J1.
 - **Fault of the 55 mm layout corrected:** the supply from J1 to J2 ran past the compass. With 0.3 A to the next device it would have made about 109 µT there [C], twice the field of the earth. The former check left out exactly these tracks. The supply now runs along the rear edge, the compass has its own branch: 1.2 µT [C].
 - Artwork of the board family, drawn by `silk.py`.
-- Production files: none yet for this size. Those of the 55 mm board are in the archive; do not order from them.
+- Production files: `ACwing_GPS_production`. Those of the 55 mm board are in the archive; do not order from them.
 
 ## 1. What changes from the archived 40 × 40 mm board (old rev B)
 

@@ -81,5 +81,5 @@ Handovers: [firmware](ACwing_revA_HANDOVER_FW.md), [mechanics](ACwing_revA_HANDO
 ## 7. Open
 
 - Which ESC flies first: the parts list still names a commercial one, with its own current scale and pin order.
-- JLCPCB: stack-up, 8 places of same-net copper below 0.25 mm, stock of C1728652, C728720, C122548.
+- JLCPCB: stack-up, 8 places of same-net copper below 0.25 mm. The stock is settled: see the production review.
 - Switching spikes of the ESC: to be measured on the first board.
