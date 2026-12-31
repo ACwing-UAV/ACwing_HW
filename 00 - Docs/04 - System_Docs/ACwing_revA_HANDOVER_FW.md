@@ -36,6 +36,7 @@ Do not do these again.
 | Raw record of both IMUs in `ACWING.RAW`, spectra on the PC | `rawLog` (122), `acwing-tools raw` | #248 |
 | Temperature of both IMUs in the log; barometer drift measured for each board | `LR_TEMP`, `baroTempCo` (123), `acwing-tools baro-temp` | #249 |
 | AM32: own target with 15 mV/A, settings, repeatable build, comparison of what is read back | `06 - ESC_FW` | #250 |
+| Revision of the board read from PE7, PE8, PE9: all open = rev A. Firmware for another revision does not start the motors. **Rule for the hardware:** a later revision that changes a pin has to tie its code to ground, or the firmware of rev A takes it for its own board | `bsp/board_rev.c`, `h7.md` | #251 |
 | PMW3901: reset low, 50 ms, software reset | `pmw_init()`. It meets the data sheet as it is | – |
 | Heading from the GPS compass | `compassPrimary`, default 1 | – |
 
@@ -67,7 +68,6 @@ The zero of the current moves with the supply current of the FC, about 0.2 A for
 
 | Point | Detail |
 |---|---|
-| Board revision | request #251, open. PE7, PE8, PE9 open = rev A. **Rule for the hardware that comes with it: a later revision that changes a pin has to tie its code to ground**, or the firmware of rev A takes it for its own board |
 | Gyro to motor command | 7.1 ms with the IMU at 960 Hz [C], not calculated again for 1920 Hz. 4.3 ms were possible with one frame per step and without the optional sensor filter. Decide with the raw record |
 | Compass of the FC | not to be corrected with the total current: the field per ampere differs from motor to motor. As spare only. At high throttle the comparison (12°) can fail and the spare is then refused: right |
 | Gyro drift indoors | 0.006 °/s per K [data sheet], about 7° per minute after 20 K, where no compass is used. The temperature is now recorded, the drift is not corrected |
