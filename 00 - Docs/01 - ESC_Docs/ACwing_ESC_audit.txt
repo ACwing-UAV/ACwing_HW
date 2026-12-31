@@ -1,6 +1,6 @@
-== g8  46.00 x 44.00 mm
+== ger_d  46.00 x 44.00 mm
   ok   F_Cu gap between nets              min 0.120
-  ok   F_Cu gap inside a net              min 0.120
+  ok   F_Cu gap inside a net              min 0.147
   ok   F_Cu track width                   min 0.130
   ok   F_Cu copper to edge                min 0.299
   ok   In1_Cu gap between nets            min 0.200
@@ -24,17 +24,17 @@
   ok   B_Cu track width                   min 0.130
   ok   B_Cu copper to edge                min 0.299
   ok   F_Cu via at an SMD pad             
-       thermal pads with vias: {'U32,25,EP_25': 9, 'U42,25,EP_25': 9, 'U22,25,EP_25': 9, 'U12,25,EP_25': 9}
+       thermal pads with vias: {'U42,25,EP_25': 9, 'U12,25,EP_25': 9, 'U32,25,EP_25': 9, 'U22,25,EP_25': 9}
   ok   B_Cu via at an SMD pad             
-       thermal pads with vias: {'U31,29,EP_29': 9, 'U41,29,EP_29': 9, 'U21,29,EP_29': 9, 'U11,29,EP_29': 9}
+       thermal pads with vias: {'U41,29,EP_29': 9, 'U11,29,EP_29': 9, 'U31,29,EP_29': 9, 'U21,29,EP_29': 9}
   ok   via ring                           min 0.125
   ok   drill                              min 0.200
   ok   wall between holes                 min 0.280
-  ok   F legend to mask opening           min 0.150
+  ok   F legend to mask opening           min 0.160
   ok   F legend on open copper (mm2)      
   ok   F legend stroke                    
   ok   F legend thin artwork              
-  ok   F vias under the artwork           12 filled and capped
+  ok   F vias under the artwork           16 filled and capped
   ok   F solder mask web                  min 0.150
   ok   F legend to edge 0.15              
   ok   B legend to mask opening           min 0.160
@@ -44,6 +44,6 @@
   ok   B vias under the artwork           6 filled and capped
   ok   B solder mask web                  min 0.140
   ok   B legend to edge 0.15              
-  vias 832, holes {0.2: 471, 0.25: 319, 0.3: 42, 4.0: 4}
+  vias 828, holes {0.2: 466, 0.25: 333, 0.3: 29, 4.0: 4}
 
 boards with findings: none
