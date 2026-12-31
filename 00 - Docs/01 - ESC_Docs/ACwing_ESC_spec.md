@@ -75,7 +75,7 @@ Changed against the 8-layer board, because LCSC does not have the old type:
 - Gate resistor RC0402FR-073R3L (0 on stock) → CR0402J3R30Q10Z. 5 % instead of 1 % does not matter at a gate.
 - 33.2k RC0402FR-0733K2L → 0402WGF3322TCE, same data.
 - 4.7 µF 50 V GRM21BC71H475KE11**K** → …KE11**L**, only the reel differs.
-- Inductor Bourns SRN4018-330M → APV ANR4018T330M, same size and value, 0.72 A. Compare its land with the drawing.
+- Inductor Bourns SRN4018-330M → APV ANR4018T330M, same size and value, 0.72 A; its terminals lie inside our lands.
 
 INA240A3PW (tube) stays the approved alternative for the amplifier: same chip and package; Mouser 8 919 (page without a date).
 
@@ -135,7 +135,7 @@ Current per motor, all four together, 6S, 40 °C air (`thermal.py`, BSC016N06NS)
 
 1. **Switching spikes are not proven.** The simple model gives 62–83 V at 25.2 V, but it does not react plausibly to the gate resistor, so it proves nothing. Measure on the first board; the gate resistors can go to 10 Ω. No snubbers are fitted.
 2. JLCPCB must confirm: stack-up with 2 oz inside, 0.16 mm track and 0.20 mm gap there, 0.20 mm hole to copper, and the 21 places with less than 0.25 mm between copper of the same net.
-3. Compare the lands of BSC016N06NS (PG-TDSON-8 FL), QFN28, shunt and the new inductor with the makers' drawings: the drawings could not be opened here. Pin tables were read from the data sheets.
+3. **Lands against the makers' data sheets (2026-12-31, tables read as text):** AT32F421 QFN28 (body 4.0, lead 0.20 × 0.40, pad 2.40 mm), DRV8300 RGE0024B (pads 0.25 × 0.60 on 3.8 mm, pad 2.45 mm), CSS2H-2512 (pads 1.80 × 3.40, gap 3.40 mm) and ANR4018 (terminals 1.1 × 3.3, gap 1.8 mm) **fit**. **Still open: BSC016N06NS**, TDSON-8 FL with the enlarged source connection: pitch, lead width, tab and overall length fit by the numbers; the shape of the source metal must be compared with the drawing (figures 1 and 2), because phase vias stand close to it.
 4. The magnetometer needs a correction with the current, or the external one.
 5. Compact assembly: 0.20 mm between small parts at the drivers.
 6. Mechanics: with the full corners nothing of the frame on 45 × 45 mm holes may reach up to this board. FC cable about 60 mm, straight 1 to 1, over the front left corner; the ESC keeps its direction (turned by 90° the field at the FC compass would be 49 instead of 13 µT at 48 A and 13.5 mm). The board is 4 mm longer than before (46 × 44 mm). Adapter 45 × 45 to 30.5 × 30.5 mm; ELRS receiver at least 2.5 mm forward; the bottom parts at the left edge are 1.8 mm high.
