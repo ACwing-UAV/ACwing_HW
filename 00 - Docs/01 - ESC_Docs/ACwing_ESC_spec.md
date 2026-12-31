@@ -1,6 +1,6 @@
 # ACwing ESC rev A – Specification (2026-12-31)
 
-4-in-1 brushless ESC for Mech B1, class of the Flywoo GOKU G55M. Status: **schematic, routed board and artwork complete on 6 layers for JLCPCB, checked by calculation only; nothing has been built or measured. Production files are still to be made.** The 55 × 55 mm ESC 4-in-1 is archived: do not order it.
+4-in-1 brushless ESC for Mech B1, class of the Flywoo GOKU G55M. Status: **schematic, routed board and artwork complete on 6 layers for JLCPCB, checked by calculation only; nothing has been built or measured. Production files: for quotation only.** The 55 × 55 mm ESC 4-in-1 is archived: do not order it.
 
 ![All copper layers](ACwing_ESC_layout.png)
 
