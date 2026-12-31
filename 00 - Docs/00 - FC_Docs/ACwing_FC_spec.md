@@ -6,6 +6,10 @@ History: circuit of the former FC B (55 × 55 mm, archived) on a smaller board, 
 
 **[D]** decided by the owner, **[C]** calculated, **[M]** measured on the CAD model, **[E]** estimate. Axes: origin = board centre, **u** = right, **v** = front, seen from above, in mm.
 
+![ACwing FC, top](ACwing_FC_3D.jpg)
+
+![ACwing FC, bottom](ACwing_FC_3D_bottom.jpg)
+
 Other documents: [pin map](ACwing_FC_pinmap.md) · [handover firmware](ACwing_FC_HANDOVER_FW.md) · [handover mechanics](ACwing_FC_HANDOVER_MECH.md) · [board rules](../04%20-%20System_Docs/ACwing_board_rules.md) · `ACwing_FC.step` · `ACwing_FC_mech_outline.dxf`
 
 ## 1. Overview
@@ -188,12 +192,12 @@ Details: [handover mechanics](ACwing_FC_HANDOVER_MECH.md).
 - Nothing has been built or measured: temperatures (Q1, Q3, U1, L1), current limit, 2S current, noise, radio range, mass.
 - ST's layout figure for the Bluetooth module (pad 86) could not be opened; the pin table was used.
 - Sensor axes are derived from the footprints: check them on the bench.
-- The layout has not been reviewed by a second person. Production files: folder `ACwing_FC_production`, start with the order notes.
+- Two independent reviews were made on the files on 2026-12-31 ([production review](../04%20-%20System_Docs/ACwing_production_review_2026-12-31.md)); a second person has not reviewed the layout yet. Production files: folder `ACwing_FC_production`, start with the order notes.
 - The board file is in the KiCad 10 format (20260206).
 
 ## 9. Ordering notes
 
-One layout for PCBWay and JLCPCB; **PCBWay is advised for the first lot**, because five parts are not in the JLCPCB catalogue. Full text for both: `ACwing_FC_production/ACwing_FC_order_notes.txt`.
+One layout for PCBWay and JLCPCB; **PCBWay is advised for the first lot**, because five parts are not in the JLCPCB catalogue. The values below are for PCBWay. Full text for both: `ACwing_FC_production/ACwing_FC_order_notes.txt`.
 
 | Item | Value |
 |---|---|

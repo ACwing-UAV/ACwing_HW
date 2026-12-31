@@ -1,5 +1,5 @@
-# Checked board to KiCad 10 files, production package, audit, STEP and pictures.
-# usage: publish.sh <project folder> <board name> <docs folder> <picture size>      e.g. publish.sh "03 - GPS_KiCadProj" ACwing_GPS "00 - Docs/02 - GPS_Docs" 1300
+# Checked board to KiCad 10 files, production package, audit, schematic, outline and STEP. The pictures are made by render/render.sh.
+# usage: publish.sh <project folder> <board name> <docs folder>      e.g. publish.sh "03 - GPS_KiCadProj" ACwing_GPS "00 - Docs/02 - GPS_Docs"
 # 3D models of the KiCad library: set KICAD10_3DMODEL_DIR when KiCad is not installed.
 set -e; T="$(cd "$(dirname "$0")" && pwd)"; R="$T/.."; P="$R/$1"; N="$2"; O="$R/$3"; W=/tmp/publish_$N; K="cad run kicad-cli"; M="${KICAD10_3DMODEL_DIR:-/usr/share/kicad/3dmodels}"
 rm -rf "$W"; mkdir -p "$W/k10" "$W/$N"
@@ -11,6 +11,4 @@ unzip -qo "$D/${N}_gerber.zip" -d "$W/$N"; python3 "$T/board_audit/audit.py" "$W
 python3 "$T/check_package.py" "$D"
 $K sch export pdf -o "$O/${N}_schematic.pdf" "$P/$N.kicad_sch" > /dev/null 2>&1
 $K pcb export step -f --subst-models --no-dnp -D KICAD10_3DMODEL_DIR="$M" -D KIPRJMOD="$P" -o "$O/$N.step" "$P/$N.kicad_pcb" > /dev/null 2>&1
-r() { $K pcb render --quality high --use-board-stackup-colors --background transparent -D KICAD10_3DMODEL_DIR="$M" -D KIPRJMOD="$P" -w $4 -h $4 -o "$W/$1.png" --side $2 $3 "$P/$N.kicad_pcb" > /dev/null 2>&1; }
-r top top "--zoom 0.95" "$4"; r bottom bottom "--zoom 0.95" "$4"; r iso top "--rotate -40,0,25 --perspective --zoom 0.68" "$4"; r isob bottom "--rotate -40,0,-25 --perspective --zoom 0.68" "$4"
-python3 "$T/compose.py" "$W" "$O/$N"
+echo "pictures: 99 - Tools/render/render.sh"

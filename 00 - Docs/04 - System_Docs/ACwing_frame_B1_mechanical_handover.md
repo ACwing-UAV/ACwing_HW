@@ -1,5 +1,7 @@
 # ACwing new brushless frame – mechanical handover (electronics → mechanics)
 
+> **History.** Written for the 55 × 55 mm boards on 45 × 45 mm holes, which are archived. What this page says about the **frame** Mech B1 (motors, masses, thrust, limits) is still the source; for the **boards** the [handover of rev A](ACwing_revA_HANDOVER_MECH.md) replaces it.
+
 **Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-23 · **For:** the mechanical design agent
 **Working name of the frame:** Mech B1 (to be confirmed by the owner)
 

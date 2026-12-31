@@ -2,7 +2,9 @@
 
 4-in-1 brushless ESC for Mech B1, class of the Flywoo GOKU G55M. Status: **schematic, routed board and artwork complete on 6 layers for JLCPCB, checked by calculation only; nothing has been built or measured. Production files: for quotation only.** The 55 × 55 mm ESC 4-in-1 is archived: do not order it.
 
-![All copper layers](ACwing_ESC_layout.png)
+![ACwing ESC, top](ACwing_ESC_3D.jpg)
+
+![ACwing ESC, bottom](ACwing_ESC_3D_bottom.jpg)
 
 ## 1. Data
 
@@ -86,6 +88,8 @@ INA240A3PW (tube) stays the approved alternative for the amplifier: same chip an
 
 ## 3. Layout
 
+![All copper layers](ACwing_ESC_layout.png)
+
 - High side on top, low side right below, both with the source towards the centre. The phase vias (7 per phase, 0.50 / 0.25 mm) stand between source land and tab, so no via is in a pad.
 - Channel pattern of the controllers, drivers and small parts drawn once: the rear is turned by 180 degrees, the right half is moved by 17.1 mm.
 - **MOSFET columns 5.60 mm apart** (±2.8, ±8.4, ±14.0 mm), not in step with the pattern: the drain bars of the TDSON-8 FL stick out of the body. The last 3 mm of the gate and phase tracks differ between the channels by up to 0.3 mm.
@@ -142,7 +146,7 @@ Current per motor, all four together, 6S, 40 °C air (`thermal.py`, BSC016N06NS)
 
 ## 5. Open points
 
-1. **Switching spikes are not proven.** The simple model gives 62–83 V at 25.2 V, but it does not react plausibly to the gate resistor, so it proves nothing. Measure on the first board: the low-side drain must stay below 54 V at 30 A and 6S. The high-side gate resistors are 10 Ω since 2026-12-31; keep the low side at 3.3 Ω. A second simulation (ngspice, diode recovery included) gives 46 V at 30 A, and a phase edge of 2–4 V/ns where TI recommends 2 V/ns for the driver: measure this too. No snubbers are fitted.
+1. **Switching spikes are simulated, not measured.** ngspice with diode recovery gives 46 V at 30 A and 6S with the present gate resistors (high side 10 Ω, low side 3.3 Ω: do not raise the low side), and a phase edge of 2–4 V/ns where TI recommends 2 V/ns for the driver. Measure both on the first board: the low-side drain must stay below 54 V. No snubbers are fitted.
 2. JLCPCB must confirm: stack-up with 2 oz inside, 0.16 mm track and 0.20 mm gap there, 0.20 mm hole to copper, and the 8 places with less than 0.25 mm between copper of the same net.
 3. **Lands against the makers' data sheets (2026-12-31, tables read as text):** AT32F421 QFN28 (body 4.0, lead 0.20 × 0.40, pad 2.40 mm), DRV8300 RGE0024B (pads 0.25 × 0.60 on 3.8 mm, pad 2.45 mm), CSS2H-2512 (pads 1.80 × 3.40, gap 3.40 mm) and ANR4018 (terminals 1.1 × 3.3, gap 1.8 mm) **fit**. None of them has metal that sticks out of the body. For TVS, SOD-123F, SOT-23-6 and TSSOP-8 the KiCad lands are used; not compared with drawings.
    **BSC016N06NS: compared with the drawing and corrected.** Before, the drain bars of two phases were about 0.05 mm apart, battery vias lay below them, and phase vias reached below the source metal.
@@ -150,7 +154,7 @@ Current per motor, all four together, 6S, 40 °C air (`thermal.py`, BSC016N06NS)
 4. The magnetometer of the FC cannot be corrected with the total current: the field per ampere differs from motor to motor. Use the compass of the GPS board for the heading.
 5. Compact assembly: 0.20 mm between small parts at the drivers.
 6. Mechanics: with the full corners nothing of the frame on 45 × 45 mm holes may reach up to this board. FC cable about 80 mm (measure on the stack), pin 1 to pin 1, from the right edge round the front right corner to the FC plug at u −9.4…−2.4; on the way it crosses the BAT+ lead and the wires of M2: fix it so that it touches neither. The ESC keeps its direction (turned by 90° the field at the FC compass would be 45 instead of 14 µT at 48 A and 13.5 mm). The board is 4 mm longer than before (46 × 44 mm). Adapter 45 × 45 to 30.5 × 30.5 mm; ELRS receiver at least 2.5 mm forward; the bottom parts at the left edge are 2.0 mm high.
-7. Artwork: done (2026-12-31), to be judged by the owner.
+7. Artwork: done and in main since 2026-12-31.
 8. Amplifier, other candidates checked on 2026-12-31: INA240A2 (gain 50) is not easier to get; ST TSC240 has the same pins but only gain 20 or 200; INA281A3 and INA293A3 (gain 100, SOT-23-5) need a new layout, and the offset of the INA281A3 is up to 250 µV = 1.7 A.
 9. **Reverse polarity: not protected.** A reversed battery is shorted by the body diodes of the 24 MOSFETs and destroys the board; the FC should survive with fuse F1 blown (not tested). Calculated on 2026-12-31: four BSC016N06NS in parallel in the negative lead have 0.44 mΩ hot, 1.0 W at 48 A, 21 W at 220 A. There is no room for them on 46 × 44 mm, nor for a single 5 × 6 mm MOSFET on 46 × 46 mm (searched on 2026-12-31). **Decided by the owner on 2026-12-31: keyed battery connector only**, the XT30 of the Mech B1 parts list, no protection circuit. The plug does not help against leads soldered the wrong way round: check the polarity at the pads with a meter before the first battery.
 
@@ -210,4 +214,4 @@ Current per motor, all four together, 6S, 40 °C air (`thermal.py`, BSC016N06NS)
 
 **Mechanical files:** `ACwing_ESC.step` (origin = board centre; MOSFETs, chips, coils, diodes and shunts are plain boxes of the body size) and `ACwing_ESC_mech_outline.dxf`.
 
-Rebuild: `generator/NOTES.md`. `ACwing_ESC_production` (2026-12-31, JLCPCB format, with artwork) is **for quotation**: order only after the open points above and the owner's release. `ACwing_ESC_floorplan.png` shows the first draft.
+Rebuild: `generator/NOTES.md`. `ACwing_ESC_production` (2026-12-31, JLCPCB format, with artwork) is **for quotation**: order only after the open points above and the owner's release.

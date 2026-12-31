@@ -4,16 +4,18 @@
 
 | Board | Size, holes | Layers | State | Specification |
 |---|---|---|---|---|
-| FC | 46 × 46 mm, 30.5 × 30.5 | 4 | layout and artwork finished, not built | `ACwing_FC_spec.md` |
-| ESC 4-in-1 | 46 × 44 mm, 30.5 × 30.5 | 6, for JLCPCB | layout and artwork finished, not built | `ACwing_ESC_spec.md` |
-| GPS and compass | 50 × 50 mm, 30.5 × 30.5 | 2 | layout and artwork finished, not built | `ACwing_GPS_spec.md` |
-| Optical flow | 21 × 25 mm | 2 | layout and artwork finished, not built | `03 - FLOW_Docs/README.md` |
+| FC | 46 × 46 mm, 30.5 × 30.5 | 4 | ready for a prototype lot, not built | `ACwing_FC_spec.md` |
+| ESC 4-in-1 | 46 × 44 mm, 30.5 × 30.5 | 6, for JLCPCB | ready for a quotation: JLCPCB must confirm the stack-up; not built | `ACwing_ESC_spec.md` |
+| GPS and compass | 50 × 50 mm, 30.5 × 30.5 | 2 | ready for a prototype lot, not built | `ACwing_GPS_spec.md` |
+| Optical flow | 21 × 25 mm | 2 | ready for a prototype lot, not built | `03 - FLOW_Docs/README.md` |
 
 **Cross-check of electronics, mechanics and firmware:** [2026-12-31](ACwing_cross_check_2026-12-31.md): what to do before the first flight.
 
 **Production review:** [2026-12-31](ACwing_production_review_2026-12-31.md): changes, choice of the maker, test plan.
 
 **Production files:** folders `ACwing_…_production`, start with the order notes. ESC for JLCPCB; FC, GPS and Flow for PCBWay and JLCPCB. For quotation and a prototype lot; no production without a written release.
+
+![The four boards](ACwing_family.jpg)
 
 ## Archived: do not order, do not design against them
 

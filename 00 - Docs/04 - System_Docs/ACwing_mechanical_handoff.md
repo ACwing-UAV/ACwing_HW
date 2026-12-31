@@ -1,5 +1,7 @@
 # ACwing – mechanical handoff (preliminary draft frames)
 
+> **History.** Written for boards that are archived. Current: [boards](ACwing_boards_index.md), [handover to the mechanics](ACwing_revA_HANDOVER_MECH.md). The render and the stack page named here are in `90 - Archive/00 - Docs/Stack_1S`.
+
 > **Revisions.** This is a design log written before the first release. The boards it describes as current are now the rev A release (FC rev A, ESC 1S rev A, GPS rev A, Flow rev A); letters marked *draft* are earlier internal iterations that were never manufactured.
 
 **From:** electronics design (ACwing FC, ACwing ESC 1S, ACwing Flow, ACwing GPS)

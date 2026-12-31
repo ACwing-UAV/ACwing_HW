@@ -10,7 +10,8 @@
 | calculations | `dc_check.py <board> 12`, then `thermal.py <board>`; `post_checks.py <board>`, `check_pins.py`, `calc.py` |
 | bare metal of the MOSFETs against copper and neighbours | `metal_check.py <board>` |
 | checks on the Gerber files | `99 - Tools/board_audit/audit.py <folder>`, `jlc_check.py <folder>` |
-| production files (adapted to 6 layers and LCSC numbers, not run for an order) | `99 - Tools/publish.sh` |
+| production files (6 layers, LCSC numbers) | `99 - Tools/publish.sh` |
+| pictures | `99 - Tools/render/render.sh` |
 
 - `design.py` circuit with the LCSC numbers, `plan.py` power copper, `routes.json` signal copper of the whole board, `state/` channel pattern and the start of the common lines.
 - Pattern: channel 4 is drawn once; 3 = turned 180 degrees round (-8.55, 0), 2 and 1 = moved by 17.1 mm. This holds for controllers, drivers and small parts only.
@@ -37,7 +38,7 @@
 **Artwork:** `silk.py` (module in `99 - Tools/artwork`), run it after `full.sh` and before the production files; it checks every name against nets and pads. JLCPCB options are set in it: vias filled and capped, letters >= 1.0 mm. Audit with `plot.sh <board> <folder> --jlcpcb`.
 - **No copper was changed for it, no ground via moved.** The ground copper along the slanted edges starts 0.31 mm from the edge and the nearest via stands 0.88 mm from it, so the gold rim fits as it is.
 - On the board: BAT+ / BAT-, M1-M4 on both sides, FC with pin 1, C and D, V10, "ESC 3-6S / REV A", direction arrows, logo 5.5 mm on the left strip of the top, the drone of the logo on the bottom, rim with echo at four corners, one arc per hole.
-- No room: card of "FC", whole logo on the bottom, full rotors (fiducials, MOSFETs and capacitors stand in the other sectors).
+- No room: whole logo on the bottom, full rotors (fiducials, MOSFETs and capacitors stand in the other sectors).
 
 **Corners (2026-12-31):** radius 3.5 mm as on the FC instead of the 7 mm cut; `plan.OUTL`, `build_board.py`. Tracks and parts unchanged; only ground stitching vias, ground pour, fiducials (now in the corners) and artwork are new. The rim strip without vias is 1.12 mm wide (gold rim and echo), the ring 3.45-4.95 mm round the holes is kept free for the gold arcs. After `full.sh` and `silk.py` convert the project with `project downgrade --target 10.0`.
 

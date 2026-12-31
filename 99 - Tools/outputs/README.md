@@ -1,4 +1,6 @@
-# outputs – KiCad 10 checks, fabrication outputs, renders and the stack check page
+# outputs – scripts of the first boards (history)
+
+> Belongs to the archived boards (FC A, ESC 1S, GPS A and B). For the current ones: `publish.sh` and `render/`, one folder up.
 
 Used on 2026-11-08 to bring every board to KiCad 10.0.6 and regenerate everything in `00 - Docs`.
 Paths inside the scripts are those of the build environment (`/work/acwing_hw`, `/work/stack`, `/home/claude/stack`): adapt them.

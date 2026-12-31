@@ -120,7 +120,7 @@ centre (−10.5, +16.85), mouth +v (2026-11-08: same edge distance as FC J2; fro
   and board name; no part references. M1 / M4 labels turned 90° to fit between the pads with the new mask expansion.
 
 ## Stack check (ESC 1S A + FC A + GPS draft C, then GPS A)
-Interactive 3D page: [`ACwing_stack_check.html`](../../../00%20-%20Docs/04%20-%20System_Docs/ACwing_stack_check.html) (open it locally; latest data: ESC 1S A + FC A + GPS A). Every part is a prism (courtyard × datasheet height), every connector gets
+Interactive 3D page: [`ACwing_stack_check.html`](../Stack_1S/ACwing_stack_check.html) (open it locally; latest data: ESC 1S A + FC A + GPS A). Every part is a prism (courtyard × datasheet height), every connector gets
 a mated-plug envelope. Results:
 - **6 mm FC → GPS standoffs (as designed): 5 clashes.** The GPS board connector J1 (bottom side, right edge) sits right
   above FC J3/J4: with plugs inserted they overlap by 0.6 mm (plugs) and 0.2 mm (plug on receptacle). GPS J2 (unused

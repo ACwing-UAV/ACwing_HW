@@ -1,6 +1,6 @@
 # ACwing FC rev A – handover to the mechanics
 
-**Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-30 · Files: `ACwing_FC.step`, `ACwing_FC_mech_outline.dxf` · Board: [specification](ACwing_FC_spec.md)
+**Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-31 · Files: `ACwing_FC.step`, `ACwing_FC_mech_outline.dxf` · Board: [specification](ACwing_FC_spec.md)
 
 **[D]** decided by the owner, **[M]** measured on the CAD model, **[E]** estimate. Origin = board centre, **u** = right, **v** = front, seen from above, in mm. Replaces the 55 × 55 mm board on 45 × 45 mm holes.
 
@@ -37,12 +37,13 @@
 - **The card goes in from the right edge, below the Qwiic connectors.** Lead the Qwiic cables upwards or away, not down over the slot.
 - USB: a plug body of 12.4 mm reaches u −1.45 and overlaps the plugs of J5 and J6. Use a slim plug, or unplug them.
 - Buzzer pads on the top at (21.15, −15.2) and (21.15, −19.0): two wires.
+- Programming and test pads on the bottom: DXF layer `FIXTURE_PADS_BOTTOM`. Two steps: supply at TP9, then through J1.
 - LEDs at (11.0 / 13.0 / 15.0, −21.25), BOOT button at (18.9, −9.3), both on the top: a cover needs a window and a hole for a pin.
 
 ## 4. Free zones
 
 - **Bluetooth antenna, left edge.** Module body u −22.95 … −11.95, v −0.25 … 7.05. No metal, carbon, battery or cable in the DXF layer `ANTENNA_KEEPOUT` (u −48 … −20.4, v −6.6 … 13.4, above and below): 25 mm outside the board [E], 60 mm is better.
-- **Barometer** U7 at (−19.25, −9.0), top: soft foam above it, no airflow, no pressure on the chip.
+- **Barometer** U7 at (−19.25, −9.0), top: closed cap of soft foam above it, no airflow, no pressure on the chip. Cooling openings of the cover only below the FC; a small static hole away from the arms.
 - **Gold rim** at the corners, 0.31–0.51 mm from the edge on both sides, and the gold rotor arcs round the holes on the bottom are bare ground: no conductive frame or washer may touch them.
 - IMUs are on the bottom at (−2.0, −8.5) and (3.75, −13.25): nothing may press on them.
 
@@ -63,7 +64,7 @@
 1. Stack on 30.5 × 30.5 mm: FC on grommets and 12 mm standoffs above the ACwing ESC (46 × 44 mm, holes 30.5 × 30.5 mm). Mech B1 has its posts on 45 × 45 mm: **an adapter or new posts are needed.**
 2. Cover: openings at the front, right and rear edges as in section 3, windows for LEDs and BOOT, no metal at the antenna.
 3. ESC cable: from J1 at the front edge to J1 of the ESC (right edge between the battery pads, v −4.7 … 2.3, since 2026-12-31), **pin 1 to pin 1, single wires**. Laid flat it arrives reversed and puts the battery on M4: half a twist, meter check.
-   Path round the front right corner, off the BAT+ lead, the wires of M2, the propeller, the card slot and the Qwiic plugs; clip needed. Length after a mock-up, about 80 mm. The antenna zone stays free.
+   Path round the front right corner, off the BAT+ lead, the wires of M2, the propeller, the card slot and the Qwiic plugs; clip needed. **Lock the plugs at both ends:** an interruption of 0.3 ms resets the FC. Length after a mock-up, about 80 mm. The antenna zone stays free.
 4. **At the ESC holes nylon only, at most Ø 6.8 mm** (battery and phase lands 3.40 mm from the axis). Our Ø 7.8 mm holds for the FC, not for the ESC.
 5. Free air between ESC and FC: the parts list of Mech B1 leaves about 7 mm instead of 12.
 6. Weigh the first board.
