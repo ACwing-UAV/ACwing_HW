@@ -1,6 +1,6 @@
 # ACwing rev A stack – handover to the mechanics (ESC, FC, GPS in Mech B1)
 
-**Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-31 · Replaces the board data in `ACwing_frame_B1_mechanical_handover.md` (55 × 55 mm boards). Nothing has been built.
+**Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-31 · Replaces the board data in `ACwing_frame_B1_mechanical_handover.md` (55 × 55 mm boards). Nothing has been built. **Changed on 2026-12-31, evening:** J1 of the ESC and the battery pads, sections 2 and 4.
 
 **[D]** decided by the owner, **[M]** measured on the CAD data, **[C]** calculated, **[E]** estimate. Every board: origin = centre, u = right, v = front, seen from above, mm.
 
@@ -23,16 +23,16 @@ Details of the FC: `ACwing_FC_HANDOVER_MECH.md`. MOSFETs, chips, coils and shunt
 | Item | Place |
 |---|---|
 | Motor pads, top and bottom | front edge v 16.4 … 19.8: M4 u −11.5 … −0.2, M2 u 0.2 … 11.5; rear edge the same: M3 left, M1 right |
-| BAT+ / BAT− , top | right edge u 18.7 … 22.2: v 4.9 … 11.1 / v −13.3 … −7.1 |
-| J1 to the FC, top | **right edge, between the battery pads**, v −6.7 … 4.3, pin 1 to the rear (v −4.7), plug to the right; 2.2 mm free between plug and battery wire |
+| BAT+ / BAT− , top | right edge u 18.7 … 22.1: v −4.7 … 0.3 / v −12.2 … −7.1, side by side |
+| J1 to the FC, top | **right edge, in front of the battery pads**, v 1.0 … 12.0, pin 1 to the rear (v 3.0), plug to the right; 1.9 mm free between plug and BAT+ wire |
 | TVS, top | left edge, v −11.2 … −4.2, 2.44 high |
 | Coils, bottom | left edge, v −6.7 … −2.5 and 8.4 … 12.6, 2.0 high |
 
 - **Metal at the holes can join battery and motor phase**: the MOSFET lands start 3.40 mm from the axis, battery on the top, a phase on the bottom. Use nylon and a bush 4.0 / 3.0.
 - Mount the ESC rigidly.
 - Capacitor 470 µF 35 V at BAT+ / BAT−, leads at most 20 mm: provide a holder there, better for two (above 6 A per motor for more than some seconds).
-- **Battery leads:** BAT− runs under the plug of J1, 5 mm below the pads, and is twisted with BAT+ from there; clip needed. Never over the plug. Compass of the GPS at 34 A: 2.5 µT, against 10.2 µT with 40 mm untwisted leads [C].
-- Calculated board temperature 71–85 °C at high load: ASA or PC next to it, no PETG.
+- **Battery leads:** both leave straight to the right behind the plug of J1 and are twisted from about 10 mm outside the board; clip needed. No lead under or over the plug any more. Compass of the GPS at 34 A: about 2.6 µT, against 5–7 µT with 40 mm untwisted leads [C].
+- Calculated board temperature 72–85 °C at high load: ASA or PC next to it, no PETG.
 
 ## 3. Stack
 
@@ -46,13 +46,13 @@ Details of the FC: `ACwing_FC_HANDOVER_MECH.md`. MOSFETs, chips, coils and shunt
 - **Adapter 45 → 30.5 mm**, assembled beforehand, about 3.6 g [E]. Posts inside the core do not fit: the hole axis is 1.16 mm from the wall of the bay.
 - The 45 mm screws stay, they hold the arms; their nuts lie partly under the ESC.
 - GPS: the arches (v 17 … 21.6) and the cover posts do not fit. Link strips 45 → 30.5 below the GPS, about 2 g [E]; new fixing for the cover.
-- Air: openings in the gap between ESC and FC, **none above the FC**: 5 % of the propeller wake at the barometer is 0.4 m of height [C]. In still air the ESC carries only 3.2 A per motor.
+- Air: openings in the gap between ESC and FC, **none above the FC**: 5 % of the propeller wake at the barometer is 0.4 m of height [C]. In still air the ESC carries only 3.1 A per motor.
 
 ## 4. Cable FC – ESC
 
 - Eight single silicone wires, JST-SH 8 at both ends, **pin 1 to pin 1**, about 80 mm; length after a mock-up. Solder the battery leads with the plug pulled out.
 - It leaves the FC at the front edge and enters the ESC at the right edge. **Laid flat it arrives reversed and puts the battery on M4, which destroys the FC.** Half a twist, then check all eight wires with a meter.
-- Path: from the right edge round the front right corner, up to the FC. It crosses the BAT+ lead and the wires of M2: fix it so that it touches neither. The left side with the Bluetooth antenna stays free (`99 - Tools/antenna_check`).
+- Path: from the right edge round the front right corner, up to the FC. It crosses the wires of M2: fix it so that it does not touch them. It does not cross the battery leads. The left side with the Bluetooth antenna stays free (`99 - Tools/antenna_check`).
 - **Lock the plugs at both ends** (clip or removable glue): an interruption of 0.3 ms resets the FC, in flight that is a crash.
 - A clip is needed: the front right propeller passes close by (8–9 mm were measured at the left corner, check it here).
 - Keep the wires off the microSD slot and the Qwiic plugs at the right edge of the FC.
