@@ -7,7 +7,7 @@ Valid for every ACwing board. Fab: PCBWay. Checked by `99 - Tools/board_audit/au
 | Rule | Limit | FC | GPS | Flow | ESC |
 |---|---|---|---|---|---|
 | Gap between nets | ≥ 0.11 mm | 0.111 | 0.155 | 0.120 | 0.119 |
-| Gap between separate pieces of the same net | ≥ 0.106 mm | 0.150 | 0.200 | 0.241 | 0.110 |
+| Gap between separate pieces of the same net | ≥ 0.106 mm | 0.150 | 0.200 | 0.241 | 0.118 |
 | Track width | ≥ 0.105 mm | 0.120 | 0.150 | 0.130 | 0.130 |
 | Drill | ≥ 0.2 mm | 0.2 | 0.2 | 0.2 | 0.2 |
 | Via at an SMD pad | ≥ 0.106 mm away | ok, exposed pad of U1 excepted | ok | ok | ok, exposed pads of drivers and controllers excepted |
