@@ -26,6 +26,18 @@ def arrows(k, d=1.0):
     return unary_union([affinity.translate(chevron(k), 0, s * d * k / 2) for s in (1, -1)])
 
 
+def terminals(a, n, first, side, v):
+    """Which three pads belong to a motor: "A - M4 - C", every letter in front of its own pad, B is the middle one below the motor name."""
+    at = {k: a.b.parts['J%d%d' % (n, k + first)] for k in range(3)}
+    for p in at.values():
+        phase = [q.net for q in p.pads if q.copper][0][-1]
+        if phase != 'B':
+            a.wires([p.ref], 'phase ' + phase, [word(phase, 1, .17, .24)], (p.at[0], v), side, .1)
+            mid = at[1].at[0]
+            u0, u1 = sorted((mid + math.copysign(1.5, p.at[0] - mid), p.at[0] - math.copysign(.75, p.at[0] - mid)))
+            a.shape('terminal line M%d' % n, box(u0, v - .1, u1, v + .1), side)
+
+
 def content(a):
     # battery: the name stands in front of its pad, both the same size (pads on the top only)
     a.wires(['J2'], 'BAT+', [pole('+', 1.15, 2), pole('+', 1.1, 1.9)], (19.9, 10.4), 'F', .5)
@@ -34,6 +46,7 @@ def content(a):
     for s, first in (('F', 1), ('B', 4)):
         for n, su, sv in MOTORS:
             a.wires(['J%d%d' % (n, k + first) for k in range(3)], 'M%d' % n, [word('M%d' % n, 1.3, .22, .28)], (su * 5.85, sv * 20.85), s, .1)
+            terminals(a, n, first, s, sv * 20.85)
     # link to the FC: no room for the card between connector, fiducial and hole, so the letters alone at the front end
     a.pin_one(['J1'])
     a.seek('name FC', [word('FC', 1.05, .18, .26), word('FC', 1, .18, .24), word('FC', 1, .18, .22, .85)], [(-20.4, 14.2)], 'F', .6, .05)

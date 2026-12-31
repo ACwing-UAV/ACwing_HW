@@ -15,6 +15,7 @@
 | Settings for AM32 | own target name, 15 mV/A, offset 0, voltage divider 110, dead time at least 215 ns (inside the driver) |
 | FC link J1 | JST-SH 8 to J1 of the board FC: 1 VBAT, 2 GND, 3 CUR, 4 TLM, 5–8 M1–M4 |
 | Motors | M1 rear right, M2 front right, M3 rear left, M4 front left, as Betaflight and our FC |
+| Motor pads | seen from the top, left to right: front M4 A-B-C, M2 A-B-C; rear M3 C-B-A, M1 C-B-A (rear = front turned by 180°). Printed as "A - M4 - C", B is the middle pad. The order of the wires is free: swapping any two, or the AM32 setting, reverses the motor |
 | Size, holes | 46 × 44 mm, corner radius 3.5 mm as on the FC (since 2026-12-31); 30.5 × 30.5 mm, 4.0 mm for M3 grommets |
 | Stack | **6 layers**, 1.6 mm, 1 oz outside, 2 oz inside; prepreg 0.12 / core 0.20 / prepreg 0.59 / core 0.20 / prepreg 0.12 mm. **JLCPCB must confirm it** |
 | Vias | all resin-filled and capped, 0.45 / 0.20 mm and larger, no blind vias |
@@ -87,7 +88,7 @@ INA240A3PW (tube) stays the approved alternative for the amplifier: same chip an
 - BAT+ has three layers up to the shunts.
 - Inner tracks are 0.16 mm at narrow places and 0.20 mm elsewhere (about 60 % of the length).
 - **Vias in the MOSFET pads: calculated, no gain.** The drain tab of the upper MOSFET (battery) lies exactly over that of the lower one (phase), the source pads as well. A through via would short them; it needs blind vias.
-- **Legend:** on the top BAT+ / BAT−, logo 5.5 mm between the battery pads, FC with a triangle at pin 1, C at the SWCLK pads, V10; on the bottom "ESC 3-6S / REV A", the drone of the logo, D at the SWDIO pads; M1–M4 and direction arrows on both sides at the front and rear edge; gold rim with white echo and one gold rotor arc per hole. Vias are filled and capped and may be crossed.
+- **Legend:** on the top BAT+ / BAT−, logo 5.5 mm between the battery pads, FC with a triangle at pin 1, C at the SWCLK pads, V10; on the bottom "ESC 3-6S / REV A", the drone of the logo, D at the SWDIO pads; M1–M4 with the phases A and C and direction arrows on both sides at the front and rear edge; gold rim with white echo and one gold rotor arc per hole. Vias are filled and capped and may be crossed.
 
 ## 4. Calculated results
 
@@ -140,6 +141,6 @@ Current per motor, all four together, 6S, 40 °C air (`thermal.py`, BSC016N06NS)
 6. Mechanics: with the full corners nothing of the frame on 45 × 45 mm holes may reach up to this board. FC cable about 60 mm, straight 1 to 1, over the front left corner; the ESC keeps its direction (turned by 90° the field at the FC compass would be 49 instead of 13 µT at 48 A and 13.5 mm). The board is 4 mm longer than before (46 × 44 mm). Adapter 45 × 45 to 30.5 × 30.5 mm; ELRS receiver at least 2.5 mm forward; the bottom parts at the left edge are 1.8 mm high.
 7. Artwork: done (2026-12-31), to be judged by the owner.
 8. Amplifier, other candidates checked on 2026-12-31: INA240A2 (gain 50) is not easier to get; ST TSC240 has the same pins but only gain 20 or 200; INA281A3 and INA293A3 (gain 100, SOT-23-5) need a new layout, and the offset of the INA281A3 is up to 250 µV = 1.7 A.
-9. **Reverse polarity: not protected.** A reversed battery is shorted by the body diodes of the 24 MOSFETs and destroys the board; the FC should survive with fuse F1 blown (not tested). Calculated on 2026-12-31: four BSC016N06NS in parallel in the negative lead have 0.44 mΩ hot, 1.0 W at 48 A, 21 W at 220 A. There is no room for them on 46 × 44 mm. Choices of the owner: keyed connector only, or a small separate board in the battery lead with the 470 µF capacitor behind it.
+9. **Reverse polarity: not protected.** A reversed battery is shorted by the body diodes of the 24 MOSFETs and destroys the board; the FC should survive with fuse F1 blown (not tested). Calculated on 2026-12-31: four BSC016N06NS in parallel in the negative lead have 0.44 mΩ hot, 1.0 W at 48 A, 21 W at 220 A. There is no room for them on 46 × 44 mm, nor for a single 5 × 6 mm MOSFET on 46 × 46 mm (searched on 2026-12-31). Choices of the owner: keyed connector only, or a small separate board in the battery lead with the 470 µF capacitor behind it.
 
 Rebuild: `generator/NOTES.md`. `ACwing_ESC_production` (2026-12-31, JLCPCB format, with artwork) is **for quotation**: order only after the open points above and the owner's release. `ACwing_ESC_floorplan.png` shows the first draft.

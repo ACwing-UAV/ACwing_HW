@@ -32,7 +32,7 @@ WING = 1.0                      # winglet at the ends of the rim
 CHEVRON = (1.5, .95, .42)       # half width, rise, thickness
 
 # net that a name may stand for (names of the motor lines are the nets themselves)
-NETS = {'GND': r'^/?GND$', '3V3': r'3V3', '5V': r'5V|VBUS', 'BAT': r'VBAT|BAT', 'NC': r'^unconnected', 'CUR': r'^CUR', 'TLM': r'^TLM', 'SDA': r'SDA', 'SCL': r'SCL', 'RX': r'RX', 'TX': r'TX',
+NETS = {'phase A': r'M\dA$', 'phase C': r'M\dC$', 'GND': r'^/?GND$', '3V3': r'3V3', '5V': r'5V|VBUS', 'BAT': r'VBAT|BAT', 'NC': r'^unconnected', 'CUR': r'^CUR', 'TLM': r'^TLM', 'SDA': r'SDA', 'SCL': r'SCL', 'RX': r'RX', 'TX': r'TX',
         'DIO': r'^SWDIO$', 'CLK': r'^SWCLK$', 'RST': r'^(NRST|RESET_N)$', 'BLE DIO': r'^WB_SWDIO$', 'BLE CLK': r'^WB_SWCLK$', 'BLE RST': r'^WB_NRST$', 'PRG': r'^PRG$',
         'BAT+': r'^VBAT_IN$', 'BAT-': r'^GND$', '+': r'^VBAT_IN$', '-': r'^GND$', 'V10': r'^V10$', 'SWCLK of one ESC': r'^SWCLK\d$', 'SWDIO of one ESC': r'^SWDIO\d$', 'FC': r'^VBAT$', 'BUZ+': r'^\+5V$', 'BUZ-': r'^BUZZ_N$', 'ERR': r'FAULT', 'STAT': r'STAT', 'PWR': r'PWR', 'FIX': r'^LED_A$'}
 
