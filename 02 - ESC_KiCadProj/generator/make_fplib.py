@@ -35,7 +35,7 @@ def quad(name, descr, n, pitch, c, l, w, ep, model):
         it += [pad(i + 1, -m, q, k, w), pad(s + i + 1, q, m, w, k), pad(2 * s + i + 1, m, -q, k, w), pad(3 * s + i + 1, -q, -m, w, k)]
     if ep:
         it.append(pad(n + 1, 0, 0, ep, ep, '"F.Cu" "F.Mask"', ' (zone_connect 2)', 'rect')); k = ep / 2
-        it += [pad('', sx * k / 2, sy * k / 2, k - .35, k - .35, '"F.Paste"') for sx in (-1, 1) for sy in (-1, 1)]
+        it += [pad('', sx * k / 2, sy * k / 2, k - .22, k - .22, '"F.Paste"') for sx in (-1, 1) for sy in (-1, 1)]
     e = c + l / 2 + .2
     write(name, descr, it + [tri(-e - .02, -a)], (2.07, 2.07), model, .03)
 
@@ -52,8 +52,8 @@ def wire(w, h):
 fet(); shunt(); wire(3.3, 6); wire(3.3, 3.2)
 write('TestPoint_Pad_D1.0mm', 'Test pad 1.0 mm', [pad(1, 0, 0, 1, 1, '"F.Cu" "F.Mask"', shape='circle')], (.6, .6), attr='smd exclude_from_pos_files exclude_from_bom')
 open(os.path.join(LIB, 'MountingHole_4.0mm_M3_Grommet.kicad_mod'), 'w').write(open(os.path.join(FC, 'ACwing.pretty', 'MountingHole_4.0mm_M3_Grommet.kicad_mod')).read().replace('(end 4 0)', '(end 3.4 0)').replace('8 mm keep-out', '3.4 mm radius keep-out'))
-quad('QFN-28-1EP_4x4mm_P0.4mm', 'AT32F421 QFN28, 4 x 4 x 0.75 mm, 0.4 mm pitch, lead 0.2 x 0.4 mm, exposed pad 2.4 mm = ground, open thermal vias; courtyard = body + 0.07 mm, lands reach 2.25 mm', 28, .4, 1.9, .7, .2, 2.4, 'QFN-28_4x4mm')
-quad('VQFN-24-1EP_4x4mm_P0.5mm', 'TI RGE VQFN24, 4 x 4 x 1 mm, 0.5 mm pitch, exposed pad 2.45 mm = ground, open thermal vias; courtyard = body + 0.07 mm, lands reach 2.25 mm', 24, .5, 1.9, .7, .24, 2.45, 'VQFN-24_4x4mm')
+quad('QFN-28-1EP_4x4mm_P0.4mm', 'AT32F421 QFN28, 4 x 4 x 0.75 mm, 0.4 mm pitch, lead 0.2 x 0.4 mm, exposed pad 2.4 mm = ground, vias filled and capped, paste on two thirds; courtyard = body + 0.07 mm, lands reach 2.25 mm', 28, .4, 1.9, .7, .2, 2.4, 'QFN-28_4x4mm')
+quad('VQFN-24-1EP_4x4mm_P0.5mm', 'TI RGE VQFN24, 4 x 4 x 1 mm, 0.5 mm pitch, exposed pad 2.45 mm = ground, vias filled and capped, paste on two thirds; courtyard = body + 0.07 mm, lands reach 2.25 mm', 24, .5, 1.9, .7, .24, 2.45, 'VQFN-24_4x4mm')
 GEN = {'MountingHole_4.0mm_M3_Grommet', 'PG-TDSON-8', 'R_Shunt_2512_CSS2H', 'WirePad_3.3x6mm', 'WirePad_3.3x3.2mm', 'TestPoint_Pad_D1.0mm', 'QFN-28-1EP_4x4mm_P0.4mm', 'VQFN-24-1EP_4x4mm_P0.5mm'}
 NEW = {}
 

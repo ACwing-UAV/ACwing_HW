@@ -31,7 +31,7 @@ pro['net_settings']['netclass_patterns'] = [{'netclass': c, 'pattern': n} for c,
 pro['net_settings']['netclass_assignments'] = {}
 pro['board']['design_settings']['rules']['min_resolved_spokes'] = 1                       # every small ground pad has its own track and via as well
 pro['board']['design_settings']['rules']['min_hole_clearance'] = 0.2                    # PCBWay: 8 mil round a hole on the inner layers of a 6-layer board
-open(B.replace('.kicad_pcb', '.kicad_dru'), 'w').write('(version 1)\n(rule "inner layers 2 oz: gap" (layer inner) (constraint clearance (min 0.2mm)))\n(rule "inner layers 2 oz: track" (layer inner) (constraint track_width (min 0.15mm)))\n')
+open(B.replace('.kicad_pcb', '.kicad_dru'), 'w').write('(version 1)\n(rule "inner layers 2 oz: gap" (layer inner) (constraint clearance (min 0.2mm)))\n(rule "inner layers 2 oz: track" (layer inner) (constraint track_width (min 0.16mm)))\n')
 for key in ('sheets', 'boards'): pro.pop(key, None)
 json.dump(pro, open(B.replace('.kicad_pcb', '.kicad_pro'), 'w'), indent=2)
 
