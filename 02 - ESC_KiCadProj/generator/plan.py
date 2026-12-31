@@ -75,6 +75,7 @@ CHIPS = (-12.825, -4.275, 4.275, 12.825)
 for u in CHIPS:
     via('GND', u, 0)
     for e in (.48, .96): [via('GND', u + e * x, e * y) for x, y in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+SEGS += [('VBAT', B, .4, (u, s * 7.72), (u, s * 11.64)) for s in (1, -1) for u in (-16.65, -11.275, -5.825, -.45, .45, 5.825, 11.275, 16.65)]          # joins the rings of each via column on the bottom: no narrow gaps between them
 SEGS += [('GND', B, .25, a, b) for a, b in (((21.575, -7.5), (21.575, -11.6)), ((21.575, -11.6), (20.925, -12.25)), ((20.925, -12.25), (20.925, -13.2)))]          # ground pin of the current amplifier, below its body
 # Kelvin taps from the middle of the inner edge of each shunt pad
 KEEP = [((B,), box(18.75, 5.85, 21.95, 9.05)), ((B,), box(18.75, -3.85, 21.95, -.65))]

@@ -14,7 +14,10 @@
 #endif
 //                                                                    /* routing layers: F.Cu, B.Cu, In3.Cu, In4.Cu (the inner ones 2 oz: 0.20 mm gap, 0.15 mm track) */
 #define INNER 2
-#define EXTRA(cl) (fmax(.2 - (cl), 0.) + .03)                                  /* wider gap and tracks on the inner layer */
+#ifndef EX
+#define EX .03
+#endif
+#define EXTRA(cl) (fmax(.2 - (cl), 0.) + EX)                                  /* wider gap and tracks on the inner layer */
 typedef struct { int layer; double x0, y0, x1, y1; } prim_t;                    /* terminal copper: segment or shrunk pad box */
 typedef struct { int ngroup; int *cells[260]; int ncell[260]; int cls, via; double width, clr, layercost[NL], viacost; int maxvia, quiet_ok, noisy, plane; char name[32];
                  int *occ_idx[MAXC]; int occ_n[MAXC]; int *path; int npath; int routed, fail; } net_t;
