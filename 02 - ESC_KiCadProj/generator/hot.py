@@ -1,7 +1,8 @@
 """Where the last trial still has conflicts: hot.py  (router.log written with ROUTER_MAP=1)"""
+from work import WORK
 import collections, re, sys
 H, N = collections.Counter(), collections.Counter()
-for l in open('/tmp/escm_build/router.log'):
+for l in open((WORK + '/router.log')):
     if l[:3] == 'MAP':
         _, n, k, x, y, c = l.split()
         if c == '1': H[int(k), round(float(x)), round(float(y))] += 1; N[n] += 1

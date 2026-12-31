@@ -1,9 +1,10 @@
 """Picture of a routing trial on the pattern half, conflicts in red: view_rt.py <iterations> <png> [routes]"""
+from work import WORK
 import json, sys, collections, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle
 import design as d, plan as pl, rt
 from geom import pads
-pos = json.load(open('placement.json')); s = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else None; import place3, os; V = place3.spread(json.load(open('vias.json'))) if os.environ.get('V') else (); SY = bool(os.environ.get('SYM')); r = rt.solve(pos, not SY, SY, s, int(sys.argv[1]), extra_vias=V, work='/tmp/escm_build/v'); print(r['score'], r['cells'], r['fails']); print(collections.Counter(h[0] for h in r['hot']).most_common(24))
+pos = json.load(open('placement.json')); s = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else None; import place3, os; V = place3.spread(json.load(open('vias.json'))) if os.environ.get('V') else (); SY = bool(os.environ.get('SYM')); r = rt.solve(pos, not SY, SY, s, int(sys.argv[1]), extra_vias=V, work=(WORK + '/v')); print(r['score'], r['cells'], r['fails']); print(collections.Counter(h[0] for h in r['hot']).most_common(24))
 
 if SY:
     import place as P0
@@ -29,4 +30,4 @@ for l, a in enumerate(ax.flat):
     for h in r['hot']:
         if h[1] == l: a.plot(h[2], h[3], 'r.', ms=5)
     a.set_xlim(-17.6, .5); a.set_ylim(-6.2, 6.2); a.set_aspect('equal'); a.set_title(rt.LN[l])
-plt.tight_layout(); plt.savefig(sys.argv[2], dpi=62); json.dump(R0 if SY else r['routes'], open('/tmp/escm_build/view.routes', 'w'))
+plt.tight_layout(); plt.savefig(sys.argv[2], dpi=62); json.dump(R0 if SY else r['routes'], open((WORK + '/view.routes'), 'w'))

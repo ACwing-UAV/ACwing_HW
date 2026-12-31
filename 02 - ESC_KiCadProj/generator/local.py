@@ -1,8 +1,9 @@
 """Placement and routing together on the pattern half: moves small parts near a conflict, routes again only what this touches, keeps improvements.
 usage: local.py <seconds> <seed> [work dir]      state: small.json (placement), <work>/best.routes; log.txt"""
+from work import WORK
 import json, math, os, random, sys, time
 import design as d, place as pl, rt
-SECS, SEED = float(sys.argv[1]), int(sys.argv[2]); W = sys.argv[3] if len(sys.argv) > 3 else '/tmp/escm_build/loc'; os.makedirs(W, exist_ok=True); random.seed(SEED)
+SECS, SEED = float(sys.argv[1]), int(sys.argv[2]); W = sys.argv[3] if len(sys.argv) > 3 else (WORK + '/loc'); os.makedirs(W, exist_ok=True); random.seed(SEED)
 HERE = pl.HERE; log = open(W + '/log.txt', 'a'); GAP = float(os.environ.get('GAP', .12))
 def say(*a): print(*a, file=log, flush=True)
 base = {r: list(p) for r, p in json.load(open(HERE + '/placement.json')).items()}; small = {r: tuple(p) for r, p in json.load(open(W + '/small.json' if os.path.exists(W + '/small.json') else HERE + '/small.json')).items()}

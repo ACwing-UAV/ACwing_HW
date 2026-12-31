@@ -1,10 +1,11 @@
 """Small parts of the channel pattern with anneal.c. usage: place3.py <seconds> <seed> [start temperature]    writes small.json, order.json, placement.json"""
+from work import WORK
 import itertools, math, json, os, subprocess, sys
 import design as d, place as pl, place2 as p2
 from geom import pads
-A = '/tmp/escm_build/anneal'; src = pl.HERE + '/anneal.c'
+A = (WORK + '/anneal'); src = pl.HERE + '/anneal.c'
 if not os.path.exists(A) or os.path.getmtime(A) < os.path.getmtime(src): subprocess.run(['gcc', '-Ofast', '-march=native', '-o', A, src, '-lm'], check=True, stderr=subprocess.DEVNULL)
-PERM = [''.join(p) for p in itertools.permutations('ABC-')]; SKIP = ('GND', '3V3', 'V10', 'VBAT'); WORK = '/tmp/escm_build'; BOTH = {'C41', 'C42', 'C421', 'C422', 'C423'}
+PERM = [''.join(p) for p in itertools.permutations('ABC-')]; SKIP = ('GND', '3V3', 'V10', 'VBAT'); WORK = WORK; BOTH = {'C41', 'C42', 'C421', 'C422', 'C423'}
 def halves(r, p):
     """The two pads of a chip part or the two pin rows of an array, as boxes."""
     q = pads(r, p); g = [q[:1], q[1:]] if len(q) == 2 else [[z for z in q if z[0] in '1234'], [z for z in q if z[0] in '5678']] if len(q) == 8 else [q, q]

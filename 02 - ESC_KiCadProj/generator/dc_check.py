@@ -3,6 +3,7 @@
 Resistive grid over all copper layers. Load: the same current in every motor, in at phase A and out at phase B; the battery carries the sum. Inner layers 70 um (2 oz), outer 35 um, copper at 50 C.
 Tabs, terminals and solder on large pads count as six times the foil. Wires are not counted. Writes /tmp/escm_build/dc.json for thermal.py.
 """
+from work import WORK
 import json, math, sys
 import numpy as np, pyamg, cv2
 from scipy.sparse import coo_matrix, csr_matrix
@@ -73,7 +74,7 @@ loss, RES, HEAT = [], {}, np.zeros((56, 56)); LOADI = lambda n: 4 * I_M if n in 
 tot = sum(solve(n, .2 if n == 'GND' else .1) for n in LOAD if n[-1] != 'C'); heat = HEAT.copy(); L0 = sum(loss); [solve(n, .1) for n in LOAD if n[-1] == 'C']
 print('%.0f A per motor, all four: copper loss %.1f W (battery and ground %.1f W, phases %.1f W)' % (I_M, L0, sum(RES[n]['loss'] for n in ('VBAT', 'VBAT_IN', 'GND')), L0 - sum(RES[n]['loss'] for n in ('VBAT', 'VBAT_IN', 'GND'))))
 print('field at the magnetometer, %s mm above, phases A and B of every motor conduct: %s uT' % (GAP_FC, np.linalg.norm(tot, axis=1).round(1)))
-json.dump(dict(I=I_M, res=RES, heat=heat.tolist()), open('/tmp/escm_build/dc.json', 'w'))
+json.dump(dict(I=I_M, res=RES, heat=heat.tolist()), open((WORK + '/dc.json'), 'w'))
 def leads():
     """Battery leads as a twisted pair: the current goes straight from the minus pad to the plus pad at the board."""
     a, b = (np.array([150 + PAD[r, '1'][0][0], -(100 - PAD[r, '1'][0][1]), 1.0]) for r in ('J3', 'J2')); t = np.linspace(0, 1, 201); q = a + (b - a) * ((t[1:] + t[:-1]) / 2)[:, None]; dl = np.tile((b - a) / 200, (200, 1))

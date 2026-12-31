@@ -3,6 +3,7 @@ or only channel 4 with its images as neighbours (sym): the common lines then end
 
 solve(pos, half, sym, start, it) -> dict(routes, score, fails, hot, log).  routes: {net: [[layer, u, v] = via | [layer, u0, v0, u1, v1]]}
 """
+from work import WORK
 import json, math, os, re, subprocess
 from shapely.geometry import LineString, Polygon, box
 import design as d
@@ -36,7 +37,7 @@ _AR = [(n, [LI[l] for l in layers if l in LI], prio, Polygon(poly), slabs(poly),
 def touched(rows, q):
     """Inner layers on which copper of the net meets the via q: only there it keeps its ring."""
     return {z[0] for z in rows if len(z) == 5 and z[0] >= 2 and min(math.dist(z[1:3], q[1:]), math.dist(z[3:5], q[1:])) < .03}
-def solve(pos, half=False, sym=False, start=None, it=60, work='/tmp/escm_build/w', fixed=None, exe='/tmp/escm_build/router%d' % len(LN), env=None, dry=False, extra_vias=(), pre=None, ready=()):
+def solve(pos, half=False, sym=False, start=None, it=60, work=(WORK + '/w'), fixed=None, exe=(WORK + '/router%d') % len(LN), env=None, dry=False, extra_vias=(), pre=None, ready=()):
     half = half or sym; PLANEQ = PLANE + (tuple(BUS) if sym and len(LN) == 6 else ()); buses = {} if len(LN) == 6 else BUS                # 8 layers: the common lines end in a via, In5 carries them
     PV = list(pl.VIAS) + [(n, u, v, .45, .2) for n, u, v in extra_vias]
     os.makedirs(work, exist_ok=True); start, fixed, pre = start or {}, fixed or {}, pre or {}
@@ -155,6 +156,6 @@ def solve(pos, half=False, sym=False, start=None, it=60, work='/tmp/escm_build/w
 if __name__ == '__main__':
     import sys, time
     pos = json.load(open(pl.HERE + '/placement.json')); half = sys.argv[1] == 'half'; sym = sys.argv[1] == 'sym'; t = time.time(); s = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else None
-    r = solve(pos, half, sym, s, int(sys.argv[2])); print('score', r['score'], 'cells', r['cells'], 'fails', r['fails'], '%.0f s' % (time.time() - t), flush=True); json.dump(r['routes'], open('/tmp/escm_build/%s.routes' % sys.argv[1], 'w'))
+    r = solve(pos, half, sym, s, int(sys.argv[2])); print('score', r['score'], 'cells', r['cells'], 'fails', r['fails'], '%.0f s' % (time.time() - t), flush=True); json.dump(r['routes'], open((WORK + '/%s.routes') % sys.argv[1], 'w'))
     if os.environ.get('SHORT'): sys.exit()
     import collections; print(collections.Counter(h[0] for h in r['hot']).most_common(30)); print(collections.Counter((h[1], round(h[2]), round(h[3])) for h in r['hot']).most_common(16)); print(sorted({x[:60] for x in r['log'].split('\n') if x[:4] == 'FAIL'})[:12])

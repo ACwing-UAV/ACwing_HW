@@ -3,6 +3,7 @@
 Plate on a 1 mm grid inside the outline. In-plane conduction = copper really filled on every layer (cell by cell) + FR4; heat leaves through both faces with h (W/m2K). MOSFET loss at the real places,
 copper loss from the solved current map, shunts, 0.6 W for controllers and regulators. Same assumptions as 99 - Tools/esc4in1/thermal_model.py, so the figures compare with the specification.
 """
+from work import WORK
 import json, math, sys
 import numpy as np
 from scipy.sparse import lil_matrix, identity, diags
@@ -12,7 +13,7 @@ from boardfile import *
 from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
-DC = json.load(open('/tmp/escm_build/dc.json')); uv = lambda p: (p[0] - 150, 100 - p[1]); NX, NY = 46, 40; OUT = Polygon(plan.OUTL).difference(unary_union([Point(a * 15.25, b * 15.25).buffer(2) for a in (1, -1) for b in (1, -1)]))
+DC = json.load(open((WORK + '/dc.json'))); uv = lambda p: (p[0] - 150, 100 - p[1]); NX, NY = 46, 40; OUT = Polygon(plan.OUTL).difference(unary_union([Point(a * 15.25, b * 15.25).buffer(2) for a in (1, -1) for b in (1, -1)]))
 cell = [[box(-23 + i, -20 + j, -22 + i, -19 + j) for i in range(NX)] for j in range(NY)]; THK = [.035] + [.07] * (len(LAY) - 2) + [.035]; cu = np.zeros((NY, NX))
 for l in range(len(LAY)):
     g = [region([uv(q) for q in p]) for n, k, p in FILL if k == l]; t = STRtree(g)
