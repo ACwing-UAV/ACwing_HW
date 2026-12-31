@@ -26,5 +26,5 @@ Files: `90 - Archive` in the hardware repository; tag `before-archive` = state b
 
 ## Still written for the old boards
 
-- Frame handover and plan for Mech B1 (`ACwing_frame_B1_mechanical_handover.md`, `ACwing_B1_electronics_reply_and_plan.md`): FC 55 × 55 mm, holes 45 × 45 mm. The mechanics needs the new handover `ACwing_FC_HANDOVER_MECH.md`, an adapter 45 to 30.5 mm and GPS holes on 30.5 mm.
-- Firmware: the axes of both IMUs have changed, see `ACwing_FC_HANDOVER_FW.md`.
+- Frame handover and plan for Mech B1 (`ACwing_frame_B1_mechanical_handover.md`, `ACwing_B1_electronics_reply_and_plan.md`): FC 55 × 55 mm, holes 45 × 45 mm. The mechanics needs the new handover [`ACwing_revA_HANDOVER_MECH.md`](ACwing_revA_HANDOVER_MECH.md), an adapter 45 to 30.5 mm and GPS holes on 30.5 mm.
+- Firmware: see [`ACwing_revA_HANDOVER_FW.md`](ACwing_revA_HANDOVER_FW.md).

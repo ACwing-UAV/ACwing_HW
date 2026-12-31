@@ -2,7 +2,7 @@
 
 Boards FC, ESC, GPS, Flow rev A, frame Mech B1, firmware main b023be8. Four independent reviews (UAV system, power electronics, digital electronics, mechanics), findings of weight verified again. Nothing has been built or measured. Not read by the reviewers: four mechanical notes of the claude.ai project (reply to electronics, screw change, weight study, review A).
 
-**Result: no error in schematic or layout stops an order.** Two parts were changed before the order. One decision is with the owner: the Bluetooth zone (section 2).
+**Result: no error in schematic or layout stops an order.** Two parts were changed before the order. The Bluetooth zone was looked at again (section 2).
 
 ## 1. Corrected in this repository
 
@@ -15,16 +15,13 @@ Boards FC, ESC, GPS, Flow rev A, frame Mech B1, firmware main b023be8. Four inde
 
 Copper, lands and placement are unchanged. Checks repeated: ESC 0 findings in DRC, ERC and parity; FC the same 3 courtyard overlaps and 2 library notices as before, known and explained in its specification, no open connection, ERC and parity 0.
 
-## 2. Decision of the owner: ESC cable under the Bluetooth antenna
+## 2. ESC cable under the Bluetooth antenna
 
 J1 of the ESC, its plug and 52 mm² of ESC copper lie in the zone the FC keeps free for the antenna, 13.5 mm below the module. Bluetooth is the only control and kill link indoors.
 
-**Proposal: keep the layout and measure.** At 10 m the link should have some tens of dB to spare (estimate, not measured); a cable and a copper sheet at 13 mm should cost a few dB, but detuning cannot be calculated here.
+**Calculated afterwards (`99 - Tools/antenna_check`): the place of the connector hardly matters.** Against a stack without the link the mean changes by less than 0.5 dB, the weakest directions lose about 2 dB, at most 4 dB. The bottom side is not better; the right edge would gain 2–4 dB in the weakest directions but needs new battery entry, common lines and temperatures. The front edge, named here before, is not possible: the motor pads fill it.
 
-- Before the ESC order, if a NUCLEO-WB55 is at hand: signal strength at 10 m with and without a copper sheet of 46 × 44 mm and eight wires at 13 mm. Up to 10 dB loss: order.
-- Assembly: wires down at the plug, then forward below the ESC level.
-- First flights with the ELRS receiver fitted as second kill link (needs firmware item 5).
-- Alternative: move J1 to the front edge of the ESC. That means placing and routing the front left channel again.
+**Recommendation: leave the layout.** Lead the wires down at the plug and forward below the ESC level, measure the signal strength on the first stack, and fly with the ELRS receiver as second kill link (firmware item 5). The model is a rough one: only the differences count.
 
 ## 3. Firmware, before the first flight
 
@@ -68,6 +65,8 @@ Outdated: Mech B1 handover and plan, mechanics README and parts list (old boards
 ## 6. Checked and found right
 
 Motor order and rotation from the ESC pads to the mixer; J1 to J1 pin order; I²C addresses and pull-ups; H7 pins, timers and DMA; AM32 pins; TVS against all parts; regulators; gates off in reset; no motor current through the FC; heights of the stack with 12 mm standoffs.
+
+Handovers: [firmware](ACwing_revA_HANDOVER_FW.md), [mechanics](ACwing_revA_HANDOVER_MECH.md).
 
 ## 7. Open
 
