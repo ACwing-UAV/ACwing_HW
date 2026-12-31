@@ -131,8 +131,8 @@ def kicad(*args):
 
 def gerbers(out):
     tmp = tempfile.mkdtemp()
-    kicad('gerbers', '--no-protel-ext', '-l', LAYERS, '--subtract-soldermask', '--use-drill-file-origin', '-o', tmp + '/', BOARD)
-    kicad('drill', '--excellon-separate-th', '--excellon-units', 'mm', '--drill-origin', 'plot', '-o', tmp + '/', BOARD)
+    kicad('gerbers', '--no-protel-ext', '-l', LAYERS, '--subtract-soldermask', '-o', tmp + '/', BOARD)
+    kicad('drill', '--excellon-separate-th', '--excellon-units', 'mm', '-o', tmp + '/', BOARD)
     kicad('ipcd356', '-o', os.path.join(tmp, NAME + '.d356'), BOARD)
     with zipfile.ZipFile(os.path.join(out, NAME + '_gerber.zip'), 'w', zipfile.ZIP_DEFLATED) as z:
         for f in sorted(os.listdir(tmp)):
