@@ -117,7 +117,7 @@ def solve(pos, half=False, sym=False, start=None, it=60, work=(WORK + '/w'), fix
         elif vias or have: groups.insert(0, vias + [('b', l, b) for l, b in have])
         if len(groups) < 2: continue
         if sym: I3 = float(os.environ.get('IN3', 1.1)); lc4 = (1, 1, 99, 99) if n in PLANEQ else (1.2, 1.2, 1.0, 1.0) if n in buses else (1, 1, I3, 1.1) if not re.match(r'G[HL]|D[HL]|BS', n) else (1, 1.05, I3, 1.3)
-        lc5 = () if len(LN) == 4 else (99,) if n in PLANE or n[:3] in ('SW_', 'CB_') else (9,) if sym else (.9,)           # In2 is kept for the common lines
+        lc5 = () if len(LN) == 4 else (99,) if n in PLANE or n[:3] in ('SW_', 'CB_') else (9,) if sym else (float(os.environ.get('IN2', .9)),)           # In2 is kept for the common lines
         lc = {'VBAT': (1, 1, 99, 99), 'GND': (1, 1, 99, 99), 'SW_G': (9, 1, 99, 99), 'SW_3': (9, 1, 99, 99), 'CB_G': (9, 1, 99, 99), 'CB_3': (9, 1, 99, 99)}.get(n, (1, 1, 1.0, 1.3) if not re.match(r'G[HL]|D[HL]|BS', n) else (1, 1.05, 1.1, 1.5)); used += 1
         q = ['NET %d %s %d %d %g %g %s %g %d %d %d %d %d' % (ids[n], n, cls(w / 2, clr(n), 0), cls(.225, clr(n), 1), w, clr(n), ' '.join('%g' % x for x in (*(lc4 if sym else lc), *lc5)), .6 if n in PLANEQ else .8, 99, 0, int(sym and n in buses and n[0] != 'M'), int(n in PLANEQ), len(groups))]
         for g in groups:
@@ -130,7 +130,7 @@ def solve(pos, half=False, sym=False, start=None, it=60, work=(WORK + '/w'), fix
         for q in g0:
             a, b = (q[1], q[2]), (q[3], q[4]) if len(q) > 3 else (q[1], q[2]); m = max(abs(round((b[0] - a[0]) / H)), abs(round((b[1] - a[1]) / H)))
             if m: lines += ['I %d %d %.4f %.4f' % (ids[n], q[0], a[0] + (b[0] - a[0]) * i / m, a[1] + (b[1] - a[1]) * i / m) for i in range(m + 1)]
-            else: ls = (q[0] // 10, q[0] % 10) if q[0] > 9 else (0, 1); lines += ['I %d %d %.4f %.4f' % (ids[n], l, *a) for l in ls]
+            else: ls = (q[0] // 10, q[0] % 10); lines += ['I %d %d %.4f %.4f' % (ids[n], l, *a) for l in ls]
             lines.append('I %d -1 0 0' % ids[n])
     open(work + '/router.in', 'w').write('\n'.join(['%d %d %g %g %g %d %d' % (W, HH, H, ox, oy, len(combos), len(nets))] + ['%g %g %d' % c for c in combos] + out + lines + ['END\n']))
     if dry: return

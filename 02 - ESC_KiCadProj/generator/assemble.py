@@ -13,7 +13,7 @@ t = time.time(); r, st = None, json.load(open(sys.argv[3])) if len(sys.argv) > 3
 import random
 random.seed(int(os.environ.get('SEED', 5))); T0 = time.time()
 for sd in range(int(os.environ.get('SEED', 1)), 999):                                                           # first from nothing, then the best state without the nets in conflict and a few others
-    if time.time() - T0 > 520: break
+    if time.time() - T0 > float(os.environ.get('SECS', 520)): break
     q = rt.solve(pos, start=st, it=IT, env={'ROUTER_GROW': ('1.05', '1.1', '1.2')[sd % 3], 'ROUTER_PMAX': ('12', '30')[sd % 2], 'ROUTER_TIDY': '0', 'ROUTER_SEED': str(sd), 'ROUTER_PRES0': ('.3', '.6', '1.5')[sd % 3], 'ROUTER_HIST': ('.4', '.8', '1.5', '.2')[sd % 4]}, fixed=fixed, pre=pre, ready=ready, work=(WORK + '/full'))
     if r is None or q['score'] <= r['score']: r = q; print(sd, q['cells'], q['fails'], sorted({h[0] for h in q['hot']}), flush=True); json.dump(r['routes'], open((WORK + '/full.routes'), 'w'))
     near = {h[0] for h in r['hot']}; oth = [n for n in r['routes'] if n not in near and n not in ('GND', 'VBAT')]; near |= set(random.sample(oth, min(len(oth), sd % 4))); st = {n: z for n, z in r['routes'].items() if n not in near} if sd % 3 else {n: z for n, z in r['routes'].items() if n not in rt.PORT}
