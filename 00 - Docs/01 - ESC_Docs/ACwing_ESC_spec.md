@@ -46,6 +46,7 @@ At 3S the gate supply follows the battery: about 7.5 V at the gate at 9 V. Below
 | DRV8300DRGER | LCSC 64 223 (29 Dec) |
 | LMR16006XDDCR | LCSC 55 773 (30 Dec) |
 | **INA240A3PWR** | **LCSC 2 131 (14 Dec); DigiKey 0, next 8 Mar 2027** |
+| **INA240A3PW**, approved alternative: same chip and package, in tubes instead of on a reel | Mouser 8 919 (page without a date; confirm with the order). TI lists the tube as last-time buy |
 | CSS2H-2512R-L300F | DigiKey 11 730, active |
 | SRN4018-330M | DigiKey 6 310, active |
 | SMBJ26A Littelfuse | LCSC 8 705 (13 Nov) |
@@ -99,6 +100,7 @@ Current per motor, all four together, 6S, 40 °C air (`thermal.py`, BSC016N06NS)
 5. Compact assembly: 0.20 mm between small parts at the drivers.
 6. Mechanics, unchanged: adapter 45 × 45 to 30.5 × 30.5 mm; ELRS receiver at least 2.5 mm forward; the bottom parts at the left edge are 1.8 mm high.
 7. Artwork, done on 2026-12-30: no room for logo and rotors; nine ground vias moved by up to 0.25 mm, no track and no part changed. Ground runs from 0.30 mm at the corners and free edges. Vias stand in the 0.30–0.55 mm strip only at the battery pads and at two places on the left edge. Largest area without vias and pads: 4.5 × 3 mm; the wanted 7.5 × 3 mm is not possible.
-8. **Reverse polarity:** neither this board nor the FC is protected; a reversed battery can destroy both. Owner to decide: keyed connector and printed polarity only, or a protection for the branch that feeds the FC and the supplies.
+8. Amplifier, other candidates checked on 2026-12-31: INA240A2 (gain 50) is not easier to get; ST TSC240 has the same pins but only gain 20 or 200; INA281A3 and INA293A3 (gain 100, SOT-23-5) need a new layout, and the offset of the INA281A3 is up to 250 µV = 1.7 A.
+9. **Reverse polarity:** neither this board nor the FC is protected; a reversed battery can destroy both. Owner to decide: keyed connector and printed polarity only, or a protection for the branch that feeds the FC and the supplies.
 
 Rebuild: `generator/NOTES.md`. **`ACwing_ESC_production` is older than the artwork: do not order from it.** New files follow after the owner has approved the artwork.
