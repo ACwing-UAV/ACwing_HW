@@ -109,7 +109,7 @@ INA240A3PW (tube) stays the approved alternative for the amplifier: same chip an
 | DRC with schematic parity, all severities | 0 errors, 0 warnings, 0 open connections |
 | ERC, netlist against the circuit source, AM32 pins | 0, 0, 0 |
 | Gerber audit | no finding |
-| Track angles | all 1 822 at 0, 45 or 90 degrees |
+| Track angles | all 1 825 at 0, 45 or 90 degrees |
 | MOSFET metal to foreign copper (`metal_check.py`, rev. 2.5 drawing) | as drawn 0.18 mm; largest and smallest table values: no overlap, 0.005 mm at the phase vias on the top |
 | Copper loss at 4 × 12 A | 3.3 W; drop to the shunts 17 mV, after them 18 mV, ground 18 mV, phases 8–14 mV; hottest via 4.9 A (BAT+; 3.5 A at 34 A), phase vias 2.1 A; the shunts share 23.5 / 24.5 A |
 | Switching loop | about 2.1 nH in the copper, 2.9 nH with packages (rough formula, same geometry as before) |

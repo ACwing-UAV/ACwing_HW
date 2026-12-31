@@ -79,12 +79,14 @@ via('VBAT', 18.78, -6.51, .5, .25)
 for i in range(3): via('VBAT', 22.42, -5.3 - .56 * i, .5, .25)
 for i in range(10): via('GND', 22.42, -7.55 - .6 * i, .5, .25)
 for i in range(5): via('GND', 22.42, 7.45 + .56 * i, .5, .25)                                    # ground of the connector
+via('GND', 19.02, 4.0)
+for v in (3.5, 4.06, 4.62): via('GND', 22.42, v)                                             # short way for the ground contact: it is the reference of CUR on the FC
 # FC link: pin, track, via (all vias between the pads of R1, below its body and below the connector; the battery line takes its via left of pin 1)
 LINK = {'CUR': (.13, (18.5, 5.0), (19.2, 5.0), (20.07, 5.87), (20.07, 7.65)), 'TLM': (.13, (18.5, 6.0), (18.87, 6.0), (18.87, 7.07), (19.86, 8.06), (20.33, 8.06), (20.42, 8.15)), 'M1': (.13, (18.5, 7.07), (20.03, 8.6), (21.22, 8.6)),
         'M2': (.13, (18.5, 8.2), (19.2, 8.2), (19.95, 8.95), (19.95, 9.14)), 'M3': (.13, (18.5, 9.17), (19.3, 9.17), (19.68, 9.55), (20.36, 9.55), (20.41, 9.6)), 'M4': (.13, (18.5, 10.1), (20.71, 10.1), (20.9, 9.91)),
         'VBAT': (.3, (17.3, 3.15), (16.95, 3.15), (16.76, 3.34), (16.76, 4.1))}
 SEGS += [('VBAT', F, .4, (22.42, -5.3), (22.42, -6.42)), ('VBAT_IN', F, .3, (19.435, 4.55), (20.02, 4.55))]      # joins the rings
-SEGS += [('GND', F, .3, a, b) for a, b in (((18.4, 4.0), (20.9, 4.0)), ((20.9, 4.0), (21.6, 3.3)), ((21.6, 3.3), (21.6, 2.1)))]               # ground contact and lower tab
+SEGS += [('GND', F, .3, a, b) for a, b in (((18.4, 4.0), (20.9, 4.0)), ((20.9, 4.0), (21.6, 3.3)), ((21.6, 3.3), (21.6, 2.1)), ((21.6, 3.3), (21.8, 3.5)), ((21.8, 3.5), (22.42, 3.5)), ((22.42, 3.5), (22.42, 4.62)))]               # ground contact and lower tab
 for n, (w, *z) in LINK.items(): SEGS += [(n, F, w, a, b) for a, b in zip(z, z[1:])]; via(n, *z[-1])
 for i in range(6): [via('GND', u, -7.55 - .92 * i, .5, .25) for u in (17.33, 17.86, 18.39) if i < 5 or u > 17.5]          # rows across, not a column: the battery current to the rear row passes between them on In2 and In3
 # exposed pads of driver and controller, one above the other: open vias on the cross between the paste openings
