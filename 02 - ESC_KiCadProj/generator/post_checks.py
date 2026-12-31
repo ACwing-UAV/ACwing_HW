@@ -25,7 +25,7 @@ for l, t in ((0, 'top'), (LAST, 'bottom')):
     for hh in (3.0, 2.5, 2.0):
         top = (0, None)
         for i in range(-92, 80):
-            for j in range(-80, 75):
+            for j in range(-88, 84):
                 x, y = i * .25, j * .25; w = 3.0
                 if not O.buffer(-.6).contains(box(x, y, x + w, y + hh)) or ob.intersects(box(x, y, x + w, y + hh)): continue
                 while O.buffer(-.6).contains(box(x, y, x + w + .25, y + hh)) and not ob.intersects(box(x, y, x + w + .25, y + hh)): w += .25

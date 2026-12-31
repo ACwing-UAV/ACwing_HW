@@ -13,8 +13,8 @@ from boardfile import *
 from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
-DC = json.load(open((WORK + '/dc.json'))); uv = lambda p: (p[0] - 150, 100 - p[1]); NX, NY = 46, 40; OUT = Polygon(plan.OUTL).difference(unary_union([Point(a * 15.25, b * 15.25).buffer(2) for a in (1, -1) for b in (1, -1)]))
-cell = [[box(-23 + i, -20 + j, -22 + i, -19 + j) for i in range(NX)] for j in range(NY)]; THK = [.035] + [.07] * (len(LAY) - 2) + [.035]; cu = np.zeros((NY, NX))
+DC = json.load(open((WORK + '/dc.json'))); uv = lambda p: (p[0] - 150, 100 - p[1]); NX, NY = 46, 44; OUT = Polygon(plan.OUTL).difference(unary_union([Point(a * 15.25, b * 15.25).buffer(2) for a in (1, -1) for b in (1, -1)]))
+cell = [[box(-23 + i, -22 + j, -22 + i, -21 + j) for i in range(NX)] for j in range(NY)]; THK = [.035] + [.07] * (len(LAY) - 2) + [.035]; cu = np.zeros((NY, NX))
 for l in range(len(LAY)):
     g = [region([uv(q) for q in p]) for n, k, p in FILL if k == l]; t = STRtree(g)
     for j in range(NY):
@@ -33,10 +33,10 @@ for r, (u, v, *_) in fets:
     q = box(u - 2.4, v - 2.9, u + 2.4, v + 2.9)
     for j in range(NY):
         for i in range(NX): F[j, i] += q.intersection(cell[j][i]).area / q.area / 24
-for r, (u, v, *_) in fets: CAP[idx[int(v + 20), int(u + 23)]] += .1 * .5                       # 0.1 g each
-S = np.zeros((NY, NX)); [S.__setitem__((int(pos[r][1] + 20 + d), int(pos[r][0] + 23)), .1) for r in ('R1', 'R2') for d in (-2, -1, 0, 1, 2)]
-HOUSE = np.where(on & (np.abs(np.arange(NY)[:, None] - 19.5) < 5), 1., 0); HOUSE *= .6 / HOUSE.sum(); H12 = np.zeros((NY, NX)); h56 = np.array(DC['heat']); H12 += h56[8:48, 5:51]      # map of dc_check: 1 mm cells from x -28, v +28 downwards
-H12 = np.array(DC['heat'])[::-1][8:48, 5:51] * on; TOTCU = H12.sum()
+for r, (u, v, *_) in fets: CAP[idx[int(v + 22), int(u + 23)]] += .1 * .5                       # 0.1 g each
+S = np.zeros((NY, NX)); [S.__setitem__((int(pos[r][1] + 22 + d), int(pos[r][0] + 23)), .1) for r in ('R1', 'R2') for d in (-2, -1, 0, 1, 2)]
+HOUSE = np.where(on & (np.abs(np.arange(NY)[:, None] - 21.5) < 5), 1., 0); HOUSE *= .6 / HOUSE.sum(); H12 = np.zeros((NY, NX)); h56 = np.array(DC['heat']); H12 += h56[6:50, 5:51]      # map of dc_check: 1 mm cells from x -28, v +28 downwards
+H12 = np.array(DC['heat'])[::-1][6:50, 5:51] * on; TOTCU = H12.sum()
 r_hot = lambda t: 1 + .0045 * (t - 25) + .6e-5 * np.maximum(t - 25, 0) ** 2; rho = lambda t: 1 + .0039 * (t - 50)
 FET = {'BSC016N06NS (60 V)': dict(r=1.4, qgd=13, qgs=22, qoss=81, qrr=78), 'BSC010N04LS6 (40 V)': dict(r=.95, qgd=7, qgs=17, qoss=88, qrr=60)}
 def loss(i, d, f, fsw, tf, tm, T=None):
@@ -69,6 +69,6 @@ if __name__ == '__main__':
         for fsw in (24e3, 48e3):
             print('%s, %2.0f kHz, 6S: A per motor, all four, 40 C air' % (n, fsw / 1e3), ' | '.join('%d C: wash %.1f, closed %.1f' % (tm, limit(f, fsw, 45, 40, tm), limit(f, fsw, 25, 40, tm)) for tm in (85, 105)))
         print('   full throttle from 40 to 110 C: ' + ', '.join('%d A %.1f s (MOSFETs %.1f s)' % ((i,) + seconds(i, f, 48e3)) for i in (45, 55, 60)), '| from 70 C: ' + ', '.join('%d A %.1f s (%.1f s)' % ((i,) + seconds(i, f, 48e3, t0=70)) for i in (45, 55, 60)))
-    f = FET['BSC016N06NS (60 V)']; fac = factorized((G + diags(2 * 45 * A)).tocsc()); p, _ = loss(12, 1, f, 48e3, 90, 80); m = np.zeros((NY, NX)); m[on] = 40 + fac(p[on]); j, i = np.unravel_index(m.argmax(), m.shape); print('hottest place at 12 A, full throttle: %.0f C at (%.1f, %.1f)' % (m.max(), i - 22.5, j - 19.5))
+    f = FET['BSC016N06NS (60 V)']; fac = factorized((G + diags(2 * 45 * A)).tocsc()); p, _ = loss(12, 1, f, 48e3, 90, 80); m = np.zeros((NY, NX)); m[on] = 40 + fac(p[on]); j, i = np.unravel_index(m.argmax(), m.shape); print('hottest place at 12 A, full throttle: %.0f C at (%.1f, %.1f)' % (m.max(), i - 22.5, j - 21.5))
     f = FET['BSC016N06NS (60 V)']; fac = factorized((G + diags(2 * 45 * A)).tocsc())
     for i in (6.9, 8.5): print('Mech B1 %.1f A: hottest place %.0f C, junction %.0f C, loss %.1f W (wash, 40 C air)' % ((i,) + max(steady(i, d, f, 48e3, 45, 40, fac) for d in (1, .95, .9))))

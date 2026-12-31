@@ -52,8 +52,9 @@ for l in (F, *INNER, B):                                                        
     g = _P(RIM)
     for n, ly, prio, poly in list(AREAS):
         if n == 'VBAT' and prio == 1 and l in ly: g = g.difference(_P(poly).buffer(.05, join_style=2))
+    if l == I2: g = g.difference(_P(box(-17.4, -6.4, 17.2, 6.4)))
     for q in getattr(g, 'geoms', [g]):
-        if q.area > .5 and not (l == I2 and _P(NOPOUR).buffer(.5).contains(q)): area('GND', (l,), 0, list(q.exterior.coords)[:-1])
+        if q.area > .5: area('GND', (l,), 0, list(q.exterior.coords)[:-1])
 # right strip: battery pads above, shunts below
 area('VBAT_IN', (F,), 5, [(17.25, 1.35), (22.65, 1.35), (22.65, 9.05), (18.55, 9.05), (18.55, 6.3), (17.25, 6.3)]); area('VBAT_IN', (B,), 5, box(17.25, -.5, 22.65, 5.75)); area('VBAT', (B,), 5, [(17.25, 9.15), (22.65, 9.15), (22.65, 12.8), (20.7, 12.8), (20.7, 14.3), (18.8, 14.3), (18.8, 11.75), (17.25, 11.75)])
 NOTCH = [(17.25, -6.45), (19.7, -6.45), (19.7, -5.8), (21.5, -5.8), (21.5, -6.45), (22.65, -6.45), (22.65, -4.0), (17.25, -4.0)]          # room for the sense pair of the amplifier

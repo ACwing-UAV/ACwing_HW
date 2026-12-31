@@ -1,75 +1,8 @@
-(footprint "WirePad_3.3x3.2mm"
-	(version 20260206)
-	(generator "pcbnew")
-	(generator_version "10.99")
-	(layer "F.Cu")
-	(descr "Solder pad for a wire, no paste")
-	(property "Reference" "REF**"
-		(at 0 -2.7 0)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "6dd99cb1-7289-465c-8e78-f9497f96cb4c")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Value" "WirePad_3.3x3.2mm"
-		(at 0 2.7 0)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "b8b58b56-257b-4c20-bcea-d941e8ba2b8f")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Datasheet" ""
-		(at 0 0 0)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "384e9384-0e30-451a-9a2c-5d8505451a34")
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-	)
-	(property "Description" ""
-		(at 0 0 0)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "018c7b53-f718-44b8-a0c8-e7707bf91423")
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-	)
-	(attr smd exclude_from_pos_files exclude_from_bom)
-	(duplicate_pad_numbers_are_jumpers no)
-	(fp_rect
-		(start -1.75 -1.7)
-		(end 1.75 1.7)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(fill no)
-		(layer "F.CrtYd")
-		(uuid "ae37637d-f533-41bc-a0f0-308141620d7e")
-	)
-	(pad "1" smd roundrect
-		(at 0 0)
-		(size 3.3 3.2)
-		(layers "F.Cu" "F.Mask")
-		(roundrect_rratio 0.037)
-		(zone_connect 2)
-		(uuid "b79b3623-eab3-46bb-bda2-031679ad0ab0")
-	)
-	(embedded_fonts no)
+(footprint "WirePad_3.3x3.2mm" (version 20240108) (generator "acwing") (layer "F.Cu")
+  (descr "Solder pad for a wire, no paste")
+  (attr smd exclude_from_pos_files exclude_from_bom)
+  (fp_text reference "REF**" (at 0 -2.7) (layer "F.Fab") hide (effects (font (size 1 1) (thickness 0.15))))
+  (fp_text value "WirePad_3.3x3.2mm" (at 0 2.7) (layer "F.Fab") hide (effects (font (size 1 1) (thickness 0.15))))
+  (fp_rect (start -1.75 -1.7) (end 1.75 1.7) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
+  (pad "1" smd roundrect (at 0 0) (size 3.3 3.2) (layers "F.Cu" "F.Mask") (roundrect_rratio 0.037) (zone_connect 2))
 )
