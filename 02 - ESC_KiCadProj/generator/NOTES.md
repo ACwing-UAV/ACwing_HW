@@ -1,6 +1,6 @@
 # ESC rev A (46 x 44 mm, 6 layers, JLCPCB) - generator
 
-**State (2026-12-31): board complete, all checks clean. No artwork and no production files yet.** The 8-layer board (46 x 40 mm) is in the git history (branch claude/esc-mini-a).
+**State (2026-12-31): board and artwork complete, all checks clean. No production files yet.** The 8-layer board (46 x 40 mm) is in the git history (branch claude/esc-mini-a).
 
 | Step | Command |
 |---|---|
@@ -29,4 +29,7 @@
 - The router must count fixed copper as conflict (a "0" of the evening was false because of this) and pin 25 of the controller is not an exposed pad.
 - KiCad loses ground pours when small ground areas of another priority lie on them: only vias are added there.
 
-**Artwork (not started on this size):** `silk.py` is that of the 46 x 40 mm board and must be adapted. Vias are filled and capped, so the legend may cross them. Free fields: see the specification, section 3.
+**Artwork:** `silk.py` (module in `99 - Tools/artwork`), run it after `full.sh` and before the production files; it checks every name against nets and pads. JLCPCB options are set in it: vias filled and capped, letters >= 1.0 mm. Audit with `plot.sh <board> <folder> --jlcpcb`.
+- **No copper was changed for it, no ground via moved.** The ground copper along the slanted edges starts 0.31 mm from the edge and the nearest via stands 0.88 mm from it, so the gold rim fits as it is.
+- On the board: BAT+ / BAT-, M1-M4 on both sides, FC with pin 1, C and D, V10, "ESC 3-6S / REV A", direction arrows, logo 5.5 mm on the top, the drone of the logo on the bottom, rim with echo at four corners, one arc per hole.
+- No room: names of TP1 (3V3) and TP2 (GND) with 1.0 mm letters, card of "FC", whole logo on the bottom, full rotors (fiducials, MOSFETs and capacitors stand in the other sectors).

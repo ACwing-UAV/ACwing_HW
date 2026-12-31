@@ -49,8 +49,13 @@ def parts_of(g):
 
 
 # ------------------------------------------------------------------ shapes, centred on the origin, as the reader sees them
+LEAST = {'letter': .8}         # smallest letter; a board may ask for more, see Art(letter=)
+
+
 def word(s, h, pen, gap=.3, wide=1.0):
     """Word in the display letters: strokes on a 4 x 6 grid, corners cut at 45 degrees like the wordmark. h = height over the strokes, gap in units of h."""
+    if h < LEAST['letter'] - 1e-6 or pen < PEN - 1e-6:
+        raise ValueError('%s: letters %.2f mm with strokes of %.2f mm are below the limit of the board' % (s, h, pen))
     k, x, out = (h - pen) / 6, 0, []
     for c in s:
         st = [[(int(p[0]) * k * wide, int(p[1]) * k) for p in q.split()] for q in GLYPH[c].split('/')] if GLYPH[c] else []
@@ -129,8 +134,12 @@ def band(r, t, a0, a1, n=48):
 
 # ------------------------------------------------------------------ the board with its free areas
 class Art:
-    def __init__(self, path, hidden=(), head=0, soft=()):
-        """hidden: areas (side, polygon) where ink would not be seen; head: radius of screw head, nut or grommet at the mounting holes."""
+    def __init__(self, path, hidden=(), head=0, soft=(), capped=False, letter=.8):
+        """hidden: areas (side, polygon) where ink would not be seen; head: radius of screw head, nut or grommet at the mounting holes.
+        Options of the board house: capped = all vias are filled with resin and capped, ink may cross them where no other place is free (gold never); letter = smallest letter."""
+        self.capped, self.crossed = capped, 0
+        LEAST['letter'] = letter
+        self.pin = max(PIN, letter)
         self.b = b = Board(path)
         self.soft = [v for v in b.vias if any(math.hypot(v[0] - x, v[1] - y) < .002 for x, y in soft)]     # stitching vias that may give way, see make_room.py
         b.vias = [v for v in b.vias if v not in self.soft]
@@ -143,6 +152,7 @@ class Art:
         self.meta, self.names, self.arrows = {}, [], []      # what the printed names stand for, see check_names
         drills = [(u, v, d) for u, v, _, d, _ in b.vias] + [(*q.at, q.drill) for p in b.parts.values() for q in p.pads if q.drill]
         self.drill = unary_union([Point(u, v).buffer(d / 2) for u, v, d in drills])
+        self.holes_open = unary_union([Point(u, v).buffer(d / 2) for u, v, d in drills if d > .4]) if capped else self.drill        # what ink must keep off
         self.points = np.array([(u, v) for u, v, d in drills if d <= .4]).reshape(-1, 2)
         self.radius = np.array([d / 2 for u, v, d in drills if d <= .4])
         self.reach = max([d / 2 for _, _, d in drills if d <= .4], default=.1) + TO_DRILL
@@ -173,7 +183,7 @@ class Art:
     def free(self, g, side, gold=False, space=TO_INK):
         if gold and not self.stay[side].covers(g):
             return False
-        return not self.test[side].intersects(g) and (self.used[side].is_empty or g.distance(self.used[side]) >= space)
+        return not (self.near if self.capped and not gold else self.test)[side].intersects(g) and (self.used[side].is_empty or g.distance(self.used[side]) >= space)
 
     def add(self, g, side='F', gold=False):
         (self.gold if gold else self.ink)[side].append(g)
@@ -213,13 +223,13 @@ class Art:
         a vertical one always in one column from top to bottom. The triangle stands outside, next to pin 1. plate_: name plate above the list."""
         order, flat = self.pin_order(refs[0], names, side)
         count = min(count, len(order)) if flat else 1
-        g = {k: word(names[k], PIN, PIN_PEN, .2, wide) for k in order}
+        g = {k: word(names[k], self.pin, PIN_PEN, .2, wide) for k in order}
         x, out, at = 0, [], {}
         for c in range(count):
             col = order[c::count]
             w = max(g[k].bounds[2] - g[k].bounds[0] for k in col)
             for i, k in enumerate(col):
-                at[k] = (x + (g[k].bounds[2] - g[k].bounds[0]) / 2, -i * (PIN + .3))
+                at[k] = (x + (g[k].bounds[2] - g[k].bounds[0]) / 2, -i * (self.pin + .3))
                 out.append(affinity.translate(g[k], *at[k]))
             x += w + gap
         one = affinity.translate(g['1'], *at['1']).bounds
@@ -256,7 +266,7 @@ class Art:
         if not found:
             return good if every else None
         bodies = []
-        for r in np.unique(self.radius):                    # one grown shape per drill size
+        for r in (np.unique(self.radius) if vias is not None else ()):      # one grown shape per drill size
             key = (id(g), vias, float(r))
             if key not in self.wide:
                 self.wide[key] = (g, (g if vias else box(x0, y0, x1, y1)).buffer(r + TO_DRILL, quad_segs=6))     # g is kept so that its id stays unique
@@ -264,7 +274,7 @@ class Art:
             bodies.append((self.points[self.radius == r], self.wide[key][1]))
         for i, rot in sorted(found):
             c, s = math.cos(math.radians(rot)), math.sin(math.radians(rot))
-            for points, body in bodies:
+            for points, body in (bodies if vias is not None else ()):       # None: vias are capped, ink crosses them
                 d = points - places[i, :2]
                 d = d[(abs(d[:, 0]) < far) & (abs(d[:, 1]) < far)] * (f, 1)
                 if shapely.contains_xy(body, d[:, 0] * c + d[:, 1] * s, d[:, 1] * c - d[:, 0] * s).any():
@@ -286,7 +296,7 @@ class Art:
         for g in choices:
             if ok:
                 places = [q for q in places if ok(self.put(box(*g.bounds), *q, side))]
-            for over in ((False, True) if vias else (False,)):
+            for over in ((False, True) if vias else (False,)) + ((None,) if self.capped else ()):
                 i = self.spots(g, side, places, space, over) if places else None
                 if i is not None:
                     u, v, r = places[i]
@@ -307,7 +317,7 @@ class Art:
         flat = abs(pads[0][0].at[0] - pads[-1][0].at[0]) > abs(pads[0][0].at[1] - pads[-1][0].at[1])
         du, dv = (0, math.copysign(1, mv - c.y)) if flat else (math.copysign(1, mu - c.x), 0)
         for wide in [w for w in (1, .9, .8, .72) if w >= least]:
-            g = [word(n, PIN, PIN_PEN, .2, wide) for _, n in pads]
+            g = [word(n, self.pin, PIN_PEN, .2, wide) for _, n in pads]
             for i, side_step in ((i, k * .05) for i in range(int(far / .05) + 1) for k in (0, 1, -1, 2, -2, 3, -3, 4, -4)):
                 o = TO_PAD + .06 + i * .05
                 spot = []
@@ -348,7 +358,7 @@ class Art:
             return others.is_empty or z.distance(own) + .15 < z.distance(others)
         for n in names:
             for wide in wides:
-                g = lines([word(x, PIN, PIN_PEN, .2, wide) for x in n.split('|')], .25)
+                g = lines([word(x, self.pin, PIN_PEN, .2, wide) for x in n.split('|')], .25)
                 self.meta[id(g)] = (g, 'pad', (ref,), [(p.pads[0].num, net or n.replace('|', ' '), (0, 0))], None)
                 l, h = (g.bounds[2] - g.bounds[0]) / 2 + TO_PAD + .12, (g.bounds[3] - g.bounds[1]) / 2 + TO_PAD + .12
                 at = {'S': (u, y0 - h), 'N': (u, y1 + h), 'E': (x1 + l, v), 'W': (x0 - l, v)}
@@ -365,13 +375,13 @@ class Art:
         mid = sum(q[0] + q[2] for q, *_ in pads) / len(pads)
         pads.sort(key=lambda x: abs(x[0][0] + x[0][2] - mid))      # from the middle outwards, so that the outer names can give way
         for wide in (1, .9, .8, .7, .62):
-            g = [word(n, PIN, PIN_PEN, .2, wide) for _, n, _ in pads]
+            g = [word(n, self.pin, PIN_PEN, .2, wide) for _, n, _ in pads]
             for i in range(int(far / .05) + 1):
                 for k in prefer:
                     n = 1 if k == 'N' else -1
                     spot = []
                     for (q, *_), w in zip(pads, g):              # a name may slip sideways by 0.4 mm
-                        v = (q[3] if n > 0 else q[1]) + n * (PIN / 2 + TO_PAD + .12 + i * .05)
+                        v = (q[3] if n > 0 else q[1]) + n * (self.pin / 2 + TO_PAD + .12 + i * .05)
                         for m in [k * .05 * f for k in range(9) for f in (1, -1)]:
                             z = self.put(box(*w.bounds), (q[0] + q[2]) / 2 + m, v, 0, side)
                             if self.clear(w, side, (q[0] + q[2]) / 2 + m, v, 0, .1, True) and all(z.distance(x[1]) >= apart for x in spot):
@@ -686,7 +696,7 @@ class Art:
 
         def fits(rad, a, half, s, gold):
             g = [make(rad, a, half, h) for h in self.holes]
-            return all((not gold or self.stay[s].covers(x)) and not self.test[s].intersects(x) and (self.used[s].is_empty or x.distance(self.used[s]) >= .2) for x in g)
+            return all((not gold or self.stay[s].covers(x)) and not (self.near if self.capped and not gold else self.test)[s].intersects(x) and (self.used[s].is_empty or x.distance(self.used[s]) >= .2) for x in g)
         best = None
         for rad, t in [(r, w) for w in pens for r in radii]:
             if rad - t / 2 < inner:
@@ -708,6 +718,20 @@ class Art:
                     self.add(make(rad, a, k, h), s, g)
             self.log.append(('blades %.2f mm wide, radius %.2f mm, outside %d deg %s, inside 2 x %d deg' % (t, rad, 2 * one, 'gold' if s in gold else 'white', 2 * two), s, 0, 0, 0))
         return best
+
+    def arcs(self, pieces, radii=(3.95, 3.9, 3.85, 3.8, 3.74), t=.38, space=.2, sides=SIDES):
+        """White rotor arcs where only some sectors round the holes are free: the same pieces at every hole, mirrored from corner to corner, on all sides, or none.
+        pieces: (from, to) in degrees, 45 = outwards, 90 = towards the front or rear edge."""
+        for r in radii:
+            g = [affinity.translate(affinity.scale(swoosh(r, t, *q), math.copysign(1, h[0]), math.copysign(1, h[1]), origin=(0, 0)), *h) for h in self.holes for q in pieces]
+            if all(self.free(x, s, space=space) for x in g for s in sides):
+                for s in sides:
+                    for x in g:
+                        self.add(x, s)
+                self.log.append(('arcs, radius %.2f mm: %s' % (r, list(pieces)), 'F+B', 0, 0, 0))
+                return r
+        self.dropped.append(('F+B', 'rotors'))
+        return None
 
     def echo(self, want=12, width=.22, first=.51, least=2.4, sides=SIDES):
         """White line inside the gold rim, round the corners: one distance for the board, equally long on both arms, left and right and on both sides; front and rear corners may differ in length."""
@@ -774,7 +798,7 @@ class Art:
             ink = unary_union(self.ink[s] + self.gold[s] + [Point(99, 99)])
             hard = [self.open[s].buffer(TO_PAD), self.drill.buffer(.099), bodies.buffer(.25), ink.buffer(.16)]
             gold.append(seen(unary_union(hard + [Point(v[:2]).buffer(via) for v in b.vias] + [o.buffer(3).difference(b.ground[s].buffer(-.005)), other.buffer(clear)]), s))
-            white.append(seen(unary_union(hard), s))
+            white.append(seen(unary_union([hard[0], self.holes_open.buffer(.099), *hard[2:]]) if self.capped else unary_union(hard), s))
         gold, white = twice(unary_union(gold)), twice(unary_union(white))
 
         def path(d):
@@ -830,6 +854,83 @@ class Art:
                     self.add(seen(p, s), s)
             self.log.append(('echo %.2f mm from the edge, %.1f mm long' % (best[1], 2 * best[2]), 'F+B', 0, 0, 0))
         return l, r
+
+    def corner_rims(self, inset=.33, width=.2, clear=.5, via=.33, echo=8, echo_width=.22, side=0, even=True, least=5):
+        """Gold rim with white echo at all four corners of a board with slanted corners. Each piece lies round the bend between the front (rear) edge and the slanted edge. Worked out for both sides
+        together as the reader sees them; even: the same mirror-symmetric figure at all corners, else every pair of opposite corners as long as it can be (side: length allowed on the side edge).
+        clear: exposed gold to copper of any other net, via: to the centre of a via."""
+        b, o = self.b, self.b.outline
+        flip = lambda g: affinity.scale(g, -1, 1, origin=(0, 0))
+        turn = lambda g: affinity.rotate(g, 180, origin=(0, 0))
+        gold, white = [], []
+        for s in SIDES:
+            other = unary_union([g for n, g in b.tracks[s] if n.lstrip('/') != 'GND'] + [f for l, n, f in b.fills if l == s + '.Cu' and n.lstrip('/') != 'GND']
+                                + [q.area for p in b.parts.values() for q in p.pads if s in q.copper and q.net.lstrip('/') != 'GND'] + [Point(v[:2]).buffer(v[2] / 2) for v in b.vias if v[4].lstrip('/') != 'GND'])
+            bodies = unary_union([p.body for p in b.parts.values() if p.side == s and p.ref[0] != 'H' and p.ref[:3] != 'FID' and p.ref[:2] != 'TP'])
+            hard = [self.open[s].buffer(TO_PAD), bodies.buffer(.25), unary_union(self.ink[s] + self.gold[s] + [Point(99, 99)]).buffer(.2)]
+            g = unary_union(hard + [Point(v[:2]).buffer(via) for v in b.vias] + [o.buffer(3).difference(b.ground[s].buffer(-.005)), other.buffer(clear)])
+            w = unary_union(hard + [self.holes_open.buffer(.099)])
+            gold.append(flip(g) if s == 'B' else g)
+            white.append(flip(w) if s == 'B' else w)
+        gold, white = unary_union(gold + [turn(g) for g in gold]), unary_union(white + [turn(g) for g in white])
+        if even:
+            gold, white = unary_union([gold, flip(gold)]), unary_union([white, flip(white)])
+        front, corner = self._cut()
+        slant = math.dist(front, corner)
+
+        def path(d):
+            """Line at distance d from the edge, from the axis over the front right corner to the side; position of the bend."""
+            ring = np.array(o.buffer(-d, join_style='mitre').exterior.coords)
+            ring = ring[::-1] if Polygon(ring).exterior.is_ccw else ring
+            loop = LineString(np.vstack([ring, ring[1:]]))
+            x0 = LineString(ring).project(Point(0, b.h / 2))
+            half = substring(loop, x0, x0 + LineString(ring).length / 2)
+            k = d * math.tan(math.atan2(front[1] - corner[1], corner[0] - front[0]) / 2)
+            return half, half.project(Point(front[0] - k, front[1] - d))
+
+        def free(d, w, stop, most):
+            half, x0 = path(d)
+            shapely.prepare(stop)
+            out = []
+            for f, m in zip((-1, 1), most):
+                x = 0
+                while x < m and x0 + f * x > 0 and not stop.intersects(half.interpolate(x0 + f * x).buffer(w / 2 - .004)):
+                    x += .05
+                out.append(max(0, x - .05))
+            return out
+
+        def draw(d, w, x0, x1):
+            e = []
+            for off, cut in ((-w / 2, 0), (w / 2, w)):                                  # 45 degree ends, longer outside
+                h, c = path(d + off)
+                e.append(substring(h, c - x0 + cut, c + x1 - cut))
+            return Polygon(list(e[0].coords) + list(e[1].coords)[::-1]).buffer(0)
+        made = []
+        for m in ((1,) if even else (1, -1)):
+            gs, ws = (gold, white) if m == 1 else (flip(gold), flip(white))
+            l, r = free(inset + width / 2, width, gs, (40, slant + side))
+            if l + r < least:
+                self.dropped.append(('F+B', 'rim at %s' % ('all corners' if even else 'front right and rear left' if m == 1 else 'front left and rear right')))
+                continue
+            pieces = [(draw(inset + width / 2, width, l, r), True)]
+            best = None
+            for d in np.arange(inset + width + .16 + echo_width / 2, 1.5, .02):
+                x = min(free(d, echo_width, ws, (min(echo / 2, l), min(echo / 2, r))))
+                if best is None or x - (d - inset) > best[0]:
+                    best = (x - (d - inset), d, x)
+            if best[2] > 1.2:
+                pieces.append((draw(best[1], echo_width, best[2], best[2]), False))
+            else:
+                self.dropped.append(('F+B', 'echo'))
+            made.append((round(l + r, 1), round(best[1], 2), round(2 * best[2], 1)))
+            for g, is_gold in pieces:
+                g = g if m == 1 else flip(g)
+                g = unary_union([g, turn(g)] + ([flip(g), flip(turn(g))] if even else []))
+                for s in SIDES:
+                    for p in parts_of(g):
+                        self.add(flip(p) if s == 'B' else p, s, is_gold)
+        self.log.append(('rim %.2f mm from the edge; length, echo at, echo length: %s' % (inset, made), 'F+B', 0, 0, 0))
+        return made
 
     def _cut(self):
         """The two ends of the slanted edge at the front right."""
@@ -992,7 +1093,7 @@ class Art:
         bad = []
         for s in SIDES:
             ink, gold = unary_union(self.ink[s]), unary_union(self.gold[s])
-            for what, g, d in (('drill below ink', self.drill, 0), ('ink on open copper', self.open[s], TO_PAD - .01), ('ink at the edge', self.b.outline.exterior, TO_EDGE - .01)):
+            for what, g, d in (('drill below ink', self.holes_open, 0), ('ink on open copper', self.open[s], TO_PAD - .01), ('ink at the edge', self.b.outline.exterior, TO_EDGE - .01)):
                 if not ink.is_empty and ink.distance(g) <= d:
                     bad.append((s, what, round(ink.distance(g), 3)))
             if not gold.is_empty:
@@ -1002,6 +1103,8 @@ class Art:
                     bad.append((s, 'via in gold'))
                 if gold.distance(ink) < TO_INK - .01:
                     bad.append((s, 'ink at gold', round(gold.distance(ink), 3)))
+            if self.capped:
+                self.crossed += sum(ink.distance(Point(v[:2])) < v[3] / 2 for v in self.b.vias)
             thin = [round(p.buffer(-PEN / 2 + .012).area, 3) for g in self.ink[s] for p in parts_of(g) if p.buffer(-PEN / 2 + .012).is_empty]
             if thin:
                 bad.append((s, 'thin pieces', len(thin)))
@@ -1073,6 +1176,8 @@ class Art:
             if kind == 'list':
                 print('  list %s (%s): %s' % ('+'.join(refs), side, ' '.join(n for _, n, _ in items)))
         print('  names compared with the pads: %d, pin 1 triangles: %d' % (count, len(self.arrows)))
+        if self.capped:
+            print('  vias filled and capped: %d drills below ink; letters >= %.1f mm' % (self.crossed, LEAST['letter']))
         print('  faults:', bad or 'none')
         return bad
 

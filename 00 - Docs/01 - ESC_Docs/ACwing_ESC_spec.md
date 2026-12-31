@@ -1,6 +1,6 @@
 # ACwing ESC rev A – Specification (2026-12-31)
 
-4-in-1 brushless ESC for Mech B1, class of the Flywoo GOKU G55M. Status: **schematic and routed board complete on 6 layers for JLCPCB, checked by calculation only; nothing has been built or measured. Artwork and production files are still to be made.** The 55 × 55 mm ESC 4-in-1 is archived: do not order it.
+4-in-1 brushless ESC for Mech B1, class of the Flywoo GOKU G55M. Status: **schematic, routed board and artwork complete on 6 layers for JLCPCB, checked by calculation only; nothing has been built or measured. Production files are still to be made.** The 55 × 55 mm ESC 4-in-1 is archived: do not order it.
 
 ![All copper layers](ACwing_ESC_layout.png)
 
@@ -20,7 +20,7 @@
 | Vias | all resin-filled and capped, 0.45 / 0.20 mm and larger, no blind vias |
 | Mass | 14.4 g without leads and capacitor (calculated) |
 | Heights | top 2.95 mm (J1), 2.44 mm (TVS), MOSFETs 1.2 mm; bottom 1.8 mm (inductors at the left edge), shunts 1.3 mm, MOSFETs 1.2 mm |
-| Legend | not drawn yet; room is reserved, section 3 |
+| Legend | white, letters ≥ 1.0 mm, crosses filled vias; gold rim on ground copper, section 3 |
 
 ## 2. Components
 
@@ -87,7 +87,7 @@ INA240A3PW (tube) stays the approved alternative for the amplifier: same chip an
 - BAT+ has three layers up to the shunts.
 - Inner tracks are 0.16 mm at narrow places and 0.20 mm elsewhere (about 60 % of the length).
 - **Vias in the MOSFET pads: calculated, no gain.** The drain tab of the upper MOSFET (battery) lies exactly over that of the lower one (phase), the source pads as well. A through via would short them; it needs blind vias.
-- **Free for the legend** (vias are capped and may be crossed): logo 5.7 × 5.4 mm on the top between the battery pads, centre (19.6, 0); board name on the bottom, two strips of 23.5 × 4 mm. BAT+, BAT−, FC, M1–M4 on both sides, C and D at the programming pads fit with 1.0 mm text.
+- **Legend:** on the top BAT+ / BAT−, logo 5.5 mm between the battery pads, FC with a triangle at pin 1, C at the SWCLK pads, V10; on the bottom "ESC 3-6S / REV A", the drone of the logo, D at the SWDIO pads; M1–M4 and direction arrows on both sides at the front and rear edge. Vias are filled and capped and may be crossed.
 
 ## 4. Calculated results
 
@@ -138,7 +138,7 @@ Current per motor, all four together, 6S, 40 °C air (`thermal.py`, BSC016N06NS)
 4. The magnetometer needs a correction with the current, or the external one.
 5. Compact assembly: 0.20 mm between small parts at the drivers.
 6. Mechanics: the board is 4 mm longer than before (46 × 44 mm). Adapter 45 × 45 to 30.5 × 30.5 mm; ELRS receiver at least 2.5 mm forward; the bottom parts at the left edge are 1.8 mm high.
-7. Artwork: to be drawn for this size.
+7. Artwork: done (2026-12-31), to be judged by the owner.
 8. Amplifier, other candidates checked on 2026-12-31: INA240A2 (gain 50) is not easier to get; ST TSC240 has the same pins but only gain 20 or 200; INA281A3 and INA293A3 (gain 100, SOT-23-5) need a new layout, and the offset of the INA281A3 is up to 250 µV = 1.7 A.
 9. **Reverse polarity:** neither this board nor the FC is protected; a reversed battery can destroy both. Owner to decide: keyed connector and printed polarity only, or a protection for the branch that feeds the FC and the supplies.
 

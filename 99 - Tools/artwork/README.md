@@ -6,4 +6,6 @@
 
 **No room because of ground stitching vias:** `make_room.py <silk.py> <board>` moves them aside (0.5 mm at most) and lists each one. Then refill the zones, run `silk.py`, DRC and the copper check. Only by hand and only once per layout: a new stitching run undoes it.
 
+**Options of the board house:** `SETUP` in `silk.py`: `capped` (all vias filled and capped, ink may cross them), `letter` (smallest letter). Only the ESC uses them (JLCPCB).
+
 **A new board:** copy the `silk.py` of the most similar one: FC (dense), ESC (power board with cut corners, wire pads), GPS (much room), Flow (small).
