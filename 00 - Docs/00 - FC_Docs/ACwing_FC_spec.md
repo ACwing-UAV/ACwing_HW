@@ -17,7 +17,7 @@ Other documents: [pin map](ACwing_FC_pinmap.md) · [handover firmware](ACwing_FC
 | Holes | 4 × Ø4.0 mm, isolated, on **30.5 × 30.5 mm**, for M3 grommets |
 | Front | edge with the two ESC connectors |
 | Layers | 4: F.Cu signals / In1 solid ground / In2 ground with +5V and 3V3_D areas / B.Cu signals |
-| Parts | 187 fitted, 76 BoM lines; 90 on the top, 97 on the bottom; 6 fiducials |
+| Parts | 188 fitted, 76 BoM lines; 91 on the top, 97 on the bottom; 6 fiducials |
 | Mass | about 11 g [E] |
 | Silicon | ST wherever ST offers the function |
 | Firmware | ACwing firmware (IEKF) first; ArduPilot is a compatibility goal |
@@ -27,7 +27,7 @@ Other documents: [pin map](ACwing_FC_pinmap.md) · [handover firmware](ACwing_FC
 | Block | Parts |
 |---|---|
 | Flight MCU | U4 STM32H743VIT6 (LQFP-100) at the centre, Y1 16 MHz |
-| Bluetooth | U13 STM32WB5MMG module, USART3 with flow control; the H7 drives its reset and BOOT0 |
+| Bluetooth | U13 STM32WB5MMG module, USART3 with flow control; the H7 drives its reset and BOOT0; R70 10 kΩ holds BOOT0 low |
 | IMU 1 / IMU 2 | U5 LSM6DSV16X on SPI1 / U6 LSM6DSV32X (±32 g) on SPI4, common trigger IMU_SYNC; **both on the bottom** |
 | Barometer, compass | U7 LPS22DF (0x5D), U8 IIS2MDC (0x1E) on I2C2, rear left, top |
 | Logging | J8 microSD, SDMMC1 4 bit, bottom |
@@ -111,7 +111,7 @@ A magnetic buzzer contains a magnet: mount it away from the compass in the rear-
 | TP13 | TX | spare port USART6, PC6, out | −9.75, 0.0 |
 | TP14 | RX | spare port USART6, PC7, in | −7.0, −0.5 |
 
-The pads are **not on a common grid**: a programming fixture needs its own drilling, located by the four holes. First programming: fixture, supplied through TP9. **The radio stack of the BLE module goes in through TP6–TP8 only.** Later: H7 through USB; the application of the module through the H7 (ROM bootloader pins). Program the H7 first: until it runs, BOOT0 of the module (net WB_BOOT0) has no defined level.
+The pads are **not on a common grid**: a programming fixture needs its own drilling, located by the four holes. First programming: fixture, supplied through TP9. **The radio stack of the BLE module goes in through TP6–TP8 only.** Later: H7 through USB; the application of the module through the H7 (ROM bootloader pins). Any order of programming: R70 (10 kΩ to ground, since 2026-12-31) keeps BOOT0 of the module low until the H7 drives it.
 
 ## 4. Power
 

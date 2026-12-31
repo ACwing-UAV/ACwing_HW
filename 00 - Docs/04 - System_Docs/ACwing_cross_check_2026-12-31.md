@@ -10,10 +10,11 @@ Boards FC, ESC, GPS, Flow rev A, frame Mech B1, firmware main b023be8. Four inde
 |---|---|---|
 | ESC | C14, C24, C34, C44: 4.7 → **10 µF** 25 V 0603 (GRM188R61E106MA73D, C91606) | TI asks for at least 10 µF at GVDD of the DRV8300 |
 | FC | D1 SMAJ26A → **SMAJ30A**, same package | same voltage as the TVS of the ESC: both clamp together and the 2 A fuse of the FC can blow in flight |
+| FC | R70, 10 kΩ from WB_BOOT0 to ground, on the top at (−13.55, 9.8) | BOOT0 of the Bluetooth module had no defined level until the H7 runs |
 | ESC | STEP and DXF added | needed for the adapter |
 | Documents | ESC settings and assembly rules, compass, cable, Bluetooth programming, GPS address on the Flow page | contradictions between documents |
 
-Copper, lands and placement are unchanged. Checks repeated: ESC 0 findings in DRC, ERC and parity; FC the same 3 courtyard overlaps and 2 library notices as before, known and explained in its specification, no open connection, ERC and parity 0.
+Apart from R70 copper, lands and placement are unchanged. Checks repeated: ESC 0 findings in DRC, ERC and parity; FC the same 3 courtyard overlaps and 2 library notices as before, known and explained in its specification, no open connection, ERC and parity 0.
 
 ## 2. ESC cable under the Bluetooth antenna
 
@@ -58,7 +59,7 @@ Outdated: Mech B1 handover and plan, mechanics README and parts list (old boards
 ## 5. Bench rules
 
 - Laboratory supply only with motors standing still; spinning motors on a battery.
-- Program and set every ESC before stacking. Program the H7 before the Bluetooth module.
+- Program and set every ESC before stacking.
 - In still air the ESC carries only 3.2 A per motor at 24 kHz: fan during bench runs.
 - Reverse polarity destroys the ESC: keyed connector, first power-up with limited current.
 

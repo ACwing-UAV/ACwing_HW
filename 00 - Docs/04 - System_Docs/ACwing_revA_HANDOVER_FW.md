@@ -8,7 +8,7 @@
 |---|---|---|
 | 1 | Own board folder and letter for the FC, pins copied from `fc_b` (no pin has changed) | `04 - FC_H7_FW/board/`, `boot/board_id.py`, `release_list.py:40`, `releases.ts:176`, `Makefile:13` |
 | 2 | IMU matrices: both IMUs are on the bottom | `ACwing_FC_HANDOVER_FW.md`, section 3 |
-| 3 | H7 first, then the Bluetooth module (its BOOT0 floats until the H7 runs). Radio stack only through TP6–TP8 | FC specification, section 3 |
+| 3 | H7 and Bluetooth module in any order (BOOT0 of the module is held low by R70). Radio stack only through TP6–TP8 | FC specification, section 3 |
 
 As `fc_b` the board accepts images with the old matrices, and refuses all new ones after a later change of name.
 

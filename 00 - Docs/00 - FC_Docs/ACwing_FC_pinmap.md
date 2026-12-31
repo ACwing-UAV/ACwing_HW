@@ -47,7 +47,7 @@ Generated from `01 - FC_KiCadProj/generator/design.py` by `pinmap.py`; do not ed
 | 49 | VSS | GND |  | ground |
 | 50 | VDD | 3V3_D |  | supply |
 | 51 | PB12 | TLM_A | UART5_RX | telemetry of ESC A (receive) |
-| 53 | PB14 | WB_BOOT0 |  | BOOT0 of the BLE module |
+| 53 | PB14 | WB_BOOT0 |  | BOOT0 of the BLE module, 10 kΩ to ground |
 | 54 | PB15 | TLM_B | USART1_RX | telemetry of ESC B (receive) |
 | 55 | PD8 | BLE_TX | USART3_TX | to the BLE module (its PA10) |
 | 56 | PD9 | BLE_RX | USART3_RX | from the BLE module (its PA9) |
