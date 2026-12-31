@@ -9,7 +9,7 @@
 | GPS and compass | 50 × 50 mm, 30.5 × 30.5 | 2 | layout and artwork finished, not built | `ACwing_GPS_spec.md` |
 | Optical flow | 21 × 25 mm | 2 | layout and artwork finished, not built | `03 - FLOW_Docs/README.md` |
 
-**No current production files.** Those in the ESC and Flow folders are older than the artwork: do not order from them.
+**Production files:** ESC (8 layers) current, for quotation only. Those of the Flow are older than the artwork: do not order from them. FC and GPS: none yet.
 
 ## Archived: do not order, do not design against them
 

@@ -25,13 +25,13 @@ import geom
 HERE = os.path.dirname(os.path.abspath(__file__))
 BOARD = os.path.join(HERE, '..', 'ACwing_ESC.kicad_pcb')
 NAME = 'ACwing_ESC'
-LAYERS = 'F.Cu,In1.Cu,In2.Cu,In3.Cu,In4.Cu,In5.Cu,In6.Cu,B.Cu,F.Paste,B.Paste,F.Mask,B.Mask,Edge.Cuts'          # no silkscreen on this revision
+LAYERS = 'F.Cu,In1.Cu,In2.Cu,In3.Cu,In4.Cu,In5.Cu,In6.Cu,B.Cu,F.Paste,B.Paste,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts'
 HX, HY = 23, 20                                   # board half size: the centroid origin is the lower left corner
 MAKERS = [('GRM', 'Murata'), ('RC0|YC1', 'Yageo'), ('SRN|CSS2H', 'Bourns'), ('SM0', 'JST'), ('PMEG', 'Nexperia'), ('SMBJ', 'Littelfuse'), ('BSC', 'Infineon'), ('AT32', 'Artery'), ('DRV|LMR|INA', 'Texas Instruments')]
 KINDS = {'RA': 'Resistor array 4 x 0402, 1 %', 'C': 'Capacitor MLCC', 'R': 'Resistor 1 %', 'L': 'Power inductor', 'D': 'Diode', 'TVS': 'TVS diode', 'FET': 'Power MOSFET', 'BJT': 'Bipolar transistor', 'LED': 'LED', 'IC': 'Integrated circuit',
          'CONN': 'Connector'}
 POLAR = ('IC', 'D', 'TVS', 'FET', 'BJT', 'LED', 'CONN')      # pin 1 is marked on the drawing
-NOTES = {'R1': 'Current shunts, 6 W: no replacement', 'Q11': 'Thermal pad below the package: check the solder joints by X-ray', 'D2': 'Second sources: any 60 V 1 A Schottky in SOD-123F', 'L1': 'No replacement without approval',
+NOTES = {'R1': 'Current shunts, 6 W: no replacement', 'Q11': 'Thermal pad below the package: check the solder joints by X-ray', 'D2': 'Second sources: any 60 V 1 A Schottky in SOD-123F', 'L1': 'No replacement without approval', 'U1': 'Same chip in tubes allowed: INA240A3PW. No other gain (A1, A2, A4)',
          'U11': 'Exposed pad with open thermal vias between the paste areas: do not fill, do not cover', 'U12': 'Exposed pad with open thermal vias between the paste areas: do not fill, do not cover', 'RN11': '1 %'}
 
 

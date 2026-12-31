@@ -1,4 +1,4 @@
-== aud  46.00 x 40.00 mm
+== escg  46.00 x 40.00 mm
   ok   F_Cu gap between nets              min 0.120
   ok   F_Cu gap inside a net              min 0.147
   ok   F_Cu track width                   min 0.130
@@ -38,6 +38,18 @@
   ok   via ring                           min 0.125
   ok   drill                              min 0.200
   ok   wall between holes                 min 0.280
+  ok   F legend on open copper (mm2)      
+  ok   F legend stroke                    
+  ok   F legend thin artwork              
+  ok   F vias under the artwork           0 
+  ok   F solder mask web                  min 0.150
+  ok   F legend to edge 0.15              
+  ok   B legend on open copper (mm2)      
+  ok   B legend stroke                    
+  ok   B legend thin artwork              
+  ok   B vias under the artwork           0 
+  ok   B solder mask web                  min 0.140
+  ok   B legend to edge 0.15              
   vias 802, holes {0.2: 555, 0.25: 135, 0.3: 112, 4.0: 4}
 
 boards with findings: none
