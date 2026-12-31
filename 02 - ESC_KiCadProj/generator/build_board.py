@@ -15,9 +15,13 @@ DI = lambda n, kind, t, m: '\t\t\t(layer "dielectric %d"\n\t\t\t\t(type "%s")\n\
 a, z = head.index('\t\t\t(layer "F.Cu"'), head.index('\t\t\t(layer "B.Mask"')      # 6 layers, 1 oz outside, 2 oz inside, 1.6 mm: JLCPCB must confirm it
 head = head[:a] + CU('F.Cu') + DI(1, 'prepreg', .12, '2116') + CU('In1.Cu') + DI(2, 'core', .2, 'FR4') + CU('In2.Cu') + DI(3, 'prepreg', .59, '3 x 7628') + CU('In3.Cu') + DI(4, 'core', .2, 'FR4') + CU('In4.Cu') + DI(5, 'prepreg', .12, '2116') + CU('B.Cu') + head[z:]
 head = re.sub(r'(\(general\s*\(thickness )[^)]*', r'\g<1>1.6', head)
-X0, Y0 = 150, 100; OUTL = [(-16, -22), (16, -22), (23, -15), (23, 15), (16, 22), (-16, 22), (-23, 15), (-23, -15)]
+X0, Y0, HX, HY, R_ = 150, 100, 23, 22, 3.5; K_ = R_ * (1 - 2 ** -.5)                      # 46 x 44 mm, corner radius as on the FC
 line = lambda a, b: '\n\t(gr_line (start %g %g) (end %g %g) (stroke (width 0.1) (type solid)) (layer "Edge.Cuts"))' % (X0 + a[0], Y0 - a[1], X0 + b[0], Y0 - b[1])
-edge = ''.join(line(a, b) for a, b in zip(OUTL, OUTL[1:] + OUTL[:1]))
+arc = lambda a, m, b: '\n\t(gr_arc (start %.4f %.4f) (mid %.4f %.4f) (end %.4f %.4f) (stroke (width 0.1) (type solid)) (layer "Edge.Cuts"))' % (X0 + a[0], Y0 - a[1], X0 + m[0], Y0 - m[1], X0 + b[0], Y0 - b[1])
+edge = ''.join(line((-HX + R_, s * HY), (HX - R_, s * HY)) + line((s * HX, -HY + R_), (s * HX, HY - R_)) for s in (1, -1))
+for a, b in ((1, 1), (-1, -1)):                                                             # clockwise on the board file for both diagonals
+    edge += arc((a * (HX - R_), b * HY), (a * (HX - K_), b * (HY - K_)), (a * HX, b * (HY - R_)))
+for a, b in ((-1, 1), (1, -1)): edge += arc((a * HX, b * (HY - R_)), (a * (HX - K_), b * (HY - K_)), (a * (HX - R_), b * HY))
 open(B, 'w').write(head + edge + '\n)\n')
 
 pro = json.load(open(os.path.join(FCB, 'ACwing_FC_B.kicad_pro')))

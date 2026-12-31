@@ -9,7 +9,7 @@ sys.path[:0] = [HERE, os.path.join(HERE, '..', '..', '99 - Tools', 'artwork')]
 from art import *  # noqa
 
 SETUP = {'head': 3.4, 'capped': True, 'letter': 1.0}
-ARCS = ((46, 146),)                                   # one arc towards the edge; the other sectors belong to fiducials, MOSFETs and capacitors
+ARC = (-2, 92)                                        # one arc per hole towards the corner, 45 = outwards; MOSFETs and capacitors take the other sectors
 MOTORS = ((1, 1, -1), (2, 1, 1), (3, -1, -1), (4, -1, 1))                    # number, side, front or rear
 
 
@@ -66,9 +66,24 @@ def brand(a):
     a.seek('logo without wordmark', [logo(h, False) for h in (3.6, 3.5, 3.4)], [(0, -14.05)], 'B', .4, .05)      # the strip is 4 mm high, the whole logo needs 5.4 mm
 
 
+def rotor(a, r=4.3):
+    """The outer blade of the family's rotors, the same at every hole and on both sides: gold where the ground copper carries it at all holes, else white."""
+    for gold in (True, False):
+        for w in (.5, .45, .4):
+            g = [affinity.translate(affinity.scale(swoosh(r, w, *ARC), math.copysign(1, h[0]), math.copysign(1, h[1]), origin=(0, 0)), *h) for h in a.holes]
+            if all(a.free(x, s, gold, space=.2) for x in g for s in SIDES):
+                for s in SIDES:
+                    for x in g:
+                        a.add(x, s, gold)
+                a.log.append(('rotor arcs %.2f mm wide, %s' % (w, 'gold' if gold else 'white'), 'F+B', 0, 0, 0))
+                return
+    a.dropped.append(('F+B', 'rotors'))
+
+
 def decorate(a):
-    a.corner_rims()
-    a.arcs(ARCS)
+    a.rim(inset=.325)                                   # as on the FC: gold rim and white echo
+    a.echo(16)
+    rotor(a)
 
 
 if __name__ == '__main__':

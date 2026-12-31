@@ -15,7 +15,7 @@ box = lambda x0, y0, x1, y1: [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
 AREAS, VIAS, SEGS = [], [], []                                                  # (net, layers, priority, polygon), (net, u, v, size, drill), (net, layer, width, a, b)
 def area(net, layers, prio, poly): AREAS.append((net, layers, prio, [(round(x, 4), round(y, 4)) for x, y in poly]))
 def via(net, u, v, size=.45, drill=.2): VIAS.append((net, round(u, 3), round(v, 3), size, drill))
-OUTL = [(-16, -22), (16, -22), (23, -15), (23, 15), (16, 22), (-16, 22), (-23, 15), (-23, -15)]                  # corners on the same line as on the 40 mm board: clear of the stack standoffs
+OUTL = [(sx * (19.5 + 3.5 * math.cos(math.radians(a))), sy * (18.5 + 3.5 * math.sin(math.radians(a)))) for sx, sy, w in ((1, 1, 1), (-1, 1, -1), (-1, -1, 1), (1, -1, -1)) for a in range(0, 91, 2)[::w]]      # corner radius 3.5 mm as on the FC
 SHAPE = {3.1: [(.9, 6.35), (5.39, 6.35), (5.39, 12.21), (3.775, 13.825), (3.775, VE), (.15, VE), (.15, 12.65), (.9, 11.9)],
          8.55: [(6.26, 6.35), (10.84, 6.35), (10.84, 12.135), (7.675, 15.3), (7.675, VE), (4.025, VE), (4.025, 13.825), (6.26, 11.59)],
          14.0: [(11.71, 6.35), (16.2, 6.35), (16.2, 11.85), (13.85, 11.85), (11.65, 14.05), (11.65, VE), (7.925, VE), (7.925, 15.435), (11.71, 11.65)]}      # phase below a low-side MOSFET and out to its motor pad

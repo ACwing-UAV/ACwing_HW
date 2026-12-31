@@ -33,3 +33,5 @@
 - **No copper was changed for it, no ground via moved.** The ground copper along the slanted edges starts 0.31 mm from the edge and the nearest via stands 0.88 mm from it, so the gold rim fits as it is.
 - On the board: BAT+ / BAT-, M1-M4 on both sides, FC with pin 1, C and D, V10, "ESC 3-6S / REV A", direction arrows, logo 5.5 mm on the top, the drone of the logo on the bottom, rim with echo at four corners, one arc per hole.
 - No room: names of TP1 (3V3) and TP2 (GND) with 1.0 mm letters, card of "FC", whole logo on the bottom, full rotors (fiducials, MOSFETs and capacitors stand in the other sectors).
+
+**Corners (2026-12-31):** radius 3.5 mm as on the FC instead of the 7 mm cut; `plan.OUTL`, `build_board.py`. Tracks and parts unchanged; only ground stitching vias, ground pour, fiducials (now in the corners) and artwork are new. The rim strip without vias is 1.12 mm wide (gold rim and echo), the ring 3.45-4.95 mm round the holes is kept free for the gold arcs. After `full.sh` and `silk.py` convert the project with `project downgrade --target 10.0`.

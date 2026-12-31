@@ -28,7 +28,7 @@ def keepout(a, s):
     return b
 def write(P):
     out = {r: list(p) for r, p in pl.FIX.items()}; out.update({r: list(p) for r, p in P.items()})
-    small = json.load(open(HERE + '/small.json')); out.update({'C1': [21.7, 13.0, 90, 'F'], 'FID1': [-20.2, 15.9, 0, 'F'], 'FID2': [19.6, -17.1, 0, 'F'], 'FID3': [-20.2, -15.9, 0, 'B'], 'FID4': [19.6, 17.1, 0, 'B']})
+    small = json.load(open(HERE + '/small.json')); out.update({'C1': [21.7, 13.0, 90, 'F'], 'FID1': [-20.2, 19.2, 0, 'F'], 'FID2': [20.2, -19.2, 0, 'F'], 'FID3': [-20.2, -19.2, 0, 'B'], 'FID4': [20.2, 19.2, 0, 'B']})
     for r, p in {**pl.PAT, **small}.items():
         for k in (4, 3, 2, 1): out[r.replace('4', str(k), 1)] = pl.image(k, p)
     assert set(out) == set(d.PARTS), (set(d.PARTS) ^ set(out)); json.dump(out, open(HERE + '/placement.json', 'w'), indent=0)

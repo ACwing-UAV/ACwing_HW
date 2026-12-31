@@ -2,7 +2,7 @@ ACwing ESC rev A - order notes for JLCPCB                          2026-12-31
 FOR QUOTATION. Do not start production before our written release.
 
 BOARD
-  Size                46 x 44 mm, corners cut by 7 mm
+  Size                46 x 44 mm, corner radius 3.5 mm
   Layers              6
   Thickness           1.6 mm
   Copper              outer 1 oz, inner 2 oz (all four inner layers)
@@ -20,7 +20,7 @@ ASSEMBLY
   Not fitted          J2, J3 (battery), motor pads, test pads: leave free of solder
   Panel               by JLCPCB, with rails, at least 70 x 70 mm.
                       Copper reaches up to 0.30 mm from the edge: routed outline with break-off tabs, no V-cut.
-                      No tab at J1 and none in front of the motor pads.
+                      Tabs near the corners; none at J1 and none in front of the motor pads.
   Confirm placement   yes: we want to check the part positions before assembly
 
 FILES
