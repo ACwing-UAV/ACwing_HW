@@ -1,8 +1,23 @@
 # ACwing rev A stack – handover to the mechanics (ESC, FC, GPS in Mech B1)
 
-**Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-31 · Replaces the board data in `ACwing_frame_B1_mechanical_handover.md` (55 × 55 mm boards). Nothing has been built. **Changed on 2027-01-01: battery pads on both faces, J1 0.85 mm further forward, 6–7 mm below the ESC (sections 2, 3).** Changed on 2026-12-31, evening: J1 of the ESC and the battery pads, sections 2 and 4.
+**Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-31 · Replaces the board data in `ACwing_frame_B1_mechanical_handover.md` (55 × 55 mm boards). Nothing has been built. **Changed on 2027-01-01: battery pads on both faces, J1 0.85 mm further forward, 6–7 mm below the ESC (summary in section 0).** Changed on 2026-12-31, evening: J1 of the ESC and the battery pads, sections 2 and 4.
 
 **[D]** decided by the owner, **[M]** measured on the CAD data, **[C]** calculated, **[E]** estimate. Every board: origin = centre, u = right, v = front, seen from above, mm.
+
+## 0. What changes for Mech B1 (ESC of 2027-01-01)
+
+Seen from above, right edge of the ESC, mm. "Before" = the board of 2026-12-31.
+
+| | Before | Now | Action |
+|---|---|---|---|
+| BAT+ | top, centre v −2.2 | **bottom**, centre (20.5, 0), 3.1 × 7 | room, recess and insulation below the board; lead out to the right |
+| BAT− | top, centre v −9.65 | top, centre (20.45, −3.45), 3.1 × 7 | move the clip of the leads; the two leads now lie one above the other, 3.45 apart in v |
+| Shunts R1, R2 | top | **bottom**, v 3.6 … 10.8 and −10.8 … −3.6, 1.3 high, hot and at battery potential | no plate, rib or screw within 1 mm; keep air there |
+| J1, plug to the FC | centre v 6.5 | centre v **7.35**, body v 1.85 … 12.85, 2.95 high | cable clip and cut-outs of the cover 0.85 forward |
+| Gap ESC underside to plate | 5.0 | **6.0 to 7.0** at the right edge | longer spacers or a recess; the whole stack rises by the same 1 to 2 |
+| Free between plug and an AWG12 lead on BAT− | | about 3.5 | check with the real plug and wire |
+
+Outline, holes, thickness, motor pads and highest parts are unchanged. Use `ACwing_ESC.step` and `ACwing_ESC_mech_outline.dxf` of the same commit.
 
 ## 1. Boards
 
@@ -31,7 +46,7 @@ Details of the FC: `ACwing_FC_HANDOVER_MECH.md`. MOSFETs, chips, coils and shunt
 - **Metal at the holes can join battery and motor phase**: the MOSFET lands start 3.40 mm from the axis, battery on the top, a phase on the bottom. Use nylon and a bush 4.0 / 3.0.
 - Mount the ESC rigidly.
 - Capacitor 470 µF 35 V at BAT+ / BAT−, leads at most 20 mm: provide a holder there, better for two (above 6 A per motor for more than some seconds).
-- **Battery leads:** both leave straight to the right, minus above the board, plus below it, twisted from about 10 mm outside; clip needed. **The plus lead needs its room below the board: 6–7 mm under the ESC for AWG12 (about 4.5 mm with insulation), or a recess in the plate.** Nothing conductive may touch the BAT+ pad or the shunts beside it (v −10.7 … 10.7).
+- **Battery leads:** both leave straight to the right, minus above the board, plus below it, **tied together right outside the board and twisted from there**: the loop between them disturbs the compass; clip needed. **The plus lead needs its room below the board: 6–7 mm under the ESC for AWG12 (about 4.5 mm with insulation), or a recess in the plate.** Nothing conductive may touch the BAT+ pad or the shunts beside it (v −10.8 … 10.8); cover the joint with tape or a printed lid.
 - Calculated board temperature 72–85 °C at high load: ASA or PC next to it, no PETG.
 
 ## 3. Stack
