@@ -1918,18 +1918,6 @@
 		)
 		(uuid "388e494e-25e5-5923-b494-b0af41cc0356")
 	)
-	(text "Current sense, 15 mV/A: 0.15 mOhm x 100"
-		(exclude_from_sim no)
-		(at 16.44 84.48 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "7053f2ac-cec9-5716-8849-54c3610cec13")
-	)
 	(text "Battery input 3S-6S (NOT protected against reversal), current shunts, surge protection"
 		(exclude_from_sim no)
 		(at 16.44 23.52 0)
@@ -1953,6 +1941,18 @@
 			(justify left bottom)
 		)
 		(uuid "9b7780c6-3f55-514e-9186-dd086eefbd66")
+	)
+	(text "Current sense, 10 mV/A: 0.10 mOhm x 100"
+		(exclude_from_sim no)
+		(at 16.44 84.48 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "b97cf887-dcc0-5317-beb5-531dc00ea9ae")
 	)
 	(text "3.3 V for controllers and current amplifier"
 		(exclude_from_sim no)
@@ -5613,7 +5613,7 @@
 				)
 			)
 		)
-		(property "Note" "Gain 100, one direction: 0 V at 0 A, 210 A full scale"
+		(property "Note" "Gain 100, one direction: 0 V at 0 A, 315 A full scale"
 			(at 58.42 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -5802,7 +5802,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0.3mR 6W"
+		(property "Value" "0.2mR 6W"
 			(at 22.52 57.28 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5845,7 +5845,7 @@
 				)
 			)
 		)
-		(property "MPN" "ASR-M-3-0.3F"
+		(property "MPN" "ASR-S-3-0.2F"
 			(at 20.32 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -5856,7 +5856,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C495760"
+		(property "LCSC" "C695806"
 			(at 20.32 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -5867,7 +5867,7 @@
 				)
 			)
 		)
-		(property "Note" "Two in parallel: 0.15 mOhm"
+		(property "Note" "Two in parallel: 0.10 mOhm"
 			(at 20.32 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -7467,7 +7467,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0.3mR 6W"
+		(property "Value" "0.2mR 6W"
 			(at 42.84 57.28 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7510,7 +7510,7 @@
 				)
 			)
 		)
-		(property "MPN" "ASR-M-3-0.3F"
+		(property "MPN" "ASR-S-3-0.2F"
 			(at 40.64 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -7521,7 +7521,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C495760"
+		(property "LCSC" "C695806"
 			(at 40.64 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -7532,7 +7532,7 @@
 				)
 			)
 		)
-		(property "Note" "Two in parallel: 0.15 mOhm"
+		(property "Note" "Two in parallel: 0.10 mOhm"
 			(at 40.64 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -7870,7 +7870,7 @@
 				)
 			)
 		)
-		(property "Footprint" "ACwing_ESC:WirePad_3.3x5mm"
+		(property "Footprint" "ACwing_ESC:WirePad_3.1x7mm"
 			(at 144.78 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -8286,7 +8286,7 @@
 				)
 			)
 		)
-		(property "Footprint" "ACwing_ESC:WirePad_3.3x5mm"
+		(property "Footprint" "ACwing_ESC:WirePad_3.1x7mm"
 			(at 58.42 35.56 0)
 			(hide yes)
 			(show_name no)

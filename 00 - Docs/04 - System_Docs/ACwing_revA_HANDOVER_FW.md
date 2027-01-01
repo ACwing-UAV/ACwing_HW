@@ -35,7 +35,7 @@ Do not do these again.
 | IMUs of the flight board at 1920 Hz, loops at 960 and 240 Hz, sensor filters chosen again | `IMU_ODR`, README of the H7 | #247 |
 | Raw record of both IMUs in `ACWING.RAW`, spectra on the PC | `rawLog` (122), `acwing-tools raw` | #248 |
 | Temperature of both IMUs in the log; barometer drift measured for each board | `LR_TEMP`, `baroTempCo` (123), `acwing-tools baro-temp` | #249 |
-| AM32: own target with 15 mV/A, settings, repeatable build, comparison of what is read back | `06 - ESC_FW` | #250 |
+| AM32: own target with **10 mV/A** (changed 2027-01-01, before 15), settings, repeatable build, comparison of what is read back | `06 - ESC_FW` | #250 |
 | Revision of the board read from PE7, PE8, PE9: all open = rev A. Firmware for another revision does not start the motors. **Rule for the hardware:** a later revision that changes a pin has to tie its code to ground, or the firmware of rev A takes it for its own board | `bsp/board_rev.c`, `h7.md` | #251 |
 | PMW3901: reset low, 50 ms, software reset | `pmw_init()`. It meets the data sheet as it is | – |
 | Heading from the GPS compass | `compassPrimary`, default 1 | – |
@@ -79,7 +79,7 @@ The zero of the current moves with the supply current of the FC, about 0.2 A for
 |---|---|
 | ToF VL53L1X | 0.8 m guaranteed over a dark floor, 0.7 m in the sun. First flights at 0.5–0.8 m |
 | Flow PMW3901 | from 80 mm, at least 110 lux, 0–40 °C |
-| CUR | sensor 0 to about 210 A; the firmware uses it up to 130 A |
+| CUR | sensor 0 to about 315 A, **10 mV/A since 2027-01-01: `BOARD_CUR_V_PER_A` 0.0147 → 0.0098**; the firmware uses it up to 130 A |
 
 ## 7. Tests with the first boards
 

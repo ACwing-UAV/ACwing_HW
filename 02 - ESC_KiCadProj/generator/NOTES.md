@@ -24,8 +24,8 @@
 **Six layers: why it closes now**
 - The common lines (3V3, 10 V, CUR, TLM, battery voltage, M1-M4) run on In2 in the middle strip. The MOSFET rows get the battery from the right strip (shunt R1 front, R2 rear), so the middle does not need the battery plane. Without In2 for the lines four nets are unreachable; the earlier arrangement kept 172 conflict cells.
 - In2 in the middle is filled with battery copper, not ground: ground vias would get rings there and break the gaps.
-- **FC link on the right edge, in front of both battery pads (2026-12-31):** pads 3.3 x 5 mm. BAT+ feeds the shunts through the vias between R1 and R2, so J1 stands over R1 and the signal vias lie below its body, between the pads of R1; from there a lane at u 20.6-21.9 leads to the middle (In2: M2, TLM, M1, M3; In3: M4; In4: sense pair, CUR). R2, its sense resistors and the amplifier group follow the pad to the rear. Escapes in `plan.LINK`, the rest by hand in `routes.json`.
-- Tried: J1 lower without moving R2: 6 A in one via, 1.05 W before the shunts (now 0.66 W). J1 1.2 mm further to the front: no better, close to the hole.
+- **Battery entry (2027-01-01):** R1, BAT+, R2 in one line on the bottom, BAT- above on the top, J1 on the top in front, amplifier on the top at the rear. No via carries current before the shunts. The FC lines run on F below J1 (`plan.LINK`) and go inside beside the wire pad; the rest of the strip is by hand in `routes.json`. GND vias have rings on In3 and In4 in the middle of the strip: keep 0.53 mm (ring 0.5 mm) from tracks there.
+- 2 oz outside: 199 tracks and 406 gaps below 0.15 mm, needs new routing of the channels.
 - Test pads, divider R91/R92/C91 and the TVS moved so that the logo has the left strip.
 - Vias in the MOSFET pads: not possible without blind vias. The upper drain tab (VBAT) lies exactly over the lower drain tab (phase), the source pads likewise; every through via would short them. Gain: none.
 - TVS moved 0.25 mm inwards: with the largest body it stood over the edge.

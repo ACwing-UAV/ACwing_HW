@@ -15,8 +15,8 @@
 | Signal | DShot300 / 600, bidirectional; 1200 is a bench test |
 | Firmware | AM32, pins of target `AT32DEV_F421` (groups AT_B, AT_045): 0 differences |
 | Settings for AM32 | own target; list in section 6 |
-| FC link J1 | JST-SH 8 to J1 of the board FC: 1 VBAT, 2 GND, 3 CUR, 4 TLM, 5–8 M1–M4. **At the right edge in front of the battery pads** (away from the Bluetooth antenna of the FC), centre v +6.5, pin 1 towards the rear (v 3.0), plug to the right |
-| Battery pads | right edge, 3.3 × 5 mm, side by side: BAT+ centre v −2.2, BAT− centre v −9.65, 2.45 mm between them. Free between plug (10 mm wide, centre v 6.5) and the AWG14 wire at BAT+ (3.5 mm): 1.9 mm |
+| FC link J1 | JST-SH 8 to J1 of the board FC: 1 VBAT, 2 GND, 3 CUR, 4 TLM, 5–8 M1–M4. **Top, right edge, in front of BAT−** (away from the Bluetooth antenna of the FC), centre v +8.35, pin 1 towards the rear (v 4.85), plug to the right |
+| Battery pads | **one above the other at the right edge (since 2027-01-01): BAT− on the top, centre (20.45, −1.2); BAT+ on the bottom, centre (20.45, 0)**; 3.1 × 7 mm each, 1 mm from the edge. Two leads, 1.6 mm of board between them: insulate the joints. Free between plug (10 mm wide) and an AWG12 wire (4.5 mm) at BAT−: about 2.3 mm |
 | Motors | M1 rear right, M2 front right, M3 rear left, M4 front left, as Betaflight and our FC |
 | Motor pads | seen from the top, left to right: front M4 A-B-C, M2 A-B-C; rear M3 C-B-A, M1 C-B-A (rear = front turned by 180°). Printed as "A - M4 - C", B is the middle pad. The order of the wires is free: swapping any two, or the AM32 setting, reverses the motor |
 | Size, holes | 46 × 44 mm, corner radius 3.5 mm as on the FC (since 2026-12-31); 30.5 × 30.5 mm, 4.0 mm for M3 grommets |
@@ -38,7 +38,7 @@
 | Bootstrap | 220 nF | ripple 0.5 V |
 | Back-EMF | arrays 22k / 2.2k / 10k, 100 pF at the divider | 11:1, 2.29 V at 25.2 V, 3.8 V during a 42 V clamp |
 | Supplies | 2 × TI LMR16006X, 33 µH | 10.0 V and 3.30 V; 82 mA gate current at 48 kHz, 218 mA at 128 kHz |
-| Current | 2 × 0.3 mΩ, INA240A3 | 15 mV/A, 0 V at 0 A, range 210 A, offset 0.2 A |
+| Current | 2 × 0.2 mΩ, INA240A3 | **10 mV/A**, 0 V at 0 A, range 315 A, offset 0.25 A (since 2027-01-01, before 15 mV/A) |
 | Protection | SMBJ26A | clamps at 42 V: below the limits of MOSFET (60 V), regulator (60 V), driver (85 V), amplifier (80 V); **not** safe for the 40 V MOSFET |
 
 At 3S the gate supply follows the battery: about 7.5 V at the gate at 9 V. Below that do not fly.
@@ -55,7 +55,7 @@ At 3S the gate supply follows the battery: about 7.5 V at the gate at 9 V. Below
 | SM08B-SRSS-TB | C160407 | 46 380 |
 | SMBJ26A, Littelfuse | C315992 | 8 705 (13 Nov) |
 | PMEG6010ER,115 (alternative PMEG6010CEH,115, C110797) | C456121 | 15 204 (22 Dec) |
-| ASR-M-3-0.3F, shunt, Milliohm (alternatives: Bourns CSS2H-2512R-L300F, C1728652; Ever Ohms SR251260F0m30SZ, C5119468) | C495760 | 42 972 (22 Dec) |
+| ASR-S-3-0.2F, 0.2 mΩ 6 W shunt, Yezhan; no alternative approved (another value changes the scale). Lands 1.8 × 3.4 mm as for 0.3 mΩ: compare with the drawing of the 0.2 mΩ part before ordering | C695806 | 1 295 (1 Jan) |
 | FNR4020S330MT, 33 µH, Changjiang (alternative APV ANR4018T330M, C7427100) | C167840 | 19 154 (22 Dec) |
 | GRM21BC71H475KE11L, 4.7 µF 50 V | C162320 | 42 665 (6 Nov) |
 | GRM21BR61E226ME44L, 22 µF 25 V | C86816 | 238 220 (18 Dec) |
@@ -97,7 +97,7 @@ INA240A3PW (tube) stays the approved alternative for the amplifier: same chip an
 - On the bottom there is no foreign copper below the drain bars.
 - In1 ground. In2 battery, in the middle the common lines (3.3 V, 10 V, CUR, TLM, battery voltage, M1–M4). In3 battery strips and phases, signals in the middle. In4 phases, ground and signals.
 - **Why 6 layers work now:** the MOSFET rows get the battery from the right edge (shunt R1 front, R2 rear), so the middle of In2 is free for the common lines. The ground plane right below the switching loops stays whole.
-- **Below the FC link** the top layer is ground: a solder bridge at the two tabs meets ground only. BAT+ copper starts 0.4 mm from the rear tab (under solder mask), the pad BAT+ 0.8 mm. BAT+ reaches both shunts through the vias between them (v −1 … 4.9), on In2, In3 and the bottom; the lines to the FC pass beside these vias at u 20.6–21.9.
+- **Battery entry (2027-01-01):** BAT+ and both shunts stand in one line on the bottom, no via between lead and shunt; each shunt ends at the height of its MOSFET row. BAT− lies above BAT+ and reaches In1 through two columns of vias beside the pad. The lines to the FC run on the top below the body of J1 and go inside at u 17–18.5, v 2.6–4.2; between v −6 and 6 the inner layers of the strip are free for them. The amplifier stands on the top at the rear.
 - Inner tracks are 0.16 mm at narrow places and 0.20 mm elsewhere (about 60 % of the length).
 - **Vias in the MOSFET pads: calculated, no gain.** The drain tab of the upper MOSFET (battery) lies exactly over that of the lower one (phase), the source pads as well. A through via would short them; it needs blind vias.
 - **Legend:** on the top BAT+ / BAT−, logo 5.5 mm on the left strip, FC with a triangle at pin 1, V10, GND and 3V3 at the test pads; on the bottom "ESC 3-6S / REV A", the drone of the logo, C1–C4 at the SWCLK and D1–D4 at the SWDIO pads with the number of the motor, GND and 3V3; M1–M4 with the phases A and C and direction arrows on both sides at the front and rear edge; gold rim with white echo and one gold rotor arc per hole. Vias are filled and capped and may be crossed.
@@ -109,11 +109,11 @@ INA240A3PW (tube) stays the approved alternative for the amplifier: same chip an
 | DRC with schematic parity, all severities | 0 errors, 0 warnings, 0 open connections |
 | ERC, netlist against the circuit source, AM32 pins | 0, 0, 0 |
 | Gerber audit | no finding |
-| Track angles | all 1 825 at 0, 45 or 90 degrees |
+| Track angles | all 1 785 at 0, 45 or 90 degrees |
 | MOSFET metal to foreign copper (`metal_check.py`, rev. 2.5 drawing) | as drawn 0.18 mm; largest and smallest table values: no overlap, 0.005 mm at the phase vias on the top |
-| Copper loss at 4 × 12 A | 3.3 W; drop to the shunts 17 mV, after them 18 mV, ground 18 mV, phases 8–14 mV; hottest via 4.9 A (BAT+; 3.5 A at 34 A), phase vias 2.1 A; the shunts share 23.5 / 24.5 A |
+| Copper loss at 4 × 12 A | 2.3 W (before 3.3 W); drop to the shunts 2 mV, after them 18 mV, ground 13 mV; hottest via 2.7 A |
 | Switching loop | about 2.1 nH in the copper, 2.9 nH with packages (rough formula, same geometry as before) |
-| Field at the FC magnetometer, 48 A, twisted leads | **8 µT at 25 mm, 14 µT at 13.5 mm, 17 µT at 9 mm**; proportional to the current |
+| Field at the FC magnetometer, 48 A, twisted leads | **6 µT at 25 mm, 9 µT at 13.5 mm, 10 µT at 9 mm**; proportional to the current (before 8 / 14 / 17) |
 
 | Smallest values against the JLCPCB list | Board | Limit |
 |---|---|---|
@@ -128,20 +128,19 @@ INA240A3PW (tube) stays the approved alternative for the amplifier: same chip an
 | Copper of mirrored layers | 4, 6 and 12 % apart | 30 % |
 | Parts over the edge | none | only J1 allowed |
 
-Current per motor, all four together, 6S, 40 °C air (`thermal.py`, BSC016N06NS):
+Current per motor, all four together, 6S, 40 °C air (corrected model of `ACwing_ESC_current_study.md`, BSC016N06NS, 1 oz outside):
 
 | Case | 24 kHz | 48 kHz |
 |---|---|---|
-| 85 °C, propeller wash / closed stack | 11.9 / 8.1 A | 10.0 / 6.0 A |
-| 105 °C, propeller wash / closed stack | 14.7 / 10.3 A | 12.8 / 8.4 A |
+| 85 °C, propeller wash / closed stack | **10.1 / 6.3 A** | not run again |
+| 125 °C at the junction, air 25 °C, wash / closed | 17.0 / 11.6 A | not run |
 
 | Full throttle from 40 to 110 °C | 45 A | 55 A | 60 A |
 |---|---|---|---|
-| hottest place (beside BAT+) | 2.5 s | 1.4 s | 1.1 s |
-| MOSFETs | 8.2 s | 5.2 s | 4.3 s |
+| hottest place (shunts and BAT+) | **6.2 s** | 3.8 s | 3.1 s |
+| MOSFETs | 8.3 s | 5.2 s | 4.3 s |
 
-- **How to compare with the 8-layer board:** its 2.7 s at 55 A came from a model without the heat capacity of the two shunts (0.13 g each, estimated). By that method this board gives 1.2 s. The new figures count the shunts, as the MOSFETs always were.
-- **Price of the connector in front of the pads (2026-12-31):** the battery current reaches the shunts from one end of the BAT+ pad only, through the vias between them. Against J1 between the pads: 0.3 W more copper loss at 48 A, 5 % less continuous current, full-throttle peaks about 40 % shorter. At the loads of Mech B1 the difference is 1–2 °C.
+- Until 2026-12-31 (J1 in front of both pads on the top, same model): 9.0 / 5.8 A and 1.5 s at 45 A. Studies: `ACwing_ESC_revA_entry_study.md`.
 - Mech B1 at 6.9 A: 72 °C, at 8.5 A: 82 °C (48 kHz, wash). "Closed stack" assumes slowly moving air (25 W/m²K). **In still air (10 W/m²K) only 3.1 A at 24 kHz and 1.1 A at 48 kHz: use 24 kHz and make sure of air flow, both.**
 - The figures are lower than those of the first draft, which used the copper resistance of another board.
 
@@ -165,7 +164,7 @@ Current per motor, all four together, 6S, 40 °C air (`thermal.py`, BSC016N06NS)
 
 | Setting | Value | Why |
 |---|---|---|
-| Current scale | 15 mV/A, offset 0 | default of AM32 is 20 |
+| Current scale | **10 mV/A**, offset 0 | default of AM32 is 20 |
 | Current limit | **off** | every controller measures the current of the whole battery: a limit acts on the sum of the four motors |
 | Low-voltage cut-off | **off** | it stops the motors in flight; the FC handles the low battery |
 | Telemetry at intervals | **off** | four outputs share the line TLM; the FC asks one at a time |
@@ -203,7 +202,7 @@ Current per motor, all four together, 6S, 40 °C air (`thermal.py`, BSC016N06NS)
 - **Holes: nylon hardware only, at most Ø 6.8 mm.** The MOSFET lands start 3.40 mm from the hole axis: battery on the top, a motor phase on the bottom. A metal standoff with metal washers can join them.
 - **Cable to the FC: single silicone wires, pin 1 to pin 1.** From J1 at the right edge round the front right corner. Laid flat, a ribbon arrives **reversed**, as before from the left edge: pin 1 (battery) would meet pin 8 (M4) of the FC. Give it half a twist and check all eight wires with a meter before the first power-up. Never plug it live.
 - **470 µF capacitor at the pads BAT+ / BAT−**, leads at most 20 mm, not at the battery plug. At 4 × 12 A it carries 8 A of ripple: above 6 A per motor for more than some seconds fit two in parallel.
-- **Battery leads:** the pads lie side by side behind the plug of J1. Bring both leads straight out and twist them from about 10 mm outside the board. The GPS compass then sees about 2.6 µT at 34 A, against 5–7 µT with 40 mm of untwisted leads (calculated). Before the move of J1 the figures were 2.5 µT with a lead under the plug and 10 µT.
+- **Battery leads:** minus on the top, plus on the bottom, one above the other. Bring both straight out and twist them from about 10 mm outside the board. Keep wires and solder 0.5 mm back from the edge between the pads and put heat-shrink or tape between them: a short here has no fuse.
 - Secure the plug of J1 (clip or removable glue): a break of 0.3 ms resets the FC.
 - After unplugging wait 20 s before plugging in again.
 - Mount the ESC rigidly, the FC on grommets.
