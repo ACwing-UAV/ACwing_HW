@@ -202,7 +202,7 @@ One layout for PCBWay and JLCPCB; **PCBWay is advised for the first lot**, becau
 | Item | Value |
 |---|---|
 | Board | 46 × 46 mm, 4 layers, **1.0 mm**, 35 µm outside, 15 µm inside |
-| Surface | **OSP**, **black** mask, white legend (owner, 2027-01-01). Test and buzzer pads get paste and come tinned; the bare rim and arcs turn brown with time: looks only |
+| Surface | **OSP**, **black** mask, white legend (owner, 2027-01-01). Test and buzzer pads get paste and come tinned; the bare rim turns brown with time: looks only |
 | Class | gap ≥ 0.11 mm, track ≥ 0.12 mm, vias **0.46 / 0.20 mm** (ring 0.130 mm) |
 | Assembly | both sides; X-ray of U1, U5–U8, U13 |
 

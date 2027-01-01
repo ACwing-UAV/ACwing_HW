@@ -86,15 +86,15 @@ def brand(a):
 
 
 def rotor(a, r=4.3):
-    """The outer blade of the family's rotors, the same at every hole and on both sides: gold where the ground copper carries it at all holes, else white."""
+    """The outer blade of the family's rotors, the same at every hole and on both sides, white; placed on the ground copper where that is possible at all holes."""
     for gold in (True, False):
         for w in (.5, .45, .4):
             g = [affinity.translate(affinity.scale(swoosh(r, w, *ARC), math.copysign(1, h[0]), math.copysign(1, h[1]), origin=(0, 0)), *h) for h in a.holes]
             if all(a.free(x, s, gold, space=.2) for x in g for s in SIDES):
                 for s in SIDES:
                     for x in g:
-                        a.add(x, s, gold)
-                a.log.append(('rotor arcs %.2f mm wide, %s' % (w, 'gold' if gold else 'white'), 'F+B', 0, 0, 0))
+                        a.add(x, s)
+                a.log.append(('rotor arcs %.2f mm wide' % w, 'F+B', 0, 0, 0))
                 return
     a.dropped.append(('F+B', 'rotors'))
 

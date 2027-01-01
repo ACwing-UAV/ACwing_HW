@@ -11,7 +11,7 @@ BOARD (the same for both makers)
   Holes               4 x 4.0 mm not plated
   Holes per area      about 222 000 per m2
   Order number        remove the mark from the board
-  Exposed copper      bare rim and arcs: wanted, may turn brown
+  Exposed copper      bare rim: wanted, may turn brown
 
 ASSEMBLY
   Service             both sides, 191 parts (93 top, 98 bottom), all by machine

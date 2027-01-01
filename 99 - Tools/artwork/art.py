@@ -571,7 +571,8 @@ class Art:
         return unary_union([g, affinity.scale(g, -1, 1, origin=(0, 0))])
 
     def rotors(self, r=4.9, slack=.6, t=.5, sides=SIDES, outside=60, inside=(12, 82)):
-        """The four rotors of the logo at board scale: round every mounting hole a gold arc on the outside, two white ones on the inside.
+        """The four rotors of the logo at board scale: round every mounting hole three white arcs, one outside and two inside.
+        The outer one is placed by the stricter rules of bare copper (on the ground pour, no via): so it stays where it was when it was gold (until 2027-01-01).
         An arc takes the longest free stretch and always ends in a point; the radius is common to the board side and gives way by slack to pass the vias."""
         for s in sides:
             stop = {k: prepared.prep(self.closed(s, k)) for k in (False, True)}
@@ -607,7 +608,7 @@ class Art:
             for h, (a0, a1), gold in best:
                 g = affinity.translate(swoosh(rad, t, a0, a1), *h)
                 for m in (g, affinity.scale(g, -1, 1, origin=(0, 0))):
-                    self.add(m, s, gold)
+                    self.add(m, s)
             self.log.append(('rotors, radius %.1f mm, %d arcs of %d' % (rad, 2 * len(best), 6 * len(right)), s, 0, 0, 0))
 
     def name_cards(self, places, sizes, gap=.5, side_edge=.66, step=.05, pairs=()):
@@ -693,7 +694,7 @@ class Art:
 
     def blades(self, radii=(3.95, 3.9, 3.85, 3.8, 3.75, 3.74), pens=(.42, .4, .38, .36), inside=(181, 269), longest=(52, 34), least=(22, 20), inner=3.54, sides=SIDES):
         """The rotors of the family for boards without room round the holes: one blade outside, two inside, the same at every hole, mirrored from corner to corner, close to the grommet.
-        Outside gold on every side whose ground copper allows it at all holes, else white. Lengths are common to the board: the longest that every hole carries."""
+        All white; the outer one is placed by the rules of bare copper where they can be met, as it was gold until 2027-01-01. Lengths are common to the board: the longest that every hole carries."""
         def make(rad, a, half, h):
             return affinity.translate(affinity.scale(swoosh(rad, t, a - half, a + half), math.copysign(1, h[0]), math.copysign(1, h[1]), origin=(0, 0)), *h)
 
@@ -716,10 +717,10 @@ class Art:
             return None
         _, rad, one, two, gold, t = best
         for s in sides:
-            for a, k, g in ((45, one, s in gold), (inside[0], two, False), (inside[1], two, False)):
+            for a, k in ((45, one), (inside[0], two), (inside[1], two)):
                 for h in self.holes:
-                    self.add(make(rad, a, k, h), s, g)
-            self.log.append(('blades %.2f mm wide, radius %.2f mm, outside %d deg %s, inside 2 x %d deg' % (t, rad, 2 * one, 'gold' if s in gold else 'white', 2 * two), s, 0, 0, 0))
+                    self.add(make(rad, a, k, h), s)
+            self.log.append(('blades %.2f mm wide, radius %.2f mm, outside %d deg, inside 2 x %d deg' % (t, rad, 2 * one, 2 * two), s, 0, 0, 0))
         return best
 
     def arcs(self, pieces, radii=(3.95, 3.9, 3.85, 3.8, 3.74), t=.38, space=.2, sides=SIDES):

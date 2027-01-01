@@ -22,10 +22,10 @@
 | Size, holes | 46 × 44 mm, corner radius 3.5 mm as on the FC (since 2026-12-31); 30.5 × 30.5 mm, 4.0 mm for M3 grommets |
 | Stack | **6 layers**, 1.6 mm, **2 oz outside (since 2027-01-01) and 2 oz inside** (0.070 and 0.061 mm finished). JLCPCB stack-up **JLC061622-1080** (table of the order page, 2027-01-01): prepreg 0.1375 (2 × 1080) / core 0.35 / prepreg 0.231 (1080 + 2116 + 1080) / core 0.35 / prepreg 0.1375 mm, sum with copper 1.59 mm |
 | Vias | all resin-filled and capped, **every hole 0.30 mm** (since 2027-01-01, cheaper class at JLCPCB), diameter 0.45 mm and larger, ring at least 0.075 mm, no blind vias |
-| Finish | **OSP**, for the price (owner, 2027-01-01). Battery, motor and test pads get paste and come tinned from reflow: bare OSP copper would oxidise before hand soldering and is poor for probes. The rim and the rotor arcs stay bare copper and turn brown with time: looks only |
+| Finish | **OSP**, for the price (owner, 2027-01-01). Battery, motor and test pads get paste and come tinned from reflow: bare OSP copper would oxidise before hand soldering and is poor for probes. The rim stays bare copper and turns brown with time: looks only |
 | Mass | 15.4 g without leads and capacitor (calculated) |
 | Heights | top 2.95 mm (J1, right edge), 2.44 mm (TVS, left edge), MOSFETs 1.2 mm; bottom **2.1 mm (shunts at the right edge: 1.9 nominal)**, 2.0 mm (inductors at the left edge), MOSFETs 1.2 mm |
-| Legend | white, letters ≥ 1.0 mm, crosses filled vias; gold rim on ground copper, section 3 |
+| Legend | white, letters ≥ 1.0 mm, crosses filled vias; bare copper rim on ground, section 3 |
 
 ## 2. Components
 
@@ -102,7 +102,7 @@ INA240A3PW (tube) stays the approved alternative for the amplifier: same chip an
 - **Battery entry (2027-01-01):** BAT+ and both shunts stand in one line on the bottom, no via between lead and shunt; each shunt ends at the height of its MOSFET row. BAT− lies above BAT+ and R2, 3.45 mm further to the rear, and reaches In1 through vias beside and behind the pad. The lines to the FC run on the top below the body of J1 and go inside at u 17–18.5, v 1.6–4.1; between v −6 and 6 the inner layers of the strip are free for them. The amplifier stands on the top at the rear.
 - Inner tracks are 0.16 mm at narrow places and 0.20 mm elsewhere (about 60 % of the length).
 - **Vias in the MOSFET pads: calculated, no gain.** The drain tab of the upper MOSFET (battery) lies exactly over that of the lower one (phase), the source pads as well. A through via would short them; it needs blind vias.
-- **Legend:** on the top BAT+ / BAT−, logo 5.5 mm on the left strip, FC with a triangle at pin 1, V10, GND and 3V3 at the test pads; on the bottom "ESC 3-6S / REV A", the drone of the logo, C1–C4 at the SWCLK and D1–D4 at the SWDIO pads with the number of the motor, GND and 3V3; M1–M4 with the phases A and C and direction arrows on both sides at the front and rear edge; gold rim with white echo and one gold rotor arc per hole. Vias are filled and capped and may be crossed.
+- **Legend:** on the top BAT+ / BAT−, logo 5.5 mm on the left strip, FC with a triangle at pin 1, V10, GND and 3V3 at the test pads; on the bottom "ESC 3-6S / REV A", the drone of the logo, C1–C4 at the SWCLK and D1–D4 at the SWDIO pads with the number of the motor, GND and 3V3; M1–M4 with the phases A and C and direction arrows on both sides at the front and rear edge; bare copper rim with white echo and one white rotor arc per hole (white since 2027-01-01). Vias are filled and capped and may be crossed.
 
 ## 4. Calculated results
 
