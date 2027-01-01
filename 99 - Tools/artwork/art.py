@@ -351,17 +351,18 @@ class Art:
         """Name at a test or solder pad: below, above, beside; shorter variants last."""
         p = self.b.parts[ref]
         side = side or p.side
-        x0, y0, x1, y1 = p.pads[0].area.bounds
+        pad = next(q for q in p.pads if q.copper and q.num)             # not a paste opening
+        x0, y0, x1, y1 = pad.area.bounds
         u, v = p.at
         others = unary_union([q.area for r, o in self.b.parts.items() if r != ref and r[:2] == 'TP' for q in o.pads if side in q.copper])
-        own = p.pads[0].area
+        own = pad.area
 
         def mine(z):                                    # a name between two pads must be clearly nearer to its own
             return others.is_empty or z.distance(own) + .15 < z.distance(others)
         for n in names:
             for wide in wides:
                 g = lines([word(x, self.pin, PIN_PEN, .2, wide) for x in n.split('|')], .25)
-                self.meta[id(g)] = (g, 'pad', (ref,), [(p.pads[0].num, net or n.replace('|', ' '), (0, 0))], None)
+                self.meta[id(g)] = (g, 'pad', (ref,), [(pad.num, net or n.replace('|', ' '), (0, 0))], None)
                 l, h = (g.bounds[2] - g.bounds[0]) / 2 + TO_PAD + .12, (g.bounds[3] - g.bounds[1]) / 2 + TO_PAD + .12
                 at = {'S': (u, y0 - h), 'N': (u, y1 + h), 'E': (x1 + l, v), 'W': (x0 - l, v)}
                 for reach in (0, far):
@@ -394,7 +395,7 @@ class Art:
                     if len(spot) == len(pads):
                         for (w, z), (_, n, r) in zip(spot, pads):
                             self.add(w, side)
-                            self.names.append(('pad', side, (r,), [(self.b.parts[r].pads[-1].num, n, (z.centroid.x, z.centroid.y))], None))
+                            self.names.append(('pad', side, (r,), [([q.num for q in self.b.parts[r].pads if q.copper and q.num][-1], n, (z.centroid.x, z.centroid.y))], None))
                         return True
         self.dropped.append((side, 'row of pad names ' + names[0][0]))
         return False

@@ -50,10 +50,16 @@ def fet():
     write('PG-TDSON-8', 'Infineon PG-TDSON-8 FL: pins 1-3 source (one land), 4 gate, tab 5 drain with bars to 2.7 mm at both sides. ISC009N06NM6 (PG-TDSON-8-U04, same lands and paste), BSC016N06NS, BSC010N04LS6. Lands and paste: drawing Z8B000193699 rev 03, figure 2', it, (2.75, 3.22), 'PG-TDSON-8')
 def shunt():
     write('R_Shunt_2512_CSS2H', 'Yezhan ASR-S-3-0.2F, 0.2 mOhm, 6.3 x 3.1 mm, 2.1 mm high at most; lands of its data sheet: 7.0 outside, 1.8 x 3.4, gap 3.4 mm (Bourns CSS2H-2512R: the same)', [pad(1, -2.6, 0, 1.8, 3.4, shape='rect', extra=' (zone_connect 2)'), pad(2, 2.6, 0, 1.8, 3.4, shape='rect', extra=' (zone_connect 2)')], (3.6, 1.8), 'R_Shunt_2512_CSS2H', -.001)
+def windows(length, pane=1.1, gap=.35):
+    """Centres of the paste windows along one side and their size: about 60 % of the pad, 0.15 mm inside its edge."""
+    n = max(1, round((length - .3 + gap) / (pane + gap))); size = round((length - .3 - gap * (n - 1)) / n, 3)
+    return [round((k - (n - 1) / 2) * (size + gap), 4) for k in range(n)], size
 def wire(w, h):
-    write('WirePad_%gx%gmm' % (w, h), 'Solder pad for a wire, no paste', [pad(1, 0, 0, w, h, '"F.Cu" "F.Mask"', ' (zone_connect 2)')], (w / 2 + .1, h / 2 + .1), margin=-.001 if h > 5 else None, attr='smd exclude_from_pos_files exclude_from_bom')
+    (xs, a), (ys, b) = windows(w), windows(h)
+    tin = [pad('', x, y, a, b, '"F.Paste"', shape='rect') for x in xs for y in ys]
+    write('WirePad_%gx%gmm' % (w, h), 'Solder pad for a wire, tinned with paste in windows: the finish is OSP', [pad(1, 0, 0, w, h, '"F.Cu" "F.Mask"', ' (zone_connect 2)')] + tin, (w / 2 + .1, h / 2 + .1), margin=-.001 if h > 5 else None, attr='smd exclude_from_pos_files exclude_from_bom')
 fet(); shunt(); wire(3.1, 7); wire(3.3, 3.2)
-write('TestPoint_Pad_D1.0mm', 'Test pad 1.0 mm', [pad(1, 0, 0, 1, 1, '"F.Cu" "F.Mask"', shape='circle')], (.6, .6), margin=-.106, attr='smd exclude_from_pos_files exclude_from_bom')
+write('TestPoint_Pad_D1.0mm', 'Test pad 1.0 mm, tinned with paste: the finish is OSP', [pad(1, 0, 0, 1, 1, '"F.Cu" "F.Mask"', shape='circle'), pad('', 0, 0, .65, .65, '"F.Paste"', shape='circle')], (.6, .6), margin=-.106, attr='smd exclude_from_pos_files exclude_from_bom')
 open(os.path.join(LIB, 'MountingHole_4.0mm_M3_Grommet.kicad_mod'), 'w').write(open(os.path.join(FC, 'ACwing.pretty', 'MountingHole_4.0mm_M3_Grommet.kicad_mod')).read().replace('(end 4 0)', '(end 3.4 0)').replace('8 mm keep-out', '3.4 mm radius keep-out'))
 quad('QFN-28-1EP_4x4mm_P0.4mm', 'AT32F421 QFN28, 4 x 4 x 0.75 mm, 0.4 mm pitch, lead 0.2 x 0.4 mm, exposed pad 2.4 mm = ground, vias filled and capped, paste on two thirds; courtyard = body + 0.07 mm, lands reach 2.25 mm', 28, .4, 1.9, .7, .2, 2.4, 'QFN-28_4x4mm')
 quad('VQFN-24-1EP_4x4mm_P0.5mm', 'TI RGE VQFN24, 4 x 4 x 1 mm, 0.5 mm pitch, exposed pad 2.45 mm = ground, vias filled and capped, paste on two thirds; courtyard = body + 0.07 mm, lands reach 2.25 mm', 24, .5, 1.9, .7, .24, 2.45, 'VQFN-24_4x4mm')
