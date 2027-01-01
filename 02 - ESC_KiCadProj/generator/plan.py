@@ -74,7 +74,7 @@ for v in (-11.12, -11.72, -12.3, -12.9, -13.5, -14.1): [via('VBAT', u, v, .6, .3
 via('GND', 18.33, -6.4)
 for i in range(9): via('GND', 18.4, .65 - .5 * i, .5, .3)                            # beside the wire pad
 for v in (5.95, 6.55, 7.15, 7.75, 8.35): [via('GND', u, v, .6, .3) for u in (21.23, 21.79, 22.35)]                 # under the connector, between the pads of R1
-for u, v in ((20.6, -7.4), (21.2, -7.4), (21.8, -7.4), (21.58, -8.08)): via('GND', u, v, .6, .3)      # behind the wire pad, between the pads of R2
+for u, v in ((20.6, -7.4), (21.2, -7.4), (21.8, -7.4), (21.62, -8.14)): via('GND', u, v, .6, .3)      # behind the wire pad, between the pads of R2
 [via('GND', 22.45, 1.5 - .56 * i, .5, .3) for i in range(12)]; [via('GND', 22.45, v, .5, .3) for v in (3.58, 4.14, 4.7, 5.26)]      # edge side of the wire pad
 
 # FC link: contact, track below the body of the connector, via beside the wire pad. The middle of the strip (v -6.3 - 6.3) is free on the inner layers
@@ -96,7 +96,7 @@ SEGS += [('VBAT', B, .4, (u, s * 8.35), (u, s * 11.71)) for s in (1, -1) for u i
 KEEP = [((B,), box(18.75, 5.6, 21.95, 8.8)), ((B,), box(18.75, -8.8, 21.95, -5.6))]
 KEEP += [((B,), box(*sorted((math.copysign(16.3, u), math.copysign(17.2, u)))[:1], min(s * 6.62, s * 8.02), max(math.copysign(16.3, u), math.copysign(17.2, u)), max(s * 6.62, s * 8.02)) if abs(u) > 16 else box(u - .5, min(s * 6.62, s * 8.02), u + .5, max(s * 6.62, s * 8.02))) for s in (1, -1) for u in GAPU]          # no copper below the drain bars but that of their own phase
 tap = lambda n, *z: SEGS.extend((n, B, .16, a, b) for a, b in zip(z, z[1:]))
-tap('VBAT_IN', (20.35, 5.35), (20.35, 5.58), (20.23, 5.7), (17.74, 5.7), (17.45, 5.99)); tap('VBAT', (20.35, 9.05), (20.35, 8.82), (20.2, 8.67), (17.72, 8.67), (17.48, 8.91))
+tap('VBAT_IN', (20.35, 5.35), (20.35, 5.64), (20.23, 5.76), (17.68, 5.76), (17.45, 5.99)); tap('VBAT', (20.35, 9.05), (20.35, 8.82), (20.2, 8.67), (17.72, 8.67), (17.48, 8.91))
 tap('VBAT_IN', (20.35, -5.35), (20.35, -5.74), (20.2, -5.89), (17.6, -5.89)); tap('VBAT', (20.35, -9.05), (20.35, -8.8), (20.2, -8.65), (17.71, -8.65), (17.6, -8.76))
 # ground pins of driver and controller straight into the exposed pad
 import geom, design as _d

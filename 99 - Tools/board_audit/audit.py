@@ -22,6 +22,7 @@ from shapely.strtree import STRtree
 import gerber
 
 INNER_2OZ = {'gap': .2, 'track': .15}                                              # boards with 2 oz inside: ESC 4-in-1
+VIA_PAD = .106                                                                    # same net, joined by the pour: no gap for the etching
 GAP, SAME, TRACK, DRILL, RING, EDGE, WALL, STROKE, WEB, EPS = .11, .106, .105, .2, .1, .25, .28, .15, .114, .0006
 
 
@@ -106,13 +107,13 @@ def audit(folder, jlc=False):
         tree, hits, inside = STRtree([g for g, _ in smd]), [], collections.Counter()
         for v, o in vias.items():
             d = o[0][0]
-            for i in tree.query(d.buffer(SAME)):
-                if smd[i][0].distance(d) < SAME - EPS:
+            for i in tree.query(d.buffer(VIA_PAD)):
+                if smd[i][0].distance(d) < VIA_PAD - EPS:
                     if any(smd[i][0] is h for h, _ in heat):
                         inside[smd[i][1]['pad']] += 1
                     else:
                         hits.append((smd[i][1]['pad'], round(smd[i][0].distance(d), 3), at(v)))
-        rule(l + ' via at an SMD pad', None, SAME, hits)
+        rule(l + ' via at an SMD pad', None, VIA_PAD, hits)
         if inside:
             print('       thermal pads with vias:', dict(inside))
     ring = [((g.bounds[2] - g.bounds[0]) / 2 - next((s for s, x, y in pth if math.dist((x + dx, y + dy), v) < .01), 0) / 2, at(v)) for v, o in vias.items() for g, _ in o[:1] for dx, dy in [shift(pth, vias)]]
@@ -158,7 +159,7 @@ def shift(pth, vias):
 
 
 if __name__ == '__main__':
-    if '--jlcpcb' in sys.argv: RING, WALL, TRACK, GAP, WEB = .075, .2, .15, .15, .2                               # order page 2027-01-01: 0.30 mm hole with 0.40 / 0.45 mm via; 0.20 mm between holes; answer of JLCPCB 2027-01-01 for 2 oz outside: track and gap 0.15, solder mask web 0.20 mm
+    if '--jlcpcb' in sys.argv: RING, WALL, TRACK, GAP, WEB, SAME = .075, .2, .15, .15, .2, .15                               # order page 2027-01-01: 0.30 mm hole with 0.40 / 0.45 mm via; 0.20 mm between holes; answer of JLCPCB 2027-01-01 for 2 oz outside: track and gap 0.15, solder mask web 0.20 mm
     res = {f: audit(f, '--jlcpcb' in sys.argv) for f in sys.argv[1:] if f != '--jlcpcb'}
     print('\nboards with findings:', {k.split('/')[-1]: v for k, v in res.items() if v} or 'none')
     sys.exit(any(res.values()))

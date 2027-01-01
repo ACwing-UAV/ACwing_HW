@@ -46,8 +46,8 @@ def free_for(net, r=.225, gap=.21):
     """Everything a new via of this net must stay away from, as one shape for its centre."""
     o = []
     for k, qs in PAD.items():
-        for u, v, w, h, ls in qs: o.append(box(u - w / 2, v - h / 2, u + w / 2, v + h / 2).buffer(r + (1.45 if k[0][0] == 'H' else .6 if k[0][:3] == 'FID' else .115 if net_of(k) == net else gap)))
-    o += [LineString([uv(a), uv(e)]).buffer(r + w / 2 + (.11 if n == net else gap)) for a, e, w, l, n in TR] + [Point(uv(p)).buffer(r + s / 2 + (.11 if n == net else gap)) for p, n, s, dr in VS]
+        for u, v, w, h, ls in qs: o.append(box(u - w / 2, v - h / 2, u + w / 2, v + h / 2).buffer(r + (1.45 if k[0][0] == 'H' else .6 if k[0][:3] == 'FID' else .16 if net_of(k) == net else gap)))
+    o += [LineString([uv(a), uv(e)]).buffer(r + w / 2 + (.16 if n == net else gap)) for a, e, w, l, n in TR] + [Point(uv(p)).buffer(r + s / 2 + (.16 if n == net else gap)) for p, n, s, dr in VS]
     o += [Polygon(poly).buffer(r + gap) for n, layers, prio, poly in pl.AREAS if n != net and prio >= 4] + [Polygon(b).buffer(r + gap) for n, b, _ in pl.BAREA.values() if n != net and n != 'GND']
     return unary_union(o).union(Polygon(pl.OUTL).buffer(5).difference(Polygon(pl.OUTL).buffer(-.78, join_style=2)))
 if STEP == 'boost':
@@ -57,15 +57,15 @@ if STEP == 'boost':
         c = Polygon(b).centroid; room = Polygon(b).buffer(-.225).difference(obs[n]); x0, y0, x1, y1 = Polygon(b).bounds; got = 0
         for i, j in sorted(((i, j) for i in range(math.ceil(x0 / .05), int(x1 / .05) + 1) for j in range(math.ceil(y0 / .05), int(y1 / .05) + 1)), key=lambda q: math.dist((q[0] * .05, q[1] * .05), (c.x, c.y))):
             q = Point(i * .05, j * .05)
-            if got < want and room.contains(q): via(q.x, q.y, n); got += 1; room = room.difference(q.buffer(.57)); obs = {m: o.union(q.buffer(.57 if m == n else .225 * 2 + .21)) for m, o in obs.items()}
+            if got < want and room.contains(q): via(q.x, q.y, n); got += 1; room = room.difference(q.buffer(.61)); obs = {m: o.union(q.buffer(.61 if m == n else .225 * 2 + .21)) for m, o in obs.items()}
         tot[r + '.' + k] = got
     save(); print('extra vias', tot); sys.exit()
 # stitching: a ground via wherever the outer pours are free
 R = .225; obs = []
 for k, qs in PAD.items():
-    for u, v, w, h, ls in qs: obs.append(box(u - w / 2, v - h / 2, u + w / 2, v + h / 2).buffer(R + (1.45 if k[0][0] == 'H' else .6 if k[0][:3] == 'FID' else .125 if net_of(k) == 'GND' else .2)))
-for a, c, w, l, n in TR: obs.append(LineString([uv(a), uv(c)]).buffer(R + w / 2 + (.11 if n == 'GND' else .2)))
-for p, n, s, dr in VS: obs.append(Point(uv(p)).buffer(R + s / 2 + (.13 if n == 'GND' else .2)))
+    for u, v, w, h, ls in qs: obs.append(box(u - w / 2, v - h / 2, u + w / 2, v + h / 2).buffer(R + (1.45 if k[0][0] == 'H' else .6 if k[0][:3] == 'FID' else .16 if net_of(k) == 'GND' else .2)))
+for a, c, w, l, n in TR: obs.append(LineString([uv(a), uv(c)]).buffer(R + w / 2 + (.16 if n == 'GND' else .2)))
+for p, n, s, dr in VS: obs.append(Point(uv(p)).buffer(R + s / 2 + (.16 if n == 'GND' else .2)))
 for n, layers, prio, poly in pl.AREAS:
     if n != 'GND' and prio >= 4: obs.append(Polygon(poly).buffer(R + .2))
 gnd = [unary_union([region([uv(q) for q in p]) for n, k, p in FILL if n == 'GND' and k == l]) for l in (0, LAST)]

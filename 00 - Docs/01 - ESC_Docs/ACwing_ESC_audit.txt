@@ -1,6 +1,6 @@
 == ACwing_ESC  46.00 x 44.00 mm
   ok   F_Cu gap between nets              min 0.150
-  ok   F_Cu gap inside a net              min 0.124
+  ok   F_Cu gap inside a net              min 0.174
   ok   F_Cu track width                   min 0.150
   ok   F_Cu copper to edge                min 0.299
   ok   In1_Cu gap between nets            min 0.200
@@ -20,7 +20,7 @@
   ok   In4_Cu track width                 min 0.160
   ok   In4_Cu copper to edge              min 0.299
   ok   B_Cu gap between nets              min 0.150
-  ok   B_Cu gap inside a net              min 0.115
+  ok   B_Cu gap inside a net              min 0.162
   ok   B_Cu track width                   min 0.150
   ok   B_Cu copper to edge                min 0.299
   ok   F_Cu via at an SMD pad             
@@ -44,6 +44,6 @@
   ok   B vias under the artwork           12 filled and capped
   ok   B solder mask web                  min 0.200
   ok   B legend to edge 0.15              
-  vias 814, holes {0.3: 814, 4.0: 4}
+  vias 812, holes {0.3: 812, 4.0: 4}
 
 boards with findings: none
