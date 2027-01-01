@@ -1,16 +1,17 @@
-ACwing ESC rev A - order notes for JLCPCB                          2026-12-31
+ACwing ESC rev A - order notes for JLCPCB                          2027-01-01
 FOR QUOTATION. Do not start production before our written release.
 
 BOARD
   Size                46 x 44 mm, corner radius 3.5 mm
   Layers              6
   Thickness           1.6 mm
-  Copper              outer 1 oz, inner 2 oz (all four inner layers)
-  Finish              ENIG
+  Copper              outer 2 oz, inner 2 oz (all four inner layers)
+  Stack-up            JLC061622-1080 (do not replace by -1080A, -2116 or -2116A without our approval)
+  Finish              ENIG (not OSP, not HASL)
   Solder mask         blue      Legend: white
   Via covering        epoxy filled and capped (all vias)
-  Smallest via        0.20 mm hole, 0.45 mm pad
-  Smallest track/gap  outer 0.130 / 0.118 mm, inner 0.160 / 0.200 mm
+  Smallest via        0.30 mm hole, 0.45 mm pad (option 0.3mm/(0.4/0.45mm))
+  Smallest track/gap  outer 0.150 / 0.150 mm, inner 0.160 / 0.200 mm
   Order number        remove the mark from the board
   Exposed copper      gold rim at the four corners: wanted
 
@@ -27,5 +28,6 @@ FILES
   ACwing_ESC_gerber.zip, _BoM.xlsx, _CPL.xlsx (same coordinates as the Gerber files), _assembly.pdf (pin 1 of every part)
 
 QUESTIONS
-  1. Stack-up for 6 layers, 1.6 mm, 2 oz inside: please send the thickness of every layer.
+  1. Confirmed in the chat on 2027-01-01: outer 0.150 / 0.150 mm, inner 0.160 / 0.200 mm track / gap, 0.20 mm hole to copper on all layers.
+     Solder mask webs are 0.20 mm: openings of the fine-pitch parts have the size of the pad. Please do not enlarge them.
   2. Copper of the same net is closer than 0.25 mm at some places on the outer layers (smallest 0.118 mm). A closed gap there does no harm. Accepted?

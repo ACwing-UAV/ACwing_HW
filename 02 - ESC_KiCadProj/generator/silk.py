@@ -9,7 +9,7 @@ sys.path[:0] = [HERE, os.path.join(HERE, '..', '..', '99 - Tools', 'artwork')]
 from art import *  # noqa
 
 SETUP = {'head': 3.4, 'capped': True, 'letter': 1.0}
-ARC = (-2, 92)                                        # one arc per hole towards the corner, 45 = outwards; MOSFETs and capacitors take the other sectors
+ARC = (28, 92)                                        # one arc per hole towards the corner, 45 = outwards; MOSFETs and capacitors take the other sectors
 MOTORS = ((1, 1, -1), (2, 1, 1), (3, -1, -1), (4, -1, 1))                    # number, side, front or rear
 
 
@@ -39,9 +39,9 @@ def terminals(a, n, first, side, v):
 
 
 def content(a):
-    # battery: the names stand upright on the inner side of their pads, both the same size (pads on the top only); FC in the same column and direction
-    a.wires(['J2'], 'BAT+', [pole('+', 1.15, 1.6), pole('+', 1.1, 1.5)], (17.7, -2.6), 'F', .5, rot=90)
-    a.wires(['J3'], 'BAT-', [pole('-', 1.15, 1.6), pole('-', 1.1, 1.5)], (17.7, -9.7), 'F', .5, rot=90)
+    # battery: the names stand upright on the inner side of their pads, both the same size; plus on the bottom, minus on the top
+    a.wires(['J2'], 'BAT+', [pole('+', 1.15, 1.6), pole('+', 1.1, 1.5), pole('+', 1.0, 1.4)], (17.75, 0), 'B', .9, rot=90)
+    a.wires(['J3'], 'BAT-', [pole('-', 1.15, 1.6), pole('-', 1.1, 1.5), pole('-', 1.0, 1.4)], (17.75, -3.45), 'F', .9, rot=90)
     # motors: between pads and edge, in the middle of the three pads, at the same place on both sides
     for s, first in (('F', 1), ('B', 4)):
         for n, su, sv in MOTORS:
@@ -49,7 +49,7 @@ def content(a):
             terminals(a, n, first, s, sv * 20.85)
     # link to the FC: pin 1 is at the rear end of the contacts, next to BAT+; its name on the card of the family stands at the front end, clear of the body
     a.pin_one(['J1'])
-    a.seek('card FC', [tag_small('FC', 1, h, .18, hi, e, g) for h, hi, e, g in ((1.1, 1.4, .38, .27), (1, 1.35, .38, .27), (1, 1.25, .38, .27), (1, 1.2, .36, .22))], [(19.55, 13.15), (19.6, 13.1), (19.5, 13.2)], 'F', .6, .05, rots=(0, 90))
+    a.seek('card FC', [tag_small('FC', 1, h, .18, hi, e, g) for h, hi, e, g in ((1.1, 1.4, .38, .27), (1, 1.35, .38, .27), (1, 1.25, .38, .27), (1, 1.2, .36, .22))], [(19.6, 15.1), (19.8, 15.2), (18.9, 15.6), (20.2, 16.4)], 'F', .6, .05, rots=(0, 90))
     logo_top(a)
     # programming pads, all on the bottom: C = SWCLK, D = SWDIO, with the number of the motor
     for n in (1, 2, 3, 4):

@@ -1,6 +1,6 @@
 (footprint "VQFN-24-1EP_4x4mm_P0.5mm" (version 20240108) (generator "acwing") (layer "F.Cu")
   (descr "TI RGE VQFN24, 4 x 4 x 1 mm, 0.5 mm pitch, exposed pad 2.45 mm = ground, vias filled and capped, paste on two thirds; courtyard = body + 0.07 mm, lands reach 2.25 mm")
-  (solder_mask_margin 0.03)
+  (solder_mask_margin 0.02)
   (attr smd)
   (fp_text reference "REF**" (at 0 -3.07) (layer "F.Fab") hide (effects (font (size 1 1) (thickness 0.15))))
   (fp_text value "VQFN-24-1EP_4x4mm_P0.5mm" (at 0 3.07) (layer "F.Fab") hide (effects (font (size 1 1) (thickness 0.15))))

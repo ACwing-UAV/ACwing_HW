@@ -14,7 +14,7 @@ from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 DC = json.load(open((WORK + '/dc.json'))); uv = lambda p: (p[0] - 150, 100 - p[1]); NX, NY = 46, 44; OUT = Polygon(plan.OUTL).difference(unary_union([Point(a * 15.25, b * 15.25).buffer(2) for a in (1, -1) for b in (1, -1)]))
-cell = [[box(-23 + i, -22 + j, -22 + i, -21 + j) for i in range(NX)] for j in range(NY)]; THK = [.035] + [.07] * (len(LAY) - 2) + [.035]; cu = np.zeros((NY, NX))
+cell = [[box(-23 + i, -22 + j, -22 + i, -21 + j) for i in range(NX)] for j in range(NY)]; THK = [.07] + [.061] * (len(LAY) - 2) + [.07]; cu = np.zeros((NY, NX))
 for l in range(len(LAY)):
     g = [region([uv(q) for q in p]) for n, k, p in FILL if k == l]; t = STRtree(g)
     for j in range(NY):
@@ -41,7 +41,7 @@ S = np.zeros((NY, NX)); [S.__setitem__((int(pos[r][1] + 22 + d), int(pos[r][0] +
 HOUSE = np.where(on & (np.abs(np.arange(NY)[:, None] - 21.5) < 5), 1., 0); HOUSE *= .6 / HOUSE.sum(); H12 = np.zeros((NY, NX)); h56 = np.array(DC['heat']); H12 += h56[6:50, 5:51]      # map of dc_check: 1 mm cells from x -28, v +28 downwards
 H12 = np.array(DC['heat'])[::-1][6:50, 5:51] * on; TOTCU = H12.sum()
 r_hot = lambda t: 1 + .0045 * (t - 25) + .6e-5 * np.maximum(t - 25, 0) ** 2; rho = lambda t: 1 + .0039 * (t - 50)
-FET = {'BSC016N06NS (60 V)': dict(r=1.4, qgd=13, qgs=22, qoss=81, qrr=78), 'BSC010N04LS6 (40 V)': dict(r=.95, qgd=7, qgs=17, qoss=88, qrr=60)}
+FET = {'ISC009N06NM6 (60 V)': dict(r=.74, qgd=20, qgs=28, qoss=137, qrr=66), 'BSC016N06NS (60 V)': dict(r=1.4, qgd=13, qgs=22, qoss=81, qrr=78), 'BSC010N04LS6 (40 V)': dict(r=.95, qgd=7, qgs=17, qoss=88, qrr=60)}
 def loss(i, d, f, fsw, tf, tm, T=None):
     """Loss map (W per cell) for motor current i at duty d; the current from the battery is i d."""
     t_sw = (f['qgd'] + .4 * f['qgs']) * 1e-9; sw = 0 if d >= .999 else fsw * (25.2 * i * t_sw * (.5 / .39 + .5 / .50) + 25.2 * (f['qoss'] + f['qrr']) * 1e-9 + 2 * 300e-9 * .8 * i)

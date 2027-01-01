@@ -10,7 +10,7 @@ from boardfile import *
 BOARD, STEP = sys.argv[1:3]; NS = uuid.UUID('5b0e1f0c-7c55-4a63-9f43-61a4f1f0e0%02d' % {'plan': 0, 'apply': 1, 'stitch': 2, 'boost': 3}[STEP]); W = WORK
 uv = lambda p: (p[0] - 150, 100 - p[1]); new = []; uid = lambda: str(uuid.uuid5(NS, str(len(new))))
 def seg(n, a, b, w, l): new.append('\t(segment (start %.4f %.4f) (end %.4f %.4f) (width %g) (layer "%s") (net "%s") (uuid "%s"))' % (150 + a[0], 100 - a[1], 150 + b[0], 100 - b[1], w, l, n, uid()))
-def via(u, v, n='GND', size=.45, drill=.2): new.append('\t(via (at %.4f %.4f) (size %g) (drill %g) (layers "F.Cu" "B.Cu") (remove_unused_layers yes) (keep_end_layers yes) (net "%s") (uuid "%s"))' % (150 + u, 100 - v, size, drill, n, uid()))
+def via(u, v, n='GND', size=.45, drill=.3): new.append('\t(via (at %.4f %.4f) (size %g) (drill %g) (layers "F.Cu" "B.Cu") (remove_unused_layers yes) (keep_end_layers yes) (net "%s") (uuid "%s"))' % (150 + u, 100 - v, size, drill, n, uid()))
 def save():
     i = T.rindex('\n)'); m = T.rfind('\n\t(embedded_fonts'); i = m if m > 0 else i; t = '\n'.join(new)
     t = re.sub(r'\t\((segment|via) (.*)\)$', lambda m: '\t(%s\n%s\n\t)' % (m[1], '\n'.join('\t\t' + x for x in re.findall(r'\((?:[^()]|\([^()]*\))*\)', m[2]))), t, flags=re.M); open(BOARD, 'w').write(T[:i] + '\n' + t + T[i:])
@@ -70,6 +70,7 @@ for n, layers, prio, poly in pl.AREAS:
     if n != 'GND' and prio >= 4: obs.append(Polygon(poly).buffer(R + .2))
 gnd = [unary_union([region([uv(q) for q in p]) for n, k, p in FILL if n == 'GND' and k == l]) for l in (0, LAST)]
 obs.append(Polygon(pl.OUTL).buffer(5).difference(Polygon(pl.OUTL).buffer(-1.12, join_style=2)))                    # rim strip without vias: gold rim and white echo
+obs += [Polygon(pl.OUTL).difference(Polygon(pl.OUTL).buffer(-1.36)).intersection(box(*sorted((sx * 17.5, sx * 23))[:1], *sorted((sy * 16.5, sy * 22))[:1], sorted((sx * 17.5, sx * 23))[1], sorted((sy * 16.5, sy * 22))[1])) for sx in (1, -1) for sy in (1, -1)]      # the echo runs deeper round the corners
 obs += [Point(sx * 15.25, sy * 15.25).buffer(4.95).difference(Point(sx * 15.25, sy * 15.25).buffer(3.45)) for sx in (1, -1) for sy in (1, -1)]                  # gold rotor arcs round the holes
 free = gnd[0].buffer(-.24).union(gnd[1].buffer(-.24)).difference(unary_union(obs)); have = [uv(p) for p, n in VI if n == 'GND']; step = .25
 for i in range(-92, 93):

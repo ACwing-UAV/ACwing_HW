@@ -1,6 +1,6 @@
 (footprint "QFN-28-1EP_4x4mm_P0.4mm" (version 20240108) (generator "acwing") (layer "F.Cu")
   (descr "AT32F421 QFN28, 4 x 4 x 0.75 mm, 0.4 mm pitch, lead 0.2 x 0.4 mm, exposed pad 2.4 mm = ground, vias filled and capped, paste on two thirds; courtyard = body + 0.07 mm, lands reach 2.25 mm")
-  (solder_mask_margin 0.03)
+  (solder_mask_margin -0.001)
   (attr smd)
   (fp_text reference "REF**" (at 0 -3.07) (layer "F.Fab") hide (effects (font (size 1 1) (thickness 0.15))))
   (fp_text value "QFN-28-1EP_4x4mm_P0.4mm" (at 0 3.07) (layer "F.Fab") hide (effects (font (size 1 1) (thickness 0.15))))

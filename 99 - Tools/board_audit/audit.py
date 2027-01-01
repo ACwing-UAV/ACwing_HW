@@ -158,6 +158,7 @@ def shift(pth, vias):
 
 
 if __name__ == '__main__':
+    if '--jlcpcb' in sys.argv: RING, WALL, TRACK, GAP, WEB = .075, .2, .15, .15, .2                               # order page 2027-01-01: 0.30 mm hole with 0.40 / 0.45 mm via; 0.20 mm between holes; answer of JLCPCB 2027-01-01 for 2 oz outside: track and gap 0.15, solder mask web 0.20 mm
     res = {f: audit(f, '--jlcpcb' in sys.argv) for f in sys.argv[1:] if f != '--jlcpcb'}
     print('\nboards with findings:', {k.split('/')[-1]: v for k, v in res.items() if v} or 'none')
     sys.exit(any(res.values()))

@@ -13,10 +13,10 @@ LN = ('F.Cu', 'B.Cu', 'In3.Cu', 'In4.Cu') + ('In2.Cu',)                       # 
 LI = {l: i for i, l in enumerate(LN)}; ALL = range(len(LN)); PLANE = ('GND', 'VBAT'); H = .05
 WIDTH = {'GND': .25, 'VBAT': .3, 'V10': .2, '3V3': .15, 'SNS_P': .15, 'SNS_N': .15}
 for _n in {n for p in d.PARTS.values() for n in p['pins'].values() if n}:
-    if re.match(r'(G[HL]|D[HL]|BS)[ABC]\d|M\d[ABC]$', _n): WIDTH[_n] = .2
+    if re.match(r'(G[HL]|D[HL]|BS)[ABC]\d|M\d[ABC]$', _n): WIDTH[_n] = .18
     if _n[:3] == 'SW_': WIDTH[_n] = .3
-def width(n, l): return max(WIDTH.get(n, .13), float(os.environ.get('IWID', .16)) if l >= 2 else 0)                 # JLCPCB, 2 oz inside: 0.15 or 0.16 mm, their pages differ
-def clr(n): return .13 if re.match(r'(VBAT|SW_|CB_|M\d[ABC]$|G[HL][ABC]|D[HL][ABC]|BS)', n) else .12
+def width(n, l): return max(WIDTH.get(n, .15), float(os.environ.get('IWID', .16)) if l >= 2 else 0)                 # JLCPCB, 2 oz inside: 0.15 or 0.16 mm, their pages differ
+def clr(n): return .15                                                            # JLCPCB, multilayer, 2 oz outside: 0.15 / 0.15 mm
 IGAP = float(os.environ.get('IGAP', .217))                                                                      # 0.20 mm gap on the inner layers; tracks are 0.16 mm wide there, the classes count 0.13
 EPAD = {('U%d1' % k, '29') for k in range(1, 5)} | {('U%d2' % k, '25') for k in range(1, 5)}
 PORT = {'3V3': 1.6, 'V10': -1.6, 'CUR': 2.4, 'VSNS': 2.8, 'TLM': -2.4, 'M4': 3.4, 'M3': -3.4, 'M2': 3.0, 'M1': -3.0}      # In3: where the common lines cross the borders of the halves
