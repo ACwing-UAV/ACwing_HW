@@ -27,8 +27,8 @@ ASSEMBLY
 FILES
   ACwing_ESC_gerber.zip, _BoM.xlsx, _CPL.xlsx (same coordinates as the Gerber files), _assembly.pdf (pin 1 of every part)
 
-QUESTIONS
+AGREED WITH JLCPCB (chat, 2027-01-01)
   1. Confirmed in the chat on 2027-01-01: outer 0.150 / 0.150 mm, inner 0.160 / 0.200 mm track / gap, 0.20 mm hole to copper on all layers.
      Solder mask webs are 0.20 mm: openings of the fine-pitch parts have the size of the pad. Please do not enlarge them.
-  2. Separate pieces of the same net are 0.162 mm apart or more on the 2 oz layers; 5 places are below the 0.25 mm of your list. A closed gap there does no harm. Accepted?
-  3. The pads of the four QFN28 (0.4 mm pitch) are 0.20 mm wide, 0.20 mm apart. Accepted with 2 oz?
+  2. Separate pieces of the same net are 0.162 mm apart or more on the 2 oz layers; 5 places are below the 0.25 mm of your list. Accepted.
+  3. The pads of the four QFN28 (0.4 mm pitch) are 0.20 mm wide, 0.20 mm apart, with 2 oz. Accepted.

@@ -125,7 +125,7 @@ INA240A3PW (tube) stays the approved alternative for the amplifier: same chip an
 | Hole to copper, inside / outside | 0.200 / 0.244 mm | 0.20 |
 | Copper to edge | 0.30 mm | 0.20 |
 | Pads of different nets, mask web | 0.20, 0.20 mm | 0.15, 0.20 for 2 oz (JLCPCB chat, 2027-01-01). Openings of the fine-pitch parts are as large as the pad, test pads open to 0.79 mm |
-| Copper of the same net, separate pieces | **0.162 mm**, 5 places below 0.25, one of them inside (0.203 mm); narrow notches inside one piece of copper remain, harmless when they close | 0.15 for 2 oz; the page lists 0.25 for same-net tracks: question in the order notes |
+| Copper of the same net, separate pieces | **0.162 mm**, 5 places below 0.25, one of them inside (0.203 mm); narrow notches inside one piece of copper remain, harmless when they close | 0.15 for 2 oz; the page lists 0.25 for same-net tracks: accepted by JLCPCB, 2027-01-01 |
 | Copper of mirrored layers | 4, 6 and 12 % apart | 30 % |
 | Parts over the edge | none | only J1 allowed |
 
@@ -148,7 +148,7 @@ Current per motor, all four together, 6S, 40 °C air (corrected model of `ACwing
 ## 5. Open points
 
 1. **Switching spikes are simulated, not measured.** ngspice with diode recovery gives 46 V at 30 A and 6S with the present gate resistors (not simulated for the ISC009N06NM6) (high side 10 Ω, low side 3.3 Ω: do not raise the low side), and a phase edge of 2–4 V/ns where TI recommends 2 V/ns for the driver. Measure both on the first board: the low-side drain must stay below 54 V. No snubbers are fitted.
-2. JLCPCB still has to confirm the 5 places with 0.16 to 0.20 mm between copper of the same net (the page lists 0.25 mm). Compared with the whole capability page on 2027-01-01: every other value is met; the 0.20 mm wide pads of the QFN28 (0.4 mm pitch) are below the listed smallest SMD pad of 0.25 mm and cannot be wider.
+2. **Closed on 2027-01-01, accepted by JLCPCB in the chat:** the 5 places with 0.16 to 0.20 mm between copper of the same net (the page lists 0.25 mm) and the 0.20 mm wide pads of the QFN28. Compared with the whole capability page on 2027-01-01: every other value is met; the 0.20 mm wide pads of the QFN28 (0.4 mm pitch) are below the listed smallest SMD pad of 0.25 mm and cannot be wider.
 3. **Lands against the makers' data sheets (2026-12-31, tables read as text):** AT32F421 QFN28 (body 4.0, lead 0.20 × 0.40, pad 2.40 mm), DRV8300 RGE0024B (pads 0.25 × 0.60 on 3.8 mm, pad 2.45 mm), CSS2H-2512 (pads 1.80 × 3.40, gap 3.40 mm) and ANR4018 (terminals 1.1 × 3.3, gap 1.8 mm) **fit**. None of them has metal that sticks out of the body. For TVS, SOD-123F, SOT-23-6 and TSSOP-8 the KiCad lands are used; not compared with drawings.
    **BSC016N06NS: compared with the drawing and corrected.** Before, the drain bars of two phases were about 0.05 mm apart, battery vias lay below them, and phase vias reached below the source metal.
    **Closed on 2026-12-31 with data sheet rev. 2.6 (2024, PG-TDSON-8-U04):** the total width across the bars is dimensioned there, D3 = 4.80–5.15 mm. On 5.60 mm pitch at least 0.45 mm stay between the bars of neighbouring phases; the largest body (5.35 mm) leaves 0.25 mm. The older drawing (rev. 2.5) shows 5.40 mm, 0.2 mm gap, also acceptable. Lands and stencil are the same in both. Look at the gaps on the first boards.
