@@ -4,13 +4,13 @@ FOR QUOTATION. Do not start production before our written release.
 BOARD (the same for both makers)
   Size                21 x 25 mm, corner radius 1.5 mm
   Layers, thickness   2, 1.0 mm, 1 oz
-  Finish              ENIG
+  Finish              OSP (not HASL)
   Solder mask         black     Legend: white, both sides
   Vias                0.20 mm hole, 0.50 mm pad (0.46 mm where there is no room), tented on both sides
   Smallest track/gap  0.130 / 0.120 mm
   Holes               2 x 2.2 mm plated
   Order number        remove the mark from the board
-  Exposed copper      gold rim: wanted
+  Exposed copper      bare rim: wanted, may turn brown
 
 ASSEMBLY
   Machine             top side only, 29 parts

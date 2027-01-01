@@ -202,11 +202,11 @@ One layout for PCBWay and JLCPCB; **PCBWay is advised for the first lot**, becau
 | Item | Value |
 |---|---|
 | Board | 46 × 46 mm, 4 layers, **1.0 mm**, 35 µm outside, 15 µm inside |
-| Surface | **ENIG**, **black** mask (since 2027-01-01), white legend |
+| Surface | **OSP**, **black** mask, white legend (owner, 2027-01-01). Test and buzzer pads get paste and come tinned; the bare rim and arcs turn brown with time: looks only |
 | Class | gap ≥ 0.11 mm, track ≥ 0.12 mm, vias **0.46 / 0.20 mm** (ring 0.130 mm) |
 | Assembly | both sides; X-ray of U1, U5–U8, U13 |
 
-Ask PCBWay to confirm: the 0.130 mm ring (advanced class, 5 mil = 0.127 mm) and the 0.110 mm gaps; the panel (rails, routed, no V-score, no tab at U13, J1–J8 or the gold rim); the side order, with L1, L2 and J6 on the bottom.
+Ask PCBWay to confirm: the 0.130 mm ring (advanced class, 5 mil = 0.127 mm) and the 0.110 mm gaps; the panel (rails, routed, no V-score, no tab at U13, J1–J8 or the bare rim); the side order, with L1, L2 and J6 on the bottom.
 
 Confirm before ordering, no substitutes without asking:
 - **STM32H743VIT6**, **STM32WB5MMGH6TR**, LPS22DFTR: stock.

@@ -4,20 +4,21 @@ FOR QUOTATION. Do not start production before our written release.
 BOARD (the same for both makers)
   Size                46 x 46 mm, corner radius 3.5 mm
   Layers, thickness   4, 1.0 mm, copper 35 um outside, 15 um inside
-  Finish              ENIG
+  Finish              OSP (not HASL)
   Solder mask         black     Legend: white, both sides
   Vias                468, 0.20 mm hole, 0.46 mm pad, tented on both sides
   Smallest track/gap  0.120 / 0.110 mm; copper of the same net 0.25 mm
   Holes               4 x 4.0 mm not plated
   Holes per area      about 222 000 per m2
   Order number        remove the mark from the board
-  Exposed copper      gold rim and gold arcs: wanted
+  Exposed copper      bare rim and arcs: wanted, may turn brown
 
 ASSEMBLY
   Service             both sides, 191 parts (93 top, 98 bottom), all by machine
   Order of the sides  BOTTOM LAST: L1 (5.2 mm high), L2 and J6 must not hang during the second reflow
+  Test, buzzer pads   no part, but PRINT PASTE on them as in the paste layers
   Panel               at least 70 x 70 mm with rails and three fiducials on the rails, break-off tabs, no V-cut.
-                      No tab at U13, at J1 to J8 or on the gold rim. J7 (USB) and the card of J8 stand over the edge
+                      No tab at U13, at J1 to J8 or on the bare rim. J7 (USB) and the card of J8 stand over the edge
   X-ray               U1, U5 to U8, U13
   U13                 radio module: machine only, moisture level as the maker states
   U7                  barometer with a hole in the lid: no washing, no spray, no air jet

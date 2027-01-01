@@ -83,5 +83,11 @@
 		(layers "F.Cu" "F.Mask")
 		(uuid "8a03cd79-fadf-4c81-9b59-724c470e191a")
 	)
+	(pad "" smd circle
+		(at 0 0)
+		(size 1.1 1.1)
+		(layers "F.Paste")
+		(uuid "c2174af9-6f09-4f81-b110-8ed2737e72fc")
+	)
 	(embedded_fonts no)
 )
