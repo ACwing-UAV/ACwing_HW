@@ -1281,6 +1281,175 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "ACwing_ESC:BSC016N06NS"
+			(pin_names
+				(offset 0.762)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "BSC016N06NS"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "BSC016N06NS"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "BSC016N06NS_0_1"
+				(rectangle
+					(start -12.7 7.62)
+					(end 12.7 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "BSC016N06NS_1_1"
+				(pin passive line
+					(at -15.24 5.08 0)
+					(length 2.54)
+					(name "S"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 2.54 0)
+					(length 2.54)
+					(name "S"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 0 0)
+					(length 2.54)
+					(name "S"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15.24 2.54 180)
+					(length 2.54)
+					(name "G"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15.24 5.08 180)
+					(length 2.54)
+					(name "D"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "ACwing_ESC:C"
 			(pin_numbers
 				(hide yes)
@@ -1956,175 +2125,6 @@
 						)
 					)
 					(number "25"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "ACwing_ESC:ISC009N06NM6"
-			(pin_names
-				(offset 0.762)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "ISC009N06NM6"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "ISC009N06NM6"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "ISC009N06NM6_0_1"
-				(rectangle
-					(start -12.7 7.62)
-					(end 12.7 -2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "ISC009N06NM6_1_1"
-				(pin passive line
-					(at -15.24 5.08 0)
-					(length 2.54)
-					(name "S"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -15.24 2.54 0)
-					(length 2.54)
-					(name "S"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -15.24 0 0)
-					(length 2.54)
-					(name "S"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 15.24 2.54 180)
-					(length 2.54)
-					(name "G"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 15.24 5.08 180)
-					(length 2.54)
-					(name "D"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-					(number "5"
 						(effects
 							(font
 								(size 1 1)
@@ -7136,7 +7136,7 @@
 		)
 	)
 	(symbol
-		(lib_id "ACwing_ESC:ISC009N06NM6")
+		(lib_id "ACwing_ESC:BSC016N06NS")
 		(at 58.42 363.22 0)
 		(unit 1)
 		(body_style 1)
@@ -7156,7 +7156,7 @@
 				)
 			)
 		)
-		(property "Value" "ISC009N06NM6"
+		(property "Value" "BSC016N06NS"
 			(at 58.42 354.8 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7198,7 +7198,7 @@
 				)
 			)
 		)
-		(property "MPN" "ISC009N06NM6ATMA1"
+		(property "MPN" "BSC016N06NSATMA1"
 			(at 58.42 363.22 0)
 			(hide yes)
 			(show_name no)
@@ -7209,7 +7209,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C43317107"
+		(property "LCSC" "C454269"
 			(at 58.42 363.22 0)
 			(hide yes)
 			(show_name no)
@@ -8689,7 +8689,7 @@
 		)
 	)
 	(symbol
-		(lib_id "ACwing_ESC:ISC009N06NM6")
+		(lib_id "ACwing_ESC:BSC016N06NS")
 		(at 144.78 396.24 0)
 		(unit 1)
 		(body_style 1)
@@ -8709,7 +8709,7 @@
 				)
 			)
 		)
-		(property "Value" "ISC009N06NM6"
+		(property "Value" "BSC016N06NS"
 			(at 144.78 387.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8751,7 +8751,7 @@
 				)
 			)
 		)
-		(property "MPN" "ISC009N06NM6ATMA1"
+		(property "MPN" "BSC016N06NSATMA1"
 			(at 144.78 396.24 0)
 			(hide yes)
 			(show_name no)
@@ -8762,7 +8762,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C43317107"
+		(property "LCSC" "C454269"
 			(at 144.78 396.24 0)
 			(hide yes)
 			(show_name no)
@@ -9013,7 +9013,7 @@
 		)
 	)
 	(symbol
-		(lib_id "ACwing_ESC:ISC009N06NM6")
+		(lib_id "ACwing_ESC:BSC016N06NS")
 		(at 58.42 429.26 0)
 		(unit 1)
 		(body_style 1)
@@ -9033,7 +9033,7 @@
 				)
 			)
 		)
-		(property "Value" "ISC009N06NM6"
+		(property "Value" "BSC016N06NS"
 			(at 58.42 420.84 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9075,7 +9075,7 @@
 				)
 			)
 		)
-		(property "MPN" "ISC009N06NM6ATMA1"
+		(property "MPN" "BSC016N06NSATMA1"
 			(at 58.42 429.26 0)
 			(hide yes)
 			(show_name no)
@@ -9086,7 +9086,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C43317107"
+		(property "LCSC" "C454269"
 			(at 58.42 429.26 0)
 			(hide yes)
 			(show_name no)
@@ -9235,7 +9235,7 @@
 		)
 	)
 	(symbol
-		(lib_id "ACwing_ESC:ISC009N06NM6")
+		(lib_id "ACwing_ESC:BSC016N06NS")
 		(at 58.42 396.24 0)
 		(unit 1)
 		(body_style 1)
@@ -9255,7 +9255,7 @@
 				)
 			)
 		)
-		(property "Value" "ISC009N06NM6"
+		(property "Value" "BSC016N06NS"
 			(at 58.42 387.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9297,7 +9297,7 @@
 				)
 			)
 		)
-		(property "MPN" "ISC009N06NM6ATMA1"
+		(property "MPN" "BSC016N06NSATMA1"
 			(at 58.42 396.24 0)
 			(hide yes)
 			(show_name no)
@@ -9308,7 +9308,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C43317107"
+		(property "LCSC" "C454269"
 			(at 58.42 396.24 0)
 			(hide yes)
 			(show_name no)
@@ -9532,7 +9532,7 @@
 		)
 	)
 	(symbol
-		(lib_id "ACwing_ESC:ISC009N06NM6")
+		(lib_id "ACwing_ESC:BSC016N06NS")
 		(at 144.78 363.22 0)
 		(unit 1)
 		(body_style 1)
@@ -9552,7 +9552,7 @@
 				)
 			)
 		)
-		(property "Value" "ISC009N06NM6"
+		(property "Value" "BSC016N06NS"
 			(at 144.78 354.8 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9594,7 +9594,7 @@
 				)
 			)
 		)
-		(property "MPN" "ISC009N06NM6ATMA1"
+		(property "MPN" "BSC016N06NSATMA1"
 			(at 144.78 363.22 0)
 			(hide yes)
 			(show_name no)
@@ -9605,7 +9605,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C43317107"
+		(property "LCSC" "C454269"
 			(at 144.78 363.22 0)
 			(hide yes)
 			(show_name no)
@@ -9652,7 +9652,7 @@
 		)
 	)
 	(symbol
-		(lib_id "ACwing_ESC:ISC009N06NM6")
+		(lib_id "ACwing_ESC:BSC016N06NS")
 		(at 144.78 429.26 0)
 		(unit 1)
 		(body_style 1)
@@ -9672,7 +9672,7 @@
 				)
 			)
 		)
-		(property "Value" "ISC009N06NM6"
+		(property "Value" "BSC016N06NS"
 			(at 144.78 420.84 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9714,7 +9714,7 @@
 				)
 			)
 		)
-		(property "MPN" "ISC009N06NM6ATMA1"
+		(property "MPN" "BSC016N06NSATMA1"
 			(at 144.78 429.26 0)
 			(hide yes)
 			(show_name no)
@@ -9725,7 +9725,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C43317107"
+		(property "LCSC" "C454269"
 			(at 144.78 429.26 0)
 			(hide yes)
 			(show_name no)

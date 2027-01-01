@@ -72,6 +72,6 @@ if __name__ == '__main__':
         for fsw in (24e3, 48e3):
             print('%s, %2.0f kHz, 6S: A per motor, all four, 40 C air' % (n, fsw / 1e3), ' | '.join('%d C: wash %.1f, closed %.1f' % (tm, limit(f, fsw, 45, 40, tm), limit(f, fsw, 25, 40, tm)) for tm in (85, 105)))
         print('   full throttle from 40 to 110 C: ' + ', '.join('%d A %.1f s (MOSFETs %.1f s)' % ((i,) + seconds(i, f, 48e3)) for i in (45, 55, 60)), '| the same without the heat capacity of the shunts: 55 A %.1f s' % seconds(55, f, 48e3, cap=CAP0)[0], '| from 70 C: ' + ', '.join('%d A %.1f s (%.1f s)' % ((i,) + seconds(i, f, 48e3, t0=70)) for i in (45, 55, 60)))
-    f = FET['ISC009N06NM6 (60 V)']; fac = factorized((G + diags(2 * 45 * A)).tocsc()); p, _ = loss(12, 1, f, 48e3, 90, 80); m = np.zeros((NY, NX)); m[on] = 40 + fac(p[on]); j, i = np.unravel_index(m.argmax(), m.shape); print('hottest place at 12 A, full throttle: %.0f C at (%.1f, %.1f)' % (m.max(), i - 22.5, j - 21.5))
-    f = FET['ISC009N06NM6 (60 V)']; fac = factorized((G + diags(2 * 45 * A)).tocsc())
+    f = FET['BSC016N06NS (60 V)']; fac = factorized((G + diags(2 * 45 * A)).tocsc()); p, _ = loss(12, 1, f, 48e3, 90, 80); m = np.zeros((NY, NX)); m[on] = 40 + fac(p[on]); j, i = np.unravel_index(m.argmax(), m.shape); print('hottest place at 12 A, full throttle: %.0f C at (%.1f, %.1f)' % (m.max(), i - 22.5, j - 21.5))
+    f = FET['BSC016N06NS (60 V)']; fac = factorized((G + diags(2 * 45 * A)).tocsc())
     for i in (6.9, 8.5): print('Mech B1 %.1f A: hottest place %.0f C, junction %.0f C, loss %.1f W (wash, 40 C air)' % ((i,) + max(steady(i, d, f, 48e3, 45, 40, fac) for d in (1, .95, .9))))

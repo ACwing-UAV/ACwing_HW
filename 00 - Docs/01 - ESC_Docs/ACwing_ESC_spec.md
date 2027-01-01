@@ -32,12 +32,12 @@
 |---|---|---|
 | Controller, 4 × | AT32F421G8U7 | NRST open (pull-up inside, no copper on the pin) |
 | Gate driver, 4 × | TI DRV8300DRGER | MODE and DT to ground; inputs pulled down inside: gates stay off while the controller is in reset or without 3.3 V |
-| MOSFET, 24 × | Infineon **ISC009N06NM6, 60 V, 0.74 mΩ typ.** (since 2027-01-01) | same lands and paste in the data sheet as for BSC016N06NS (1.4 mΩ), which stays the drop-in replacement: 10.5 instead of 10.0 A continuous, 7.0 instead of 8.4 s at 4 × 45 A. One type per order |
+| MOSFET, 24 × | Infineon **BSC016N06NS, 60 V, 1.4 mΩ typ.** | chosen for the first prototype (2027-01-01): about 15 to 20 USD per board against 130 USD. Later option with the same lands and paste: ISC009N06NM6, 0.74 mΩ, 8.4 instead of 7.0 s at 4 × 45 A, 10.0 instead of 10.5 A continuous; decide after measuring. One type per order |
 | Gate resistors | **high side 10 Ω**, low side 3.3 Ω (12 each) | simulated with ngspice at 25.2 V, 2026-12-31: voltage peak at the low-side MOSFET 46 V instead of 60 V at 30 A, 58 V instead of avalanche at 60 A; costs 0.2 W at 4 × 7 A. A trend, not a measurement |
 | Bleeder | R8 15 kΩ 0603 | empties the bus below 2 V within 20 s after unplugging; 42 mW at 25.2 V |
-| Bootstrap | 220 nF | ripple 0.7 V |
+| Bootstrap | 220 nF | ripple 0.5 V |
 | Back-EMF | arrays 22k / 2.2k / 10k, 100 pF at the divider | 11:1, 2.29 V at 25.2 V, 3.8 V during a 42 V clamp |
-| Supplies | 2 × TI LMR16006X, 33 µH | 10.0 V and 3.30 V; 110 mA gate current at 48 kHz, 300 mA at 128 kHz |
+| Supplies | 2 × TI LMR16006X, 33 µH | 10.0 V and 3.30 V; 82 mA gate current at 48 kHz, 218 mA at 128 kHz |
 | Current | 2 × 0.2 mΩ, INA240A3 | **10 mV/A**, 0 V at 0 A, range 315 A, offset 0.25 A (since 2027-01-01, before 15 mV/A) |
 | Protection | SMBJ26A | clamps at 42 V: below the limits of MOSFET (60 V), regulator (60 V), driver (85 V), amplifier (80 V); **not** safe for the 40 V MOSFET |
 
@@ -47,8 +47,8 @@ At 3S the gate supply follows the battery: about 7.5 V at the gate at 9 V. Below
 
 | Part | LCSC | Stock |
 |---|---|---|
-| ISC009N06NM6ATMA1 | C43317107 | **26 at JLCPCB, pre-order, about 5.4 USD** (1 Jan): enough for one board. DigiKey 2 068, factory lead time 52 weeks. Secure 24 per board before ordering |
-| BSC016N06NSATMA1, replacement | C454269 | 9 974 (28 Dec) |
+| BSC016N06NSATMA1 | C454269 | 9 967 (1 Jan), 0.84 USD from 10, 0.62 USD from 100 |
+| ISC009N06NM6ATMA1, later option, not in the BoM | C43317107 | 26, pre-order, about 5.4 USD (1 Jan) |
 | AT32F421G8U7 | C2765098 | 6 430 (29 Dec) |
 | DRV8300DRGER | C3655801 | 64 223 (29 Dec) |
 | LMR16006XDDCR | C87080 | 55 773 (30 Dec) |
@@ -129,17 +129,17 @@ INA240A3PW (tube) stays the approved alternative for the amplifier: same chip an
 | Copper of mirrored layers | 4, 6 and 12 % apart | 30 % |
 | Parts over the edge | none | only J1 allowed |
 
-Current per motor, all four together, 6S, 40 °C air (corrected model of `ACwing_ESC_current_study.md`, ISC009N06NM6, 2 oz outside):
+Current per motor, all four together, 6S, 40 °C air (corrected model of `ACwing_ESC_current_study.md`, BSC016N06NS, 2 oz outside):
 
 | Case | 24 kHz | 48 kHz |
 |---|---|---|
-| 85 °C, propeller wash / closed stack | **10.0 / 5.8 A** | not run again |
-| 125 °C at the junction, air 25 °C, wash / closed | 18.0 / 11.7 A | not run |
+| 85 °C, propeller wash / closed stack | **10.5 / 6.5 A** | not run again |
+| 125 °C at the junction, air 25 °C, wash / closed | 17.7 / 12.0 A (before the move of BAT−) | not run |
 
 | Full throttle from 40 to 110 °C | 45 A | 55 A | 60 A |
 |---|---|---|---|
-| hottest place (shunts and BAT+) | **8.4 s** | 4.9 s | 3.9 s |
-| MOSFETs | 12.9 s | not noted | not noted |
+| hottest place (shunts and BAT+) | **7.0 s** | 4.3 s | 3.4 s |
+| MOSFETs | 9.4 s | not noted | not noted |
 
 - Until 2026-12-31 (J1 in front of both pads on the top, same model): 9.0 / 5.8 A and 1.5 s at 45 A. Studies: `ACwing_ESC_revA_entry_study.md`.
 - Mech B1 at 6.9 A: 72 °C, at 8.5 A: 82 °C (48 kHz, wash). "Closed stack" assumes slowly moving air (25 W/m²K). **In still air (10 W/m²K) only 3.1 A at 24 kHz and 1.1 A at 48 kHz: use 24 kHz and make sure of air flow, both.**
@@ -147,7 +147,7 @@ Current per motor, all four together, 6S, 40 °C air (corrected model of `ACwing
 
 ## 5. Open points
 
-1. **Switching spikes are simulated, not measured.** ngspice with diode recovery gives 46 V at 30 A and 6S for the former BSC016N06NS with the present gate resistors, **not repeated for the ISC009N06NM6** (recovery charge 66 nC at 100 A/µs as before, but 265 nC at 1000 A/µs: the spikes can be higher) (high side 10 Ω, low side 3.3 Ω: do not raise the low side), and a phase edge of 2–4 V/ns where TI recommends 2 V/ns for the driver. Measure both on the first board: the low-side drain must stay below 54 V. No snubbers are fitted.
+1. **Switching spikes are simulated, not measured.** ngspice with diode recovery gives 46 V at 30 A and 6S with the present gate resistors (not simulated for the ISC009N06NM6) (high side 10 Ω, low side 3.3 Ω: do not raise the low side), and a phase edge of 2–4 V/ns where TI recommends 2 V/ns for the driver. Measure both on the first board: the low-side drain must stay below 54 V. No snubbers are fitted.
 2. JLCPCB must confirm: 0.16 mm track and 0.20 mm gap there, 0.20 mm hole to copper, and the 9 places with less than 0.25 mm between copper of the same net.
 3. **Lands against the makers' data sheets (2026-12-31, tables read as text):** AT32F421 QFN28 (body 4.0, lead 0.20 × 0.40, pad 2.40 mm), DRV8300 RGE0024B (pads 0.25 × 0.60 on 3.8 mm, pad 2.45 mm), CSS2H-2512 (pads 1.80 × 3.40, gap 3.40 mm) and ANR4018 (terminals 1.1 × 3.3, gap 1.8 mm) **fit**. None of them has metal that sticks out of the body. For TVS, SOD-123F, SOT-23-6 and TSSOP-8 the KiCad lands are used; not compared with drawings.
    **BSC016N06NS: compared with the drawing and corrected.** Before, the drain bars of two phases were about 0.05 mm apart, battery vias lay below them, and phase vias reached below the source metal.
