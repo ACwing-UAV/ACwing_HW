@@ -6,7 +6,7 @@
 |---|---|
 | `models.sh` | gets the STEP models of KiCad's library that the boards name |
 | `parts.sh` | parts of a board as GLB, without the board. Turns the model of the MOSFETs by 90°: KiCad draws it lying, our footprint is upright |
-| `maps.py` | **surface of the board from the Gerber files of the production package**: mask over copper and laminate, gold, solder, legend, vias, relief |
+| `maps.py` | **surface of the board from the Gerber files of the production package**: black mask over copper and laminate, bare copper (finish OSP), solder, legend, vias, relief |
 | `marks.py` | laser text on the packages, from the order codes |
 | `scene.py` | board, materials and studio light in Blender Cycles |
 | `shot.py`, `family.py` | one picture of a board; the family and the stack of ESC and FC |

@@ -10,7 +10,7 @@ BOARD (the same for both makers)
   Smallest track/gap  0.150 / 0.150 mm
   Holes               4 x 3.2 mm not plated, 1 x 1.0 mm plated (antenna pin, ring 0.20 mm on the top, 0.60 mm on the bottom)
   Order number        remove the mark from the board
-  Exposed copper      bare rim and arcs: wanted, may turn brown
+  Exposed copper      bare rim: wanted, may turn brown
 
 ASSEMBLY
   Machine             bottom side only, 13 parts

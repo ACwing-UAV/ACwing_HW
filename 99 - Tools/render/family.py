@@ -73,20 +73,21 @@ def stack():
             solid('hex', nylon, (x, y, -1.2), (5.8, 5.8, 2.3), 30, 6)
     colours = [(.55, .012, .012), (.012, .012, .013), (.62, .60, .55), (.60, .42, .02), (.02, .09, .42), (.02, .22, .06), (.50, .16, .02), (.22, .03, .28)]
     z1, z2 = top + 1.55, deck + THICK['fc'] + 1.55
-    solid('box', shell, (24.2, 6.5, z1), (3.4, 9.8, 2.1))
+    solid('box', shell, (24.2, 7.35, z1), (3.4, 9.8, 2.1))
     solid('box', shell, (-5.9, 25.2, z2), (9.8, 3.4, 2.1))
     for i, colour in enumerate(colours):
         a = math.radians(45 * i + 100)
         ring = lambda x, y, z, turn, r=1.15: (x + r * math.cos(a + turn) * .8, y + r * math.cos(a + turn) * -.6, z + r * math.sin(a + turn))
-        v, u = 3.0 + i, -2.4 - i
+        v, u = 3.85 + i, -2.4 - i
         wire([(25.4, v, z1), (27.6, v, z1), (30.5, v * .6 + 3.6, z1 + .3), ring(34.5, 12, 6.2, 0), ring(34.5, 20, 9, .5), ring(28, 30, 12, 1.0), ring(14, 35.5, 14.5, 1.6), (u * .8 + 1.5, 33.5, z2 + .2), (u, 29.5, z2), (u, 26.4, z2)],
              .82, material('wire%d' % i, colour, rough=.38))
     red, black, tin = material('lead+', (.50, .01, .01), rough=.36), material('lead-', (.012, .012, .013), rough=.36), material('solder', scene.TIN, metal=1, rough=.2)
     turnings = lambda phase: [(35 + 2.0 * k, -6 + 1.5 * math.cos(k * .62 + phase), -1.2 + 1.5 * math.sin(k * .62 + phase)) for k in range(0, 40)]
-    wire([(19.6, -2.2, top + 1.55), (22.5, -2.2, top + 1.55), (26.5, -2.6, top + 1.1), (31, -4, .4), *turnings(0)], 2.9, red)
-    wire([(19.6, -9.65, top + 1.55), (22.5, -9.65, top + 1.55), (26.5, -9.3, top + 1.1), (31, -8, .0), *turnings(math.pi)], 2.9, black)
-    for v in (-2.2, -9.65):
-        solid('ball', tin, (20.0, v, top + .35), (4.4, 4.4, 2.4))
+    # BAT- on the top, BAT+ on the bottom, one above the other
+    wire([(19.4, 0, -1.55), (22.5, 0, -1.55), (26.5, -1.2, -1.5), (31, -3.6, -1.0), *turnings(0)], 2.9, red)
+    wire([(19.4, -3.45, top + 1.55), (22.5, -3.45, top + 1.55), (26.5, -4.6, top + .9), (31, -7.4, -.6), *turnings(math.pi)], 2.9, black)
+    for v, z in ((0, -.3), (-3.45, top + .3)):
+        solid('ball', tin, (20.2, v, z), (3.0, 5.6, 2.2))
 
 
 bpy.ops.wm.read_factory_settings(use_empty=True)

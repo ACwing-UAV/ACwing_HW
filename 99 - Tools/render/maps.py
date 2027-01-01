@@ -1,5 +1,7 @@
 """Surface of a board for the photorealistic pictures, taken from the Gerber files that are ordered.
 
+Black mask, finish OSP: bare copper without gold.
+
 usage: python3 maps.py <gerber zip> <output folder> [capped]        capped: vias filled and plated over (ESC): no dimples
 writes for the top (F) and the bottom (B): colour, roughness + metal, height (16 bit), and board.json with outline and holes.
 """
@@ -19,8 +21,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import gerber  # noqa: E402
 
 PIXELS = 4300                                 # longest side of a map
-MASK_ON_COPPER, MASK_ON_LAMINATE = (8, 50, 150), (5, 27, 84)
-GOLD, TIN, LAMINATE, INK = (252, 212, 132), (205, 205, 202), (146, 134, 92), (240, 240, 235)
+MASK_ON_COPPER, MASK_ON_LAMINATE = (24, 25, 27), (11, 11, 12)      # black solder mask
+BARE, TIN, LAMINATE, INK = (206, 132, 100), (205, 205, 202), (146, 134, 92), (240, 240, 235)
 
 
 def rings(area):
@@ -80,7 +82,7 @@ def side(folder, name, cv, vias, capped, out, letter):
     colour = blend(colour, MASK_ON_COPPER, blur(copper, .02))
     colour *= (1 - .55 * drill)[..., None]
     colour = blend(colour, LAMINATE, opening * (1 - copper))
-    colour = blend(colour, GOLD, bare)
+    colour = blend(colour, BARE, bare)
     colour = blend(colour, TIN, tin)
     colour = blend(colour, INK, ink)
     metal = np.maximum(.72 * bare, tin)

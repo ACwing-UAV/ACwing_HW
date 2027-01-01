@@ -44,7 +44,7 @@
 
 - **Bluetooth antenna, left edge.** Module body u −22.95 … −11.95, v −0.25 … 7.05. No metal, carbon, battery or cable in the DXF layer `ANTENNA_KEEPOUT` (u −48 … −20.4, v −6.6 … 13.4, above and below): 25 mm outside the board [E], 60 mm is better.
 - **Barometer** U7 at (−19.25, −9.0), top: closed cap of soft foam above it, no airflow, no pressure on the chip. Cooling openings of the cover only below the FC; a small static hole away from the arms.
-- **Gold rim** at the corners, 0.31–0.51 mm from the edge on both sides, and the gold rotor arcs round the holes on the bottom are bare ground: no conductive frame or washer may touch them.
+- **Bare copper rim** at the corners, 0.31–0.51 mm from the edge on both sides, is ground: no conductive frame may touch it. The rotor arcs round the holes are white print on closed mask since 2027-01-01; the mask is thin, so still no metal washers on them.
 - IMUs are on the bottom at (−2.0, −8.5) and (3.75, −13.25): nothing may press on them.
 
 ## 5. Compass (U8 at (−20.0, −20.4), top): distances to steel and currents [M]

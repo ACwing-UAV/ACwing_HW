@@ -8,7 +8,7 @@ from cad.blender import load
 from mathutils import Vector
 
 MM = .001
-TIN, EPOXY, GOLD = (.80, .79, .77), (.016, .016, .018), (.95, .70, .34)
+TIN, EPOXY, GOLD, COPPER = (.80, .79, .77), (.016, .016, .018), (.95, .70, .34), (.62, .23, .13)
 
 
 def near(a, b):
@@ -119,7 +119,7 @@ def slab(folder, info, thick):
     board.location.z = thick / 2 * MM
     bpy.context.scene.collection.objects.link(board)
     mesh.materials.clear()
-    for mat in (surface(folder, 'F'), surface(folder, 'B'), material('fr4', (.30, .27, .13), rough=.62, grain=.6, scale=2500), material('plating', GOLD, metal=1, rough=.3)):
+    for mat in (surface(folder, 'F'), surface(folder, 'B'), material('fr4', (.30, .27, .13), rough=.62, grain=.6, scale=2500), material('plating', COPPER, metal=1, rough=.3)):
         mesh.materials.append(mat)
     x0, y0, x1, y1 = info['bounds']
     while mesh.uv_layers:
