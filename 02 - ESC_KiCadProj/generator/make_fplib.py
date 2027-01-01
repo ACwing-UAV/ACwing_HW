@@ -49,7 +49,7 @@ def fet():
     it += [win(q, 2.5, .9, .45) for q in (-1.815, -.715, .385)] + [win(q, 3.05, .4, .25) for q in (-1.905, -.635, .635)] + [win(1.905, 2.5, .4, .45), win(1.905, 3.05, .4, .25)]
     write('PG-TDSON-8', 'Infineon PG-TDSON-8 FL: pins 1-3 source (one land), 4 gate, tab 5 drain with bars to 2.7 mm at both sides. ISC009N06NM6 (PG-TDSON-8-U04, same lands and paste), BSC016N06NS, BSC010N04LS6. Lands and paste: drawing Z8B000193699 rev 03, figure 2', it, (2.75, 3.22), 'PG-TDSON-8')
 def shunt():
-    write('R_Shunt_2512_CSS2H', 'Bourns CSS2H-2512R, 0.3 mOhm, 6.35 x 3.05 mm, pads 1.8 x 3.4 mm', [pad(1, -2.6, 0, 1.8, 3.4, shape='rect', extra=' (zone_connect 2)'), pad(2, 2.6, 0, 1.8, 3.4, shape='rect', extra=' (zone_connect 2)')], (3.6, 1.8), 'R_Shunt_2512_CSS2H', -.001)
+    write('R_Shunt_2512_CSS2H', 'Yezhan ASR-S-3-0.2F, 0.2 mOhm, 6.3 x 3.1 mm, 2.1 mm high at most; lands of its data sheet: 7.0 outside, 1.8 x 3.4, gap 3.4 mm (Bourns CSS2H-2512R: the same)', [pad(1, -2.6, 0, 1.8, 3.4, shape='rect', extra=' (zone_connect 2)'), pad(2, 2.6, 0, 1.8, 3.4, shape='rect', extra=' (zone_connect 2)')], (3.6, 1.8), 'R_Shunt_2512_CSS2H', -.001)
 def wire(w, h):
     write('WirePad_%gx%gmm' % (w, h), 'Solder pad for a wire, no paste', [pad(1, 0, 0, w, h, '"F.Cu" "F.Mask"', ' (zone_connect 2)')], (w / 2 + .1, h / 2 + .1), margin=-.001 if h > 5 else None, attr='smd exclude_from_pos_files exclude_from_bom')
 fet(); shunt(); wire(3.1, 7); wire(3.3, 3.2)

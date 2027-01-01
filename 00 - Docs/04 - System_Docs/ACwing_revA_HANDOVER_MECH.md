@@ -12,12 +12,12 @@ Seen from above, right edge of the ESC, mm. "Before" = the board of 2026-12-31.
 |---|---|---|---|
 | BAT+ | top, centre v −2.2 | **bottom**, centre (20.5, 0), 3.1 × 7 | room, recess and insulation below the board; lead out to the right |
 | BAT− | top, centre v −9.65 | top, centre (20.45, −3.45), 3.1 × 7 | move the clip of the leads; the two leads now lie one above the other, 3.45 apart in v |
-| Shunts R1, R2, bottom | v 5.1 … 12.3 and −6.3 … 1.0 | v 3.6 … 10.8 and −10.8 … −3.6, u 18.5 … 22.2, 1.3 high, hot and at battery potential | no plate, rib or screw within 1 mm; keep air there |
+| Shunts R1, R2, bottom | v 5.1 … 12.3 and −6.3 … 1.0 | v 3.6 … 10.8 and −10.8 … −3.6, u 18.5 … 22.2, **2.1 high at most** (before 1.3), hot and at battery potential | no plate, rib or screw within 1 mm; keep air there |
 | J1, plug to the FC | centre v 6.5 | centre v **7.35**, body v 1.85 … 12.85, 2.95 high | cable clip and cut-outs of the cover 0.85 forward |
 | Gap ESC underside to plate | 5.0 | **6.0 to 7.0** at the right edge | longer spacers or a recess; the whole stack rises by the same 1 to 2 |
 | Free between plug and an AWG12 lead on BAT− | | about 3.5 | check with the real plug and wire |
 
-Outline, holes, thickness, motor pads and highest parts are unchanged. Use `ACwing_ESC.step` and `ACwing_ESC_mech_outline.dxf` of the same commit.
+Outline, holes, thickness, motor pads and highest parts on the top are unchanged. Use `ACwing_ESC.step` and `ACwing_ESC_mech_outline.dxf` of the same commit.
 
 ## 1. Boards
 
@@ -27,8 +27,8 @@ Outline, holes, thickness, motor pads and highest parts are unchanged. Use `ACwi
 | Thickness | 1.6 | 1.0 | 1.0 |
 | Holes on 30.5 × 30.5 [D] | Ø4.0 | Ø4.0 | Ø3.2 |
 | Hardware at the hole, at most | **Ø6.8, nylon only** | Ø7.8, not magnetic | top Ø6, nylon |
-| Highest part above / below [M] | 2.95 / 2.0 | 4.25 / 5.2 | 8.3 / 2.95 |
-| Mass | 15.2 g without leads [C] | 11 g [E] | 25 g [C] |
+| Highest part above / below [M] | 2.95 / 2.1 | 4.25 / 5.2 | 8.3 / 2.95 |
+| Mass | 15.4 g without leads [C] | 11 g [E] | 25 g [C] |
 | 3D, outline | `ACwing_ESC.step`, `ACwing_ESC_mech_outline.dxf` | `ACwing_FC.step`, `ACwing_FC_mech_outline.dxf` | `ACwing_GPS.step`, `ACwing_GPS_mech_outline.dxf` |
 
 Details of the FC: `ACwing_FC_HANDOVER_MECH.md`. MOSFETs, chips, coils and shunts in the STEP of the ESC are plain boxes.

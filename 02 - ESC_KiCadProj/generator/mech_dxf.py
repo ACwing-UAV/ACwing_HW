@@ -13,7 +13,7 @@ import geom
 HERE = os.path.dirname(os.path.abspath(__file__))
 HX, HY, RADIUS, HOLE = 23, 22, 3.5, 15.25
 HARDWARE = 3.4                                      # radius: MOSFET lands start 3.40 mm from the hole axis, battery on the top, a phase below
-HEIGHT = {'PG-TDSON-8': 1.2, 'R_Shunt_2512_CSS2H': 1.3, 'D_SMB': 2.44, 'L_Bourns-SRN4018': 2.0, 'C_0805_2012Metric': 1.45, 'SOT-23-6': 1.45, 'TSSOP-8_4.4x3mm_P0.65mm': 1.2, 'D_SOD-123F': 1.2}
+HEIGHT = {'PG-TDSON-8': 1.2, 'R_Shunt_2512_CSS2H': 2.1, 'D_SMB': 2.44, 'L_Bourns-SRN4018': 2.0, 'C_0805_2012Metric': 1.45, 'SOT-23-6': 1.45, 'TSSOP-8_4.4x3mm_P0.65mm': 1.2, 'D_SOD-123F': 1.2}
 PADS = {'J2': 'BAT+', 'J3': 'BAT-'}
 
 
