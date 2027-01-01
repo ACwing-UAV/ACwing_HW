@@ -96,4 +96,16 @@ Agreed with the owner: BAT+ below, BAT- above, 6 to 7 mm under the ESC, 60 V MOS
 - Field at the magnetometer of the FC at 48 A: 9 uT at 13.5 mm, before 14.
 - Current scale 10 mV/A instead of 15: FC `BOARD_CUR_V_PER_A` 0.0098, AM32 target.
 
+### Recalculated with the stack-up of JLCPCB (1 Jan 2027, 11:00)
+
+The order page accepts 1 oz outside with 2 oz inside and offers one stack-up, JLC061612-1080. Its inner copper is 0.061 mm finished; all figures above assume 0.070 mm and are a little too good.
+
+| Board | Continuous wash / closed | 4x45 A | 4x60 A | Copper at 4x12 A |
+|---|---|---|---|---|
+| **routed, 1 oz outside** | **10.0 / 6.3 A** | **5.8 s** | **2.8 s** | **2.41 W** |
+| 2 oz outside, same copper | 10.4 / 6.5 A | 7.0 s | 3.4 s | 1.96 W |
+| 1 oz, ISC009N06NM6 | 9.5 / 5.6 A | 6.6 s | 3.1 s | 2.41 W |
+
+The target of 7 s is missed by 17 % with 1 oz, and just met with 2 oz. The other MOSFET no longer reaches it.
+
 Tools: `/home/claude/esc_study_tools/entry` (`layouts.py`, `boardfile.py`, `run3.py`).

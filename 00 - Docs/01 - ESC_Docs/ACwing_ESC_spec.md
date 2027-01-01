@@ -20,7 +20,7 @@
 | Motors | M1 rear right, M2 front right, M3 rear left, M4 front left, as Betaflight and our FC |
 | Motor pads | seen from the top, left to right: front M4 A-B-C, M2 A-B-C; rear M3 C-B-A, M1 C-B-A (rear = front turned by 180°). Printed as "A - M4 - C", B is the middle pad. The order of the wires is free: swapping any two, or the AM32 setting, reverses the motor |
 | Size, holes | 46 × 44 mm, corner radius 3.5 mm as on the FC (since 2026-12-31); 30.5 × 30.5 mm, 4.0 mm for M3 grommets |
-| Stack | **6 layers**, 1.6 mm, 1 oz outside, 2 oz inside; prepreg 0.12 / core 0.20 / prepreg 0.59 / core 0.20 / prepreg 0.12 mm. **JLCPCB must confirm it** |
+| Stack | **6 layers**, 1.6 mm, 1 oz outside, 2 oz inside, **JLC061612-1080**: prepreg 0.1375 / core 0.35 / prepreg 0.325 / core 0.35 / prepreg 0.1375 mm, inner copper 0.061 mm finished. The only one the JLCPCB order page offers for this copper (1 Jan 2027) |
 | Vias | all resin-filled and capped, 0.45 / 0.20 mm and larger, no blind vias |
 | Mass | 14.9 g without leads and capacitor (calculated) |
 | Heights | top 2.95 mm (J1, right edge), 2.44 mm (TVS, left edge), MOSFETs 1.2 mm; bottom 2.0 mm (inductors at the left edge), shunts 1.3 mm, MOSFETs 1.2 mm |
@@ -111,7 +111,7 @@ INA240A3PW (tube) stays the approved alternative for the amplifier: same chip an
 | Gerber audit | no finding |
 | Track angles | all 1 785 at 0, 45 or 90 degrees |
 | MOSFET metal to foreign copper (`metal_check.py`, rev. 2.5 drawing) | as drawn 0.18 mm; largest and smallest table values: no overlap, 0.005 mm at the phase vias on the top |
-| Copper loss at 4 × 12 A | 2.3 W (before 3.3 W); drop to the shunts 2 mV, after them 18 mV, ground 13 mV; hottest via 2.7 A |
+| Copper loss at 4 × 12 A | 2.4 W (before 3.3 W); drop to the shunts 2 mV, after them 18 mV, ground 13 mV; hottest via 2.7 A |
 | Switching loop | about 2.1 nH in the copper, 2.9 nH with packages (rough formula, same geometry as before) |
 | Field at the FC magnetometer, 48 A, twisted leads | **6 µT at 25 mm, 9 µT at 13.5 mm, 10 µT at 9 mm**; proportional to the current (before 8 / 14 / 17) |
 
@@ -132,13 +132,13 @@ Current per motor, all four together, 6S, 40 °C air (corrected model of `ACwing
 
 | Case | 24 kHz | 48 kHz |
 |---|---|---|
-| 85 °C, propeller wash / closed stack | **10.1 / 6.3 A** | not run again |
-| 125 °C at the junction, air 25 °C, wash / closed | 17.0 / 11.6 A | not run |
+| 85 °C, propeller wash / closed stack | **10.0 / 6.3 A** | not run again |
+| 125 °C at the junction, air 25 °C, wash / closed | 16.8 / 11.4 A | not run |
 
 | Full throttle from 40 to 110 °C | 45 A | 55 A | 60 A |
 |---|---|---|---|
-| hottest place (shunts and BAT+) | **6.2 s** | 3.8 s | 3.1 s |
-| MOSFETs | 8.3 s | 5.2 s | 4.3 s |
+| hottest place (shunts and BAT+) | **5.8 s** | 3.5 s | 2.8 s |
+| MOSFETs | 7.9 s | not noted | not noted |
 
 - Until 2026-12-31 (J1 in front of both pads on the top, same model): 9.0 / 5.8 A and 1.5 s at 45 A. Studies: `ACwing_ESC_revA_entry_study.md`.
 - Mech B1 at 6.9 A: 72 °C, at 8.5 A: 82 °C (48 kHz, wash). "Closed stack" assumes slowly moving air (25 W/m²K). **In still air (10 W/m²K) only 3.1 A at 24 kHz and 1.1 A at 48 kHz: use 24 kHz and make sure of air flow, both.**
@@ -147,7 +147,7 @@ Current per motor, all four together, 6S, 40 °C air (corrected model of `ACwing
 ## 5. Open points
 
 1. **Switching spikes are simulated, not measured.** ngspice with diode recovery gives 46 V at 30 A and 6S with the present gate resistors (high side 10 Ω, low side 3.3 Ω: do not raise the low side), and a phase edge of 2–4 V/ns where TI recommends 2 V/ns for the driver. Measure both on the first board: the low-side drain must stay below 54 V. No snubbers are fitted.
-2. JLCPCB must confirm: stack-up with 2 oz inside, 0.16 mm track and 0.20 mm gap there, 0.20 mm hole to copper, and the 9 places with less than 0.25 mm between copper of the same net.
+2. JLCPCB must confirm: 0.16 mm track and 0.20 mm gap there, 0.20 mm hole to copper, and the 9 places with less than 0.25 mm between copper of the same net.
 3. **Lands against the makers' data sheets (2026-12-31, tables read as text):** AT32F421 QFN28 (body 4.0, lead 0.20 × 0.40, pad 2.40 mm), DRV8300 RGE0024B (pads 0.25 × 0.60 on 3.8 mm, pad 2.45 mm), CSS2H-2512 (pads 1.80 × 3.40, gap 3.40 mm) and ANR4018 (terminals 1.1 × 3.3, gap 1.8 mm) **fit**. None of them has metal that sticks out of the body. For TVS, SOD-123F, SOT-23-6 and TSSOP-8 the KiCad lands are used; not compared with drawings.
    **BSC016N06NS: compared with the drawing and corrected.** Before, the drain bars of two phases were about 0.05 mm apart, battery vias lay below them, and phase vias reached below the source metal.
    **Closed on 2026-12-31 with data sheet rev. 2.6 (2024, PG-TDSON-8-U04):** the total width across the bars is dimensioned there, D3 = 4.80–5.15 mm. On 5.60 mm pitch at least 0.45 mm stay between the bars of neighbouring phases; the largest body (5.35 mm) leaves 0.25 mm. The older drawing (rev. 2.5) shows 5.40 mm, 0.2 mm gap, also acceptable. Lands and stencil are the same in both. Look at the gaps on the first boards.
