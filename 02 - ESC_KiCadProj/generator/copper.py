@@ -10,7 +10,7 @@ from boardfile import *
 BOARD, STEP = sys.argv[1:3]; NS = uuid.UUID('5b0e1f0c-7c55-4a63-9f43-61a4f1f0e0%02d' % {'plan': 0, 'apply': 1, 'stitch': 2, 'boost': 3}[STEP]); W = WORK
 uv = lambda p: (p[0] - 150, 100 - p[1]); new = []; uid = lambda: str(uuid.uuid5(NS, str(len(new))))
 def seg(n, a, b, w, l): new.append('\t(segment (start %.4f %.4f) (end %.4f %.4f) (width %g) (layer "%s") (net "%s") (uuid "%s"))' % (150 + a[0], 100 - a[1], 150 + b[0], 100 - b[1], w, l, n, uid()))
-def via(u, v, n='GND', size=.45, drill=.2): new.append('\t(via (at %.4f %.4f) (size %g) (drill %g) (layers "F.Cu" "B.Cu") (remove_unused_layers yes) (keep_end_layers yes) (net "%s") (uuid "%s"))' % (150 + u, 100 - v, size, drill, n, uid()))
+def via(u, v, n='GND', size=.45, drill=.3): new.append('\t(via (at %.4f %.4f) (size %g) (drill %g) (layers "F.Cu" "B.Cu") (remove_unused_layers yes) (keep_end_layers yes) (net "%s") (uuid "%s"))' % (150 + u, 100 - v, size, drill, n, uid()))
 def save():
     i = T.rindex('\n)'); m = T.rfind('\n\t(embedded_fonts'); i = m if m > 0 else i; t = '\n'.join(new)
     t = re.sub(r'\t\((segment|via) (.*)\)$', lambda m: '\t(%s\n%s\n\t)' % (m[1], '\n'.join('\t\t' + x for x in re.findall(r'\((?:[^()]|\([^()]*\))*\)', m[2]))), t, flags=re.M); open(BOARD, 'w').write(T[:i] + '\n' + t + T[i:])

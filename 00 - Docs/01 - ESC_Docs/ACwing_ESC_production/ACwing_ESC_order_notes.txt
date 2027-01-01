@@ -10,7 +10,7 @@ BOARD
   Finish              ENIG
   Solder mask         blue      Legend: white
   Via covering        epoxy filled and capped (all vias)
-  Smallest via        0.20 mm hole, 0.45 mm pad
+  Smallest via        0.30 mm hole, 0.45 mm pad (option 0.3mm/(0.4/0.45mm))
   Smallest track/gap  outer 0.130 / 0.118 mm, inner 0.160 / 0.200 mm
   Order number        remove the mark from the board
   Exposed copper      gold rim at the four corners: wanted

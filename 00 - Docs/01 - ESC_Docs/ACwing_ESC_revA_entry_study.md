@@ -108,4 +108,8 @@ The order page accepts 1 oz outside with 2 oz inside and offers one stack-up, JL
 
 The target of 7 s is missed by 17 % with 1 oz, and just met with 2 oz. The other MOSFET no longer reaches it.
 
+### All holes 0.30 mm (1 Jan 2027, noon)
+
+The 0.20 mm holes drive the price at JLCPCB. Every via now has a 0.30 mm hole at the same outer diameter (0.45, 0.50 or 0.60 mm); vias and tracks of the channels moved by hundredths of a millimetre (`generator/relax.py`), five small parts by at most 0.1 mm, exposed pads have 5 vias instead of 9. DRC, ERC and audit are clean. Recalculated: 10.0 / 6.3 A, 5.8 s at 4x45 A, 2.9 s at 4x60 A, copper 2.34 W. With 2 oz outside: 10.5 / 6.5 A, 7.1 s, 3.5 s. Price of the change: the ring of the small vias is 0.075 mm instead of 0.125 mm.
+
 Tools: `/home/claude/esc_study_tools/entry` (`layouts.py`, `boardfile.py`, `run3.py`).

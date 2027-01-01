@@ -21,7 +21,7 @@
 | Motor pads | seen from the top, left to right: front M4 A-B-C, M2 A-B-C; rear M3 C-B-A, M1 C-B-A (rear = front turned by 180°). Printed as "A - M4 - C", B is the middle pad. The order of the wires is free: swapping any two, or the AM32 setting, reverses the motor |
 | Size, holes | 46 × 44 mm, corner radius 3.5 mm as on the FC (since 2026-12-31); 30.5 × 30.5 mm, 4.0 mm for M3 grommets |
 | Stack | **6 layers**, 1.6 mm, 1 oz outside, 2 oz inside, **JLC061612-1080**: prepreg 0.1375 / core 0.35 / prepreg 0.325 / core 0.35 / prepreg 0.1375 mm, inner copper 0.061 mm finished. The only one the JLCPCB order page offers for this copper (1 Jan 2027) |
-| Vias | all resin-filled and capped, 0.45 / 0.20 mm and larger, no blind vias |
+| Vias | all resin-filled and capped, **every hole 0.30 mm** (since 2027-01-01, cheaper class at JLCPCB), diameter 0.45 mm and larger, ring at least 0.075 mm, no blind vias |
 | Mass | 14.9 g without leads and capacitor (calculated) |
 | Heights | top 2.95 mm (J1, right edge), 2.44 mm (TVS, left edge), MOSFETs 1.2 mm; bottom 2.0 mm (inductors at the left edge), shunts 1.3 mm, MOSFETs 1.2 mm |
 | Legend | white, letters ≥ 1.0 mm, crosses filled vias; gold rim on ground copper, section 3 |
@@ -109,9 +109,9 @@ INA240A3PW (tube) stays the approved alternative for the amplifier: same chip an
 | DRC with schematic parity, all severities | 0 errors, 0 warnings, 0 open connections |
 | ERC, netlist against the circuit source, AM32 pins | 0, 0, 0 |
 | Gerber audit | no finding |
-| Track angles | all 1 785 at 0, 45 or 90 degrees |
+| Track angles | all 2 261 at 0, 45 or 90 degrees |
 | MOSFET metal to foreign copper (`metal_check.py`, rev. 2.5 drawing) | as drawn 0.18 mm; largest and smallest table values: no overlap, 0.005 mm at the phase vias on the top |
-| Copper loss at 4 × 12 A | 2.4 W (before 3.3 W); drop to the shunts 2 mV, after them 18 mV, ground 13 mV; hottest via 2.7 A |
+| Copper loss at 4 × 12 A | 2.3 W (before 3.3 W); drop to the shunts 2 mV, after them 18 mV, ground 13 mV; hottest via 2.7 A |
 | Switching loop | about 2.1 nH in the copper, 2.9 nH with packages (rough formula, same geometry as before) |
 | Field at the FC magnetometer, 48 A, twisted leads | **6 µT at 25 mm, 9 µT at 13.5 mm, 10 µT at 9 mm**; proportional to the current (before 8 / 14 / 17) |
 
@@ -119,8 +119,8 @@ INA240A3PW (tube) stays the approved alternative for the amplifier: same chip an
 |---|---|---|
 | Inner track / gap, 2 oz | 0.160 / 0.200 mm | 0.16 / 0.20 |
 | Outer track / gap | 0.130 / 0.119 mm | 0.13 / 0.11 |
-| Via, ring | 0.45 / 0.20, 0.125 mm | 0.45 / 0.20 |
-| Wall between holes | 0.28 mm | 0.20 |
+| Via, ring | 0.45 / 0.30, 0.075 mm | 0.40 / 0.30 |
+| Wall between holes | 0.235 mm | 0.20 |
 | Hole to copper, inside / outside | 0.200 / 0.244 mm | 0.20 |
 | Copper to edge | 0.30 mm | 0.20 |
 | Pads of different nets, mask web | 0.20, 0.14 mm | 0.15, 0.10 |

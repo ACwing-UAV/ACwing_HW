@@ -14,7 +14,7 @@ PH = {(1, -14.0): 'M4A', (1, -8.4): 'M4B', (1, -2.8): 'M4C', (1, 2.8): 'M2A', (1
 box = lambda x0, y0, x1, y1: [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
 AREAS, VIAS, SEGS = [], [], []                                                  # (net, layers, priority, polygon), (net, u, v, size, drill), (net, layer, width, a, b)
 def area(net, layers, prio, poly): AREAS.append((net, layers, prio, [(round(x, 4), round(y, 4)) for x, y in poly]))
-def via(net, u, v, size=.45, drill=.2): VIAS.append((net, round(u, 3), round(v, 3), size, drill))
+def via(net, u, v, size=.45, drill=.3): VIAS.append((net, round(u, 3), round(v, 3), size, drill))
 OUTL = [(sx * (19.5 + 3.5 * math.cos(math.radians(a))), sy * (18.5 + 3.5 * math.sin(math.radians(a)))) for sx, sy, w in ((1, 1, 1), (-1, 1, -1), (-1, -1, 1), (1, -1, -1)) for a in range(0, 91, 2)[::w]]      # corner radius 3.5 mm as on the FC
 SHAPE = {2.8: [(.51, 6.35), (5.09, 6.35), (5.09, 12.51), (3.775, 13.825), (3.775, VE), (.15, VE), (.15, 12.65), (.51, 12.29)],
          8.4: [(6.11, 6.35), (10.69, 6.35), (10.69, 12.285), (7.675, 15.3), (7.675, VE), (4.025, VE), (4.025, 13.825), (6.11, 11.74)],
@@ -30,17 +30,17 @@ for (s, c), n in PH.items():
     area(n, (F,), 5, [t(*z) for z in ((-2.315, 5.4), (1.42, 5.4), (1.42, 6.62), (2.2, 6.62), (2.2, 7.14), (-2.315, 7.14))])
     dx = s * m * (COL0[a] - a); lo = -1.42 + dx; hi = max(lo, -1.42)                            # shift of the small parts against the column
     area('GND', (B,), 5, [t(*z) for z in ((lo, 4.62), (2.315, 4.62), (2.315, 6.4), (hi, 6.4), (hi, 5.2), (lo, 5.2))])
-    for i in range(7): via(n, *t(-1.95 + .65 * i, 6.9), .5, .25)                                       # between source metal (ends at 6.34, at most 6.58) and drain metal (from 7.55, at least 7.15)
+    for i in range(7): via(n, *t(-1.95 + .65 * i, 6.9), .5, .3)                                       # between source metal (ends at 6.34, at most 6.58) and drain metal (from 7.55, at least 7.15)
     c0 = m * COL0[a]
-    for x in (-1.28, -.74, -.2, .34) + ((2.2,) if s * c0 > 0 and a < 3 else (2.25,) if s * c0 < 0 and a < 3 else (2.4,)): via('GND', c0 + s * x, s * 4.97)
-    for x in (-1.2, -.6, 0, .6, 1.2): via(n, *q(p + x, 15.6), .5, .25)
-    for x in (-.9, -.3, .3, .9): via(n, *q(p + x, 16.09), .5, .25)
+    for x in (-1.27, -.735, -.2, .34) + ((2.2,) if s * c0 > 0 and a < 3 else (2.25,) if s * c0 < 0 and a < 3 else (2.4,)): via('GND', c0 + s * x, s * 4.97)
+    for x in (-1.2, -.6, 0, .6, 1.2): via(n, *q(p + x, 15.6), .5, .3)
+    for x in (-.9, -.3, .3, .9): via(n, *q(p + x, 16.09), .5, .3)
 for s in (1, -1):
     y = lambda z: [(a, s * b) for a, b in z]
     area('VBAT', (F,), 4, y([(-16.9, 7.4), (16.9, 7.4), (16.9, 11.85), (13.85, 11.85), (12.5, 13.2), (-12.5, 13.2), (-13.85, 11.85), (-16.9, 11.85)]))
     area('GND', (F,), 4, y(box(-11.7, 13.4, 11.7, 15.05)))
     for u in GAPU:
-        for i in range(7): via('VBAT', u, s * (8.35 + .56 * i), *((.45, .2) if abs(u) > 16 else (.5, .25)))                     # none at 7.1-8.1: there the drain bars of the low side stand 0.1 mm over the board
+        for i in range(7): via('VBAT', u, s * (8.35 + .56 * i), *((.45, .3) if abs(u) > 16 else (.5, .3)))                     # none at 7.1-8.1: there the drain bars of the low side stand 0.1 mm over the board
     for u in (-7.8, -3.9, 0, 3.9, 7.8): via('VBAT', u, s * 12.65)
     for u, v in [(0, 13.71), (0, 14.27), (0, 14.83)] + [(e * a, b) for e in (1, -1) for a, b in ((1.95, 13.71), (3.9, 13.71), (3.9, 14.27), (3.9, 14.83), (5.85, 13.71), (7.8, 14.27), (7.8, 14.83), (9.4, 13.71), (11.6, 13.71))]: via('GND', u, s * v)
 # planes
@@ -69,28 +69,28 @@ area('VBAT', (F,), 5, [(16.5, -7.7), (16.95, -7.7), (18.3, -9.05), (18.65, -9.4)
 for u in (21.1, 21.7, 22.3): [via('VBAT', u, v, .6, .3) for v in (11.12, 11.74)]
 for u in (19.1, 19.7): via('VBAT', u, 11.35, .6, .3)
 for v in (12.65, 13.25, 13.85): [via('VBAT', u, v, .6, .3) for u in (19.1, 19.7, 20.3)]
-for u in (20.9, 21.5): via('VBAT', u, 14.35, .5, .25)
-for v in (-9.75, -10.35, -10.95, -11.55): [via('VBAT', u, v, .5, .25) for u in (17.2, 17.75, 18.29)]
+for u in (20.9, 21.5): via('VBAT', u, 14.35, .5, .3)
+for v in (-9.75, -10.35, -10.95, -11.55): [via('VBAT', u, v, .5, .3) for u in (17.2, 17.75, 18.29)]
 for v in (-11.12, -11.72, -12.3, -12.9, -13.5, -14.1): [via('VBAT', u, v, .6, .3) for u in (19.35, 19.94, 20.53, 21.12, 21.71)]
-for i in range(10): via('GND', 18.4, 1.6 - .55 * i, .5, .25)                            # beside the wire pad
+for i in range(10): via('GND', 18.4, 1.6 - .55 * i, .5, .3)                            # beside the wire pad
 for v in (5.95, 6.55, 7.15, 7.75, 8.35): [via('GND', u, v, .6, .3) for u in (21.15, 21.75, 22.35)]                 # under the connector, between the pads of R1
-for u, v in ((20.86, -6.05), (21.59, -6.05), (20.54, -6.76), (21.26, -6.76), (20.66, -7.47), (21.38, -7.47), (21.74, -8.18)): via('GND', u, v, .6, .3)      # behind the wire pad, between the pads of R2
-[via('GND', 22.435, 2.35 - .56 * i, .5, .25) for i in range(14)]; [via('GND', 22.435, v, .5, .25) for v in (4.7, 5.26)]      # edge side of the wire pad
-via('GND', 16.75, 6.3); via('GND', 22.42, 14.35, .5, .25)
+for u, v in ((20.86, -6.05), (21.59, -6.05), (20.6, -6.76), (21.32, -6.76), (20.74, -7.47), (21.46, -7.47), (21.76, -8.18)): via('GND', u, v, .6, .3)      # behind the wire pad, between the pads of R2
+[via('GND', 22.435, 2.35 - .56 * i, .5, .3) for i in range(14)]; [via('GND', 22.435, v, .5, .3) for v in (4.7, 5.26)]      # edge side of the wire pad
+via('GND', 16.75, 6.3); via('GND', 22.42, 14.35, .5, .3)
 # FC link: contact, track below the body of the connector, via beside the wire pad. The middle of the strip (v -6.3 - 6.3) is free on the inner layers
 LINK = {'VBAT': (.25, (17.3, 4.8), (16.9, 4.4), (16.76, 4.26), (16.76, 4.1)), 'CUR': (.13, (18.4, 6.73), (19.05, 6.73)),
         'TLM': (.13, (18.4, 7.725), (19.3, 7.725), (19.47, 7.555), (19.47, 4.62), (19.2, 4.35), (17.65, 4.35), (17.45, 4.15)),
-        'M1': (.13, (18.4, 8.85), (19.47, 8.85), (19.74, 8.58), (19.74, 4.28), (19.47, 4.01), (18.32, 4.01), (18.16, 3.85)),
-        'M2': (.13, (18.4, 9.85), (19.74, 9.85), (20.01, 9.58), (20.01, 3.7), (19.74, 3.43), (17.35, 3.43), (17.02, 3.1)),
-        'M3': (.13, (18.4, 10.85), (20.01, 10.85), (20.28, 10.58), (20.28, 3.44), (20.01, 3.17), (18.05, 3.17), (17.78, 2.9)),
-        'M4': (.13, (18.4, 11.85), (20.28, 11.85), (20.55, 11.58), (20.55, 3.17), (20.28, 2.9), (18.79, 2.9), (18.54, 2.65))}
+        'M1': (.13, (18.4, 8.85), (19.47, 8.85), (19.74, 8.58), (19.74, 4.28), (19.47, 4.01), (18.31, 4.01), (18.16, 3.86)),
+        'M2': (.13, (18.4, 9.85), (19.74, 9.85), (20.01, 9.58), (20.01, 3.71), (19.74, 3.44), (17.05, 3.44), (16.91, 3.3)),
+        'M3': (.13, (18.4, 10.85), (20.01, 10.85), (20.28, 10.58), (20.28, 3.44), (20.01, 3.17), (17.895, 3.17), (17.745, 3.02)),
+        'M4': (.13, (18.4, 11.85), (20.28, 11.85), (20.55, 11.58), (20.55, 3.17), (20.28, 2.9), (18.83, 2.9), (18.575, 2.645))}
 for n, (w, *z) in LINK.items(): SEGS += [(n, F, w, a, b) for a, b in zip(z, z[1:])]; via(n, *z[-1])
 SEGS += [('GND', F, .25, (17.2, 5.85), (16.75, 6.3)), ('GND', F, .3, (22.42, 13.4), (22.42, 14.35))]
 # exposed pads of driver and controller, one above the other: open vias on the cross between the paste openings
 CHIPS = (-12.825, -4.275, 4.275, 12.825)
 for u in CHIPS:
     via('GND', u, 0)
-    for e in (.48, .96): [via('GND', u + e * x, e * y) for x, y in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+    for e in (.72,): [via('GND', u + e * x, e * y) for x, y in ((1, 0), (-1, 0), (0, 1), (0, -1))]
 SEGS += [('VBAT', B, .4, (u, s * 8.35), (u, s * 11.71)) for s in (1, -1) for u in GAPU]          # joins the rings of each via column on the bottom: no narrow gaps between them
 # Kelvin taps from the middle of the inner edge of each shunt pad
 KEEP = [((B,), box(18.75, 5.6, 21.95, 8.8)), ((B,), box(18.75, -8.8, 21.95, -5.6))]
@@ -112,7 +112,7 @@ for _i, _u in enumerate(CHIPS):
                 if max(abs(_b[0]), abs(_b[1])) - 1.1 > .01: _b = _b
                 SEGS.append(('GND', F if _r == 'U42' else B, .2, (round(_q[1], 4), round(_q[2], 4)), (round(_u + _b[0], 4), round(_b[1], 4))))
 # pads that need more than one via: a solid area round the pad, copper.py boost fills it with vias where all layers are free
-for u in (-20.3, -19.72): [via('VBAT', u, v, .5, .25) for v in (-3.37, -3.93)]; SEGS += [('VBAT', B, .4, (u, -3.37), (u, -3.93)), *[('VBAT', F, .3, a, b) for a, b in (((-20.1, -1.69), (-20.5, -1.69)), ((-20.5, -1.69), (-20.65, -1.84)), ((-20.65, -1.84), (-20.65, -3.02)), ((-20.65, -3.02), (-20.3, -3.37)))], ('VBAT', B, .4, (-20.3, -3.65), (-19.72, -3.65))]                  # surge diode, between the pads of L2
+for u in (-20.3, -19.72): [via('VBAT', u, v, .5, .3) for v in (-3.37, -3.93)]; SEGS += [('VBAT', B, .4, (u, -3.37), (u, -3.93)), *[('VBAT', F, .3, a, b) for a, b in (((-20.1, -1.69), (-20.5, -1.69)), ((-20.5, -1.69), (-20.65, -1.84)), ((-20.65, -1.84), (-20.65, -3.02)), ((-20.65, -3.02), (-20.3, -3.37)))], ('VBAT', B, .4, (-20.3, -3.65), (-19.72, -3.65))]                  # surge diode, between the pads of L2
 BOOST = [('D1', '1', 1.7, 0), ('D1', '2', 2.2, 10), ('C81', '1', .75, 3), ('C81', '2', .75, 3), ('C85', '1', .75, 3), ('C85', '2', .75, 3), ('D2', '2', .7, 3), ('D3', '2', .7, 3), ('C1', '2', .7, 3), ('C4', '2', .6, 1), ('C83', '2', .6, 2), ('C87', '2', .6, 2)]
 BAREA = {}
 _pos = json.load(open(HERE + '/placement.json'))

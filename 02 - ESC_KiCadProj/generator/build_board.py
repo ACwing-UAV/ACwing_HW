@@ -34,7 +34,7 @@ P = [('Power', n) for n in ('VBAT', 'VBAT_*', 'SW_*')] + [('Phase', 'M?%s' % x) 
 pro['net_settings']['netclass_patterns'] = [{'netclass': c, 'pattern': n} for c, n in P]
 pro['net_settings']['netclass_assignments'] = {}
 pro['board']['design_settings']['rules']['min_resolved_spokes'] = 1                       # every small ground pad has its own track and via as well
-pro['board']['design_settings']['rules']['min_hole_clearance'] = 0.2                    # JLCPCB: 0.20 mm round a via hole on the inner layers and to outer tracks
+pro['board']['design_settings']['rules']['min_through_hole_diameter'] = 0.3; pro['board']['design_settings']['rules']['min_via_annular_width'] = 0.075; pro['board']['design_settings']['rules']['min_hole_to_hole'] = 0.2; pro['board']['design_settings']['rules']['min_hole_clearance'] = 0.2                    # JLCPCB: 0.20 mm round a via hole on the inner layers and to outer tracks
 open(B.replace('.kicad_pcb', '.kicad_dru'), 'w').write('(version 1)\n(rule "inner layers 2 oz: gap" (layer inner) (constraint clearance (min 0.2mm)))\n(rule "inner layers 2 oz: track" (layer inner) (constraint track_width (min 0.16mm)))\n')
 for key in ('sheets', 'boards'): pro.pop(key, None)
 json.dump(pro, open(B.replace('.kicad_pcb', '.kicad_pro'), 'w'), indent=2)
