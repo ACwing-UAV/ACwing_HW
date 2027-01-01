@@ -189,7 +189,7 @@ Current per motor, all four together, 6S, 40 °C air (corrected model of `ACwing
 | Supply | u, v |
 |---|---|
 | 3.3 V, printed 3V3 (TP4) | 21.45, −15.45 |
-| Ground, printed GND (TP5) | 21.6, 14.2 |
+| Ground, printed GND (TP5) | 21.9, 16.2 (moved 2027-01-01, before 21.6, 14.2) |
 
 - Distance D to C 1.65 mm, at M1 1.47 mm: probes of the 1.27 mm class (P50, body 0.68 mm). Locate the board by the four holes. Highest part on this side 2.0 mm.
 - No reset pad: the controllers are reached over SWD without it.
@@ -203,7 +203,7 @@ Current per motor, all four together, 6S, 40 °C air (corrected model of `ACwing
 - **Holes: nylon hardware only, at most Ø 6.8 mm.** The MOSFET lands start 3.40 mm from the hole axis: battery on the top, a motor phase on the bottom. A metal standoff with metal washers can join them.
 - **Cable to the FC: single silicone wires, pin 1 to pin 1.** From J1 at the right edge round the front right corner. Laid flat, a ribbon arrives **reversed**, as before from the left edge: pin 1 (battery) would meet pin 8 (M4) of the FC. Give it half a twist and check all eight wires with a meter before the first power-up. Never plug it live.
 - **470 µF capacitor at the pads BAT+ / BAT−**, leads at most 20 mm, not at the battery plug. At 4 × 12 A it carries 8 A of ripple: above 6 A per motor for more than some seconds fit two in parallel.
-- **Battery leads:** minus on the top, plus on the bottom, one above the other. Bring both straight out and twist them from about 10 mm outside the board. Keep wires and solder 0.5 mm back from the edge between the pads and put heat-shrink or tape between them: a short here has no fuse.
+- **Battery leads:** minus on the top, plus on the bottom, one above the other. Bring both straight out and tie them together right outside the board and twist them from there. Keep wires and solder 0.5 mm back from the edge between the pads and put heat-shrink or tape between them: a short here has no fuse.
 - Secure the plug of J1 (clip or removable glue): a break of 0.3 ms resets the FC.
 - After unplugging wait 20 s before plugging in again.
 - Mount the ESC rigidly, the FC on grommets.
