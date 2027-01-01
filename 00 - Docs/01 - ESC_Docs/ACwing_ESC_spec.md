@@ -22,6 +22,7 @@
 | Size, holes | 46 × 44 mm, corner radius 3.5 mm as on the FC (since 2026-12-31); 30.5 × 30.5 mm, 4.0 mm for M3 grommets |
 | Stack | **6 layers**, 1.6 mm, **2 oz outside (since 2027-01-01) and 2 oz inside** (0.070 and 0.061 mm finished). JLCPCB stack-up **JLC061622-1080** (table of the order page, 2027-01-01): prepreg 0.1375 (2 × 1080) / core 0.35 / prepreg 0.231 (1080 + 2116 + 1080) / core 0.35 / prepreg 0.1375 mm, sum with copper 1.59 mm |
 | Vias | all resin-filled and capped, **every hole 0.30 mm** (since 2027-01-01, cheaper class at JLCPCB), diameter 0.45 mm and larger, ring at least 0.075 mm, no blind vias |
+| Finish | **OSP**, for the price (owner, 2027-01-01). Battery, motor and test pads get paste and come tinned from reflow: bare OSP copper would oxidise before hand soldering and is poor for probes. The rim and the rotor arcs stay bare copper and turn brown with time: looks only |
 | Mass | 15.4 g without leads and capacitor (calculated) |
 | Heights | top 2.95 mm (J1, right edge), 2.44 mm (TVS, left edge), MOSFETs 1.2 mm; bottom **2.1 mm (shunts at the right edge: 1.9 nominal)**, 2.0 mm (inductors at the left edge), MOSFETs 1.2 mm |
 | Legend | white, letters ≥ 1.0 mm, crosses filled vias; gold rim on ground copper, section 3 |
@@ -177,7 +178,7 @@ Current per motor, all four together, 6S, 40 °C air (corrected model of `ACwing
 | Direction | M1, M4 clockwise; M2, M3 counter-clockwise, seen from above | |
 | Pole count | that of the motor fitted | |
 
-**Programming pads: all on the bottom since 2026-12-31**, so that a fixture touches one side only. Ø 1.0 mm, bare gold. Board centre = origin, u right, v front, **seen from the top** (seen from the bottom u is mirrored).
+**Programming pads: all on the bottom since 2026-12-31**, so that a fixture touches one side only. Ø 1.0 mm, tinned (finish OSP). Board centre = origin, u right, v front, **seen from the top** (seen from the bottom u is mirrored).
 
 | Controller | SWDIO, printed D1–D4: u, v | SWCLK, printed C1–C4: u, v |
 |---|---|---|

@@ -7,18 +7,18 @@ BOARD
   Thickness           1.6 mm
   Copper              outer 2 oz, inner 2 oz (all four inner layers)
   Stack-up            JLC061622-1080 (do not replace by -1080A, -2116 or -2116A without our approval)
-  Finish              ENIG (not OSP, not HASL)
+  Finish              OSP (not HASL)
   Solder mask         blue      Legend: white
   Via covering        epoxy filled and capped (all vias)
   Smallest via        0.30 mm hole, 0.45 mm pad (option 0.3mm/(0.4/0.45mm))
   Smallest track/gap  outer 0.150 / 0.150 mm, inner 0.160 / 0.200 mm
   Order number        remove the mark from the board
-  Exposed copper      gold rim at the four corners: wanted
+  Exposed copper      copper rim at the four corners: wanted
 
 ASSEMBLY
   Service             Standard PCBA, both sides
   Parts               162 per board (90 top, 72 bottom), 31 different, all SMD
-  Not fitted          J2, J3 (battery), motor pads, test pads: leave free of solder
+  Not fitted          J2, J3 (battery), motor pads, test pads: no part, but PRINT PASTE on them as in the paste layers (tinned for hand soldering and probing)
   Panel               by JLCPCB, with rails, at least 70 x 70 mm.
                       Copper reaches up to 0.30 mm from the edge: routed outline with break-off tabs, no V-cut.
                       Tabs near the corners; none at J1 and none in front of the motor pads.
