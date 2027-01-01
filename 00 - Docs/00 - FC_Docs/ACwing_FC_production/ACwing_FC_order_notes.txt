@@ -5,7 +5,7 @@ BOARD (the same for both makers)
   Size                46 x 46 mm, corner radius 3.5 mm
   Layers, thickness   4, 1.0 mm, copper 35 um outside, 15 um inside
   Finish              ENIG
-  Solder mask         blue      Legend: white, both sides
+  Solder mask         black     Legend: white, both sides
   Vias                468, 0.20 mm hole, 0.46 mm pad, tented on both sides
   Smallest track/gap  0.120 / 0.110 mm; copper of the same net 0.25 mm
   Holes               4 x 4.0 mm not plated
@@ -33,6 +33,6 @@ FILES
             Not in the catalogue: STM32WB5MMGH6TR, LSM6DSV16XTR, LPS22DFTR, DCP3601NMR, XAL5050-103MEC
 
 QUESTIONS
-  PCBWay    Via ring 0.13 mm and gaps of 0.110 mm on all layers, blue mask web 0.116 mm: accepted? At which extra price?
+  PCBWay    Via ring 0.13 mm and gaps of 0.110 mm on all layers, black mask web 0.130 mm: accepted? At which extra price?
   JLCPCB    Extra price for the number of holes? Smallest letters 0.8 mm high: accepted as they are.
   Both      Smallest distance of parts to a routed edge: ours is 0.05 mm at U13 and 0.5 mm at J1 to J6.

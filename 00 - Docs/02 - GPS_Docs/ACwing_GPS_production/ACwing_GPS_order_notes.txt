@@ -5,7 +5,7 @@ BOARD (the same for both makers)
   Size                50 x 50 mm, corner radius 3.5 mm
   Layers, thickness   2, 1.0 mm, 1 oz
   Finish              ENIG
-  Solder mask         blue      Legend: white, both sides
+  Solder mask         black     Legend: white, both sides
   Vias                0.20 mm hole, 0.50 mm pad (8 vias 0.46 mm), tented on both sides
   Smallest track/gap  0.150 / 0.150 mm
   Holes               4 x 3.2 mm not plated, 1 x 1.0 mm plated (antenna pin, ring 0.20 mm on the top, 0.60 mm on the bottom)

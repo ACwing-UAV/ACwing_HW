@@ -25,7 +25,7 @@
   ok   F legend stroke                    
   ok   F legend thin artwork              
   ok   F vias under the artwork           0 
-  ok   F solder mask web                  min 0.116
+  ok   F solder mask web                  min 0.130
   ok   F legend to edge 0.15              
   ok   B legend on open copper (mm2)      
   ok   B legend stroke                    

@@ -165,7 +165,7 @@ Details: [handover mechanics](ACwing_FC_HANDOVER_MECH.md).
 | Gap inside a net | ≥ 0.25 mm (JLCPCB asks 0.25; limit of the family 0.106) |
 | Tracks | ≥ 0.12 mm, all at 0 / 45 / 90° |
 | Vias | 468, all **0.46 / 0.20 mm** (ring 0.130), none at an SMD pad except the 10 in the exposed pad of U1 |
-| Copper to edge, wall between holes, mask web | 0.299 / 0.35 / 0.116 mm |
+| Copper to edge, wall between holes, mask web | 0.299 / 0.35 / 0.130 mm |
 | Legend | strokes ≥ 0.15 mm, ≥ 0.155 mm from mask openings; letters 0.8 mm, six pad names 1.0 mm (DIO, CLK, 5V, 3V3 S, BUCK, VBAT) |
 | Voltage drop, 1.24 A on +5V (above today's load) [C] | +5V ≤ 22 mV, 3V3_D 7 mV, ground 2 mV |
 | Field at the compass, same load [C] | 1.5 µT, without inductors, ESC cables and motors |
@@ -202,7 +202,7 @@ One layout for PCBWay and JLCPCB; **PCBWay is advised for the first lot**, becau
 | Item | Value |
 |---|---|
 | Board | 46 × 46 mm, 4 layers, **1.0 mm**, 35 µm outside, 15 µm inside |
-| Surface | **ENIG**, **blue** mask, white legend |
+| Surface | **ENIG**, **black** mask (since 2027-01-01), white legend |
 | Class | gap ≥ 0.11 mm, track ≥ 0.12 mm, vias **0.46 / 0.20 mm** (ring 0.130 mm) |
 | Assembly | both sides; X-ray of U1, U5–U8, U13 |
 
