@@ -7,6 +7,7 @@ BOARD
   Thickness           1.6 mm
   Copper              outer 2 oz, inner 2 oz (all four inner layers)
   Stack-up            JLC061622-1080 (do not replace by -1080A, -2116 or -2116A without our approval)
+  Material            FR4 TG155 (not TG135)
   Finish              OSP (not HASL)
   Solder mask         black     Legend: white
   Via covering        epoxy filled and capped (all vias)
