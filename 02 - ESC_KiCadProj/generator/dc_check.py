@@ -10,7 +10,7 @@ from scipy.sparse import coo_matrix, csr_matrix
 from scipy.sparse.csgraph import connected_components
 import design as d
 from boardfile import *
-NL = len(LAY); THK = [.07] + [.061] * (NL - 2) + [.07]; Z = [0, -.1725, -.3925, -.6475, -.8675, -1.1225, -1.3425, -1.515] if NL == 8 else [0, -.2030, -.6140, -1.0, -1.4110, -1.6140]; RHO = 1.95e-5; SS = 4; I_M = float(sys.argv[2]) if len(sys.argv) > 2 else 12.0
+NL = len(LAY); THK = [.07] + [.061] * (NL - 2) + [.07]; Z = [0, -.1725, -.3925, -.6475, -.8675, -1.1225, -1.3425, -1.515] if NL == 8 else [0, -.2030, -.6140, -.9060, -1.3170, -1.5200]; RHO = 1.95e-5; SS = 4; I_M = float(sys.argv[2]) if len(sys.argv) > 2 else 12.0
 MAG, GAP_FC = (-20.0, -20.4), np.array([25.0, 13.5, 9.0])                             # sensor of the flight controller (branch claude/fc-mini-46), mm over this board: 25 mm as in the brief, 9 mm as the closest stack
 src = lambda q, i: {(q, k): i / 3 for k in '123'}
 LOAD = {'VBAT_IN': {('J2', '1'): -4 * I_M, ('R1', '1'): 2 * I_M, ('R2', '1'): 2 * I_M}, 'VBAT': {('R1', '2'): -2 * I_M, ('R2', '2'): -2 * I_M, **{('Q%d1' % k, '5'): I_M for k in range(1, 5)}},

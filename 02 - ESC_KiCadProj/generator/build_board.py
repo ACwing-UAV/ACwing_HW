@@ -13,7 +13,7 @@ head = head.replace('(6 "In2.Cu" signal)', '(6 "In2.Cu" signal)\n\t\t(8 "In3.Cu"
 CU = lambda n: '\t\t\t(layer "%s"\n\t\t\t\t(type "copper")\n\t\t\t\t(thickness %g)\n\t\t\t)\n' % (n, .061 if n[:2] == 'In' else .07)
 DI = lambda n, kind, t, m: '\t\t\t(layer "dielectric %d"\n\t\t\t\t(type "%s")\n\t\t\t\t(thickness %g)\n\t\t\t\t(material "%s")\n\t\t\t\t(epsilon_r 4.4)\n\t\t\t\t(loss_tangent 0.02)\n\t\t\t)\n' % (n, kind, t, m)
 a, z = head.index('\t\t\t(layer "F.Cu"'), head.index('\t\t\t(layer "B.Mask"')      # 6 layers, 2 oz outside and inside, 1.6 mm: JLCPCB must confirm it
-head = head[:a] + CU('F.Cu') + DI(1, 'prepreg', .1375, '2 x 1080') + CU('In1.Cu') + DI(2, 'core', .35, 'FR4') + CU('In2.Cu') + DI(3, 'prepreg', .325, '1080 + 7628 + 1080') + CU('In3.Cu') + DI(4, 'core', .35, 'FR4') + CU('In4.Cu') + DI(5, 'prepreg', .1375, '2 x 1080') + CU('B.Cu') + head[z:]
+head = head[:a] + CU('F.Cu') + DI(1, 'prepreg', .1375, '2 x 1080') + CU('In1.Cu') + DI(2, 'core', .35, 'FR4') + CU('In2.Cu') + DI(3, 'prepreg', .231, '1080 + 2116 + 1080') + CU('In3.Cu') + DI(4, 'core', .35, 'FR4') + CU('In4.Cu') + DI(5, 'prepreg', .1375, '2 x 1080') + CU('B.Cu') + head[z:]
 head = re.sub(r'(\(general\s*\(thickness )[^)]*', r'\g<1>1.6', head)
 X0, Y0, HX, HY, R_ = 150, 100, 23, 22, 3.5; K_ = R_ * (1 - 2 ** -.5)                      # 46 x 44 mm, corner radius as on the FC
 line = lambda a, b: '\n\t(gr_line (start %g %g) (end %g %g) (stroke (width 0.1) (type solid)) (layer "Edge.Cuts"))' % (X0 + a[0], Y0 - a[1], X0 + b[0], Y0 - b[1])

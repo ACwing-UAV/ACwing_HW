@@ -20,7 +20,7 @@
 | Motors | M1 rear right, M2 front right, M3 rear left, M4 front left, as Betaflight and our FC |
 | Motor pads | seen from the top, left to right: front M4 A-B-C, M2 A-B-C; rear M3 C-B-A, M1 C-B-A (rear = front turned by 180°). Printed as "A - M4 - C", B is the middle pad. The order of the wires is free: swapping any two, or the AM32 setting, reverses the motor |
 | Size, holes | 46 × 44 mm, corner radius 3.5 mm as on the FC (since 2026-12-31); 30.5 × 30.5 mm, 4.0 mm for M3 grommets |
-| Stack | **6 layers**, 1.6 mm, **2 oz outside (since 2027-01-01) and 2 oz inside** (0.070 and 0.061 mm finished). JLCPCB offers JLC061622-1080, -1080A, -2116 and -2116A; proposed: **-1080** (thinnest prepreg below the outer layers), to be checked against its thickness table. Calculated with prepreg 0.1375 / core 0.35 / prepreg 0.325 / core 0.35 / prepreg 0.1375 mm |
+| Stack | **6 layers**, 1.6 mm, **2 oz outside (since 2027-01-01) and 2 oz inside** (0.070 and 0.061 mm finished). JLCPCB stack-up **JLC061622-1080** (table of the order page, 2027-01-01): prepreg 0.1375 (2 × 1080) / core 0.35 / prepreg 0.231 (1080 + 2116 + 1080) / core 0.35 / prepreg 0.1375 mm, sum with copper 1.59 mm |
 | Vias | all resin-filled and capped, **every hole 0.30 mm** (since 2027-01-01, cheaper class at JLCPCB), diameter 0.45 mm and larger, ring at least 0.075 mm, no blind vias |
 | Mass | 15.2 g without leads and capacitor (calculated) |
 | Heights | top 2.95 mm (J1, right edge), 2.44 mm (TVS, left edge), MOSFETs 1.2 mm; bottom 2.0 mm (inductors at the left edge), shunts 1.3 mm, MOSFETs 1.2 mm |
