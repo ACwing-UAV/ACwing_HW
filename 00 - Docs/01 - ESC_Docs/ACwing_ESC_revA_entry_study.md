@@ -124,6 +124,6 @@ The board is redrawn for 2 oz on all six layers: track and gap 0.15 mm outside (
 
 - **Both targets are met by calculation** (7 s and 10 A), without reserve: the model is good to +-20 % on the peaks.
 - Loose rules: 17.7 A continuous, 14.9 s at 4x45 A, 7.1 s at 4x60 A.
-- To confirm with JLCPCB: 0.15 mm gap (other pages of theirs say 0.16 or 0.20 mm), and the solder mask webs: 0.20 mm are asked for 2 oz, the board has 0.13 to 0.15 mm between fine-pitch pins.
+- Answers of JLCPCB (chat, 1 Jan 2027): 0.15 mm track and gap accepted, 0.20 mm hole to copper on all layers accepted, solder mask web at least 0.20 mm. The board had webs of 0.13 to 0.15 mm; the openings of the fine-pitch parts now have the size of the pad and every web is 0.20 mm.
 
 Tools: `/home/claude/esc_study_tools/entry` (`layouts.py`, `boardfile.py`, `run3.py`).

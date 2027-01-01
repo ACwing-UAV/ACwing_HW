@@ -28,6 +28,6 @@ FILES
   ACwing_ESC_gerber.zip, _BoM.xlsx, _CPL.xlsx (same coordinates as the Gerber files), _assembly.pdf (pin 1 of every part)
 
 QUESTIONS
-  1. Accepted with this copper: outer 0.150 / 0.150 mm, inner 0.160 / 0.200 mm track / gap, 0.20 mm hole to copper?
-     Solder mask webs of 0.13 to 0.15 mm between fine-pitch pins: kept, or opened as one window?
+  1. Confirmed in the chat on 2027-01-01: outer 0.150 / 0.150 mm, inner 0.160 / 0.200 mm track / gap, 0.20 mm hole to copper?
+     Solder mask webs are 0.20 mm: openings of the fine-pitch parts have the size of the pad. Please do not enlarge them.
   2. Copper of the same net is closer than 0.25 mm at some places on the outer layers (smallest 0.118 mm). A closed gap there does no harm. Accepted?

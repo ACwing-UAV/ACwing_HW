@@ -118,12 +118,12 @@ INA240A3PW (tube) stays the approved alternative for the amplifier: same chip an
 | Smallest values against the JLCPCB list | Board | Limit |
 |---|---|---|
 | Inner track / gap, 2 oz | 0.160 / 0.200 mm | 0.16 / 0.20 |
-| Outer track / gap, 2 oz | 0.150 / 0.150 mm | 0.15 / 0.15 (capability page; JLCPCB articles say 0.16 and 0.20: **confirm**) |
+| Outer track / gap, 2 oz | 0.150 / 0.150 mm | 0.15 / 0.15 (confirmed in the JLCPCB chat, 2027-01-01) |
 | Via, ring | 0.45 / 0.30, 0.075 mm | 0.40 / 0.30 |
 | Wall between holes | 0.235 mm | 0.20 |
 | Hole to copper, inside / outside | 0.200 / 0.244 mm | 0.20 |
 | Copper to edge | 0.30 mm | 0.20 |
-| Pads of different nets, mask web | 0.20, 0.13 mm | 0.15, **0.20 for 2 oz**: the webs between the pins of the fine-pitch parts may be left out; ask |
+| Pads of different nets, mask web | 0.20, 0.20 mm | 0.15, 0.20 for 2 oz (JLCPCB chat, 2027-01-01). Openings of the fine-pitch parts are as large as the pad, test pads open to 0.79 mm |
 | **Copper of the same net, listed 0.25 mm** | **0.118 mm; 9 places between separate pieces**, one of them inside (0.203 mm); 211 narrow notches at pads and pours, 5 of them on In4 | 0.25 |
 | Copper of mirrored layers | 4, 6 and 12 % apart | 30 % |
 | Parts over the edge | none | only J1 allowed |

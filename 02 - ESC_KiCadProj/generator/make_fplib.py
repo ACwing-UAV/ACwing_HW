@@ -37,7 +37,7 @@ def quad(name, descr, n, pitch, c, l, w, ep, model):
         it.append(pad(n + 1, 0, 0, ep, ep, '"F.Cu" "F.Mask"', ' (zone_connect 2)', 'rect')); k = ep / 2
         it += [pad('', sx * k / 2, sy * k / 2, k - .22, k - .22, '"F.Paste"') for sx in (-1, 1) for sy in (-1, 1)]
     e = c + l / 2 + .2
-    write(name, descr, it + [tri(-e - .02, -a)], (2.07, 2.07), model, .03)
+    write(name, descr, it + [tri(-e - .02, -a)], (2.07, 2.07), model, -.001 if pitch < .45 else .02)
 
 
 def fet():
@@ -49,11 +49,11 @@ def fet():
     it += [win(q, 2.5, .9, .45) for q in (-1.815, -.715, .385)] + [win(q, 3.05, .4, .25) for q in (-1.905, -.635, .635)] + [win(1.905, 2.5, .4, .45), win(1.905, 3.05, .4, .25)]
     write('PG-TDSON-8', 'Infineon PG-TDSON-8 FL: pins 1-3 source (one land), 4 gate, tab 5 drain with bars to 2.7 mm at both sides. BSC016N06NS, BSC010N04LS6. Lands and paste: drawing Z8B000193699 rev 03, figure 2', it, (2.75, 3.22), 'PG-TDSON-8')
 def shunt():
-    write('R_Shunt_2512_CSS2H', 'Bourns CSS2H-2512R, 0.3 mOhm, 6.35 x 3.05 mm, pads 1.8 x 3.4 mm', [pad(1, -2.6, 0, 1.8, 3.4, shape='rect', extra=' (zone_connect 2)'), pad(2, 2.6, 0, 1.8, 3.4, shape='rect', extra=' (zone_connect 2)')], (3.6, 1.8), 'R_Shunt_2512_CSS2H')
+    write('R_Shunt_2512_CSS2H', 'Bourns CSS2H-2512R, 0.3 mOhm, 6.35 x 3.05 mm, pads 1.8 x 3.4 mm', [pad(1, -2.6, 0, 1.8, 3.4, shape='rect', extra=' (zone_connect 2)'), pad(2, 2.6, 0, 1.8, 3.4, shape='rect', extra=' (zone_connect 2)')], (3.6, 1.8), 'R_Shunt_2512_CSS2H', -.001)
 def wire(w, h):
-    write('WirePad_%gx%gmm' % (w, h), 'Solder pad for a wire, no paste', [pad(1, 0, 0, w, h, '"F.Cu" "F.Mask"', ' (zone_connect 2)')], (w / 2 + .1, h / 2 + .1), attr='smd exclude_from_pos_files exclude_from_bom')
+    write('WirePad_%gx%gmm' % (w, h), 'Solder pad for a wire, no paste', [pad(1, 0, 0, w, h, '"F.Cu" "F.Mask"', ' (zone_connect 2)')], (w / 2 + .1, h / 2 + .1), margin=-.001 if h > 5 else None, attr='smd exclude_from_pos_files exclude_from_bom')
 fet(); shunt(); wire(3.1, 7); wire(3.3, 3.2)
-write('TestPoint_Pad_D1.0mm', 'Test pad 1.0 mm', [pad(1, 0, 0, 1, 1, '"F.Cu" "F.Mask"', shape='circle')], (.6, .6), attr='smd exclude_from_pos_files exclude_from_bom')
+write('TestPoint_Pad_D1.0mm', 'Test pad 1.0 mm', [pad(1, 0, 0, 1, 1, '"F.Cu" "F.Mask"', shape='circle')], (.6, .6), margin=-.106, attr='smd exclude_from_pos_files exclude_from_bom')
 open(os.path.join(LIB, 'MountingHole_4.0mm_M3_Grommet.kicad_mod'), 'w').write(open(os.path.join(FC, 'ACwing.pretty', 'MountingHole_4.0mm_M3_Grommet.kicad_mod')).read().replace('(end 4 0)', '(end 3.4 0)').replace('8 mm keep-out', '3.4 mm radius keep-out'))
 quad('QFN-28-1EP_4x4mm_P0.4mm', 'AT32F421 QFN28, 4 x 4 x 0.75 mm, 0.4 mm pitch, lead 0.2 x 0.4 mm, exposed pad 2.4 mm = ground, vias filled and capped, paste on two thirds; courtyard = body + 0.07 mm, lands reach 2.25 mm', 28, .4, 1.9, .7, .2, 2.4, 'QFN-28_4x4mm')
 quad('VQFN-24-1EP_4x4mm_P0.5mm', 'TI RGE VQFN24, 4 x 4 x 1 mm, 0.5 mm pitch, exposed pad 2.45 mm = ground, vias filled and capped, paste on two thirds; courtyard = body + 0.07 mm, lands reach 2.25 mm', 24, .5, 1.9, .7, .24, 2.45, 'VQFN-24_4x4mm')
@@ -87,7 +87,9 @@ for fp in sorted({p['fp'] for p in d.PARTS.values()} - GEN):
     if fp == 'C_0805_2012Metric': t = re.sub(r'\(fp_(line|rect|poly).*?\n\t\)', lambda m: '' if 'CrtYd' in m[0] else m[0], t, flags=re.S); t = t[:t.rindex(')')] + '\t(fp_rect (start -1.65 -0.86) (end 1.65 0.86) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))\n)\n'   # rows of capacitors 1.75 mm apart
     if fp == 'C_0402_1005Metric': t = re.sub(r'\(at (-?)0\.48 0\)(\s*)\(size 0\.56 0\.62\)', r'(at \g<1>0.51 0)\2(size 0.54 0.62)', t)      # C 0402 land: gap 0.48 mm like the resistors, one gate or phase track fits between the pads
     if fp == 'R_Array_Convex_4x0402':                                                  # narrower pads: 0.15 mm mask between them
-        t = re.sub(r'\(at (-?)0\.5 (-?)0\.75\) \(size 0\.5 0\.4\)', r'(at \g<1>0.5 \g<2>0.765) (size 0.5 0.35)', t); t = re.sub(r'\(at (-?)0\.5 (-?)0\.25\) \(size 0\.5 0\.3\)', r'(at \g<1>0.5 \g<2>0.25) (size 0.5 0.28)', t); t = t.replace('(attr smd)', '(solder_mask_margin 0.03) (attr smd)', 1)
+        t = re.sub(r'\(at (-?)0\.5 (-?)0\.75\) \(size 0\.5 0\.4\)', r'(at \g<1>0.5 \g<2>0.765) (size 0.5 0.35)', t); t = re.sub(r'\(at (-?)0\.5 (-?)0\.25\) \(size 0\.5 0\.3\)', r'(at \g<1>0.5 \g<2>0.25) (size 0.5 0.28)', t); t = t.replace('(attr smd)', '(solder_mask_margin -0.001) (attr smd)', 1)
+    if fp in ('C_0402_1005Metric', 'R_0402_1005Metric'): t = t.replace('(attr smd)', '(solder_mask_margin 0.01) (attr smd)', 1)      # JLCPCB, 2 oz outside: 0.20 mm of solder mask between two openings
+    if fp == 'TSSOP-8_4.4x3mm_P0.65mm': t = t.replace('(attr smd)', '(solder_mask_margin 0.02) (attr smd)', 1)
     if fp[:2] in ('C_', 'R_', 'L_', 'D_', 'SO'):                                        # dense board: courtyard = land or body + 0.10 mm (parts 0.20 mm apart)
         n = [[float(x) for x in re.search(r'\(at ([-\d. ]+)\)', q)[1].split()[:2] + re.search(r'\(size ([-\d. ]+)\)', q)[1].split()] for q in t.replace('\n', ' ').split('(pad ')[1:] if 'Cu' in q]; body = {'SOT-23-6': (.8, 1.45), 'D_SOD-123F': (1.4, .9), 'D_SMB': (2.3, 1.97), 'L_Bourns-SRN4018': (2, 2)}.get(fp, (0, 0))
         w, h = max([abs(a) + c / 2 for a, _, c, _ in n] + [body[0] ]) + .1, max([abs(b) + e / 2 for _, b, _, e in n] + [body[1] ]) + .1

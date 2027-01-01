@@ -35,14 +35,14 @@
   ok   F legend stroke                    
   ok   F legend thin artwork              
   ok   F vias under the artwork           6 filled and capped
-  ok   F solder mask web                  min 0.150
+  ok   F solder mask web                  min 0.200
   ok   F legend to edge 0.15              
-  ok   B legend to mask opening           min 0.159
+  ok   B legend to mask opening           min 0.152
   ok   B legend on open copper (mm2)      
   ok   B legend stroke                    
   ok   B legend thin artwork              
-  ok   B vias under the artwork           20 filled and capped
-  ok   B solder mask web                  min 0.130
+  ok   B vias under the artwork           11 filled and capped
+  ok   B solder mask web                  min 0.200
   ok   B legend to edge 0.15              
   vias 815, holes {0.3: 815, 4.0: 4}
 
