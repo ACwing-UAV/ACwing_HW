@@ -8,7 +8,7 @@ from shapely.geometry import LineString, Point, box
 from shapely.ops import nearest_points
 from shapely.strtree import STRtree
 import design as d, geom, plan, rt
-HOLE, H2H, SAME = .15, .2, .108; REACH, STEP, LIMIT = .22, .06, .45
+HOLE, H2H, SAME = .15, .2, .152; REACH, STEP, LIMIT = .24, .06, .45
 MOVE = lambda r: r[0] in 'RC' and abs(pos[r][0]) < 17.6 and abs(pos[r][1]) < 6.3 or r.startswith('RN') and abs(pos[r][1]) < 6.3 or r[:2] == 'TP' and abs(pos[r][0]) < 17.6 and abs(pos[r][1]) < 6.3         # small parts of the centre
 R = json.load(open('routes.json')); pos = json.load(open('placement.json')); P0 = {r: list(p) for r, p in pos.items()}; ALL = rt.ALL; net = lambda r, k: d.PARTS[r]['pins'].get(k) or r + k
 ring_in = lambda n, l, v, fl: l in fl or n == 'GND' and not (l == 4 and abs(v) < 6.3)

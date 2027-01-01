@@ -1,4 +1,4 @@
-"""Copper rules the DRC does not cover: same-net gaps >= 0.106 mm (inner layers, 2 oz: 0.20 mm) between separate pieces, no via in an SMD pad.
+"""Copper rules the DRC does not cover: same-net gaps >= 0.15 mm (limit of JLCPCB for 2 oz) (inner layers, 2 oz: 0.20 mm) between separate pieces, no via in an SMD pad.
 
 usage: copper_check.py <board> [fix]   fix: puts a small no-pour area on every sliver gap, exit code 1 when it changed the board
 """
@@ -27,7 +27,7 @@ bad = []
 for (l, n), g in sorted(S.items()):
     u = unary_union([x.buffer(1e-4) for x in g]); g = list(getattr(u, 'geoms', [u])); t = STRtree(g)
     for i, a in enumerate(g):
-        m = .1995 if 0 < l < LAST else .1055
+        m = .1995 if 0 < l < LAST else .1495
         for j in t.query(a.buffer(m)):
             if j > i and a.distance(g[j]) < m:
                 c = a.buffer(m + .001).intersection(g[j]).centroid; bad.append((l, c.x, c.y)); print('gap %.3f' % a.distance(g[j]), LAY[l], n, (round(c.x, 2), round(c.y, 2)))
