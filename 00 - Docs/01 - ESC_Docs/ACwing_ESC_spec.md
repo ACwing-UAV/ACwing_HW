@@ -22,8 +22,8 @@
 | Size, holes | 46 × 44 mm, corner radius 3.5 mm as on the FC (since 2026-12-31); 30.5 × 30.5 mm, 4.0 mm for M3 grommets |
 | Stack | **6 layers**, 1.6 mm, **2 oz outside (since 2027-01-01) and 2 oz inside** (0.070 and 0.061 mm finished). JLCPCB stack-up **JLC061622-1080** (table of the order page, 2027-01-01): prepreg 0.1375 (2 × 1080) / core 0.35 / prepreg 0.231 (1080 + 2116 + 1080) / core 0.35 / prepreg 0.1375 mm, sum with copper 1.59 mm |
 | Vias | all resin-filled and capped, **every hole 0.30 mm** (since 2027-01-01, cheaper class at JLCPCB), diameter 0.45 mm and larger, ring at least 0.075 mm, no blind vias |
-| Mass | 15.2 g without leads and capacitor (calculated) |
-| Heights | top 2.95 mm (J1, right edge), 2.44 mm (TVS, left edge), MOSFETs 1.2 mm; bottom 2.0 mm (inductors at the left edge), shunts 1.3 mm, MOSFETs 1.2 mm |
+| Mass | 15.4 g without leads and capacitor (calculated) |
+| Heights | top 2.95 mm (J1, right edge), 2.44 mm (TVS, left edge), MOSFETs 1.2 mm; bottom **2.1 mm (shunts at the right edge: 1.9 nominal)**, 2.0 mm (inductors at the left edge), MOSFETs 1.2 mm |
 | Legend | white, letters ≥ 1.0 mm, crosses filled vias; gold rim on ground copper, section 3 |
 
 ## 2. Components
@@ -56,7 +56,7 @@ At 3S the gate supply follows the battery: about 7.5 V at the gate at 9 V. Below
 | SM08B-SRSS-TB | C160407 | 46 380 |
 | SMBJ26A, Littelfuse | C315992 | 8 705 (13 Nov) |
 | PMEG6010ER,115 (alternative PMEG6010CEH,115, C110797) | C456121 | 15 204 (22 Dec) |
-| ASR-S-3-0.2F, 0.2 mΩ 6 W shunt, Yezhan; no alternative approved (another value changes the scale). Lands 1.8 × 3.4 mm as for 0.3 mΩ: compare with the drawing of the 0.2 mΩ part before ordering | C695806 | 1 295 (1 Jan) |
+| ASR-S-3-0.2F, 0.2 mΩ 6 W shunt, Yezhan; no alternative approved (another value changes the scale). Lands compared with its data sheet on 2027-01-01: equal (7.0 outside, 1.8 × 3.4, gap 3.4 mm) | C695806 | 1 228 (1 Jan) |
 | FNR4020S330MT, 33 µH, Changjiang (alternative APV ANR4018T330M, C7427100) | C167840 | 19 154 (22 Dec) |
 | GRM21BC71H475KE11L, 4.7 µF 50 V | C162320 | 42 665 (6 Nov) |
 | GRM21BR61E226ME44L, 22 µF 25 V | C86816 | 238 220 (18 Dec) |
@@ -83,7 +83,7 @@ Every line is in the assembly catalogue of JLCPCB (copy of 2026-12-22, github.co
 - 33.2k RC0402FR-0733K2L → 0402WGF3322TCE, same data.
 - 4.7 µF 50 V GRM21BC71H475KE11**K** → …KE11**L**, only the reel differs.
 - Inductor Bourns SRN4018-330M → Changjiang FNR4020S330MT, 4 × 4 × 2.0 mm, 0.68 A thermal, 0.93 A saturation, against a peak of 0.34 A.
-- Shunt, diode and 121k changed on 2026-12-31 for the same reason. Shunt: ±175 ppm/°C, 1 % drift over 60 °C. Its own land drawing was not readable; two makers of the same type ask for 1.8 × 3.4 mm lands as ours.
+- Shunt, diode and 121k changed on 2026-12-31 for the same reason. Shunt: ±175 ppm/°C, 1 % drift over 60 °C. The element stands 0.5 mm above the board and is 1.4 mm thick.
 
 INA240A3PW (tube) stays the approved alternative for the amplifier: same chip and package; Mouser 8 919 (page without a date).
 
@@ -191,7 +191,7 @@ Current per motor, all four together, 6S, 40 °C air (corrected model of `ACwing
 | 3.3 V, printed 3V3 (TP4) | 21.45, −15.45 |
 | Ground, printed GND (TP5) | 21.9, 16.2 (moved 2027-01-01, before 21.6, 14.2) |
 
-- Distance D to C 1.65 mm, at M1 1.47 mm: probes of the 1.27 mm class (P50, body 0.68 mm). Locate the board by the four holes. Highest part on this side 2.0 mm.
+- Distance D to C 1.65 mm, at M1 1.47 mm: probes of the 1.27 mm class (P50, body 0.68 mm). Locate the board by the four holes. Highest part on this side 2.1 mm.
 - No reset pad: the controllers are reached over SWD without it.
 - Supply 3.3 V through TP4 **or** the battery input, never both. Without battery the gate drivers have no supply, so no motor can turn.
 - V10, GND and 3V3 on the top are for a meter at the first power-up, not for the fixture. V10 is the supply of the gate drivers (10 V, made on the board): measure only, never feed it.
