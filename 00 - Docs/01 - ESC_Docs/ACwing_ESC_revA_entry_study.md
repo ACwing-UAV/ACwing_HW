@@ -126,4 +126,19 @@ The board is redrawn for 2 oz on all six layers: track and gap 0.15 mm outside (
 - Loose rules: 17.7 A continuous, 14.9 s at 4x45 A, 7.1 s at 4x60 A.
 - Answers of JLCPCB (chat, 1 Jan 2027): 0.15 mm track and gap accepted, 0.20 mm hole to copper on all layers accepted, solder mask web at least 0.20 mm. The board had webs of 0.13 to 0.15 mm; the openings of the fine-pitch parts now have the size of the pad and every web is 0.20 mm.
 
+### BAT- and J1 further to the rear, ISC009N06NM6 (1 Jan 2027, 15:00)
+
+Asked by the owner: both lower on the picture, more distance, without loss. BAT- moved 2.25 mm (centre v -3.45), J1 1.0 mm (centre v 7.35); plug and pad 1.8 mm apart instead of 0.55. MOSFET changed to ISC009N06NM6.
+
+| Board | Continuous wash / closed | 4x45 A | 4x60 A | Copper at 4x12 A | Field at 13.5 mm, leads included |
+|---|---|---|---|---|---|
+| before, BSC016N06NS / ISC009N06NM6 | 10.5 / 6.5, 10.0 / 5.8 A | 7.2, 8.6 s | 3.5, 4.0 s | 1.86 W | 8 uT |
+| **moved, ISC009N06NM6 (fitted)** | **10.0 / 5.8 A** | **8.4 s** | **3.9 s** | **1.90 W** | **9 uT** |
+| moved, BSC016N06NS (drop-in) | 10.5 / 6.5 A | 7.0 s | 3.4 s | 1.90 W | 9 uT |
+
+- The position of BAT- itself changes nothing between v 0 and -3.45 (8.3 to 8.5 s). The 2 to 3 % come from three ground vias less and are far below the error of the model.
+- Limit to the rear: the sense vias of the amplifier. Moving BAT+ as well costs 1.3 s (longer way to R1): it stays.
+- The field of the board alone rises from 9 to 12 uT, the leads take most of it back. Tie them together right outside the pads.
+- Lands and paste in the data sheet rev 2.1 (figure 2) are those already on the board. Spikes of the new part are not simulated; measure.
+
 Tools: `/home/claude/esc_study_tools/entry` (`layouts.py`, `boardfile.py`, `run3.py`).

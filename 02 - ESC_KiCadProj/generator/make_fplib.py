@@ -47,7 +47,7 @@ def fet():
     win = lambda x, y, w, h: pad('', x, y, w, h, '"F.Paste"', shape='rect')
     it += [win(sx * .85, y, 1.5, 1.5) for sx in (-1, 1) for y in (-1.5, .2)] + [win(q, -2.85, .5, .65) for q in (-1.905, -.635, .635, 1.905)]
     it += [win(q, 2.5, .9, .45) for q in (-1.815, -.715, .385)] + [win(q, 3.05, .4, .25) for q in (-1.905, -.635, .635)] + [win(1.905, 2.5, .4, .45), win(1.905, 3.05, .4, .25)]
-    write('PG-TDSON-8', 'Infineon PG-TDSON-8 FL: pins 1-3 source (one land), 4 gate, tab 5 drain with bars to 2.7 mm at both sides. BSC016N06NS, BSC010N04LS6. Lands and paste: drawing Z8B000193699 rev 03, figure 2', it, (2.75, 3.22), 'PG-TDSON-8')
+    write('PG-TDSON-8', 'Infineon PG-TDSON-8 FL: pins 1-3 source (one land), 4 gate, tab 5 drain with bars to 2.7 mm at both sides. ISC009N06NM6 (PG-TDSON-8-U04, same lands and paste), BSC016N06NS, BSC010N04LS6. Lands and paste: drawing Z8B000193699 rev 03, figure 2', it, (2.75, 3.22), 'PG-TDSON-8')
 def shunt():
     write('R_Shunt_2512_CSS2H', 'Bourns CSS2H-2512R, 0.3 mOhm, 6.35 x 3.05 mm, pads 1.8 x 3.4 mm', [pad(1, -2.6, 0, 1.8, 3.4, shape='rect', extra=' (zone_connect 2)'), pad(2, 2.6, 0, 1.8, 3.4, shape='rect', extra=' (zone_connect 2)')], (3.6, 1.8), 'R_Shunt_2512_CSS2H', -.001)
 def wire(w, h):

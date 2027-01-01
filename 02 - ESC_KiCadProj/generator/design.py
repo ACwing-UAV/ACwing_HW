@@ -31,7 +31,7 @@ def ic(ref, value, fp, table, **kw): part(ref, 'IC', value, fp, {k: v[1] for k, 
 
 
 def fet(ref, gate, source, drain, **kw):
-    part(ref, 'FET', 'BSC016N06NS', FET, {1: source, 2: source, 3: source, 4: gate, 5: drain}, mpn='BSC016N06NSATMA1', lcsc='C454269', names={'1': 'S', '2': 'S', '3': 'S', '4': 'G', '5': 'D'}, **kw)
+    part(ref, 'FET', 'ISC009N06NM6', FET, {1: source, 2: source, 3: source, 4: gate, 5: drain}, mpn='ISC009N06NM6ATMA1', lcsc='C43317107', names={'1': 'S', '2': 'S', '3': 'S', '4': 'G', '5': 'D'}, **kw)
 
 
 def buck(u, k, c0, l, lval, lfp, lmpn, out, rt, note):

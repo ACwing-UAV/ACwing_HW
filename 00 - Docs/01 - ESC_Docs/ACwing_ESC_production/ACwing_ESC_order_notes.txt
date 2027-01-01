@@ -6,7 +6,7 @@ BOARD
   Layers              6
   Thickness           1.6 mm
   Copper              outer 2 oz, inner 2 oz (all four inner layers)
-  Stack-up            to be chosen: inner copper 0.061 mm, prepreg below the outer layers 0.14 mm or less
+  Stack-up            JLC061622-1080 (proposed; check: inner copper 0.061 mm, prepreg below the outer layers 0.14 mm or less)
   Finish              ENIG
   Solder mask         blue      Legend: white
   Via covering        epoxy filled and capped (all vias)

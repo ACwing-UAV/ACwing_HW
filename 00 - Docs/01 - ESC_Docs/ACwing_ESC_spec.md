@@ -15,12 +15,12 @@
 | Signal | DShot300 / 600, bidirectional; 1200 is a bench test |
 | Firmware | AM32, pins of target `AT32DEV_F421` (groups AT_B, AT_045): 0 differences |
 | Settings for AM32 | own target; list in section 6 |
-| FC link J1 | JST-SH 8 to J1 of the board FC: 1 VBAT, 2 GND, 3 CUR, 4 TLM, 5–8 M1–M4. **Top, right edge, in front of BAT−** (away from the Bluetooth antenna of the FC), centre v +8.35, pin 1 towards the rear (v 4.85), plug to the right |
-| Battery pads | **one above the other at the right edge (since 2027-01-01): BAT− on the top, centre (20.45, −1.2); BAT+ on the bottom, centre (20.45, 0)**; 3.1 × 7 mm each, 1 mm from the edge. Two leads, 1.6 mm of board between them: insulate the joints. Free between plug (10 mm wide) and an AWG12 wire (4.5 mm) at BAT−: about 2.3 mm |
+| FC link J1 | JST-SH 8 to J1 of the board FC: 1 VBAT, 2 GND, 3 CUR, 4 TLM, 5–8 M1–M4. **Top, right edge, in front of BAT−** (away from the Bluetooth antenna of the FC), centre v +7.35, pin 1 towards the rear (v 3.85), plug to the right |
+| Battery pads | **one above the other at the right edge (since 2027-01-01): BAT− on the top, centre (20.45, −3.45); BAT+ on the bottom, centre (20.45, 0)**; 3.1 × 7 mm each, 1 mm from the edge. Two leads, 1.6 mm of board between them: insulate the joints. Free between plug (10 mm wide) and an AWG12 wire (4.5 mm) at BAT−: about 3.5 mm; from the pad to the pins of the amplifier U1: 2.0 mm, mind the iron |
 | Motors | M1 rear right, M2 front right, M3 rear left, M4 front left, as Betaflight and our FC |
 | Motor pads | seen from the top, left to right: front M4 A-B-C, M2 A-B-C; rear M3 C-B-A, M1 C-B-A (rear = front turned by 180°). Printed as "A - M4 - C", B is the middle pad. The order of the wires is free: swapping any two, or the AM32 setting, reverses the motor |
 | Size, holes | 46 × 44 mm, corner radius 3.5 mm as on the FC (since 2026-12-31); 30.5 × 30.5 mm, 4.0 mm for M3 grommets |
-| Stack | **6 layers**, 1.6 mm, **2 oz outside (since 2027-01-01) and 2 oz inside** (0.070 and 0.061 mm finished). JLCPCB offers several stack-ups for it; the name is still to be chosen. Calculated with prepreg 0.1375 / core 0.35 / prepreg 0.325 / core 0.35 / prepreg 0.1375 mm |
+| Stack | **6 layers**, 1.6 mm, **2 oz outside (since 2027-01-01) and 2 oz inside** (0.070 and 0.061 mm finished). JLCPCB offers JLC061622-1080, -1080A, -2116 and -2116A; proposed: **-1080** (thinnest prepreg below the outer layers), to be checked against its thickness table. Calculated with prepreg 0.1375 / core 0.35 / prepreg 0.325 / core 0.35 / prepreg 0.1375 mm |
 | Vias | all resin-filled and capped, **every hole 0.30 mm** (since 2027-01-01, cheaper class at JLCPCB), diameter 0.45 mm and larger, ring at least 0.075 mm, no blind vias |
 | Mass | 15.2 g without leads and capacitor (calculated) |
 | Heights | top 2.95 mm (J1, right edge), 2.44 mm (TVS, left edge), MOSFETs 1.2 mm; bottom 2.0 mm (inductors at the left edge), shunts 1.3 mm, MOSFETs 1.2 mm |
@@ -32,12 +32,12 @@
 |---|---|---|
 | Controller, 4 × | AT32F421G8U7 | NRST open (pull-up inside, no copper on the pin) |
 | Gate driver, 4 × | TI DRV8300DRGER | MODE and DT to ground; inputs pulled down inside: gates stay off while the controller is in reset or without 3.3 V |
-| MOSFET, 24 × | Infineon BSC016N06NS, 60 V | same land for BSC010N04LS6 (40 V) |
+| MOSFET, 24 × | Infineon **ISC009N06NM6, 60 V, 0.74 mΩ typ.** (since 2027-01-01) | same lands and paste in the data sheet as for BSC016N06NS (1.4 mΩ), which stays the drop-in replacement: 10.5 instead of 10.0 A continuous, 7.0 instead of 8.4 s at 4 × 45 A. One type per order |
 | Gate resistors | **high side 10 Ω**, low side 3.3 Ω (12 each) | simulated with ngspice at 25.2 V, 2026-12-31: voltage peak at the low-side MOSFET 46 V instead of 60 V at 30 A, 58 V instead of avalanche at 60 A; costs 0.2 W at 4 × 7 A. A trend, not a measurement |
 | Bleeder | R8 15 kΩ 0603 | empties the bus below 2 V within 20 s after unplugging; 42 mW at 25.2 V |
-| Bootstrap | 220 nF | ripple 0.5 V |
+| Bootstrap | 220 nF | ripple 0.7 V |
 | Back-EMF | arrays 22k / 2.2k / 10k, 100 pF at the divider | 11:1, 2.29 V at 25.2 V, 3.8 V during a 42 V clamp |
-| Supplies | 2 × TI LMR16006X, 33 µH | 10.0 V and 3.30 V; 82 mA gate current at 48 kHz, 218 mA at 128 kHz |
+| Supplies | 2 × TI LMR16006X, 33 µH | 10.0 V and 3.30 V; 110 mA gate current at 48 kHz, 300 mA at 128 kHz |
 | Current | 2 × 0.2 mΩ, INA240A3 | **10 mV/A**, 0 V at 0 A, range 315 A, offset 0.25 A (since 2027-01-01, before 15 mV/A) |
 | Protection | SMBJ26A | clamps at 42 V: below the limits of MOSFET (60 V), regulator (60 V), driver (85 V), amplifier (80 V); **not** safe for the 40 V MOSFET |
 
@@ -47,7 +47,8 @@ At 3S the gate supply follows the battery: about 7.5 V at the gate at 9 V. Below
 
 | Part | LCSC | Stock |
 |---|---|---|
-| BSC016N06NSATMA1 | C454269 | 9 974 (28 Dec) |
+| ISC009N06NM6ATMA1 | C43317107 | **26 at JLCPCB, pre-order, about 5.4 USD** (1 Jan): enough for one board. DigiKey 2 068, factory lead time 52 weeks. Secure 24 per board before ordering |
+| BSC016N06NSATMA1, replacement | C454269 | 9 974 (28 Dec) |
 | AT32F421G8U7 | C2765098 | 6 430 (29 Dec) |
 | DRV8300DRGER | C3655801 | 64 223 (29 Dec) |
 | LMR16006XDDCR | C87080 | 55 773 (30 Dec) |
@@ -97,7 +98,7 @@ INA240A3PW (tube) stays the approved alternative for the amplifier: same chip an
 - On the bottom there is no foreign copper below the drain bars.
 - In1 ground. In2 battery, in the middle the common lines (3.3 V, 10 V, CUR, TLM, battery voltage, M1–M4). In3 battery strips and phases, signals in the middle. In4 phases, ground and signals.
 - **Why 6 layers work now:** the MOSFET rows get the battery from the right edge (shunt R1 front, R2 rear), so the middle of In2 is free for the common lines. The ground plane right below the switching loops stays whole.
-- **Battery entry (2027-01-01):** BAT+ and both shunts stand in one line on the bottom, no via between lead and shunt; each shunt ends at the height of its MOSFET row. BAT− lies above BAT+ and reaches In1 through two columns of vias beside the pad. The lines to the FC run on the top below the body of J1 and go inside at u 17–18.5, v 2.6–4.2; between v −6 and 6 the inner layers of the strip are free for them. The amplifier stands on the top at the rear.
+- **Battery entry (2027-01-01):** BAT+ and both shunts stand in one line on the bottom, no via between lead and shunt; each shunt ends at the height of its MOSFET row. BAT− lies above BAT+ and R2, 3.45 mm further to the rear, and reaches In1 through vias beside and behind the pad. The lines to the FC run on the top below the body of J1 and go inside at u 17–18.5, v 1.6–4.1; between v −6 and 6 the inner layers of the strip are free for them. The amplifier stands on the top at the rear.
 - Inner tracks are 0.16 mm at narrow places and 0.20 mm elsewhere (about 60 % of the length).
 - **Vias in the MOSFET pads: calculated, no gain.** The drain tab of the upper MOSFET (battery) lies exactly over that of the lower one (phase), the source pads as well. A through via would short them; it needs blind vias.
 - **Legend:** on the top BAT+ / BAT−, logo 5.5 mm on the left strip, FC with a triangle at pin 1, V10, GND and 3V3 at the test pads; on the bottom "ESC 3-6S / REV A", the drone of the logo, C1–C4 at the SWCLK and D1–D4 at the SWDIO pads with the number of the motor, GND and 3V3; M1–M4 with the phases A and C and direction arrows on both sides at the front and rear edge; gold rim with white echo and one gold rotor arc per hole. Vias are filled and capped and may be crossed.
@@ -113,7 +114,7 @@ INA240A3PW (tube) stays the approved alternative for the amplifier: same chip an
 | MOSFET metal to foreign copper (`metal_check.py`, rev. 2.5 drawing) | as drawn 0.18 mm; largest and smallest table values: no overlap, 0.005 mm at the phase vias on the top |
 | Copper loss at 4 × 12 A | 1.9 W (before 3.3 W) |
 | Switching loop | about 2.1 nH in the copper, 2.9 nH with packages (rough formula, same geometry as before) |
-| Field at the FC magnetometer, 48 A, twisted leads | **6 µT at 25 mm, 9 µT at 13.5 mm, 10 µT at 9 mm**; proportional to the current (before 8 / 14 / 17) |
+| Field at the FC magnetometer, 48 A, twisted leads | **6 µT at 25 mm, 9 µT at 13.5 mm, 11 µT at 9 mm**, battery leads tied together from 14 mm outside the pads; 1 µT more than with BAT− 2.25 mm further forward; proportional to the current (before 8 / 14 / 17) |
 
 | Smallest values against the JLCPCB list | Board | Limit |
 |---|---|---|
@@ -128,17 +129,17 @@ INA240A3PW (tube) stays the approved alternative for the amplifier: same chip an
 | Copper of mirrored layers | 4, 6 and 12 % apart | 30 % |
 | Parts over the edge | none | only J1 allowed |
 
-Current per motor, all four together, 6S, 40 °C air (corrected model of `ACwing_ESC_current_study.md`, BSC016N06NS, 2 oz outside):
+Current per motor, all four together, 6S, 40 °C air (corrected model of `ACwing_ESC_current_study.md`, ISC009N06NM6, 2 oz outside):
 
 | Case | 24 kHz | 48 kHz |
 |---|---|---|
-| 85 °C, propeller wash / closed stack | **10.5 / 6.5 A** | not run again |
-| 125 °C at the junction, air 25 °C, wash / closed | 17.7 / 12.0 A | not run |
+| 85 °C, propeller wash / closed stack | **10.0 / 5.8 A** | not run again |
+| 125 °C at the junction, air 25 °C, wash / closed | 18.0 / 11.7 A | not run |
 
 | Full throttle from 40 to 110 °C | 45 A | 55 A | 60 A |
 |---|---|---|---|
-| hottest place (shunts and BAT+) | **7.2 s** | 4.3 s | 3.5 s |
-| MOSFETs | 9.4 s | not noted | not noted |
+| hottest place (shunts and BAT+) | **8.4 s** | 4.9 s | 3.9 s |
+| MOSFETs | 12.9 s | not noted | not noted |
 
 - Until 2026-12-31 (J1 in front of both pads on the top, same model): 9.0 / 5.8 A and 1.5 s at 45 A. Studies: `ACwing_ESC_revA_entry_study.md`.
 - Mech B1 at 6.9 A: 72 °C, at 8.5 A: 82 °C (48 kHz, wash). "Closed stack" assumes slowly moving air (25 W/m²K). **In still air (10 W/m²K) only 3.1 A at 24 kHz and 1.1 A at 48 kHz: use 24 kHz and make sure of air flow, both.**
@@ -146,7 +147,7 @@ Current per motor, all four together, 6S, 40 °C air (corrected model of `ACwing
 
 ## 5. Open points
 
-1. **Switching spikes are simulated, not measured.** ngspice with diode recovery gives 46 V at 30 A and 6S with the present gate resistors (high side 10 Ω, low side 3.3 Ω: do not raise the low side), and a phase edge of 2–4 V/ns where TI recommends 2 V/ns for the driver. Measure both on the first board: the low-side drain must stay below 54 V. No snubbers are fitted.
+1. **Switching spikes are simulated, not measured.** ngspice with diode recovery gives 46 V at 30 A and 6S for the former BSC016N06NS with the present gate resistors, **not repeated for the ISC009N06NM6** (recovery charge 66 nC at 100 A/µs as before, but 265 nC at 1000 A/µs: the spikes can be higher) (high side 10 Ω, low side 3.3 Ω: do not raise the low side), and a phase edge of 2–4 V/ns where TI recommends 2 V/ns for the driver. Measure both on the first board: the low-side drain must stay below 54 V. No snubbers are fitted.
 2. JLCPCB must confirm: 0.16 mm track and 0.20 mm gap there, 0.20 mm hole to copper, and the 9 places with less than 0.25 mm between copper of the same net.
 3. **Lands against the makers' data sheets (2026-12-31, tables read as text):** AT32F421 QFN28 (body 4.0, lead 0.20 × 0.40, pad 2.40 mm), DRV8300 RGE0024B (pads 0.25 × 0.60 on 3.8 mm, pad 2.45 mm), CSS2H-2512 (pads 1.80 × 3.40, gap 3.40 mm) and ANR4018 (terminals 1.1 × 3.3, gap 1.8 mm) **fit**. None of them has metal that sticks out of the body. For TVS, SOD-123F, SOT-23-6 and TSSOP-8 the KiCad lands are used; not compared with drawings.
    **BSC016N06NS: compared with the drawing and corrected.** Before, the drain bars of two phases were about 0.05 mm apart, battery vias lay below them, and phase vias reached below the source metal.

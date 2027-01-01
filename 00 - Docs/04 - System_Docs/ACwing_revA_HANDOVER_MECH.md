@@ -1,6 +1,6 @@
 # ACwing rev A stack – handover to the mechanics (ESC, FC, GPS in Mech B1)
 
-**Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-31 · Replaces the board data in `ACwing_frame_B1_mechanical_handover.md` (55 × 55 mm boards). Nothing has been built. **Changed on 2027-01-01: battery pads on both faces, J1 1.85 mm further forward, 6–7 mm below the ESC (sections 2, 3).** Changed on 2026-12-31, evening: J1 of the ESC and the battery pads, sections 2 and 4.
+**Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-31 · Replaces the board data in `ACwing_frame_B1_mechanical_handover.md` (55 × 55 mm boards). Nothing has been built. **Changed on 2027-01-01: battery pads on both faces, J1 0.85 mm further forward, 6–7 mm below the ESC (sections 2, 3).** Changed on 2026-12-31, evening: J1 of the ESC and the battery pads, sections 2 and 4.
 
 **[D]** decided by the owner, **[M]** measured on the CAD data, **[C]** calculated, **[E]** estimate. Every board: origin = centre, u = right, v = front, seen from above, mm.
 
@@ -23,8 +23,8 @@ Details of the FC: `ACwing_FC_HANDOVER_MECH.md`. MOSFETs, chips, coils and shunt
 | Item | Place |
 |---|---|
 | Motor pads, top and bottom | front edge v 16.4 … 19.8: M4 u −11.5 … −0.2, M2 u 0.2 … 11.5; rear edge the same: M3 left, M1 right |
-| BAT− , top / BAT+ , **bottom** | right edge u 18.9 … 22.0: BAT− v −4.7 … 2.3 on the top, BAT+ v −3.5 … 3.5 on the bottom, **one above the other (changed 2027-01-01)** |
-| J1 to the FC, top | right edge, in front of BAT−, v 2.85 … 13.85, pin 1 to the rear (v 4.85), plug to the right |
+| BAT− , top / BAT+ , **bottom** | right edge u 18.9 … 22.0: BAT− v −6.95 … 0.05 on the top, BAT+ v −3.5 … 3.5 on the bottom, **one above the other (changed 2027-01-01)** |
+| J1 to the FC, top | right edge, in front of BAT−, v 1.85 … 12.85, pin 1 to the rear (v 3.85), plug to the right |
 | TVS, top | left edge, v −11.2 … −4.2, 2.44 high |
 | Coils, bottom | left edge, v −6.7 … −2.5 and 8.4 … 12.6, 2.0 high |
 
