@@ -7,7 +7,7 @@ from shapely.ops import unary_union
 uv = lambda p: (p[0] - 150, 100 - p[1])
 bad = [(n, LAY[l], uv(a), uv(e)) for a, e, w, l, n in TR for x, y in [(abs(e[0] - a[0]), abs(e[1] - a[1]))] if math.hypot(x, y) > .012 and min(x, y, abs(x - y)) > .004]
 print('tracks', len(TR), 'vias', len(VS), 'not at 0/45/90 degrees:', len(bad), bad[:5]); print('narrowest track %.3f mm, inner %.3f mm; smallest via %.2f / %.2f mm' % (min(w for *_, w, l, n in TR if l in (0, LAST)), min(w for *_, w, l, n in TR if 0 < l < LAST), min(s for *_, s, dr in VS), min(dr for *_, dr in VS)))
-O = Polygon(plan.OUTL); holes = 4 * math.pi * 4; A = O.area - holes; THK = [.035] + [.07] * (len(LAY) - 2) + [.035]
+O = Polygon(plan.OUTL); holes = 4 * math.pi * 4; A = O.area - holes; THK = [.07] + [.061] * (len(LAY) - 2) + [.07]
 cu = 0
 for l in range(len(LAY)):
     g = unary_union([region([uv(q) for q in p]) for n, k, p in FILL if k == l] + [LineString([uv(a), uv(e)]).buffer(w / 2) for a, e, w, k, n in TR if k == l] + [box(u - w / 2, v - h / 2, u + w / 2, v + h / 2) for z in PAD.values() for u, v, w, h, ls in z if l in ls and w < 7]); cu += g.area * THK[l]

@@ -112,4 +112,18 @@ The target of 7 s is missed by 17 % with 1 oz, and just met with 2 oz. The other
 
 The 0.20 mm holes drive the price at JLCPCB. Every via now has a 0.30 mm hole at the same outer diameter (0.45, 0.50 or 0.60 mm); vias and tracks of the channels moved by hundredths of a millimetre (`generator/relax.py`), five small parts by at most 0.1 mm, exposed pads have 5 vias instead of 9. DRC, ERC and audit are clean. Recalculated: 10.0 / 6.3 A, 5.8 s at 4x45 A, 2.9 s at 4x60 A, copper 2.34 W. With 2 oz outside: 10.5 / 6.5 A, 7.1 s, 3.5 s. Price of the change: the ring of the small vias is 0.075 mm instead of 0.125 mm.
 
+### 2 oz outside (1 Jan 2027, afternoon)
+
+The board is redrawn for 2 oz on all six layers: track and gap 0.15 mm outside (limit of the JLCPCB capability page for multilayer boards), all holes 0.30 mm. `generator/compact.py` moves tracks, vias and small parts together (linear program, topology and directions stay); 364 small gaps closed in a few rounds, parts moved by at most 0.1 mm. DRC, ERC and audit are clean.
+
+| Board, real stack-up data | Continuous wash / closed | 4x45 A | 4x60 A | Copper at 4x12 A |
+|---|---|---|---|---|
+| **2 oz outside, BSC016N06NS (fitted)** | **10.5 / 6.5 A** | **7.2 s** | **3.5 s** | **1.86 W** |
+| 2 oz outside, ISC009N06NM6 (60 V) | 10.0 / 5.8 A | 8.6 s | 4.0 s | 1.86 W |
+| 2 oz outside, 40 V 0.89 mOhm, not released | 12.4 / 8.0 A | 8.2 s | 3.9 s | 1.86 W |
+
+- **Both targets are met by calculation** (7 s and 10 A), without reserve: the model is good to +-20 % on the peaks.
+- Loose rules: 17.7 A continuous, 14.9 s at 4x45 A, 7.1 s at 4x60 A.
+- To confirm with JLCPCB: 0.15 mm gap (other pages of theirs say 0.16 or 0.20 mm), and the solder mask webs: 0.20 mm are asked for 2 oz, the board has 0.13 to 0.15 mm between fine-pitch pins.
+
 Tools: `/home/claude/esc_study_tools/entry` (`layouts.py`, `boardfile.py`, `run3.py`).

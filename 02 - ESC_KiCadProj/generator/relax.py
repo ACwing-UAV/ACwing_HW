@@ -21,7 +21,7 @@ def shapes(n, rows, idx=None):
             for l in rt.ALL: out.append((l, n, 'via', Point(q[1:]).buffer(.225 if l < 2 or l in fl or n == 'GND' and not (l == 4 and abs(q[2]) < 6.3) else HOLE, 16), tuple(q[1:]), i))
         else: out.append((q[0], n, 'seg', LineString([q[1:3], q[3:5]]).buffer(rt.width(n, q[0]) / 2, 8), None, i))
     return out
-def need(l, a, b): return .2 if l >= 2 else max(rt.clr(a), rt.clr(b)) - .004
+def need(l, a, b): return .2 if l >= 2 else max(rt.clr(a), rt.clr(b))
 def gap(l, n, k, g, c, m, k2, g2, c2):
     """Missing distance of two objects of one layer."""
     w = 0
@@ -93,7 +93,7 @@ def simple():
     for rnd in range(20):
         W, B = total(); print('round', rnd, 'gaps', len(B), 'cost %.3f' % cost(B), flush=True)
         if not B: return
-        done = 0
+        done = 0; json.dump(R, open('routes.json', 'w'), separators=(',', ':'))
         for n, i in sorted({x for b in B for x in (b[2], b[4]) if x}, key=str):
             if i >= len(R[n]): continue
             rows = R[n]; m = W.miss(n, shapes(n, rows, {i})); c0 = cost(m); best = (c0, None)

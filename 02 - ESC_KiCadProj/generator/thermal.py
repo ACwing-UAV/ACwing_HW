@@ -14,7 +14,7 @@ from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 DC = json.load(open((WORK + '/dc.json'))); uv = lambda p: (p[0] - 150, 100 - p[1]); NX, NY = 46, 44; OUT = Polygon(plan.OUTL).difference(unary_union([Point(a * 15.25, b * 15.25).buffer(2) for a in (1, -1) for b in (1, -1)]))
-cell = [[box(-23 + i, -22 + j, -22 + i, -21 + j) for i in range(NX)] for j in range(NY)]; THK = [.035] + [.07] * (len(LAY) - 2) + [.035]; cu = np.zeros((NY, NX))
+cell = [[box(-23 + i, -22 + j, -22 + i, -21 + j) for i in range(NX)] for j in range(NY)]; THK = [.07] + [.061] * (len(LAY) - 2) + [.07]; cu = np.zeros((NY, NX))
 for l in range(len(LAY)):
     g = [region([uv(q) for q in p]) for n, k, p in FILL if k == l]; t = STRtree(g)
     for j in range(NY):

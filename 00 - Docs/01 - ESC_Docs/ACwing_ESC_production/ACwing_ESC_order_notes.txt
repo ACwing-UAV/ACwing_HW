@@ -5,13 +5,13 @@ BOARD
   Size                46 x 44 mm, corner radius 3.5 mm
   Layers              6
   Thickness           1.6 mm
-  Copper              outer 1 oz, inner 2 oz (all four inner layers)
-  Stack-up            JLC061612-1080 (choose it, not "No requirement")
+  Copper              outer 2 oz, inner 2 oz (all four inner layers)
+  Stack-up            to be chosen: inner copper 0.061 mm, prepreg below the outer layers 0.14 mm or less
   Finish              ENIG
   Solder mask         blue      Legend: white
   Via covering        epoxy filled and capped (all vias)
   Smallest via        0.30 mm hole, 0.45 mm pad (option 0.3mm/(0.4/0.45mm))
-  Smallest track/gap  outer 0.130 / 0.118 mm, inner 0.160 / 0.200 mm
+  Smallest track/gap  outer 0.150 / 0.150 mm, inner 0.160 / 0.200 mm
   Order number        remove the mark from the board
   Exposed copper      gold rim at the four corners: wanted
 
@@ -28,5 +28,6 @@ FILES
   ACwing_ESC_gerber.zip, _BoM.xlsx, _CPL.xlsx (same coordinates as the Gerber files), _assembly.pdf (pin 1 of every part)
 
 QUESTIONS
-  1. Accepted with this copper: outer 0.130 / 0.118 mm, inner 0.160 / 0.200 mm track / gap, 0.20 mm hole to copper?
+  1. Accepted with this copper: outer 0.150 / 0.150 mm, inner 0.160 / 0.200 mm track / gap, 0.20 mm hole to copper?
+     Solder mask webs of 0.13 to 0.15 mm between fine-pitch pins: kept, or opened as one window?
   2. Copper of the same net is closer than 0.25 mm at some places on the outer layers (smallest 0.118 mm). A closed gap there does no harm. Accepted?

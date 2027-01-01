@@ -25,7 +25,7 @@
 - The common lines (3V3, 10 V, CUR, TLM, battery voltage, M1-M4) run on In2 in the middle strip. The MOSFET rows get the battery from the right strip (shunt R1 front, R2 rear), so the middle does not need the battery plane. Without In2 for the lines four nets are unreachable; the earlier arrangement kept 172 conflict cells.
 - In2 in the middle is filled with battery copper, not ground: ground vias would get rings there and break the gaps.
 - **Battery entry (2027-01-01):** R1, BAT+, R2 in one line on the bottom, BAT- above on the top, J1 on the top in front, amplifier on the top at the rear. No via carries current before the shunts. The FC lines run on F below J1 (`plan.LINK`) and go inside beside the wire pad; the rest of the strip is by hand in `routes.json`. GND vias have rings on In3 and In4 in the middle of the strip: keep 0.53 mm (ring 0.5 mm) from tracks there.
-- 2 oz outside: 199 tracks and 406 gaps below 0.15 mm, needs new routing of the channels.
+- **2 oz outside (2027-01-01):** 0.15 mm track and gap. `compact.py` opens gaps for the whole board at once and is the tool of choice after a change of the rules; `relax.py` is the older, slower search. The strip right of u 16.95 and the planned copper stay fixed in both: redraw `plan.LINK` by hand.
 - Test pads, divider R91/R92/C91 and the TVS moved so that the logo has the left strip.
 - Vias in the MOSFET pads: not possible without blind vias. The upper drain tab (VBAT) lies exactly over the lower drain tab (phase), the source pads likewise; every through via would short them. Gain: none.
 - TVS moved 0.25 mm inwards: with the largest body it stood over the edge.

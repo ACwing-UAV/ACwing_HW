@@ -70,6 +70,7 @@ for n, layers, prio, poly in pl.AREAS:
     if n != 'GND' and prio >= 4: obs.append(Polygon(poly).buffer(R + .2))
 gnd = [unary_union([region([uv(q) for q in p]) for n, k, p in FILL if n == 'GND' and k == l]) for l in (0, LAST)]
 obs.append(Polygon(pl.OUTL).buffer(5).difference(Polygon(pl.OUTL).buffer(-1.12, join_style=2)))                    # rim strip without vias: gold rim and white echo
+obs += [Polygon(pl.OUTL).difference(Polygon(pl.OUTL).buffer(-1.36)).intersection(box(*sorted((sx * 17.5, sx * 23))[:1], *sorted((sy * 16.5, sy * 22))[:1], sorted((sx * 17.5, sx * 23))[1], sorted((sy * 16.5, sy * 22))[1])) for sx in (1, -1) for sy in (1, -1)]      # the echo runs deeper round the corners
 obs += [Point(sx * 15.25, sy * 15.25).buffer(4.95).difference(Point(sx * 15.25, sy * 15.25).buffer(3.45)) for sx in (1, -1) for sy in (1, -1)]                  # gold rotor arcs round the holes
 free = gnd[0].buffer(-.24).union(gnd[1].buffer(-.24)).difference(unary_union(obs)); have = [uv(p) for p, n in VI if n == 'GND']; step = .25
 for i in range(-92, 93):

@@ -13,7 +13,7 @@
 | Holes on 30.5 × 30.5 [D] | Ø4.0 | Ø4.0 | Ø3.2 |
 | Hardware at the hole, at most | **Ø6.8, nylon only** | Ø7.8, not magnetic | top Ø6, nylon |
 | Highest part above / below [M] | 2.95 / 2.0 | 4.25 / 5.2 | 8.3 / 2.95 |
-| Mass | 14.9 g without leads [C] | 11 g [E] | 25 g [C] |
+| Mass | 15.2 g without leads [C] | 11 g [E] | 25 g [C] |
 | 3D, outline | `ACwing_ESC.step`, `ACwing_ESC_mech_outline.dxf` | `ACwing_FC.step`, `ACwing_FC_mech_outline.dxf` | `ACwing_GPS.step`, `ACwing_GPS_mech_outline.dxf` |
 
 Details of the FC: `ACwing_FC_HANDOVER_MECH.md`. MOSFETs, chips, coils and shunts in the STEP of the ESC are plain boxes.
