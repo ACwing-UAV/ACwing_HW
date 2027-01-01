@@ -26,7 +26,7 @@
 | ESC 1S | nothing: set aside, can be taken up again |
 | GPS rev A, rev B, rev C at 55 × 55 mm | GPS 50 × 50 mm |
 
-Files: `90 - Archive` in the hardware repository; tag `before-archive` = state before the move.
+Files: `90 - Archive` in the hardware repository; commit [`9466735`](https://github.com/ACwing-UAV/ACwing_HW/tree/9466735) = state before the move.
 
 ## Still written for the old boards
 
