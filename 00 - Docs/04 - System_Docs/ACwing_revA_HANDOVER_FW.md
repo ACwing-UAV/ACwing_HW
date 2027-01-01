@@ -2,22 +2,22 @@
 
 **Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-31, 22:30 · Section 0 added on 2027-01-01 · Compared with ACwing_FW main `3d70042` by reading the code. Nothing has been built or measured: values are calculated unless marked.
 
-**In short:** the ESC of 2027-01-01 has a new current scale: **one change in the FC firmware and one in the AM32 target are open (section 0).** Every other code change asked for is in firmware main. The rest needs hardware: the acceptance tests of section 3 and the settings of section 4.
+**In short:** the ESC of 2027-01-01 has a new current scale: **the change is in firmware main since #253, firmware 0.55.1 (section 0). The image of the ESC has to be built again.** Every other code change asked for is in firmware main too. The rest needs hardware: the acceptance tests of section 3 and the settings of section 4.
 
-## 0. To do for the ESC of 2027-01-01
+## 0. Scale for the ESC of 2027-01-01: done in #253
 
-Checked by reading ACwing_FW main `107e483`: both places still have the old scale. Shunts 2 × 0.2 mΩ instead of 2 × 0.3 mΩ, amplifier INA240A3 unchanged: the wire CUR carries **10 mV/A instead of 15**.
+**Left to do:** build the ESC image with `06 - ESC_FW/build.sh` from main, and use the new ground pad of the fixture. Shunts 2 × 0.2 mΩ instead of 2 × 0.3 mΩ, amplifier INA240A3 unchanged: the wire CUR carries **10 mV/A instead of 15**.
 
-| File | Now in main | Change to |
+| File | Before #253 | Now |
 |---|---|---|
 | `04 - FC_H7_FW/board/fc_a/board_pins.h` | `BOARD_CUR_V_PER_A 0.0147f` | **`0.0098f`** (10 mV/A × 470 / 480), comment: 0.2 mΩ |
 | `06 - ESC_FW/acwing_target.h` | `MILLIVOLT_PER_AMP 15` | **`10`**, comment in line 2; build the image again |
-| `04 - FC_H7_FW/board/fc_a/board_pins.h` | `BOARD_CUR_FULL_V 2.0f`, "130 A" | value may stay, the comment becomes **197 A**; see below |
-| `04 - FC_H7_FW/board/nucleo_h743/board_pins.h` | `0.015f` | `0.010f`, if the bench uses this ESC |
+| `04 - FC_H7_FW/board/fc_a/board_pins.h` | `BOARD_CUR_FULL_V 2.0f`, "130 A" | value unchanged, comment **197 A**; see below |
+| `04 - FC_H7_FW/board/nucleo_h743/board_pins.h` | `0.015f` | `0.010f` |
 | `battery.md` line 34, `dshot.md` line 155, README of the H7 line 372, README of `06 - ESC_FW` line 10 | 15 mV/A | 10 mV/A |
 
-- **Without the change the current and the used charge read one third too low**: the time left is too long and the battery is flown too empty. Change FC and AM32 before the first flight with this board.
-- **Limit for an open wire:** 2.0 V at the pin is now 197 A. 4 × 45 A give 1.83 V and are measured; 4 × 60 A would give 2.42 V and become "unknown". Enough for Mech B1 (at most about 34 A). For more, 2.6 V = 258 A is possible: an open wire reads about 3.2 V. `test_batt.c` uses 230 A as its open wire (2.27 V): change it together.
+- **With the old scale the current and the used charge read one third too low**: the time left is too long and the battery is flown too empty. FC 0.55.1 and a new AM32 image belong together with this board.
+- **Limit for an open wire:** 2.0 V at the pin is now 197 A. 4 × 45 A give 1.83 V and are measured; 4 × 60 A would give 2.42 V and become "unknown". Enough for Mech B1 (at most about 34 A). For more, 2.6 V = 258 A is possible: an open wire reads about 3.2 V. `test_batt.c` uses 230 A as its open wire (2.27 V) and checks that 180 A is known: change it together.
 - `BOARD_CUR_ZERO_MAX_V` stays 0.120: bias and ground shift are voltages, not currents. The same millivolts are 1.5 times as many ampere: 50 mA more supply current of the FC after the zero now cost 0.3 A, not 0.2 A.
 - Values to compare, CUR at the connector / at the pin of the H7: 0 A 0 / 69 mV, 3 A 30 / 98 mV, 10 A 100 / 167 mV, 20 A 200 / 265 mV.
 - **Nothing else changes:** pins, connector, pin order, motor order, dead time, gate drivers, telemetry.
@@ -51,11 +51,11 @@ Do not do these again.
 | Red LED and buzzer | `BOARD_BUZZER`, alarms | #232 |
 | Mech B1: land when the link is lost, 3.5 inch model, AM32 table | `frame.c`, `dshot.md` | #233 |
 | Warning before flight: receiver fitted, `rcKillSw` 0 | CHECKS item 6 | #245 |
-| **Current input with R71 and R72** (scale: see section 0): 14.7 mV/A, zero up to 120 mV; from 2.0 V (130 A) unknown, for a wire that opens in flight. New pin map, texts on pads, programming and stuck rotor protection | `cur_sum.c`, `board_pins.h`, `battery.md`, `dshot.md`, `h7.md` | #246 |
+| **Current input with R71 and R72** (9.8 mV/A at the pin since #253), zero up to 120 mV; from 2.0 V (197 A) unknown, for a wire that opens in flight. New pin map, texts on pads, programming and stuck rotor protection | `cur_sum.c`, `board_pins.h`, `battery.md`, `dshot.md`, `h7.md` | #246 |
 | IMUs of the flight board at 1920 Hz, loops at 960 and 240 Hz, sensor filters chosen again | `IMU_ODR`, README of the H7 | #247 |
 | Raw record of both IMUs in `ACWING.RAW`, spectra on the PC | `rawLog` (122), `acwing-tools raw` | #248 |
 | Temperature of both IMUs in the log; barometer drift measured for each board | `LR_TEMP`, `baroTempCo` (123), `acwing-tools baro-temp` | #249 |
-| AM32: own target (**scale still 15 mV/A, see section 0**), settings, repeatable build, comparison of what is read back | `06 - ESC_FW` | #250 |
+| AM32: own target (scale 10 mV/A since #253, section 0), settings, repeatable build, comparison of what is read back | `06 - ESC_FW` | #250 |
 | Revision of the board read from PE7, PE8, PE9: all open = rev A. Firmware for another revision does not start the motors. **Rule for the hardware:** a later revision that changes a pin has to tie its code to ground, or the firmware of rev A takes it for its own board | `bsp/board_rev.c`, `h7.md` | #251 |
 | PMW3901: reset low, 50 ms, software reset | `pmw_init()`. It meets the data sheet as it is | – |
 | Heading from the GPS compass | `compassPrimary`, default 1 | – |
