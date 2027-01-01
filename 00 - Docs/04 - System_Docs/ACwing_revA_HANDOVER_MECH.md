@@ -12,7 +12,7 @@ Seen from above, right edge of the ESC, mm. "Before" = the board of 2026-12-31.
 |---|---|---|---|
 | BAT+ | top, centre v −2.2 | **bottom**, centre (20.5, 0), 3.1 × 7 | room, recess and insulation below the board; lead out to the right |
 | BAT− | top, centre v −9.65 | top, centre (20.45, −3.45), 3.1 × 7 | move the clip of the leads; the two leads now lie one above the other, 3.45 apart in v |
-| Shunts R1, R2 | top | **bottom**, v 3.6 … 10.8 and −10.8 … −3.6, 1.3 high, hot and at battery potential | no plate, rib or screw within 1 mm; keep air there |
+| Shunts R1, R2, bottom | v 5.1 … 12.3 and −6.3 … 1.0 | v 3.6 … 10.8 and −10.8 … −3.6, u 18.5 … 22.2, 1.3 high, hot and at battery potential | no plate, rib or screw within 1 mm; keep air there |
 | J1, plug to the FC | centre v 6.5 | centre v **7.35**, body v 1.85 … 12.85, 2.95 high | cable clip and cut-outs of the cover 0.85 forward |
 | Gap ESC underside to plate | 5.0 | **6.0 to 7.0** at the right edge | longer spacers or a recess; the whole stack rises by the same 1 to 2 |
 | Free between plug and an AWG12 lead on BAT− | | about 3.5 | check with the real plug and wire |
