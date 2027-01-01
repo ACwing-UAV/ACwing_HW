@@ -6,24 +6,24 @@ Valid for every ACwing board. Makers: PCBWay or JLCPCB for FC, GPS and Flow, JLC
 
 | Rule | Limit | FC | GPS | Flow | ESC |
 |---|---|---|---|---|---|
-| Gap between nets | ≥ 0.11 mm | 0.110 | 0.150 | 0.120 | 0.119 |
-| Gap between separate pieces of the same net | ≥ 0.106 mm | 0.250 | 0.200 | 0.250 | 0.118 |
-| Track width | ≥ 0.105 mm | 0.120 | 0.150 | 0.130 | 0.130 |
-| Drill | ≥ 0.2 mm | 0.2 | 0.2 | 0.2 | 0.2 |
+| Gap between nets | ≥ 0.11 mm | 0.110 | 0.150 | 0.120 | 0.150 |
+| Gap between separate pieces of the same net | ≥ 0.106 mm | 0.250 | 0.200 | 0.250 | 0.162 |
+| Track width | ≥ 0.105 mm | 0.120 | 0.150 | 0.130 | 0.150 |
+| Drill | ≥ 0.2 mm | 0.2 | 0.2 | 0.2 | 0.3 |
 | Via at an SMD pad | ≥ 0.106 mm away | ok, exposed pad of U1 excepted | ok | ok | ok, exposed pads of drivers and controllers excepted |
 | Copper to board edge | ≥ 0.25 mm | 0.299 | 0.299 | 0.300 | 0.300 |
-| Wall between holes | ≥ 0.28 mm | 0.350 | 0.450 | 0.383 | 0.280 |
+| Wall between holes | ≥ 0.28 mm, ESC 0.20 mm | 0.350 | 0.450 | 0.383 | 0.235 |
 | Solder mask web (**black** mask since 2027-01-01) | ≥ 0.13 mm at 1 oz, 0.20 mm at 2 oz (ESC) | 0.130 | 0.140 | 0.135 | 0.200 |
 
-Measured on 2026-12-31 on the production files of the current boards, all rev A.
+Measured on 2026-12-31 on the production files of the current boards, all rev A; ESC and mask webs on 2027-01-01.
 
 Exception: the LDK130 of the flow board has pads 0.12 mm apart; its mask opens over the pad row.
 
-**Via pads, since 2026-12-31:** hole 0.2 mm; pad 0.50 mm on GPS and Flow (ring 0.15 mm, standard at PCBWay), 0.46 mm on the FC and where there is no room (ring 0.13 mm, advanced class: ask with the order), 0.45 mm on the ESC (JLCPCB). Tool: `99 - Tools/via_ring.py`.
+**Via pads, since 2026-12-31:** hole 0.2 mm; pad 0.50 mm on GPS and Flow (ring 0.15 mm, standard at PCBWay), 0.46 mm on the FC and where there is no room (ring 0.13 mm, advanced class: ask with the order), on the ESC hole 0.30 mm and pad 0.45 mm (JLCPCB, filled and capped). Tool: `99 - Tools/via_ring.py`.
 
 **Both makers:** FC, GPS and Flow keep the rules of PCBWay and JLCPCB. JLCPCB asks 0.25 mm between pieces of one net: only the GPS has one place with 0.200 mm. Letters of 0.8 mm are below the 1.0 mm of JLCPCB: possibly less sharp, no effect on the function.
 
-The ESC (46 × 44 mm since 2026-12-31) has 6 layers with 2 oz inside and is made by JLCPCB. On its inner layers the limits are wider: gap ≥ 0.20 mm (measured 0.200), track ≥ 0.15 mm (measured 0.160). Its outer layers (1 oz) follow the table.
+The ESC (46 × 44 mm since 2026-12-31) has 6 layers, 2 oz outside and inside (since 2027-01-01), and is made by JLCPCB. On its inner layers the limits are wider: gap ≥ 0.20 mm (measured 0.200), track ≥ 0.15 mm (measured 0.160). On its outer layers JLCPCB asks 0.15 mm for gap and track (measured 0.150, the values of the table).
 
 ## 2. Artwork
 
