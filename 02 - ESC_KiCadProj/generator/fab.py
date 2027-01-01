@@ -81,9 +81,18 @@ def bom(out, parts, place):
     return len(rows)
 
 
+LIBRARY_TURN = {'U1': -90, 'U2': 180, 'U3': 180}      # zero position of these packages in the JLCPCB library differs from ours (seen in the placement preview, 2027-01-01)
+
+
+def jlc_rotation(ref, spot):
+    """Rotation as JLCPCB reads it: counter-clockwise, seen from the side of the part. KiCad counts parts on the bottom from the other side."""
+    turn = spot[2] if spot[3] == 'F' else 180 - spot[2]
+    return (turn + LIBRARY_TURN.get(ref, 0)) % 360
+
+
 def centroid(out, parts, place):
-    """One file for both sides, in the coordinates of the Gerber files (KiCad page: board centre at 150, -100); rotation as KiCad exports it."""
-    rows = [[r, round(150 + place[r][0], 3), round(place[r][1] - 100, 3), {'F': 'Top', 'B': 'Bottom'}[place[r][3]], place[r][2] % 360] for r in sorted(parts, key=natural)]
+    """One file for both sides, in the coordinates of the Gerber files (KiCad page: board centre at 150, -100); rotation for the JLCPCB library."""
+    rows = [[r, round(150 + place[r][0], 3), round(place[r][1] - 100, 3), {'F': 'Top', 'B': 'Bottom'}[place[r][3]], jlc_rotation(r, place[r])] for r in sorted(parts, key=natural)]
     sheet(os.path.join(out, NAME + '_CPL.xlsx'), 'CPL', ['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation'], rows, [12, 12, 12, 10, 10])
 
 
