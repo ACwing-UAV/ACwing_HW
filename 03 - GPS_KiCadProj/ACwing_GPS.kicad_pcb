@@ -72,7 +72,7 @@
 			(layer "B.SilkS"
 				(type "Bottom Silk Screen")
 			)
-			(copper_finish "ENIG")
+			(copper_finish "OSP")
 			(dielectric_constraints no)
 		)
 		(pad_to_mask_clearance 0.035)
@@ -1361,6 +1361,12 @@
 				(justify mirror)
 			)
 		)
+		(pad "" smd circle
+			(at 0 0)
+			(size 1.1 1.1)
+			(layers "B.Paste")
+			(uuid "5b937d21-20ba-4060-918b-86789585a72f")
+		)
 		(pad "1" smd circle
 			(at 0 0)
 			(size 1.5 1.5)
@@ -1686,6 +1692,12 @@
 				)
 				(justify mirror)
 			)
+		)
+		(pad "" smd circle
+			(at 0 0)
+			(size 1.1 1.1)
+			(layers "B.Paste")
+			(uuid "a858e944-229a-41ef-abc5-87b7cbf45785")
 		)
 		(pad "1" smd circle
 			(at 0 0)
@@ -3076,6 +3088,12 @@
 				(justify mirror)
 			)
 		)
+		(pad "" smd circle
+			(at 0 0)
+			(size 1.1 1.1)
+			(layers "B.Paste")
+			(uuid "4b2cd522-220f-4c20-8645-133b31dc6664")
+		)
 		(pad "1" smd circle
 			(at 0 0)
 			(size 1.5 1.5)
@@ -3181,6 +3199,12 @@
 				(justify mirror)
 			)
 		)
+		(pad "" smd circle
+			(at 0 0)
+			(size 1.1 1.1)
+			(layers "B.Paste")
+			(uuid "a0b762de-9e94-41e0-8d42-e356c4bddbf7")
+		)
 		(pad "1" smd circle
 			(at 0 0)
 			(size 1.5 1.5)
@@ -3285,6 +3309,12 @@
 				)
 				(justify mirror)
 			)
+		)
+		(pad "" smd circle
+			(at 0 0)
+			(size 1.1 1.1)
+			(layers "B.Paste")
+			(uuid "a3e04559-5235-44b6-9693-1a42de496b66")
 		)
 		(pad "1" smd circle
 			(at 0 0)
@@ -4255,6 +4285,12 @@
 				)
 				(justify mirror)
 			)
+		)
+		(pad "" smd circle
+			(at 0 0)
+			(size 1.1 1.1)
+			(layers "B.Paste")
+			(uuid "c9ede44b-e958-4685-9697-aaee7cb7ebec")
 		)
 		(pad "1" smd circle
 			(at 0 0)

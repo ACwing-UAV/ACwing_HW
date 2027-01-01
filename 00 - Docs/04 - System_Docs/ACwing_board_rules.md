@@ -13,7 +13,7 @@ Valid for every ACwing board. Makers: PCBWay or JLCPCB for FC, GPS and Flow, JLC
 | Via at an SMD pad | ≥ 0.106 mm away | ok, exposed pad of U1 excepted | ok | ok | ok, exposed pads of drivers and controllers excepted |
 | Copper to board edge | ≥ 0.25 mm | 0.299 | 0.299 | 0.300 | 0.300 |
 | Wall between holes | ≥ 0.28 mm | 0.350 | 0.450 | 0.383 | 0.280 |
-| Solder mask web (blue mask) | ≥ 0.114 mm | 0.116 | 0.140 | 0.125 | 0.140 |
+| Solder mask web (**black** mask since 2027-01-01) | ≥ 0.13 mm at 1 oz, 0.20 mm at 2 oz (ESC) | 0.130 | 0.140 | 0.135 | 0.200 |
 
 Measured on 2026-12-31 on the production files of the current boards, all rev A.
 
@@ -44,7 +44,7 @@ The ESC (46 × 44 mm since 2026-12-31) has 6 layers with 2 oz inside and is made
 - **Edge: gold rim with white echo (choice of the owner).** Rim of exposed ground copper, 0.2 mm wide, 0.31 to 0.51 mm from the edge, ends cut at 45 degrees. The figure is worked out once per board: what blocks it on one side, left or right, opens it everywhere, so both sides carry the same symmetric rim. The echo is a 0.22 mm white line inside the rim, 0.78 mm from the edge, round the corners only (9 to 14 mm long where the parts allow it). No end inside a rounded corner, no piece under 8 mm, no metal at antennas. For an unbroken rim keep ground copper along the edge, drills >= 0.61 mm and pads >= 0.7 mm from it.
 - **Vias:** ground stitching vias may move up to 0.5 mm for the artwork with `make_room.py`, which knows the limits (parts, signal vias, compass, converter) and lists each move. Nothing else in the copper changes.
 - **Logo** from `logo_9mm.kicad_mod`, scaled only, >= 5.4 mm high (below that its strokes fall under 0.15 mm).
-- No reference designators, no part outlines. Bar = cathode. Blue mask, white legend, ENIG.
+- No reference designators, no part outlines. Bar = cathode. Black mask, white legend. Finish OSP on all boards (owner, 2027-01-01): test and wire pads get paste where that side is assembled; "gold" below and above means bare copper, which turns brown with time. The bottom of the Flow board has no assembly: tin its test pads by hand before use, and clean the two screw pads.
 
 **Before 2026-12-30** (archived FC B and ESC 4-in-1): white frame 0.65 mm from the edge with gold corners, reversed plates and pin blocks on the side opposite the connector, title 1.15 mm (1.35 mm on the ESC), test pad names 0.85 mm.
 

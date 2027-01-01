@@ -88,7 +88,7 @@ KiCad sources in [`04 - FLOW_KiCadProj/`](../../04%20-%20FLOW_KiCadProj/):
 - Mount it parallel to the propeller plane, no window in front of the sensors.
 
 ## PCB
-- 2 layers, 1 oz, 1.0 mm, blue mask. Clearance ≥ 0.11 mm everywhere, also between copper of the same net; tracks ≥ 0.13 mm; vias 0.50 / 0.2 mm (0.46 where there is no room),
+- 2 layers, 1 oz, 1.0 mm, black mask. Clearance ≥ 0.11 mm everywhere, also between copper of the same net; tracks ≥ 0.13 mm; vias 0.50 / 0.2 mm (0.46 where there is no room),
   all outside SMD pads and outside the artwork.
 - The back is ground in one piece.
 

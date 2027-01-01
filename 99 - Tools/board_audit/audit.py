@@ -23,7 +23,7 @@ import gerber
 
 INNER_2OZ = {'gap': .2, 'track': .15}                                              # boards with 2 oz inside: ESC 4-in-1
 VIA_PAD = .106                                                                    # same net, joined by the pour: no gap for the etching
-GAP, SAME, TRACK, DRILL, RING, EDGE, WALL, STROKE, WEB, EPS = .11, .106, .105, .2, .1, .25, .28, .15, .114, .0006
+GAP, SAME, TRACK, DRILL, RING, EDGE, WALL, STROKE, WEB, EPS = .11, .106, .105, .2, .1, .25, .28, .15, .13, .0006
 
 
 def one(folder, *names):

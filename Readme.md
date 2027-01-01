@@ -126,7 +126,7 @@ assembly and the questions to the maker.
 | GPS | **PCBWay advised**, JLCPCB possible | 2 layers, 1.0 mm | Teseo-LIV4F is scarce everywhere |
 | Flow | either | 2 layers, 1.0 mm | – |
 
-- All boards: **blue** mask, white legend, ENIG. Holes 0.20 mm; the via pads and other limits are in
+- All boards: **black** mask, white legend, **OSP** finish. Holes 0.20 mm; the via pads and other limits are in
   [ACwing_board_rules.md](00%20-%20Docs/04%20-%20System_Docs/ACwing_board_rules.md).
 - **Prototype lot first.** A series only after the tests T1 to T12 of the production review.
 - Order only when the `*_audit.txt` beside the board has no findings, and check the rotation of every part in the preview of

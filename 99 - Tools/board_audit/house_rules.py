@@ -1,7 +1,7 @@
 """Settings that all ACwing boards share, written into a board and its library. Safe to repeat.
 
 Silkscreen strokes of the footprints at least 0.15 mm (PCBWay legend minimum), no outline on fuses and other chip parts, solder mask opening 0.035 mm beyond the pad, webs below
-0.11 mm removed, ENIG finish.
+0.11 mm removed, OSP finish.
 
 usage: house_rules.py <board.kicad_pcb> <library.pretty>
 """
@@ -54,7 +54,7 @@ def board_setup(text):
     text = re.sub(r'\(solder_mask_min_width [\d.]+\)', '(solder_mask_min_width 0.11)', text, count=1)
     if '(solder_mask_min_width' not in text:
         text = text.replace('(pad_to_mask_clearance 0.035)', '(pad_to_mask_clearance 0.035)\n\t\t(solder_mask_min_width 0.11)', 1)
-    return re.sub(r'\(copper_finish "[^"]*"\)', '(copper_finish "ENIG")', text, count=1)
+    return re.sub(r'\(copper_finish "[^"]*"\)', '(copper_finish "OSP")', text, count=1)
 
 
 total = 0

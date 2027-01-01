@@ -31,8 +31,13 @@ def edit(name, f):
     p = os.path.join(OUT, 'ACwing.pretty', name + '.kicad_mod'); t = f(open(p).read()); open(p, 'w').write(t)
 # debug pads: normal clearance (the 1 mm of rev A served a pogo fixture)
 edit('TestPoint_Pad_D1.5mm', lambda t: re.sub(r'\(clearance [^)]*\)', '(clearance 0.2)', t))
-# BLE module: 0.15 mm pad gaps need a smaller mask opening to keep a 0.11 mm solder mask web
-edit('ST-SiP-LGA-86-11x7.3mm', lambda t: t.replace('(attr smd)', '(attr smd)\n\t(solder_mask_margin 0.02)', 1))
+# finish OSP: test and buzzer pads are tinned with paste
+def tinned(name, shape, size):
+    edit(name, lambda t: t if 'F.Paste' in t else t[:t.rindex(')')] + '\t(pad "" smd %s (at 0 0) (size %g %g) (layers "F.Paste"))\n)\n' % (shape, size, size))
+tinned('TestPoint_Pad_D1.5mm', 'circle', 1.1)
+tinned('TestPoint_Pad_2.0x2.0mm', 'rect', 1.5)
+# BLE module: 0.15 mm pad gaps need a smaller mask opening to keep a 0.13 mm solder mask web (black mask)
+edit('ST-SiP-LGA-86-11x7.3mm', lambda t: t.replace('(attr smd)', '(attr smd)\n\t(solder_mask_margin 0.005)', 1))
 # clean silkscreen: passives, debug pads and the parts redrawn by silk.py carry no outline
 edit('DFN-6-1EP_3x3mm_P0.95mm_EP1.7x2.6mm', lambda t: t.replace('(attr smd)', '(attr smd)\n\t(solder_mask_margin 0.02)', 1))
 # 0.5 mm pitch parts: solder mask web of at least 0.13 mm

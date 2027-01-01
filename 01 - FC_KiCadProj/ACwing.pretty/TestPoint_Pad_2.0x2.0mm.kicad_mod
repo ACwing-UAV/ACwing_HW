@@ -109,5 +109,11 @@
 		(layers "F.Cu" "F.Mask")
 		(uuid "b1ce5f6e-b005-4b30-812d-586fdabb8d80")
 	)
+	(pad "" smd rect
+		(at 0 0)
+		(size 1.5 1.5)
+		(layers "F.Paste")
+		(uuid "26e5d01e-6350-4334-8383-a0038923e58f")
+	)
 	(embedded_fonts no)
 )

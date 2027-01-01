@@ -8,7 +8,7 @@ BOARD
   Copper              outer 2 oz, inner 2 oz (all four inner layers)
   Stack-up            JLC061622-1080 (do not replace by -1080A, -2116 or -2116A without our approval)
   Finish              OSP (not HASL)
-  Solder mask         blue      Legend: white
+  Solder mask         black     Legend: white
   Via covering        epoxy filled and capped (all vias)
   Smallest via        0.30 mm hole, 0.45 mm pad (option 0.3mm/(0.4/0.45mm))
   Smallest track/gap  outer 0.150 / 0.150 mm, inner 0.160 / 0.200 mm

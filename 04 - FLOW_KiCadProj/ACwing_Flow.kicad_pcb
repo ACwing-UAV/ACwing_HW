@@ -77,7 +77,7 @@
 			(layer "B.SilkS"
 				(type "Bottom Silk Screen")
 			)
-			(copper_finish "ENIG")
+			(copper_finish "OSP")
 			(dielectric_constraints no)
 		)
 		(pad_to_mask_clearance 0.035)
@@ -3126,6 +3126,7 @@
 				)
 			)
 		)
+		(solder_mask_margin 0.03)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
