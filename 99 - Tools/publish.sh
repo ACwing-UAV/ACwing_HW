@@ -10,5 +10,8 @@ grep -q "'capped': True" "$P/generator/silk.py" || python3 "$T/jlc_fab.py" "$P" 
 unzip -qo "$D/${N}_gerber.zip" -d "$W/$N"; python3 "$T/board_audit/audit.py" "$W/$N" $(grep -q "'capped': True" "$P/generator/silk.py" && echo --jlcpcb) > "$O/${N}_audit.txt" || { grep BAD "$O/${N}_audit.txt"; exit 1; }
 python3 "$T/check_package.py" "$D"
 $K sch export pdf -o "$O/${N}_schematic.pdf" "$P/$N.kicad_sch" > /dev/null 2>&1
-$K pcb export step -f --subst-models --no-dnp -D KICAD10_3DMODEL_DIR="$M" -D KIPRJMOD="$P" -o "$O/$N.step" "$P/$N.kicad_pcb" > /dev/null 2>&1
+# The ESC has its own script: plain boxes for the parts without a model, origin in the board centre.
+if [ -f "$P/generator/step.sh" ]; then sh "$P/generator/step.sh" "$O/$N.step" > /dev/null
+else $K pcb export step -f --subst-models --no-dnp -D KICAD10_3DMODEL_DIR="$M" -D KIPRJMOD="$P" -o "$O/$N.step" "$P/$N.kicad_pcb" > /dev/null 2>&1; fi
+python3 "$T/check_step.py" "$P/$N.kicad_pcb" "$O/$N.step"
 echo "pictures: 99 - Tools/render/render.sh"
