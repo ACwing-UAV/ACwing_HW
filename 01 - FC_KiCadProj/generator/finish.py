@@ -88,7 +88,7 @@ for p, n in VI:
     for k, qs in PAD.items():
         if net_of(k) != n or k[0] == 'U1': continue
         for u, v, w, h, ls in qs:
-            if k[0][:2] == 'TP' and w < 1.9: g = math.dist((u, v), (x, y)) - w / 2; a = (u + (x - u) * .7, v + (y - v) * .7)
+            if k[0][:2] == 'TP' and w < 1.7: g = math.dist((u, v), (x, y)) - w / 2; a = (u + (x - u) * .7, v + (y - v) * .7)
             else: a = (min(max(x, u - w / 2 + .1), u + w / 2 - .1), min(max(y, v - h / 2 + .1), v + h / 2 - .1)); g = math.hypot(max(abs(x - u) - w / 2, 0), max(abs(y - v) - h / 2, 0))
             if 0 < g - .225 < .107 and len(list(ls)) == 1: q += 1; txt += '\n\t(segment\n\t\t(start %.4f %.4f)\n\t\t(end %.4f %.4f)\n\t\t(width 0.2)\n\t\t(layer "%s")\n\t\t(net "%s")\n\t\t(uuid "%s")\n\t)' % (*p, 150 + a[0], 100 - a[1], FB[list(ls)[0]], n, uuid.uuid5(NS, 'q%d' % q))
 open(BOARD, 'w').write(T[:i] + txt + T[i:]); print('dangling vias removed', len(bad), '| ground vias added', len(new), '| via-pad slots filled', q, '| signal vias without a near ground via', miss)

@@ -6,7 +6,7 @@ BOARD (the same for both makers)
   Layers, thickness   4, 1.0 mm, copper 35 um outside, 15 um inside
   Finish              OSP (not HASL)
   Solder mask         black     Legend: white, both sides
-  Vias                472 of 0.20 mm hole, 0.46 mm pad and 1 of 0.30 / 0.56 mm, all tented on both sides
+  Vias                471 of 0.20 mm hole, 0.46 mm pad and 1 of 0.30 / 0.56 mm, all tented on both sides
   Smallest track/gap  0.120 / 0.110 mm; copper of the same net 0.25 mm
   Holes               4 x 4.0 mm not plated
   Holes per area      about 224 000 per m2

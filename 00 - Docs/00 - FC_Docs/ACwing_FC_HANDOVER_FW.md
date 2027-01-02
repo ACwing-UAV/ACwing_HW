@@ -37,7 +37,7 @@ Not a pin change, but the matrices of FC B do not fit this board: both IMUs are 
 |---|---|---|---|---|---|
 | U5 LSM6DSV16X | bottom | −2.0, −8.5 | +Y | −X | +Z |
 | U6 LSM6DSV32X | bottom | 3.75, −13.25 | +X | +Y | +Z |
-| U8 IIS2MDC compass | top | −20.0, −20.4 | −Y | +X | −Z |
+| U8 IIS2MDC compass | top | −20.0, −20.0 | −Y | +X | −Z |
 | FC B, for comparison: both IMUs | top | | +Y | +X | −Z |
 
 X, Y, Z are the axes of the chip, front = edge with the ESC connectors, u = right, v = front, origin = board centre.

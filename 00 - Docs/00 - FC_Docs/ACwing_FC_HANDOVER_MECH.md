@@ -36,7 +36,7 @@
 
 - **The card goes in from the right edge, below the Qwiic connectors.** Lead the Qwiic cables upwards or away, not down over the slot.
 - USB: a plug body of 12.4 mm reaches u −1.45 and overlaps the plugs of J5 and J6. Use a slim plug, or unplug them.
-- Buzzer pads on the top at (21.15, −15.2) and (21.15, −19.0): two wires.
+- Buzzer pads on the top at (21.0, −14.95) and (21.0, −18.75), 1.75 × 2 mm: two wires.
 - Programming and test pads on the bottom: DXF layer `FIXTURE_PADS_BOTTOM`. Two steps: supply at TP9, then through J1.
 - LEDs at (11.0 / 13.0 / 15.0, −21.25), BOOT button at (18.9, −9.3), both on the top: a cover needs a window and a hole for a pin.
 
@@ -47,15 +47,15 @@
 - **Bare copper rim** at the corners, 0.31–0.51 mm from the edge on both sides, is ground: no conductive frame may touch it. The rotor arcs round the holes are white print on closed mask since 2027-01-01; the mask is thin, so still no metal washers on them.
 - IMUs are on the bottom at (−2.0, −8.5) and (3.75, −13.25): nothing may press on them.
 
-## 5. Compass (U8 at (−20.0, −20.4), top): distances to steel and currents [M]
+## 5. Compass (U8 at (−20.0, −20.0), top): distances to steel and currents [M]
 
 | To | mm |
 |---|---|
-| **hole H3, rear left** | **7.0** |
-| holes H4 rear right / H2 front left / H1 front right | 35.6 / 36.0 / 50.1 |
+| **hole H3, rear left** | **6.7** |
+| holes H4 rear right / H2 front left / H1 front right | 35.6 / 35.6 / 49.9 |
 | USB-C shell | 24.8 |
-| L1 / L2 | 29.0 / 39.9 |
-| buzzer pads | 41.5 |
+| L1 / L2 | 28.7 / 39.6 |
+| buzzer pads | 41.1 |
 
 **Non-magnetic hardware at all four holes** (nylon, brass, titanium), H3 above all: screw, nut, washer and standoff. Keep battery leads, motor wires and a magnetic buzzer away from the rear-left corner.
 

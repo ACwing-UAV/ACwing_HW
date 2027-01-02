@@ -6646,7 +6646,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "ACwing:TestPoint_Pad_2.0x2.0mm"
+		(property "Footprint" "ACwing:TestPoint_Pad_1.75x2.0mm"
 			(at 60.96 525.78 0)
 			(hide yes)
 			(show_name no)
@@ -9381,7 +9381,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "ACwing:TestPoint_Pad_2.0x2.0mm"
+		(property "Footprint" "ACwing:TestPoint_Pad_1.75x2.0mm"
 			(at 40.64 525.78 0)
 			(hide yes)
 			(show_name no)

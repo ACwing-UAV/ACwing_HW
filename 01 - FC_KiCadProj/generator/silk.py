@@ -63,7 +63,7 @@ def aux_card(a):
 
 
 def content(a):
-    corners = unary_union([box(min(s * 14, s * 24), 14, max(s * 14, s * 24), 24) for s in (1, -1)])
+    corners = unary_union([box(min(s * 14, s * 24), 14, max(s * 14, s * 24), 24) for s in (1, -1)] + [box(min(s * 14, s * 24), -24, max(s * 14, s * 24), -17.3) for s in (1, -1)])
     # pin 1 and connector names first: they follow the rules of the family
     a.pin_one(('J1', 'J2', 'J3', 'J4', 'J5', 'J6'))
     a.pad_row((('LED7', 'ERR'), ('LED6', 'STAT'), ('LED5', 'PWR')), 'F', 'N', apart=.3, more=.01)

@@ -48,7 +48,7 @@ for (r, k), qs in PAD.items():
             continue
         if r[:3] == 'FID':
             l = 0 if 0 in list(ls) else 1; P('K', l, 2, 0, u, v, u, v, w / 2 + .66); continue
-        if r[:2] == 'TP' and w < 1.9: l = 0 if 0 in list(ls) else 1; P('O', l, nid(n), 0, u, v, u, v, w / 2, .205); P('K', l, 1, 0, u, v, u, v, w / 2 + .11); continue
+        if r[:2] == 'TP' and w < 1.7: l = 0 if 0 in list(ls) else 1; P('O', l, nid(n), 0, u, v, u, v, w / 2, .205); P('K', l, 1, 0, u, v, u, v, w / 2 + .11); continue
         if len(list(ls)) == 1:
             l = 0 if 0 in list(ls) else 1; P('O', l, nid(n), 1, *b, 0.0, clr(n))
             if not (r == 'U1' and w > 2): P('K', l, 1, 1, *b, .11)
@@ -99,7 +99,7 @@ for n, g in reg.items(): runs(('G', PLANE[n]), contains_xy(g, GX, GY))
 runs(('I',), contains_xy(unary_union(list(area.values()) + [box(-E, -E, -14, -8)]).buffer(.16 + W0 / 2), GX, GY))
 # ---- terminals: copper already joined is one group
 for n, e in list(plan.items()) + [(n, None) for n in PLANE]:
-    items = [(l and 1, box(u - w / 2, v - h / 2, u + w / 2, v + h / 2), ('b', u, v, *((w, h) if r[:2] != 'TP' or w > 1.9 else (.9, .9)), r, k)) for (r, k), qs in PAD.items() if d.PARTS[r]['pins'].get(k) == n for u, v, w, h, ls in qs for l in ([0, 3] if len(list(ls)) > 1 else [0] if 0 in list(ls) else [3])]
+    items = [(l and 1, box(u - w / 2, v - h / 2, u + w / 2, v + h / 2), ('b', u, v, *((w, h) if r[:2] != 'TP' or w > 1.7 else (.9, .9)), r, k)) for (r, k), qs in PAD.items() if d.PARTS[r]['pins'].get(k) == n for u, v, w, h, ls in qs for l in ([0, 3] if len(list(ls)) > 1 else [0] if 0 in list(ls) else [3])]
     items += [(l and 1, LineString([uv(a), uv(c)]).buffer(w / 2), ('s', *uv(a), *uv(c))) for a, c, w, l, m in TR if m == n and l in (0, 3)]
     items += [(l, Point(uv(p)).buffer(.225), ('s', *uv(p), *uv(p))) for p, m in VI if m == n for l in LL]
     par = list(range(len(items)))
