@@ -21,7 +21,7 @@ def _front(r, a, n): return (_u(r, a)[0], HALF, _u(r, a)[1], HALF + n)
 def _right(r, a, n): return (HALF, _v(r, a)[0], HALF + n, _v(r, a)[1])
 def _rear(r, a, n): return (_u(r, a)[0], -HALF - n, _u(r, a)[1], -HALF)
 PLUGS = {'PLUG ESC A': _front('J1', 5.5, 10), 'PLUG ESC B': _front('J2', 5.5, 10), 'PLUG QWIIC A': _right('J3', 3.5, 10), 'PLUG QWIIC B': _right('J4', 3.5, 10),
-         'PLUG ELRS, AUX (BELOW)': _rear('J5', 4.2, 14), 'PLUG USB-C': _rear('J7', 6, 30), 'SD CARD (BELOW)': _right('J8', 6, 16)}
+         'PLUG ELRS': _rear('J5', 4.2, 14), 'PLUG AUX (BELOW)': _rear('J6', 5.5, 14), 'PLUG USB-C': _rear('J7', 6, 30), 'SD CARD (BELOW)': _right('J8', 6, 16)}
 
 
 def box(page, layer, x0, y0, x1, y1, text=''):

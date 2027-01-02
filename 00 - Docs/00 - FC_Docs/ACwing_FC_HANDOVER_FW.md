@@ -4,9 +4,17 @@
 
 > **State on 2026-12-31, 22:30:** firmware main `3d70042` has everything this page asks for: the board `fc_a` with the matrices of section 3, red LED, buzzer, current input with R71 and R72. What is left are the tests on the first boards and the settings: [ACwing_revA_HANDOVER_FW.md](../04%20-%20System_Docs/ACwing_revA_HANDOVER_FW.md). This page stays for pins, places and axes.
 
-## 1. Pins: no change
+## 1. Pins: no change at the MCU, AUX has a new plug
 
 Compared pin by pin in the two `design.py`: 100 pins of the STM32H743 and all pins of the STM32WB5MMG, **0 differences** in nets and peripherals. New since 2026-12-31: R70, 10 kΩ from WB_BOOT0 (PB14) to ground; R71 and R72, 470 kΩ from 3V3_D to CUR_A (PC4) and CUR_B (PC5). For the ROM bootloader of the module drive PB14 high, push-pull. Sensors, bus addresses, dividers and ESC links are the same.
+
+**AUX (J6, 6 pins since 2027-01-02) is a generic port.** Pins 2 and 3 = USART2 (PD5 TX, PD6 RX) as before; pins 4 and 5 = USART6 (PC7 RX, PC6 TX), until now only at the pads TP13 and TP14. Requirements:
+
+- One role parameter per port, **off by default**: off, UWB, telemetry, GPS, on-board computer. Nothing in the flight loops may depend on a device at AUX.
+- Receive by DMA into a ring buffer, never wait on the port. A frame counts only with a valid checksum, in range and not older than the time limit of its source; otherwise the estimator goes on as with the port empty.
+- An on-board computer gives set-points and measurements only. Arming, limits, failsafe and the return to the pilot stay in the FC, and a lost link ends its control at once.
+- Pins 4 and 5 may instead serve as CTS (PC7, input) and RTS (PC6, output) of USART2 for a Pixhawk telemetry radio, as GPIO in firmware: the hardware CTS/RTS pins of USART2 are not there.
+- U16 has no fault line to the MCU. A short at AUX shows only as a dip of 5V_SNS: log it, and warn when the battery is below 3S voltage with a computer configured.
 
 ## 2. LEDs: changed
 

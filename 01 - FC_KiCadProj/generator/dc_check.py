@@ -10,15 +10,15 @@ from scipy.sparse.csgraph import connected_components
 import design as d
 from boardfile import *
 THK = [.035, .0152, .0152, .035]; Z = [0, -.228, -.708, -.934]; RHO = 1.75e-5; SS = 4
-# ---- worst realistic load of a mini-UAV on 2S (A): net: {(ref, pad): current out of the net (+) or into it (-)}
+# ---- worst realistic load of a mini-UAV on 3S with the AUX port at 1 A (A): net: {(ref, pad): current out of the net (+) or into it (-)}
 VSS = [k for k, n in d.PARTS['U4']['pins'].items() if n == 'GND']; VDD = [k for k, n in d.PARTS['U4']['pins'].items() if n == '3V3_D']
 def gnd(r): return [(r, k) for k, n in d.PARTS[r]['pins'].items() if n == 'GND'][:1]
-LOAD = {'VBAT_IN': {('J1', '1'): -.93, ('F1', '1'): .93}, 'VBAT_F': {('F1', '2'): -.93, ('Q3', '3'): .93}, 'VBAT_SW': {('Q3', '2'): -.93, ('FB1', '1'): .93}, 'VBAT': {('FB1', '2'): -.93, ('U1', '2'): .465, ('U1', '3'): .465},
-        '5V_BUCK': {('L1', '2'): -1.24, ('Q1', '3'): 1.24},
-        '+5V': {('Q1', '2'): -1.24, ('U2', '4'): .3, ('U15', '5'): .39, ('U16', '5'): .1, ('TP11', '1'): .12, ('FB2', '1'): .03, ('U9', '6'): .15, ('U11', '6'): .15},
-        '3V3_D': {('L2', '2'): -.41, **{('U4', k): .28 / len(VDD) for k in VDD}, ('U13', '17'): .02, ('J8', '4'): .1, ('FB3', '1'): .01}, 'RC_5V': {('U15', '1'): -.39, ('J5', '2'): .39}, 'AUX_5V': {('U16', '1'): -.1, ('J6', '2'): .1},
+LOAD = {'VBAT_IN': {('J1', '1'): -1.2, ('F1', '1'): 1.2}, 'VBAT_F': {('F1', '2'): -1.2, ('Q3', '3'): 1.2}, 'VBAT_SW': {('Q3', '2'): -1.2, ('FB1', '1'): 1.2}, 'VBAT': {('FB1', '2'): -1.2, ('U1', '2'): .6, ('U1', '3'): .6},
+        '5V_BUCK': {('L1', '2'): -2.14, ('Q1', '3'): 2.14},
+        '+5V': {('Q1', '2'): -2.14, ('U2', '4'): .3, ('U15', '5'): .39, ('U16', '5'): 1.0, ('TP11', '1'): .12, ('FB2', '1'): .03, ('U9', '6'): .15, ('U11', '6'): .15},
+        '3V3_D': {('L2', '2'): -.41, **{('U4', k): .28 / len(VDD) for k in VDD}, ('U13', '17'): .02, ('J8', '4'): .1, ('FB3', '1'): .01}, 'RC_5V': {('U15', '1'): -.39, ('J5', '2'): .39}, 'AUX_5V': {('U16', '1'): -1.0, ('J6', '1'): 1.0},
         'QWA_3V3': {('U9', '4'): -.15, ('J3', '2'): .15}, 'QWB_3V3': {('U11', '4'): -.15, ('J4', '2'): .15}}
-G = {('J1', '2'): .93, ('U1', '17'): .31, **{('U4', k): -.28 / len(VSS) for k in VSS}, ('J5', '1'): -.39, ('J6', '1'): -.1}
+G = {('J1', '2'): 1.2, ('U1', '17'): .31, **{('U4', k): -.28 / len(VSS) for k in VSS}, ('J5', '1'): -.39, ('J6', '6'): -1.0}
 for r, i in (('U2', .11), ('U13', -.02), ('J8', -.1), ('J3', -.15), ('J4', -.15), ('U3', -.03), ('C33', -.01)): G[gnd(r)[0]] = i
 G[('U1', '17')] -= sum(G.values()); LOAD['GND'] = G   # sources: load returns, sinks: battery and converter returns
 

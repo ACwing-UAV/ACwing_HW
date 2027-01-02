@@ -43,9 +43,17 @@ def order(mpn):
         return code, mpn, 'JLCPCB parts', 'stock %s on 2026-12-22' % stock if stock else 'check the stock'
     if mpn in jlc_parts.OTHER:
         code, other, stock, why = jlc_parts.OTHER[mpn]
-        return code, other, 'JLCPCB parts', 'APPROVED instead of %s: %s; stock %d on 2026-12-22' % (mpn, why, stock)
+        return code, other, 'JLCPCB parts', 'APPROVED instead of %s: %s; %s' % (mpn, why, 'stock %d on 2026-12-22' % stock if stock else 'check the stock')
     code, why = jlc_parts.BUY[mpn]
     return code, mpn, 'Global sourcing or consigned', why
+
+
+def rotation(row):
+    """Rotation as JLCPCB reads it: counter-clockwise, seen from the side of the part. KiCad counts parts on the bottom from the other side (seen with the ESC order, 2027-01-01).
+
+    The zero position of single packages in the JLCPCB library can still differ: compare pin 1 of every part in the placement preview with the assembly drawing."""
+    turn = float(row['Rot'])
+    return round((turn if row['Side'] == 'top' else 180 - turn) % 360, 1)
 
 
 def main():
@@ -65,7 +73,7 @@ def main():
         rows.append([value, ', '.join(refs), part['fp'], code, len(refs), fit, maker(mpn) if fit == mpn else '', KINDS[part['kind']], side, 'By hand after reflow' if by_hand else way, note])
     sheet(os.path.join(out, name + '_JLCPCB_BoM.xlsx'), 'BoM', ['Comment', 'Designator', 'Footprint', 'JLCPCB Part #', 'Qty', 'Manufacturer part number', 'Manufacturer', 'Description', 'Side', 'Source', 'Notes'],
           rows, [20, 36, 34, 14, 6, 30, 24, 24, 12, 24, 60])
-    lines = [[r, round(float(place[r]['PosX']), 3), round(float(place[r]['PosY']), 3), SIDES[place[r]['Side']], round(float(place[r]['Rot']) % 360, 1)] for r in sorted(parts, key=natural) if r not in hand]
+    lines = [[r, round(float(place[r]['PosX']), 3), round(float(place[r]['PosY']), 3), SIDES[place[r]['Side']], rotation(place[r])] for r in sorted(parts, key=natural) if r not in hand]
     sheet(os.path.join(out, name + '_JLCPCB_CPL.xlsx'), 'CPL', ['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation'], lines, [12, 12, 12, 10, 10])
     ways = collections.Counter(r[9] for r in rows)
     print(name, 'JLCPCB: parts', len(parts), 'placed', len(lines), 'by hand', hand, dict(ways))

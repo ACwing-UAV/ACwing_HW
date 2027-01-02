@@ -51,12 +51,24 @@ def taller(a, h=1.0, reach=.45, skip=()):
     return small
 
 
+def aux_card(a):
+    """J6 has 6 pins: between it and C76-C78 its card fits only upright, one of the sizes of the family."""
+    size = next(s for s in SIZES if a.log[-1][0] == 'cards %s' % s)
+    at = sorted(((-13.4 + i * .05, -20.6 + k * .05, 90) for i in range(-8, 9) for k in range(-16, 17)), key=lambda q: math.hypot(q[0] + 13.4, q[1] + 20.6))
+    k = a.spots(tag_small('AUX', **size), 'B', at, .2)
+    if k is None:
+        a.dropped.append(('B', 'card AUX'))
+    else:
+        a.add(a.put(tag_small('AUX', **size), *at[k], 'B'), 'B')
+
+
 def content(a):
     corners = unary_union([box(min(s * 14, s * 24), 14, max(s * 14, s * 24), 24) for s in (1, -1)])
     # pin 1 and connector names first: they follow the rules of the family
     a.pin_one(('J1', 'J2', 'J3', 'J4', 'J5', 'J6'))
     a.pad_row((('LED7', 'ERR'), ('LED6', 'STAT'), ('LED5', 'PWR')), 'F', 'N', apart=.3, more=.01)
-    a.name_cards({'J1': ('ESC A', 'left'), 'J2': ('ESC B', 'right'), 'J3': ('QWIIC A', 'front'), 'J4': ('QWIIC B', 'rear'), 'J5': ('ELRS', 'left'), 'J7': ('USB', 'right'), 'J6': ('AUX', 'left')}, SIZES, side_edge=.67, pairs=[('J1', 'J2')])
+    a.name_cards({'J1': ('ESC A', 'left'), 'J2': ('ESC B', 'right'), 'J3': ('QWIIC A', 'front'), 'J4': ('QWIIC B', 'rear'), 'J5': ('ELRS', 'left'), 'J7': ('USB', 'right')}, SIZES, side_edge=.67, pairs=[('J1', 'J2')])
+    aux_card(a)
     a.keep_edge(1.1, corners)                           # room for the echo
     a.keep_edge(.75, unary_union([box(-24, -24, 24, -10.5), box(-24, 10, 24, 24)]))     # room for the rim
     a.keep_holes()

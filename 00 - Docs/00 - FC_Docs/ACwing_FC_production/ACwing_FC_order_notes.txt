@@ -1,4 +1,4 @@
-ACwing FC rev A - order notes for PCBWay (advised) or JLCPCB       2026-12-31
+ACwing FC rev A - order notes for PCBWay (advised) or JLCPCB       2027-01-02
 FOR QUOTATION. Do not start production before our written release.
 
 BOARD (the same for both makers)
@@ -6,15 +6,15 @@ BOARD (the same for both makers)
   Layers, thickness   4, 1.0 mm, copper 35 um outside, 15 um inside
   Finish              OSP (not HASL)
   Solder mask         black     Legend: white, both sides
-  Vias                468, 0.20 mm hole, 0.46 mm pad, tented on both sides
+  Vias                472 of 0.20 mm hole, 0.46 mm pad and 1 of 0.30 / 0.56 mm, all tented on both sides
   Smallest track/gap  0.120 / 0.110 mm; copper of the same net 0.25 mm
   Holes               4 x 4.0 mm not plated
-  Holes per area      about 222 000 per m2
+  Holes per area      about 224 000 per m2
   Order number        remove the mark from the board
   Exposed copper      bare rim: wanted, may turn brown
 
 ASSEMBLY
-  Service             both sides, 191 parts (93 top, 98 bottom), all by machine
+  Service             both sides, 193 parts (93 top, 100 bottom), all by machine
   Order of the sides  BOTTOM LAST: L1 (5.2 mm high), L2 and J6 must not hang during the second reflow
   Test, buzzer pads   no part, but PRINT PASTE on them as in the paste layers
   Panel               at least 70 x 70 mm with rails and three fiducials on the rails, break-off tabs, no V-cut.
@@ -25,7 +25,7 @@ ASSEMBLY
   Confirm placement   yes: we want to check the part positions before assembly
   No substitutes      without our written consent, except the ones marked APPROVED in the list for JLCPCB
   Do not swap         LSM6DSV16XTR and LSM6DSV32XTR: same package, different places
-  STMPS2151STR        ST only
+  STMPS2151STR (U15), STMPS2171STR (U16)   ST only, not to be swapped
 
 FILES
   ACwing_FC_gerber.zip, ACwing_FC_assembly.pdf (pin 1 of every part)
