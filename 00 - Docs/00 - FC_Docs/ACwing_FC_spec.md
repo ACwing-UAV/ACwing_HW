@@ -103,8 +103,8 @@ J5 and J6 are JST-GH on purpose: with JST-SH a swapped cable would put 5 V on a 
 | LED6 | STAT | yellow | status; PE1, high = on | (13.0, −21.25) |
 | LED5 | PWR | green | 3.3 V present, no software | (15.0, −21.25) |
 | SW1 | | | BOOT: hold at power-up for USB DFU | (18.9, −9.3) |
-| TP11 | BUZ+ | | buzzer +, 5 V, pad 2 × 2 mm | (21.15, −15.2) |
-| TP12 | BUZ− | | buzzer −, switched by Q2 | (21.15, −19.0) |
+| TP11 | BUZ+ | | buzzer +, 5 V, pad 1.75 × 2 mm | (21.0, −14.95) |
+| TP12 | BUZ− | | buzzer −, switched by Q2 | (21.0, −18.75) |
 
 A magnetic buzzer contains a magnet: mount it away from the compass in the rear-left corner.
 
@@ -158,7 +158,7 @@ The pads are **not on a common grid**: a programming fixture needs its own drill
 | Bottom | **L1 5.2**, J6 4.35, L2 3.1, D2 2.3, Q3 1.8, card socket and 1206 capacitors 1.8, others ≤ 1.6 mm |
 
 - **Standoffs of 12 mm below the board [D]**: 6.8 mm stay free under L1, 7.7 mm under J6.
-- Hardware round each hole within Ø7.8 mm on both sides. Nylon, brass or titanium screws: hole H3 (rear left) is 7.0 mm from the compass.
+- Hardware round each hole within Ø7.8 mm on both sides. Nylon, brass or titanium screws: hole H3 (rear left) is 6.7 mm from the compass.
 - Antenna of the Bluetooth module at the left edge: keep it free of metal, carbon and cables. Exposed ground rim 0.31–0.51 mm from the board edge at the corners: keep conductive frames off.
 
 Details: [handover mechanics](ACwing_FC_HANDOVER_MECH.md).
@@ -169,19 +169,19 @@ Details: [handover mechanics](ACwing_FC_HANDOVER_MECH.md).
 |---|---|
 | MCU pins against the ST pin data | 0 errors |
 | ERC, unconnected, schematic against board | 0 / 0 / 0 |
-| DRC | 4 courtyard notes, 2 library notices, see below |
+| DRC | 5 courtyard notes, 2 library notices, see below |
 | Gap between nets | ≥ 0.110 mm (limit 0.11), no exception |
 | Gap inside a net | ≥ 0.25 mm (JLCPCB asks 0.25; limit of the family 0.106) |
 | Tracks | ≥ 0.12 mm, all at 0 / 45 / 90° |
-| Vias | 473, all **0.46 / 0.20 mm** (ring 0.130) but one of 0.56 / 0.30 in the 5 V of AUX, none at an SMD pad except the 10 in the exposed pad of U1 |
+| Vias | 472, all **0.46 / 0.20 mm** (ring 0.130) but one of 0.56 / 0.30 in the 5 V of AUX, none at an SMD pad except the 10 in the exposed pad of U1 |
 | Copper to edge, wall between holes, mask web | 0.299 / 0.35 / 0.130 mm |
 | Legend | strokes ≥ 0.15 mm, ≥ 0.155 mm from mask openings; letters 0.8 mm, five pad names 1.0 mm (CLK, 5V, 3V3 S, BUCK, VBAT) |
 | Voltage drop, 2.14 A on +5V, 1.0 A of it at AUX [C] | +5V ≤ 33 mV, AUX 3 mV, 3V3_D 8 mV, ground 4 mV |
-| Field at the compass, same load [C] | 3.1 µT (1.4 µT at 0.1 A from AUX), without inductors, ESC cables and motors |
+| Field at the compass, same load [C] | 3.3 µT (about 1.5 µT at 0.1 A from AUX), without inductors, ESC cables and motors |
 | USB pair | 24.3 / 23.4 mm, no via |
 
 **Accepted exceptions**
-- Courtyards: J1 and J2 touch the 4.0 mm hardware circle of the front holes, J6 that of H3 (the copper keep-out of 3.4 mm is met; the housing of J6 is 4.5 mm from the axis of H3); C48 overlaps U8 by 0.13 mm, body gap 0.33 mm.
+- Courtyards: J1 and J2 touch the 4.0 mm hardware circle of the front holes, J6 that of H3 (the copper keep-out of 3.4 mm is met; the housing of J6 is 4.5 mm from the axis of H3); C48 and C50 overlap the courtyard of U8 (body gaps about 0.3 mm).
 - Library notices: footprints of U13 and J8 differ from the KiCad library on purpose.
 - In2 also carries six short signal pieces: QWB_FLT 4.1, BLE_CTS 4.2, BLE_RTS 2.8, AUX_RX 2.0, AUX_TX 1.8, BOOT0 1.3 mm.
 - A 2.2 mm ground stub at pad 86 of U13 reaches into the antenna strip; ST lists this pad as VSS.

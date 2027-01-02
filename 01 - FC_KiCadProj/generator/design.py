@@ -334,8 +334,8 @@ part('Q2', 'NMOS', 'STR2N2VH5', SOT3, {1: 'BUZZ_G', 2: G, 3: 'BUZZ_N'}, mpn='STR
 R('R59', '100R', 'BUZZER', 'BUZZ_G')
 R('R60', '100k', 'BUZZ_G', G)
 part('D5', 'D', 'BAT60JFILM', 'D_SOD-323', {1: V5, 2: 'BUZZ_N'}, mpn='BAT60JFILM', note='Freewheel')
-part('TP11', 'TP', 'BUZ+', 'TestPoint_Pad_2.0x2.0mm', {1: V5})
-part('TP12', 'TP', 'BUZ-', 'TestPoint_Pad_2.0x2.0mm', {1: 'BUZZ_N'})
+part('TP11', 'TP', 'BUZ+', 'TestPoint_Pad_1.75x2.0mm', {1: V5})
+part('TP12', 'TP', 'BUZ-', 'TestPoint_Pad_1.75x2.0mm', {1: 'BUZZ_N'})
 block('Mounting holes (isolated)')
 for i in range(4):
     part('H%d' % (i + 1), 'HOLE', 'M3 grommet', 'MountingHole_4.0mm_M3_Grommet', {})

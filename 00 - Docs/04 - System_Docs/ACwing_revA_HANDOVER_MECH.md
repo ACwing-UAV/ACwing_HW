@@ -75,7 +75,7 @@ Details of the FC: `ACwing_FC_HANDOVER_MECH.md`. MOSFETs, chips, coils and shunt
 ## 5. Keep free
 
 - Bluetooth antenna: left edge of the FC, no metal, carbon or battery in u −48 … −20.4, v −6.6 … 13.4. No cable either.
-- Compass of the FC at (−20.0, −20.4), of the GPS at (0, 21.75): no steel, no battery lead, no magnetic buzzer.
+- Compass of the FC at (−20.0, −20.0), of the GPS at (0, 21.75): no steel, no battery lead, no magnetic buzzer.
 - Barometer of the FC at (−19.25, −9.0): closed cap of soft foam, a small static hole in the cover away from the arms.
 - ELRS receiver: its seat (v 18.8 … 31.8) collides with the ESC and the motor wires; move it forward past v 22 plus the wire bend.
 - microSD at the right edge of the FC and USB-C at the rear must stay reachable.

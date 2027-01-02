@@ -1,10 +1,10 @@
-(footprint "TestPoint_Pad_2.0x2.0mm"
+(footprint "TestPoint_Pad_1.75x2.0mm"
 	(version 20260206)
 	(generator "pcbnew")
 	(generator_version "10.99")
 	(layer "F.Cu")
-	(descr "SMD rectangular pad as test Point, square 2.0mm side length")
-	(tags "test point SMD pad rectangle square")
+	(descr "SMD rectangular pad as test Point, 1.75 x 2.0 mm")
+	(tags "test point SMD pad rectangle")
 	(property "Reference" "REF**"
 		(at 0 -1.5 0)
 		(unlocked yes)
@@ -18,7 +18,7 @@
 			)
 		)
 	)
-	(property "Value" "TestPoint_Pad_2.0x2.0mm"
+	(property "Value" "TestPoint_Pad_1.75x2.0mm"
 		(at 0 2.05 0)
 		(layer "F.Fab")
 		(uuid "a2612fdd-4c38-4c77-95ee-ccc19d9e327e")
@@ -105,13 +105,13 @@
 	)
 	(pad "1" smd rect
 		(at 0 0)
-		(size 2 2)
+		(size 1.75 2)
 		(layers "F.Cu" "F.Mask")
 		(uuid "b1ce5f6e-b005-4b30-812d-586fdabb8d80")
 	)
 	(pad "" smd rect
 		(at 0 0)
-		(size 1.5 1.5)
+		(size 1.25 1.5)
 		(layers "F.Paste")
 		(uuid "26e5d01e-6350-4334-8383-a0038923e58f")
 	)
