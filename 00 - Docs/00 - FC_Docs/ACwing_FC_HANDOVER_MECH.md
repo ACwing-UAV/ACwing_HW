@@ -1,6 +1,6 @@
 # ACwing FC rev A – handover to the mechanics
 
-**Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-31 · Files: `ACwing_FC.step`, `ACwing_FC_mech_outline.dxf` · Board: [specification](ACwing_FC_spec.md)
+**Author:** Andrea Cirillo (ACwing) · **Date:** 2027-01-02 · Files: `ACwing_FC.step`, `ACwing_FC_mech_outline.dxf` · Board: [specification](ACwing_FC_spec.md)
 
 **[D]** decided by the owner, **[M]** measured on the CAD model, **[E]** estimate. Origin = board centre, **u** = right, **v** = front, seen from above, in mm. Replaces the 55 × 55 mm board on 45 × 45 mm holes.
 
@@ -31,7 +31,7 @@
 | Right | J3, J4 Qwiic (JST-SH 4) | top | v +6.6 / −1.4 | 0.4 inside | 10 |
 | Right | **microSD card** | bottom | v −3.25 | 0.3 inside | 20, reachable with a finger |
 | Rear | J5 ELRS (JST-GH 4) | top | u −5.35 | 0.6 inside | 14 |
-| Rear | J6 AUX (JST-GH 4) | **bottom** | u −5.35 | 0.6 inside | 14 |
+| Rear | J6 AUX (**JST-GH 6** since 2027-01-02, 2.5 mm longer) | **bottom** | u −6.6, housing u −12.0 to −1.2 | 0.6 inside | 14 |
 | Rear | J7 USB-C | top | u +4.75 | 0.35 beyond the edge | 30, straight |
 
 - **The card goes in from the right edge, below the Qwiic connectors.** Lead the Qwiic cables upwards or away, not down over the slot.

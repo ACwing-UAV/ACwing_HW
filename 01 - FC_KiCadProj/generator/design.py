@@ -8,7 +8,7 @@ C04, C06, C08, C12 = ('C_0402_1005Metric', 'C_0603_1608Metric', 'C_0805_2012Metr
 R04, R08 = 'R_0402_1005Metric', 'R_0805_2012Metric'
 SH4 = 'JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal'
 SH8 = 'JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal'
-GH4 = 'JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal'
+GH4, GH6 = ('JST_GH_SM0%dB-GHS-TB_1x0%d-1MP_P1.25mm_Horizontal' % (n, n) for n in (4, 6))
 SOT5, SOT6, SOT3 = 'SOT-23-5', 'SOT-23-6', 'SOT-23'
 
 SHEETS = []          # [(sheet name, [(block title, [part, ...]), ...])]
@@ -61,7 +61,7 @@ C('C2', '4.7uF 50V', VB, fp=C12, mpn='CGA5L3X7R1H475K160AE', note='L7987 input l
 C('C3', '100nF 50V', VB, note='At L7987 VIN pins')
 C('C4', '4.7uF 50V', 'VBAT_DMP', fp=C12, mpn='CGA5L3X7R1H475K160AE', note='Damping branch for cable inductance')
 R('R1', '1R', VB, 'VBAT_DMP', fp=R08, note='Damping branch for cable inductance')
-block('5 V buck: L7987, fSW 516 kHz, peak current limit about 2.4 A')
+block('5 V buck: L7987, fSW 516 kHz, peak current limit about 3.1 A')
 ic('U1', 'L7987TR', 'HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3x3mm', {
     1: ('VBIAS', '5V_BUCK'), 2: ('VIN', VB), 3: ('VIN', VB), 4: ('VCC', 'BUCK_VCC'), 5: ('EN', 'BUCK_VCC'),
     6: ('SS', 'BUCK_SS'), 7: ('SYNCH', None), 8: ('COMP', 'BUCK_COMP'), 9: ('FB', 'BUCK_FB'),
@@ -72,7 +72,7 @@ C('C5', '1uF 50V', 'BUCK_VCC', fp=C06)
 C('C6', '22nF', 'BUCK_SS', note='Soft start about 3.5 ms')
 C('C7', '100nF 50V', 'BUCK_BOOT', 'BUCK_LX')
 R('R3', '47k 1%', 'BUCK_FSW', G, note='250 kHz + 12500/47k = 516 kHz')
-R('R4', '27k 1%', 'BUCK_ILIM', G, note='Peak current limit about 3.0 A typical, 2.4 A minimum: a shorted 5 V port must not pull down the rail')
+R('R4', '22k 1%', 'BUCK_ILIM', G, note='Peak current limit about 3.7 A typical, 3.1 A minimum (scaled from 3.05 A at 27k): room for 1 A out of the AUX port')
 part('D2', 'D', 'STPS2L60A', 'D_SMA', {1: 'BUCK_LX', 2: G}, mpn='STPS2L60A', note='Freewheel diode, 60 V 2 A')
 part('L1', 'L', '10uH', 'L_Coilcraft_XAL5050-XXX', {1: 'BUCK_LX', 2: '5V_BUCK'}, mpn='XAL5050-103MEC', note='Shielded, 4.9 A saturation; same part as the ST demo board')
 C('C8', '22uF 25V', '5V_BUCK', fp=C12)
@@ -142,7 +142,7 @@ AF = {'IMU2_SCK': 'SPI4_SCK', 'IMU2_MISO': 'SPI4_MISO', 'IMU2_MOSI': 'SPI4_MOSI'
       'SD_D0': 'SDMMC1_D0', 'SD_D1': 'SDMMC1_D1', 'SD_D2': 'SDMMC1_D2', 'SD_D3': 'SDMMC1_D3', 'SD_CK_MCU': 'SDMMC1_CK',
       'SD_CMD': 'SDMMC1_CMD', 'USB_DM': 'USB_OTG_FS_DM', 'USB_DP': 'USB_OTG_FS_DP', 'SWDIO': 'DEBUG_JTMS-SWDIO',
       'SWCLK': 'DEBUG_JTCK-SWCLK', 'RC_RX_MCU': 'UART4_RX', 'RC_TX_MCU': 'UART4_TX', 'AUX_TX_MCU': 'USART2_TX',
-      'AUX_RX_MCU': 'USART2_RX', 'QWA_SCL': 'I2C1_SCL', 'QWA_SDA': 'I2C1_SDA', 'QWB_SCL': 'I2C4_SCL', 'QWB_SDA': 'I2C4_SDA',
+      'AUX_RX_MCU': 'USART2_RX', 'UART6_TX': 'USART6_TX', 'UART6_RX': 'USART6_RX', 'QWA_SCL': 'I2C1_SCL', 'QWA_SDA': 'I2C1_SDA', 'QWB_SCL': 'I2C4_SCL', 'QWB_SDA': 'I2C4_SDA',
       'HSE_IN': 'RCC_OSC_IN', 'HSE_OUT': 'RCC_OSC_OUT'}
 ic('U4', 'STM32H743VIT6', 'LQFP-100_14x14mm_P0.5mm', MCU, mpn='STM32H743VIT6', lcsc='C114409')
 block('Core supply decoupling, one 100 nF per VDD pin')
@@ -257,20 +257,27 @@ qwiic('J3', 'A', 'U9', 'U10', 38, 53)
 block('Expansion chain B (I2C4)')
 qwiic('J4', 'B', 'U11', 'U12', 41, 55)
 C('C80', '100nF', 'QWB_3V3', note='At pin 5 of U12, C56 is 17 mm away')
-def uart(ref, name, n, r0, c, u, ci):
-    v = n + '_5V'
-    ic(ref, name, GH4, {1: ('GND', G), 2: ('5V', v), 3: ('RX', n + '_RX'), 4: ('TX', n + '_TX'), 'MP': ('MP', G)}, mpn='SM04B-GHS-TB(LF)(SN)',
-       note='JST-GH: 5 V port, must not mate with the 3.3 V Qwiic cable')
-    ic(u, 'STMPS2151STR', SOT5, {1: ('OUT', v), 2: ('GND', G), 3: ('FAULT', None), 4: ('EN', V5), 5: ('IN', V5)},
-       mpn='STMPS2151STR', lcsc='C135998', note='0.5 A port switch: a shorted cable cannot pull down the 5 V rail')
+def port_switch(u, v, ci, c, mpn, lcsc, note):
+    """Current limited 5 V supply of an external port."""
+    ic(u, mpn, SOT5, {1: ('OUT', v), 2: ('GND', G), 3: ('FAULT', None), 4: ('EN', V5), 5: ('IN', V5)}, mpn=mpn, lcsc=lcsc, note=note)
     C(ci, '1uF 16V', V5)
-    R('R%d' % r0, '100R', n + '_RX', n + '_RX_MCU')
-    R('R%d' % (r0 + 1), '100R', n + '_TX_MCU', n + '_TX')
     C(c, '10uF 16V', v, fp=C08)
+
+
 block('ELRS receiver (UART4, CRSF)')
-uart('J5', 'ELRS', 'RC', 44, 'C57', 'U15', 'C72')
-block('AUX UART (USART2): UWB, GPS or telemetry')
-uart('J6', 'AUX', 'AUX', 46, 'C58', 'U16', 'C73')
+ic('J5', 'ELRS', GH4, {1: ('GND', G), 2: ('5V', 'RC_5V'), 3: ('RX', 'RC_RX'), 4: ('TX', 'RC_TX'), 'MP': ('MP', G)}, mpn='SM04B-GHS-TB(LF)(SN)',
+   note='JST-GH: 5 V port, must not mate with the 3.3 V Qwiic cable')
+port_switch('U15', 'RC_5V', 'C72', 'C57', 'STMPS2151STR', 'C135998', '0.5 A port switch: a shorted cable cannot pull down the 5 V rail')
+R('R44', '100R', 'RC_RX', 'RC_RX_MCU')
+R('R45', '100R', 'RC_TX_MCU', 'RC_TX')
+block('AUX: generic port, pin order of the Pixhawk TELEM ports; port 1 USART2, port 2 USART6')
+ic('J6', 'AUX', GH6, {1: ('5V', 'AUX_5V'), 2: ('TX1', 'AUX_TX'), 3: ('RX1', 'AUX_RX'), 4: ('RX2', 'AUX2_RX'), 5: ('TX2', 'AUX2_TX'), 6: ('GND', G), 'MP': ('MP', G)},
+   mpn='SM06B-GHS-TB(LF)(SN)', lcsc='C133065', note='Pin 1 is 5 V and pin 6 ground, as on Pixhawk TELEM ports: never the order of J5. Pins 4 and 5 stand where CTS and RTS are there, same directions')
+port_switch('U16', 'AUX_5V', 'C73', 'C58', 'STMPS2171STR', 'C157437', '1 A port switch: a shorted cable cannot pull down the 5 V rail')
+R('R46', '100R', 'AUX_RX', 'AUX_RX_MCU')
+R('R47', '100R', 'AUX_TX_MCU', 'AUX_TX')
+R('R73', '100R', 'AUX2_RX', 'UART6_RX')
+R('R74', '100R', 'UART6_TX', 'AUX2_TX')
 
 # ============================================================================ 5. BLE, USB, SD, LED
 sheet('BLE_USB_SD_LED')

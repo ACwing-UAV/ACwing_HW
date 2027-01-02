@@ -57,8 +57,8 @@ Generated from `01 - FC_KiCadProj/generator/design.py` by `pinmap.py`; do not ed
 | 60 | PD13 | BARO_INT |  | data ready barometer |
 | 61 | PD14 | LED_DIN | TIM4_CH3 | **red LED7 (ERR)**, high = on, plain output or PWM |
 | 62 | PD15 | MAG_DRDY |  | data ready compass |
-| 63 | PC6 | UART6_TX |  | spare port, pad TX (TP13) |
-| 64 | PC7 | UART6_RX |  | spare port, pad RX (TP14) |
+| 63 | PC6 | UART6_TX | USART6_TX | J6 pin 5, AUX port 2 (send; may be driven as RTS), also pad TX (TP13) |
+| 64 | PC7 | UART6_RX | USART6_RX | J6 pin 4, AUX port 2 (receive; may be read as CTS), also pad RX (TP14) |
 | 65 | PC8 | SD_D0 | SDMMC1_D0 | microSD |
 | 66 | PC9 | SD_D1 | SDMMC1_D1 | microSD |
 | 70 | PA11 | USB_DM | USB_OTG_FS_DM | USB-C through U14 |
@@ -75,8 +75,8 @@ Generated from `01 - FC_KiCadProj/generator/design.py` by `pinmap.py`; do not ed
 | 82 | PD1 | RC_TX_MCU | UART4_TX | J5 pin 4 (send) |
 | 83 | PD2 | SD_CMD | SDMMC1_CMD | microSD |
 | 84 | PD3 | SD_DET |  | card detect contact |
-| 86 | PD5 | AUX_TX_MCU | USART2_TX | J6 pin 4 (send) |
-| 87 | PD6 | AUX_RX_MCU | USART2_RX | J6 pin 3 (receive) |
+| 86 | PD5 | AUX_TX_MCU | USART2_TX | J6 pin 2, AUX port 1 (send) |
+| 87 | PD6 | AUX_RX_MCU | USART2_RX | J6 pin 3, AUX port 1 (receive) |
 | 88 | PD7 | IMU1_MOSI | SPI1_MOSI | IMU 1 |
 | 89 | PB3 | IMU1_SCK | SPI1_SCK | IMU 1 |
 | 90 | PB4 | IMU1_MISO | SPI1_MISO | IMU 1 |

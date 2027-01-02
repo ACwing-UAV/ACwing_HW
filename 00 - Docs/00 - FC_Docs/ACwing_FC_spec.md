@@ -1,6 +1,6 @@
 # ACwing FC rev A – Specification
 
-**Author:** Andrea Cirillo (ACwing) · **Date:** 2026-12-31 · **State:** ready to order as a prototype, never built, nothing measured · **Project:** `01 - FC_KiCadProj`
+**Author:** Andrea Cirillo (ACwing) · **Date:** 2027-01-02 · **State:** ready to order as a prototype, never built, nothing measured · **Project:** `01 - FC_KiCadProj`
 
 History: circuit of the former FC B (55 × 55 mm, archived) on a smaller board, with single-colour LEDs instead of the RGB ones.
 
@@ -21,7 +21,7 @@ Other documents: [pin map](ACwing_FC_pinmap.md) · [handover firmware](ACwing_FC
 | Holes | 4 × Ø4.0 mm, isolated, on **30.5 × 30.5 mm**, for M3 grommets |
 | Front | edge with the two ESC connectors |
 | Layers | 4: F.Cu signals / In1 solid ground / In2 ground with +5V and 3V3_D areas / B.Cu signals |
-| Parts | 191 fitted, 77 BoM lines; 93 on the top, 98 on the bottom; 6 fiducials |
+| Parts | 193 fitted, 79 BoM lines; 93 on the top, 100 on the bottom; 6 fiducials |
 | Mass | about 11 g [E] |
 | Silicon | ST wherever ST offers the function |
 | Firmware | ACwing firmware (IEKF) first; ArduPilot is a compatibility goal |
@@ -40,7 +40,7 @@ Other documents: [pin map](ACwing_FC_pinmap.md) · [handover firmware](ACwing_FC
 | 3V3_D | U2 DCP3601NMR, L2 SWPA4030S 10 µH |
 | 3V3_S (sensors) | U3 LDLN025M33R |
 | Qwiic 3.3 V | U9 (A), U11 (B) LD39050PU33R, 500 mA each, switched by the MCU |
-| 5 V ports | U15 (ELRS), U16 (AUX) STMPS2151STR, current limited, always on |
+| 5 V ports | U15 (ELRS) STMPS2151STR 0.5 A, U16 (AUX) **STMPS2171STR 1 A**, current limited, always on |
 | USB or battery | Q1 STR2P3LLH6, D3 BAT60J |
 | ESD | U10, U12 (Qwiic), U14 (USB) USBLC6-2SC6; C80 100 nF 1.8 mm from pin 5 of U12 (since 2026-12-31, C56 is 17 mm away) |
 | ESC current inputs | 10 kΩ + 10 nF, clamp D7 / D8, **bias R71 / R72 470 kΩ to 3V3_D** (since 2026-12-31) |
@@ -81,11 +81,19 @@ Seen from above with the front up, both connectors read from left to right:
 | J3 Qwiic A, JST-SH 4 | right edge, v +6.6, top | 1 GND, 2 3.3 V, 3 SDA, 4 SCL | rear end (v +5.1) |
 | J4 Qwiic B, JST-SH 4 | right edge, v −1.4, top | same | rear end (v −2.9) |
 | J5 ELRS, JST-GH 4 | rear edge, u −5.35, **top** | 1 GND, 2 5 V, 3 RX (into the FC), 4 TX (out of the FC) | left end from above (u −7.2) |
-| J6 AUX, JST-GH 4 | rear edge, u −5.35, **bottom**, below J5 | same | u −3.5: left end seen from below, front up |
+| J6 AUX, **JST-GH 6** | rear edge, u −6.6, **bottom**, below J5 | **1 5 V (1 A), 2 TX1, 3 RX1, 4 RX2, 5 TX2, 6 GND**; TX out of the FC, RX into the FC | u −3.5: left end seen from below, front up |
 | J7 USB-C | rear edge, u +4.75, top | USB full speed, DFU, bench supply | |
 | J8 microSD | bottom, centre (14.35, −3.25) | | **card goes in from the right edge** |
 
-J5 and J6 are JST-GH on purpose: with JST-SH a swapped cable would put 5 V on a 3.3 V Qwiic device.
+J5 and J6 are JST-GH on purpose: with JST-SH a swapped cable would put 5 V on a 3.3 V Qwiic device. **J5 and J6 have different pin orders (ground is pin 1 of J5 and pin 6 of J6):** the number of pins keeps the plugs apart.
+
+### AUX: a generic port (since 2027-01-02) [D]
+
+- **The order is the one of the Pixhawk TELEM ports** (5 V, TX, RX, CTS, RTS, GND). A Pixhawk telemetry radio with its own cable fits: pins 4 and 5 have the same directions as CTS (in) and RTS (out), so the firmware may use them as such, as plain GPIO.
+- Two serial ports, 3.3 V levels, 100 Ω in every line: port 1 = USART2 (PD5, PD6), port 2 = USART6 (PC6, PC7), the latter also at the pads TP13 and TP14. Use the pads or the pins, never both at once.
+- **The FC needs nothing at this port.** UWB, telemetry radio, GPS or on-board computer: the firmware gives each port its role.
+- **5 V, 1 A for both devices together.** What the supply of the FC allows with everything else on, limited by the 1 A contact of J1 [C]: **4S–6S 1.0 A, 3S (9.9 V) 0.6 A, 2S (6.6 V) 0.1 A.** At USB the FC and AUX share the current of the USB port: feed a computer from its own supply on the bench.
+- A Raspberry Pi Zero 2 W (about 0.6 A, no USB devices on it) fits; a board that asks for 5 V / 2 A or more, as the Radxa Zero 3W, needs its own converter: then leave pin 1 open and connect only signals and ground.
 
 ### LEDs, button, buzzer (top)
 
@@ -113,8 +121,8 @@ A magnetic buzzer contains a magnet: mount it away from the compass in the rear-
 | TP7 | BLE CLK | SWCLK of the module | −14.0, 3.0 |
 | TP8 | BLE RST | reset of the module | −14.0, 0.25 |
 | TP9 | 5V | VBUS, supply for the fixture | 10.0, −12.75 |
-| TP13 | TX | spare port USART6, PC6, out | −9.75, 0.0 |
-| TP14 | RX | spare port USART6, PC7, in | −7.0, −0.5 |
+| TP13 | TX | AUX port 2, USART6, PC6, out | −9.75, 0.0 |
+| TP14 | RX | AUX port 2, USART6, PC7, in | −7.0, −0.5 |
 | TP15 | 3V3 S | 3V3_S, sensor supply | −12.1, −8.95 |
 | TP16 | BUCK | 5V_BUCK, 5 V of the L7987 before Q1 | −18.4, 10.95 |
 | TP17 | VBAT | battery voltage behind Q3 and FB1, **up to 25.2 V** | −5.05, 21.45 |
@@ -126,11 +134,12 @@ The pads are **not on a common grid**: a programming fixture needs its own drill
 | Rail | Source | Load [E] |
 |---|---|---|
 | VBAT 6.0–25.2 V | **only J1 pin 1** | |
-| +5V | L7987, peak limit 3.0 A typical, 2.4 A minimum | about 1.0 A with everything on |
+| +5V | L7987, peak limit 3.7 A typical, 3.1 A minimum (R4 22 kΩ) [C] | about 0.9 A with everything on but AUX, plus AUX up to 1.0 A |
 | 3V3_D | DCP3601NMR, 1 A | 0.41 A |
 | 3V3_S | LDLN025 | 30 mA |
 | Qwiic A, B | LD39050, 500 mA each | 0.15 A each |
-| ELRS, AUX 5 V | STMPS2151 | 0.15 / 0.10 A |
+| ELRS 5 V | STMPS2151, 0.5 A | 0.15 A, peaks 0.39 A |
+| AUX 5 V | STMPS2171, 1 A | 0.10 A with UWB, 1.0 A at most |
 | VBUS | USB-C through D3; Q1 then disconnects the battery converter | bench only |
 
 - **No reverse-polarity protection, neither on the FC nor on the ACwing ESC.** A battery connected the wrong way round destroys the ESC: its MOSFETs short the battery through their body diodes. On the FC D1 then conducts forward and fuse F1 opens, so the FC should survive with a blown fuse (not tested). **Decided by the owner on 2026-12-31: keyed battery connector (XT30), no protection circuit.** Check the polarity at the ESC pads with a meter before the first battery.
@@ -154,25 +163,25 @@ The pads are **not on a common grid**: a programming fixture needs its own drill
 
 Details: [handover mechanics](ACwing_FC_HANDOVER_MECH.md).
 
-## 6. Layout rules and checks (2026-12-31)
+## 6. Layout rules and checks (2027-01-02)
 
 | Check | Result |
 |---|---|
 | MCU pins against the ST pin data | 0 errors |
 | ERC, unconnected, schematic against board | 0 / 0 / 0 |
-| DRC | 3 courtyard notes, 2 library notices, see below |
+| DRC | 4 courtyard notes, 2 library notices, see below |
 | Gap between nets | ≥ 0.110 mm (limit 0.11), no exception |
 | Gap inside a net | ≥ 0.25 mm (JLCPCB asks 0.25; limit of the family 0.106) |
 | Tracks | ≥ 0.12 mm, all at 0 / 45 / 90° |
-| Vias | 468, all **0.46 / 0.20 mm** (ring 0.130), none at an SMD pad except the 10 in the exposed pad of U1 |
+| Vias | 473, all **0.46 / 0.20 mm** (ring 0.130) but one of 0.56 / 0.30 in the 5 V of AUX, none at an SMD pad except the 10 in the exposed pad of U1 |
 | Copper to edge, wall between holes, mask web | 0.299 / 0.35 / 0.130 mm |
-| Legend | strokes ≥ 0.15 mm, ≥ 0.155 mm from mask openings; letters 0.8 mm, six pad names 1.0 mm (DIO, CLK, 5V, 3V3 S, BUCK, VBAT) |
-| Voltage drop, 1.24 A on +5V (above today's load) [C] | +5V ≤ 22 mV, 3V3_D 7 mV, ground 2 mV |
-| Field at the compass, same load [C] | 1.5 µT, without inductors, ESC cables and motors |
+| Legend | strokes ≥ 0.15 mm, ≥ 0.155 mm from mask openings; letters 0.8 mm, five pad names 1.0 mm (CLK, 5V, 3V3 S, BUCK, VBAT) |
+| Voltage drop, 2.14 A on +5V, 1.0 A of it at AUX [C] | +5V ≤ 33 mV, AUX 3 mV, 3V3_D 8 mV, ground 4 mV |
+| Field at the compass, same load [C] | 3.1 µT (1.4 µT at 0.1 A from AUX), without inductors, ESC cables and motors |
 | USB pair | 24.3 / 23.4 mm, no via |
 
 **Accepted exceptions**
-- Courtyards: J1 and J2 touch the 4.0 mm hardware circle of the front holes (the copper keep-out of 3.4 mm is met); C48 overlaps U8 by 0.13 mm, body gap 0.33 mm.
+- Courtyards: J1 and J2 touch the 4.0 mm hardware circle of the front holes, J6 that of H3 (the copper keep-out of 3.4 mm is met; the housing of J6 is 4.5 mm from the axis of H3); C48 overlaps U8 by 0.13 mm, body gap 0.33 mm.
 - Library notices: footprints of U13 and J8 differ from the KiCad library on purpose.
 - In2 also carries six short signal pieces: QWB_FLT 4.1, BLE_CTS 4.2, BLE_RTS 2.8, AUX_RX 2.0, AUX_TX 1.8, BOOT0 1.3 mm.
 - A 2.2 mm ground stub at pad 86 of U13 reaches into the antenna strip; ST lists this pad as VSS.
@@ -186,6 +195,9 @@ Details: [handover mechanics](ACwing_FC_HANDOVER_MECH.md).
 5. On the bottom, the SD lines, the data lines of IMU 2 and slow signals cross borders of the supply areas in In2. IMU 1 clock and data, USB and motor lines do not.
 6. USB plug next to J5 and J6: a plug body of 12.4 mm overlaps them. Use a slim plug.
 7. Interrupt lines 13 and 15 are shared by two signals each: see the pin map.
+
+8. Current at AUX moves the compass reading: 2 to 3° between 0.1 and 1.0 A [C]. Calibrate with the device running.
+9. Heat with 1 A at AUX (U1, L1, D2, U16): calculated margins only, **measure it at 6S and in the closed stack**.
 
 ## 8. Not verified
 
@@ -211,5 +223,5 @@ Ask PCBWay to confirm: the 0.130 mm ring (advanced class, 5 mil = 0.127 mm) and 
 Confirm before ordering, no substitutes without asking:
 - **STM32H743VIT6**, **STM32WB5MMGH6TR**, LPS22DFTR: stock.
 - Regulators: **L7987TR**, **DCP3601NMR**, LDLN025M33R, LD39050PU33R.
-- **STMPS2151STR: from ST only.**
+- **STMPS2151STR (U15) and STMPS2171STR (U16): from ST only, never swapped** (same package, 0.5 and 1 A).
 - LSM6DSV16XTR and LSM6DSV32XTR share the same footprint: they must not be swapped.

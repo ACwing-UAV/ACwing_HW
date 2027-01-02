@@ -43,7 +43,7 @@ def order(mpn):
         return code, mpn, 'JLCPCB parts', 'stock %s on 2026-12-22' % stock if stock else 'check the stock'
     if mpn in jlc_parts.OTHER:
         code, other, stock, why = jlc_parts.OTHER[mpn]
-        return code, other, 'JLCPCB parts', 'APPROVED instead of %s: %s; stock %d on 2026-12-22' % (mpn, why, stock)
+        return code, other, 'JLCPCB parts', 'APPROVED instead of %s: %s; %s' % (mpn, why, 'stock %d on 2026-12-22' % stock if stock else 'check the stock')
     code, why = jlc_parts.BUY[mpn]
     return code, mpn, 'Global sourcing or consigned', why
 

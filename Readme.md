@@ -82,7 +82,7 @@ built and tested. Limits that only a measurement can close, and the test plan fo
 - Two IMUs (**LSM6DSV16X**, **LSM6DSV32X**), **LPS22DF** barometer, **IIS2MDC** compass, microSD log.
 - 6.0–25.2 V input through ESC link A only, with fuse, surge protection and voltage ramp.
 - 8 DShot outputs, current and telemetry input from each of the two ESCs.
-- Two switched Qwiic ports, two protected 5 V serial ports (ELRS, AUX), USB-C, buzzer, three status LEDs.
+- Two switched Qwiic ports, a protected 5 V port for the ELRS receiver, a generic AUX port (5 V 1 A, two serial ports, Pixhawk TELEM order), USB-C, buzzer, three status LEDs.
 
 **ACwing ESC** – 4 × **AT32F421** with AM32, **DRV8300** drivers, 24 × 60 V MOSFETs, current sensor, same link order as the FC.
 6 layers with 2 oz inside. Calculated at 6S: 12.5 A per motor continuous in the propeller wash, 55 A for 2.4 s.

@@ -2099,7 +2099,7 @@
 		)
 		(uuid "0e3916b4-c17c-5557-bad0-ebaefc3960f1")
 	)
-	(text "5 V buck: L7987, fSW 516 kHz, peak current limit about 2.4 A"
+	(text "5 V buck: L7987, fSW 516 kHz, peak current limit about 3.1 A"
 		(exclude_from_sim no)
 		(at 120.58 23.52 0)
 		(effects
@@ -2109,7 +2109,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "5a04ac69-d981-5e00-b142-96706b5b412d")
+		(uuid "61bd738b-35d8-5844-9849-0fa39615fcc4")
 	)
 	(text "3.3 V digital: DCP3601NMR, 1 MHz forced PWM"
 		(exclude_from_sim no)
@@ -5846,7 +5846,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "27k 1%"
+		(property "Value" "22k 1%"
 			(at 146.98 110.62 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5889,7 +5889,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0727KL"
+		(property "MPN" "RC0402FR-0722KL"
 			(at 144.78 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -5900,7 +5900,7 @@
 				)
 			)
 		)
-		(property "Note" "Peak current limit about 3.0 A typical, 2.4 A minimum: a shorted 5 V port must not pull down the rail"
+		(property "Note" "Peak current limit about 3.7 A typical, 3.1 A minimum (scaled from 3.05 A at 27k): room for 1 A out of the AUX port"
 			(at 144.78 109.22 0)
 			(hide yes)
 			(show_name no)
