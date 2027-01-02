@@ -15,7 +15,7 @@ OTHER = {
 BUY = {
     'LSM6DSV16XTR': ('C5267406', 'on sale at LCSC, not in the assembly catalogue. No replacement'),
     'LPS22DFTR': ('C3253714', 'sold out at LCSC. No replacement (LPS22HH needs another driver)'),
-    'STM32WB5MMGH6TR': ('', 'Mouser, DigiKey, ST. No replacement'),
+    'STM32WB5MMGH6TR': ('C5184586', 'sold by LCSC in small quantities (page seen 2027-01-02), not in the assembly catalogue; else Mouser, DigiKey, ST. No replacement'),
     'DCP3601NMR': ('', 'Mouser, DigiKey, ST. No replacement'),
     'XAL5050-103MEC': ('', 'Coilcraft, Mouser. No replacement without approval'),
     'TESEO-LIV4FTR': ('', 'ST, Mouser, RS. No replacement (LIV3F: L1 only)'),
